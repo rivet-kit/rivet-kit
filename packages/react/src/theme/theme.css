@@ -112,11 +112,8 @@
   --hf-card-border: var(--color-border-subtle);
   --hf-card-shadow: 0 2px 14px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.18);
 
-  /* HerbWorld's floating HUD surfaces (.hud-glass/.hud-panel in
-     apps/matrix-app/src/style.css) are intentionally dark regardless of the
-     site theme, matching the World view's own hardcoded dark palette (see
-     HerbWorldInlineHud.vue, HerbWorldThermometerRail.vue) — same values in
-     both the light and dark blocks below. */
+  /* Floating HUD surfaces (.hud-glass/.hud-panel) are intentionally dark regardless of the
+     site theme — same values in both the light and dark blocks below. */
   --hf-hud-bg: rgba(13, 23, 17, 0.72);
   --hf-hud-blur: 20px;
   --hf-hud-panel-bg: rgba(13, 23, 17, 0.94);

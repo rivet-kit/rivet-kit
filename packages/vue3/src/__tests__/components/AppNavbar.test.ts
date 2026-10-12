@@ -15,7 +15,7 @@ const mountOptions = {
     links: [
       { label: "World", to: "/en/world", active: true },
       { label: "Library", to: "/en/library" },
-      { label: "About", href: "https://herbfull.org/en/about" },
+      { label: "About", href: "https://rivet-kit.org/en/about" },
     ],
     locale: "en",
     localeOptions: [
@@ -55,7 +55,7 @@ describe("AppNavbar", () => {
 
   it("renders the default logo slot content with the brand name", () => {
     const wrapper = mount(AppNavbar, mountOptions);
-    expect(wrapper.text()).toContain("Herbful");
+    expect(wrapper.text()).toContain("Rivet");
   });
 
   it("renders a caller-supplied logo slot instead of the default", () => {
@@ -64,7 +64,7 @@ describe("AppNavbar", () => {
       slots: { logo: "<span class='custom-logo'>Custom</span>" },
     });
     expect(wrapper.find(".custom-logo").exists()).toBe(true);
-    expect(wrapper.text()).not.toContain("Herbful");
+    expect(wrapper.text()).not.toContain("Rivet");
   });
 
   it("renders internal links as RouterLink and external links as <a>", () => {
@@ -72,7 +72,7 @@ describe("AppNavbar", () => {
     expect(wrapper.text()).toContain("World");
     expect(wrapper.text()).toContain("Library");
     expect(wrapper.text()).toContain("About");
-    const externalAnchor = wrapper.find('a[href="https://herbfull.org/en/about"]');
+    const externalAnchor = wrapper.find('a[href="https://rivet-kit.org/en/about"]');
     expect(externalAnchor.exists()).toBe(true);
   });
 

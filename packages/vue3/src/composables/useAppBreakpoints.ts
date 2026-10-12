@@ -1,14 +1,6 @@
 /**
  * useAppBreakpoints — single source of truth for viewport breakpoint
- * detection across Herbful apps.
- *
- * Before this existed, matrix-app had four independent, uncoordinated
- * mechanisms doing the same kind of check with different values and
- * different reactivity guarantees: a raw `window.innerWidth < 768` read
- * inside a function (useHerbWorld.ts), a plain constant compared the same
- * way (worldLayoutMetrics.ts), and two separate `window.matchMedia(...)`
- * listeners with different thresholds (AppLayout.vue at 768px,
- * HerbMatrixView.vue at 1024px) — see GitHub issue #131.
+ * detection across apps.
  *
  * Backed by @vueuse/core's `useBreakpoints`, which is SSR-safe (returns a
  * sensible default before hydration, then reacts to real matchMedia

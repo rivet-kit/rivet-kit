@@ -5,7 +5,7 @@
  * and server-driven SSG render engines without third-party vendor dependencies.
  */
 
-export { installRivetKit, installHerbFullUi, useToast, toastStore } from "./compat";
+export { installRivetKit, useToast, toastStore } from "./compat";
 
 export {
   Accordion,
@@ -78,4 +78,4 @@ export { useAppBreakpoints, APP_BREAKPOINTS } from "./composables/useAppBreakpoi
 export type { AppBreakpoints } from "./composables/useAppBreakpoints";
 
 // ─── Theme ───────────────────────────────────────────────────────────────────
-export { default as herbFullPreset } from "./theme/herbFullPreset";
+export { rivetPreset, default as defaultPreset } from "./theme/rivetPreset";

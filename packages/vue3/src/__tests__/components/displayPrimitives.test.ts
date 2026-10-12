@@ -9,7 +9,7 @@ import Dialog from "../../components/Dialog.vue";
 import Drawer from "../../components/Drawer.vue";
 import Toast from "../../components/Toast.vue";
 import Button from "../../components/Button.vue";
-import { installHerbFullUi, toastStore, useToast } from "../../compat";
+import { installRivetKit, toastStore, useToast } from "../../compat";
 
 describe("Avatar", () => {
   it("shows the first two letters of the label, upper-cased", () => {
@@ -243,7 +243,7 @@ describe("toast store, useToast and Toast", () => {
     expect(toasts[1].find("strong").exists()).toBe(false);
   });
 
-  it("installHerbFullUi registers every compat primitive and provides the toast API", () => {
+  it("installRivetKit registers every compat primitive and provides the toast API", () => {
     const components: string[] = [];
     let provided: unknown;
     const app = {
@@ -257,7 +257,7 @@ describe("toast store, useToast and Toast", () => {
       },
     };
 
-    expect(installHerbFullUi(app)).toBe(app);
+    expect(installRivetKit(app)).toBe(app);
     expect(components).toHaveLength(50);
     expect(components).toEqual(
       expect.arrayContaining(["Button", "DataTable", "Paginator", "Accordion", "Toast"]),
@@ -274,7 +274,7 @@ describe("toast store, useToast and Toast", () => {
         return fakeApp;
       },
     };
-    installHerbFullUi(fakeApp);
+    installRivetKit(fakeApp);
 
     const api = { add: vi.fn(), clear: vi.fn() };
     let resolved: unknown;

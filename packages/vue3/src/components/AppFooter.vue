@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * AppFooter — shared site footer for all Herbful frontend apps.
+ * AppFooter — shared site footer for frontend apps.
  *
- * Renders the Herbful brand + tagline, a newsletter signup form, a
+ * Renders the brand + tagline, a newsletter signup form, a
  * 4-column link grid (title + list of clickable/disabled links per column),
  * and a bottom bar with a copyright line and the Instagram/GitHub social
  * icons (identical across apps, so hardcoded here). Also mounts a single
@@ -206,7 +206,7 @@ function handleSubmit(): void {
         </div>
         <div class="flex gap-3">
           <a
-            href="https://instagram.com/herbfull_org"
+            href="https://instagram.com/rivet_kit"
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="socialInstagramLabel"
@@ -223,7 +223,7 @@ function handleSubmit(): void {
             </svg>
           </a>
           <a
-            href="https://github.com/herbfull"
+            href="https://github.com/rivet-kit"
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="socialGithubLabel"

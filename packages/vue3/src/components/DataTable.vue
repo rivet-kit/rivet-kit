@@ -50,12 +50,9 @@ export default defineComponent({
       });
     const columns = (): VNode[] => flatten(slots.default?.() ?? []);
 
-    // Per-column filter-menu popover (GitHub issue #195 — Column's #filter
-    // slot was accepted by callers like HerbDataTable.vue but never
-    // actually rendered anywhere). Only one column's popover is open at a
-    // time; `false` (not just `undefined`) on `showFilterMenu` opts a
-    // column out, matching PrimeVue's own `:show-filter-menu="false"` API
-    // that HerbDataTable.vue already uses for non-filterable columns.
+    // Per-column filter-menu popover (Column's #filter slot). Only one column's popover
+    // is open at a time; `false` (not just `undefined`) on `showFilterMenu` opts a
+    // column out, matching the `:show-filter-menu="false"` API for non-filterable columns.
     const openFilterIndex = ref<number | null>(null);
     const wrapRef = ref<HTMLElement | null>(null);
 

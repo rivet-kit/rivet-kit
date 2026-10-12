@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * AppNavbar — shared fixed top navigation bar for all Herbful frontend apps.
+ * AppNavbar — shared fixed top navigation bar for all frontend apps.
  *
- * Renders the Herbful logo/brand (or a caller-supplied `logo` slot), a
+ * Renders the logo/brand (or a caller-supplied `logo` slot), a
  * center row of desktop nav links, a locale switcher, a theme toggle, and a
  * mobile hamburger that opens a full-screen drawer (same links + locale +
  * theme, plus an optional `drawer-actions` slot). The bar's background fades
@@ -38,7 +38,7 @@
  *   button, e.g. `"moon"` (host derives it from its own resolved theme).
  * - `themeLabel` (string, required) — tooltip/aria-label for the theme
  *   toggle, also used as the mobile drawer button's visible label.
- * - `brandName` (string, optional, default `"Herbful"`) — wordmark text
+ * - `brandName` (string, optional, default `"Rivet"`) — wordmark text
  *   used by the default `logo` slot content and the mobile drawer header.
  * - `logoSrc` (string, optional, default `"/logo-mark.svg"`) — image src for
  *   the default logo slot content.
@@ -109,7 +109,7 @@ const props = withDefaults(
   }>(),
   {
     links: () => [],
-    brandName: "Herbful",
+    brandName: "Rivet",
     logoSrc: "/logo-mark.svg",
     compactMobile: false,
   },

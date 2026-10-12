@@ -141,4 +141,4 @@ export { useAppBreakpoints, APP_BREAKPOINTS } from "./composables/useAppBreakpoi
 export type { AppBreakpoints } from "./composables/useAppBreakpoints";
 
 // ─── Theme ───────────────────────────────────────────────────────────────────
-export { default as herbFullPreset } from "./theme/herbFullPreset";
+export { rivetPreset, default as defaultPreset } from "./theme/rivetPreset";

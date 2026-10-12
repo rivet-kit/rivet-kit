@@ -11,7 +11,7 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "html", "lcov"],
       // All of src/, not just components/*.vue: compat.ts (toast store +
-      // installHerbFullUi) and the composables were previously unmeasured.
+      // installRivetKit) and the composables were previously unmeasured.
       include: ["src/**/*.{ts,vue}"],
       exclude: ["src/__tests__/**", "src/**/*.d.ts", "src/icons/icon.types.ts"],
       // Measured 2026-10-03 (#257). Lines/functions are complete; the few

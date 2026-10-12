@@ -1,5 +1,5 @@
-export const herbFullPreset = {
-  name: "herbfull",
+export const rivetPreset = {
+  name: "rivet",
   colors: {
     primary: {
       50: "#edfbf1",
@@ -27,4 +27,4 @@ export const herbFullPreset = {
   },
 };
 
-export default herbFullPreset;
+export default rivetPreset;

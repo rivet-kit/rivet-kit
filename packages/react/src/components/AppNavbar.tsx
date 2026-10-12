@@ -45,7 +45,7 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
   localeAriaLabel,
   themeIcon,
   themeLabel,
-  brandName = "Herbful",
+  brandName = "Rivet",
   logoSrc = "/logo-mark.svg",
   menuOpenLabel,
   menuCloseLabel,

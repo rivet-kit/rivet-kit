@@ -5,8 +5,8 @@ import HfIcon from "../../components/HfIcon.vue";
 
 describe("StatsCard", () => {
   it("renders the label and value", () => {
-    const wrapper = mount(StatsCard, { props: { label: "Herbs logged", value: 42 } });
-    expect(wrapper.text()).toContain("Herbs logged");
+    const wrapper = mount(StatsCard, { props: { label: "Items logged", value: 42 } });
+    expect(wrapper.text()).toContain("Items logged");
     expect(wrapper.text()).toContain("42");
   });
 

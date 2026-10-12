@@ -4,14 +4,14 @@ import AppFooter from "../../components/AppFooter.vue";
 
 const mountOptions = {
   props: {
-    appName: "Herbful",
+    appName: "Rivet",
     tagline: "Back to nature, back to yourself.",
     columns: [
       {
         title: "Product",
         links: [
-          { label: "Herb World", onSelect: vi.fn() },
-          { label: "Herb Library", onSelect: vi.fn() },
+          { label: "Overview", onSelect: vi.fn() },
+          { label: "Docs", onSelect: vi.fn() },
         ],
       },
       {
@@ -27,9 +27,9 @@ const mountOptions = {
     newsletterCta: "Subscribe",
     newsletterSubmittingLabel: "Sending…",
     newsletterEmail: "",
-    copyrightText: "© 2026 Herbful",
-    socialInstagramLabel: "Herbful on Instagram",
-    socialGithubLabel: "Herbful on GitHub",
+    copyrightText: "© 2026 Rivet",
+    socialInstagramLabel: "Rivet on Instagram",
+    socialGithubLabel: "Rivet on GitHub",
   },
   global: {
     stubs: {
@@ -56,14 +56,14 @@ describe("AppFooter", () => {
 
   it("renders the brand name and tagline", () => {
     const wrapper = mount(AppFooter, mountOptions);
-    expect(wrapper.text()).toContain("Herbful");
+    expect(wrapper.text()).toContain("Rivet");
     expect(wrapper.text()).toContain("Back to nature, back to yourself.");
   });
 
   it("renders all columns with their links", () => {
     const wrapper = mount(AppFooter, mountOptions);
     expect(wrapper.text()).toContain("Product");
-    expect(wrapper.text()).toContain("Herb World");
+    expect(wrapper.text()).toContain("Overview");
     expect(wrapper.text()).toContain("Company");
     expect(wrapper.text()).toContain("About Us");
   });
@@ -74,7 +74,7 @@ describe("AppFooter", () => {
       ...mountOptions,
       props: {
         ...mountOptions.props,
-        columns: [{ title: "Product", links: [{ label: "Herb World", onSelect }] }],
+        columns: [{ title: "Product", links: [{ label: "Overview", onSelect }] }],
       },
     });
     await wrapper.find("li button").trigger("click");
@@ -98,9 +98,9 @@ describe("AppFooter", () => {
 
   it("renders the copyright text and social aria-labels", () => {
     const wrapper = mount(AppFooter, mountOptions);
-    expect(wrapper.text()).toContain("© 2026 Herbful");
-    expect(wrapper.find('a[aria-label="Herbful on Instagram"]').exists()).toBe(true);
-    expect(wrapper.find('a[aria-label="Herbful on GitHub"]').exists()).toBe(true);
+    expect(wrapper.text()).toContain("© 2026 Rivet");
+    expect(wrapper.find('a[aria-label="Rivet on Instagram"]').exists()).toBe(true);
+    expect(wrapper.find('a[aria-label="Rivet on GitHub"]').exists()).toBe(true);
   });
 
   it("emits update:newsletterEmail as the user types", async () => {

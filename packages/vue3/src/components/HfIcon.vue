@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * HfIcon — inline SVG icon renderer for the Herbful icon set.
+ * HfIcon — inline SVG icon renderer for the Rivet icon set.
  *
  * Renders one of a fixed set of hand-drawn 24x24 SVG icons (see
  * `../icons/icon.types.ts` for the full `IconName` list) selected either

@@ -14,7 +14,7 @@ describe("InputText", () => {
     const w = mount(InputText, {
       props: {
         modelValue: "sage",
-        placeholder: "Herb",
+        placeholder: "Item",
         disabled: true,
         required: true,
         autocomplete: "off",
@@ -23,7 +23,7 @@ describe("InputText", () => {
     });
     const el = w.find("input").element;
     expect(el.value).toBe("sage");
-    expect(el.placeholder).toBe("Herb");
+    expect(el.placeholder).toBe("Item");
     expect(el.disabled).toBe(true);
     expect(el.required).toBe(true);
     expect(el.getAttribute("autocomplete")).toBe("off");

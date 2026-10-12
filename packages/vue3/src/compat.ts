@@ -172,8 +172,6 @@ export function installRivetKit<
   return app;
 }
 
-export const installHerbFullUi = installRivetKit;
-
 export {
   Accordion,
   AccordionContent,

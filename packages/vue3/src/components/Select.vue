@@ -16,21 +16,20 @@ const emit = defineEmits<{
 
 function resolveOptionValue(option: unknown) {
   if (typeof option === "object" && option !== null) {
+    const record = option as Record<string, unknown>;
     return props.optionValue
-      ? String(option[props.optionValue] ?? "")
-      : ((option as Record<string, unknown>).value ??
-          (option as Record<string, unknown>).label ??
-          "");
+      ? String(record[props.optionValue] ?? "")
+      : (record.value ?? record.label ?? "");
   }
   return option;
 }
 
 function resolveOptionLabel(option: unknown) {
   if (typeof option === "object" && option !== null) {
+    const record = option as Record<string, unknown>;
     return props.optionLabel
-      ? String(option[props.optionLabel] ?? "")
-      : ((option as Record<string, unknown>).label ??
-          String((option as Record<string, unknown>).value ?? ""));
+      ? String(record[props.optionLabel] ?? "")
+      : (record.label ?? String(record.value ?? ""));
   }
   return String(option);
 }

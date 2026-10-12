@@ -1,3 +1,4 @@
 {
-  "packages/vue3": "0.1.0"
+  "packages/vue3": "0.1.0",
+  "packages/react": "0.1.0"
 }

@@ -4,10 +4,10 @@ A modular UI component ecosystem for modern web frameworks, hosted under [@rivet
 
 ## Packages
 
-| Package                                | Status   | Version | Description                                                 |
-| -------------------------------------- | -------- | ------- | ----------------------------------------------------------- |
-| [`@rivet-kit/vue3`](./packages/vue3)   | Ready    | `0.1.0` | Core UI primitives, components, and design tokens for Vue 3 |
-| [`@rivet-kit/react`](./packages/react) | Upcoming | `0.0.0` | UI component library for React                              |
+| Package                                | Status | Version | Description                                                 |
+| -------------------------------------- | ------ | ------- | ----------------------------------------------------------- |
+| [`@rivet-kit/vue3`](./packages/vue3)   | Ready  | `0.1.0` | Core UI primitives, components, and design tokens for Vue 3 |
+| [`@rivet-kit/react`](./packages/react) | Ready  | `0.1.0` | Core UI primitives, components, and design tokens for React |
 
 ---
 

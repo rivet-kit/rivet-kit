@@ -6,12 +6,6 @@
       "package-name": "@rivet-kit/vue3",
       "component": "vue3",
       "changelog-path": "CHANGELOG.md"
-    },
-    "packages/react": {
-      "release-type": "node",
-      "package-name": "@rivet-kit/react",
-      "component": "react",
-      "changelog-path": "CHANGELOG.md"
     }
   }
 }

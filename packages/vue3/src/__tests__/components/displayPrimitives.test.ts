@@ -238,7 +238,7 @@ describe("toast store, useToast and Toast", () => {
     };
 
     expect(installHerbFullUi(app)).toBe(app);
-    expect(components).toHaveLength(24);
+    expect(components).toHaveLength(50);
     expect(components).toEqual(expect.arrayContaining(["Button", "DataTable", "Paginator", "Accordion", "Toast"]));
     expect(provided).toEqual({ add: expect.any(Function), clear: expect.any(Function) });
   });

@@ -1,23 +1,25 @@
 <template>
-  <div class="hf-card">
-    <div v-if="$slots.title" class="hf-card__title">
+  <div class="hf-card rk-card p-card">
+    <div v-if="$slots.header" class="hf-card__header p-card-header">
+      <slot name="header" />
+    </div>
+    <div v-if="$slots.title" class="hf-card__title p-card-title">
       <slot name="title" />
     </div>
-    <div class="hf-card__content">
+    <div v-if="$slots.subtitle" class="hf-card__subtitle p-card-subtitle">
+      <slot name="subtitle" />
+    </div>
+    <div class="hf-card__content p-card-content">
       <slot name="content" />
       <slot />
+    </div>
+    <div v-if="$slots.footer" class="hf-card__footer p-card-footer">
+      <slot name="footer" />
     </div>
   </div>
 </template>
 
 <style scoped>
-/* @layer components + :where() — see Button.vue's own comment for the full
-   reasoning (Tailwind v4 layer ordering + Vue scoped-style specificity).
-   Without this, .hf-card__title/__content's unlayered `color:` always beat
-   a consumer's Tailwind text-color utility (e.g. `text-white`) regardless
-   of specificity, forcing this card's own default text color even on a
-   dark card background — see issue #282 (near-invisible headings on
-   apps/growers Settings, a dark bg-slate-900 Card). */
 @layer properties, theme, base, components, utilities;
 
 @layer components {
@@ -30,15 +32,30 @@
   overflow: hidden;
 }
 
+:where(.hf-card__header) {
+  padding: 1rem 1.1rem 0;
+}
+
 :where(.hf-card__title) {
   padding: 1rem 1.1rem 0.35rem;
   font-weight: 700;
   color: var(--color-text-base, #173124);
 }
 
+:where(.hf-card__subtitle) {
+  padding: 0 1.1rem 0.35rem;
+  font-size: 0.875rem;
+  color: var(--color-text-soft, #4b5563);
+}
+
 :where(.hf-card__content) {
   padding: 0.8rem 1.1rem 1.1rem;
   color: var(--color-text-soft, #355645);
+}
+
+:where(.hf-card__footer) {
+  padding: 0 1.1rem 1rem;
+  border-top: 1px solid rgba(23, 49, 36, 0.06);
 }
 }
 </style>

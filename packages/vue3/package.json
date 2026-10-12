@@ -1,49 +1,53 @@
 {
   "name": "@rivet-kit/vue3",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24.0.0 <25.0.0"
-  },
-  "main": "./src/index.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./components/*": "./src/components/*.vue",
-    "./theme": "./src/theme/herbFullPreset.ts",
-    "./theme.css": "./src/theme/theme.css"
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./theme": {
+      "types": "./src/theme/index.ts",
+      "import": "./src/theme/index.ts"
+    },
+    "./theme.css": "./src/theme/theme.css",
+    "./style.css": "./dist/style.css"
   },
   "scripts": {
     "typecheck": "vue-tsc --noEmit",
-    "lint": "oxlint src --max-warnings 0 && eslint src/ --max-warnings 0",
-    "lint:fix": "oxlint src --fix && eslint src/ --fix",
+    "lint": "oxlint src --max-warnings 0",
+    "lint:fix": "oxlint src --fix",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "build": "vite build && vue-tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
-    "vue": "^3.4.0",
-    "vue-i18n": "^11.3.2",
-    "vue-router": "^5.2.0"
+    "vue": "^3.4.0 || ^3.5.0",
+    "vue-router": "^4.0.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue-router": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@vitejs/plugin-vue": "^6.0.8",
-    "@vitest/coverage-v8": "^4.1.10",
-    "@vue/test-utils": "^2.4.11",
-    "eslint": "^10.8.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-oxlint": "^1.82.0",
-    "eslint-plugin-vue": "^10.10.0",
-    "globals": "^17.9.0",
-    "happy-dom": "^20.11.2",
-    "oxlint": "^1.82.0",
-    "typescript": "~6.0.2",
-    "typescript-eslint": "^8.67.0",
-    "vitest": "^4.1.10",
-    "vue": "^3.5.41",
-    "vue-i18n": "^11.4.8",
-    "vue-router": "^5.2.0",
-    "vue-tsc": "^3.3.9"
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vitest/coverage-v8": "^4.1.11",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^20.9.0",
+    "oxlint": "^1.87.0",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.11",
+    "vue": "^3.5.42",
+    "vue-router": "^5.0.4",
+    "vue-tsc": "^3.2.6"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

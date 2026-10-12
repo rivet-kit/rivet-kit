@@ -1,11 +1,11 @@
 <script setup lang="ts">
 defineProps<{
-  src?: string
-  alt?: string
-  width?: string | number
-  height?: string | number
-  preview?: boolean
-}>()
+  src?: string;
+  alt?: string;
+  width?: string | number;
+  height?: string | number;
+  preview?: boolean;
+}>();
 </script>
 
 <template>

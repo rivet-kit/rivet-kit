@@ -1,14 +1,14 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    value?: Array<Record<string, unknown>>
-    layout?: 'list' | 'grid'
+    value?: Array<Record<string, unknown>>;
+    layout?: "list" | "grid";
   }>(),
   {
     value: () => [],
-    layout: 'list',
+    layout: "list",
   },
-)
+);
 </script>
 
 <template>

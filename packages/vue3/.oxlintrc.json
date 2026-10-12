@@ -1,23 +1,13 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "vue",
-    "unicorn"
-  ],
+  "plugins": ["typescript", "vue", "unicorn"],
   "categories": {
     "correctness": "off"
   },
   "env": {
     "builtin": true
   },
-  "ignorePatterns": [
-    "dist/**",
-    "coverage/**",
-    "node_modules/**",
-    "*.config.js",
-    "*.config.ts"
-  ],
+  "ignorePatterns": ["dist/**", "coverage/**", "node_modules/**", "*.config.js", "*.config.ts"],
   "rules": {
     "constructor-super": "error",
     "for-direction": "error",
@@ -125,10 +115,7 @@
     "no-console": [
       "warn",
       {
-        "allow": [
-          "warn",
-          "error"
-        ]
+        "allow": ["warn", "error"]
       }
     ],
     "typescript/ban-ts-comment": "error",
@@ -159,12 +146,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.ts",
-        "**/*.tsx",
-        "**/*.mts",
-        "**/*.cts"
-      ],
+      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",
         "getter-return": "off",
@@ -189,9 +171,7 @@
       }
     },
     {
-      "files": [
-        "src/**/*.{ts,vue}"
-      ],
+      "files": ["src/**/*.{ts,vue}"],
       "env": {
         "browser": true,
         "es2020": true

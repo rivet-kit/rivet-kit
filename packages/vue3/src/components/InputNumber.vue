@@ -1,24 +1,24 @@
 <script setup lang="ts">
 defineProps<{
-  modelValue?: number | null
-  min?: number
-  max?: number
-  step?: number
-  placeholder?: string
-  disabled?: boolean
-  suffix?: string
-  showButtons?: boolean
-}>()
+  modelValue?: number | null;
+  min?: number;
+  max?: number;
+  step?: number;
+  placeholder?: string;
+  disabled?: boolean;
+  suffix?: string;
+  showButtons?: boolean;
+}>();
 
 const emit = defineEmits<{
-  'update:modelValue': [value: number]
-  input: [value: number]
-}>()
+  "update:modelValue": [value: number];
+  input: [value: number];
+}>();
 
 function onInput(event: Event) {
-  const value = Number((event.target as HTMLInputElement).value)
-  emit('update:modelValue', Number.isFinite(value) ? value : 0)
-  emit('input', Number.isFinite(value) ? value : 0)
+  const value = Number((event.target as HTMLInputElement).value);
+  emit("update:modelValue", Number.isFinite(value) ? value : 0);
+  emit("input", Number.isFinite(value) ? value : 0);
 }
 </script>
 

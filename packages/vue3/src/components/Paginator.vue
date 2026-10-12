@@ -8,39 +8,43 @@
  * Button labels are props, like AppNavbar's, so the host app's own vue-i18n
  * owns the copy.
  */
-import { computed } from 'vue'
+import { computed } from "vue";
 
 export interface PageState {
   /** Zero-based page index. */
-  page: number
+  page: number;
   /** Index of the first record on the page. */
-  first: number
-  rows: number
-  pageCount: number
+  first: number;
+  rows: number;
+  pageCount: number;
 }
 
 const props = withDefaults(
   defineProps<{
-    first?: number
-    rows?: number
-    totalRecords?: number
-    prevLabel: string
-    nextLabel: string
+    first?: number;
+    rows?: number;
+    totalRecords?: number;
+    prevLabel: string;
+    nextLabel: string;
     /** Accessible name for the nav landmark. */
-    label: string
+    label: string;
   }>(),
   { first: 0, rows: 10, totalRecords: 0 },
-)
+);
 
-const emit = defineEmits<{ page: [state: PageState] }>()
+const emit = defineEmits<{ page: [state: PageState] }>();
 
-const pageCount = computed(() => Math.max(1, Math.ceil(props.totalRecords / Math.max(1, props.rows))))
-const current = computed(() => Math.min(pageCount.value - 1, Math.floor(props.first / Math.max(1, props.rows))))
-const pages = computed(() => Array.from({ length: pageCount.value }, (_, i) => i))
+const pageCount = computed(() =>
+  Math.max(1, Math.ceil(props.totalRecords / Math.max(1, props.rows))),
+);
+const current = computed(() =>
+  Math.min(pageCount.value - 1, Math.floor(props.first / Math.max(1, props.rows))),
+);
+const pages = computed(() => Array.from({ length: pageCount.value }, (_, i) => i));
 
 function go(page: number) {
-  if (page < 0 || page >= pageCount.value || page === current.value) return
-  emit('page', { page, first: page * props.rows, rows: props.rows, pageCount: pageCount.value })
+  if (page < 0 || page >= pageCount.value || page === current.value) return;
+  emit("page", { page, first: page * props.rows, rows: props.rows, pageCount: pageCount.value });
 }
 </script>
 

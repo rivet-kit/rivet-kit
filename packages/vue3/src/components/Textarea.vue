@@ -1,23 +1,23 @@
 <script setup lang="ts">
 defineProps<{
-  modelValue?: string | null
-  placeholder?: string
-  disabled?: boolean
-  required?: boolean
-  rows?: number
-}>()
+  modelValue?: string | null;
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  rows?: number;
+}>();
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
-  input: [value: string]
-  focus: [event: FocusEvent]
-  blur: [event: FocusEvent]
-}>()
+  "update:modelValue": [value: string];
+  input: [value: string];
+  focus: [event: FocusEvent];
+  blur: [event: FocusEvent];
+}>();
 
 function onInput(event: Event) {
-  const value = (event.target as HTMLTextAreaElement).value
-  emit('update:modelValue', value)
-  emit('input', value)
+  const value = (event.target as HTMLTextAreaElement).value;
+  emit("update:modelValue", value);
+  emit("input", value);
 }
 </script>
 

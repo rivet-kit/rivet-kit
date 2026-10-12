@@ -1,12 +1,15 @@
 <script setup lang="ts">
 defineProps<{
-  model?: Array<{ label?: string; url?: string; route?: string; icon?: string }>
-  home?: { icon?: string; url?: string }
-}>()
+  model?: Array<{ label?: string; url?: string; route?: string; icon?: string }>;
+  home?: { icon?: string; url?: string };
+}>();
 </script>
 
 <template>
-  <nav class="rk-breadcrumb p-breadcrumb flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400" aria-label="Breadcrumb">
+  <nav
+    class="rk-breadcrumb p-breadcrumb flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400"
+    aria-label="Breadcrumb"
+  >
     <span v-if="home" class="inline-flex items-center">
       <a v-if="home.url" :href="home.url" class="hover:text-emerald-600">
         <i v-if="home.icon" :class="home.icon" />

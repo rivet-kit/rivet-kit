@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /** HfAccordionHeader — the toggle button for its panel (aria-expanded/controls wired). */
-import { inject } from 'vue'
-import { accordionKey, accordionPanelKey } from './accordionContext'
+import { inject } from "vue";
+import { accordionKey, accordionPanelKey } from "./accordionContext";
 
-const root = inject(accordionKey, null)
-const panel = inject(accordionPanelKey, null)
+const root = inject(accordionKey, null);
+const panel = inject(accordionPanelKey, null);
 
 function toggle() {
-  if (root && panel) root.toggle(panel.value.value)
+  if (root && panel) root.toggle(panel.value.value);
 }
 </script>
 

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 const props = defineProps<{
-  modelValue?: unknown
-  value?: unknown
-  name?: string
-  inputId?: string
-  disabled?: boolean
-}>()
+  modelValue?: unknown;
+  value?: unknown;
+  name?: string;
+  inputId?: string;
+  disabled?: boolean;
+}>();
 
-const emit = defineEmits<{ 'update:modelValue': [value: unknown] }>()
+const emit = defineEmits<{ "update:modelValue": [value: unknown] }>();
 
 function onChange() {
-  emit('update:modelValue', props.value)
+  emit("update:modelValue", props.value);
 }
 </script>
 
@@ -33,17 +33,17 @@ function onChange() {
 @layer properties, theme, base, components, utilities;
 
 @layer components {
-:where(.hf-radio) {
-  width: 1.1rem;
-  height: 1.1rem;
-  flex-shrink: 0;
-  accent-color: var(--color-forest-500, #3a9153);
-  cursor: pointer;
-}
+  :where(.hf-radio) {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    accent-color: var(--color-forest-500, #3a9153);
+    cursor: pointer;
+  }
 
-:where(.hf-radio):disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
+  :where(.hf-radio):disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 }
 </style>

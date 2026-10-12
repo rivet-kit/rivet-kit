@@ -595,10 +595,10 @@ const ariaLabelValue = computed(() => (props.decorative ? undefined : props.aria
 @layer properties, theme, base, components, utilities;
 
 @layer components {
-:where(.hf-icon) {
-  display: inline-block;
-  flex-shrink: 0;
-  color: currentColor;
-}
+  :where(.hf-icon) {
+    display: inline-block;
+    flex-shrink: 0;
+    color: currentColor;
+  }
 }
 </style>

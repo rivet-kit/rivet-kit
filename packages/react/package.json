@@ -2,8 +2,8 @@
   "name": "@rivet-kit/react",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "description": "Rivet Kit UI components for React (coming soon)",
+  "type": "module",
   "scripts": {
     "test": "echo \"React package initialized\" && exit 0"
   }

@@ -1,26 +1,26 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue";
 
 withDefaults(
   defineProps<{
-    modelValue?: string
-    toggleMask?: boolean
-    feedback?: boolean
-    placeholder?: string
+    modelValue?: string;
+    toggleMask?: boolean;
+    feedback?: boolean;
+    placeholder?: string;
   }>(),
   {
-    modelValue: '',
+    modelValue: "",
     toggleMask: true,
     feedback: false,
-    placeholder: '',
+    placeholder: "",
   },
-)
+);
 
 const emit = defineEmits<{
-  'update:modelValue': [value: string]
-}>()
+  "update:modelValue": [value: string];
+}>();
 
-const visible = ref(false)
+const visible = ref(false);
 </script>
 
 <template>
@@ -38,7 +38,7 @@ const visible = ref(false)
       class="absolute right-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xs px-1 cursor-pointer"
       @click="visible = !visible"
     >
-      {{ visible ? 'Hide' : 'Show' }}
+      {{ visible ? "Hide" : "Show" }}
     </button>
   </div>
 </template>

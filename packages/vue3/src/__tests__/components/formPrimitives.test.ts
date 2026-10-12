@@ -12,7 +12,14 @@ import Slider from "../../components/Slider.vue";
 describe("InputText", () => {
   it("renders the model value and forwards native attributes", () => {
     const w = mount(InputText, {
-      props: { modelValue: "sage", placeholder: "Herb", disabled: true, required: true, autocomplete: "off", inputmode: "search" },
+      props: {
+        modelValue: "sage",
+        placeholder: "Herb",
+        disabled: true,
+        required: true,
+        autocomplete: "off",
+        inputmode: "search",
+      },
     });
     const el = w.find("input").element;
     expect(el.value).toBe("sage");
@@ -54,7 +61,14 @@ describe("InputNumber", () => {
     const el = mount(InputNumber, {
       props: { modelValue: 5, min: 1, max: 9, step: 2, placeholder: "°C", disabled: true },
     }).find("input").element;
-    expect([el.value, el.min, el.max, el.step, el.placeholder, el.disabled]).toEqual(["5", "1", "9", "2", "°C", true]);
+    expect([el.value, el.min, el.max, el.step, el.placeholder, el.disabled]).toEqual([
+      "5",
+      "1",
+      "9",
+      "2",
+      "°C",
+      true,
+    ]);
   });
 
   it("emits the typed number", async () => {
@@ -127,7 +141,14 @@ describe("Select", () => {
 
   it("uses optionLabel/optionValue keys on object options", () => {
     const w = mount(Select, {
-      props: { options: [{ id: 7, name: "Seven" }, { id: undefined, name: undefined }], optionLabel: "name", optionValue: "id" },
+      props: {
+        options: [
+          { id: 7, name: "Seven" },
+          { id: undefined, name: undefined },
+        ],
+        optionLabel: "name",
+        optionValue: "id",
+      },
     });
     expect(w.findAll("option").map((o) => [o.element.value, o.text()])).toEqual([
       ["7", "Seven"],
@@ -137,7 +158,9 @@ describe("Select", () => {
 
   it("falls back to value/label fields on object options", () => {
     const w = mount(Select, {
-      props: { options: [{ value: "v", label: "L" }, { label: "only-label" }, { value: "only-value" }, {}] },
+      props: {
+        options: [{ value: "v", label: "L" }, { label: "only-label" }, { value: "only-value" }, {}],
+      },
     });
     expect(w.findAll("option").map((o) => [o.element.value, o.text()])).toEqual([
       ["v", "L"],
@@ -179,12 +202,19 @@ describe("Checkbox", () => {
   });
 
   it("binary mode is unchecked for anything but true", () => {
-    expect(mount(Checkbox, { props: { binary: true, modelValue: ["x"] } }).find("input").element.checked).toBe(false);
+    expect(
+      mount(Checkbox, { props: { binary: true, modelValue: ["x"] } }).find("input").element.checked,
+    ).toBe(false);
   });
 
   it("array mode is checked when the value is in the model", () => {
-    expect(mount(Checkbox, { props: { modelValue: ["a", "b"], value: "b" } }).find("input").element.checked).toBe(true);
-    expect(mount(Checkbox, { props: { modelValue: true, value: "b" } }).find("input").element.checked).toBe(false);
+    expect(
+      mount(Checkbox, { props: { modelValue: ["a", "b"], value: "b" } }).find("input").element
+        .checked,
+    ).toBe(true);
+    expect(
+      mount(Checkbox, { props: { modelValue: true, value: "b" } }).find("input").element.checked,
+    ).toBe(false);
   });
 
   it("array mode adds the value when checked, without duplicating it", async () => {
@@ -266,18 +296,20 @@ describe("Slider", () => {
     const w = mount(Slider, { props: { modelValue: 40, min: 10, max: 90, step: 5 } });
     const inputs = w.findAll("input");
     expect(inputs).toHaveLength(1);
-    expect([inputs[0].element.value, inputs[0].element.min, inputs[0].element.max, inputs[0].element.step]).toEqual([
-      "40",
-      "10",
-      "90",
-      "5",
-    ]);
+    expect([
+      inputs[0].element.value,
+      inputs[0].element.min,
+      inputs[0].element.max,
+      inputs[0].element.step,
+    ]).toEqual(["40", "10", "90", "5"]);
     await inputs[0].setValue("55");
     expect(w.emitted("update:modelValue")).toEqual([[55]]);
   });
 
   it("single mode falls back to min when given a tuple", () => {
-    expect(mount(Slider, { props: { modelValue: [1, 2], min: 3 } }).find("input").element.value).toBe("3");
+    expect(
+      mount(Slider, { props: { modelValue: [1, 2], min: 3 } }).find("input").element.value,
+    ).toBe("3");
   });
 
   it("range mode renders two thumbs and clamps each to the other", async () => {
@@ -291,7 +323,9 @@ describe("Slider", () => {
   });
 
   it("range mode falls back to [min, max] for a scalar model", () => {
-    const [lo, hi] = mount(Slider, { props: { modelValue: 5, range: true, min: 0, max: 50 } }).findAll("input");
+    const [lo, hi] = mount(Slider, {
+      props: { modelValue: 5, range: true, min: 0, max: 50 },
+    }).findAll("input");
     expect([lo.element.value, hi.element.value]).toEqual(["0", "50"]);
   });
 });

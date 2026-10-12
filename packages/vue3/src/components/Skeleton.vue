@@ -1,20 +1,20 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    shape?: 'rectangle' | 'circle'
-    size?: string
-    width?: string
-    height?: string
-    borderRadius?: string
+    shape?: "rectangle" | "circle";
+    size?: string;
+    width?: string;
+    height?: string;
+    borderRadius?: string;
   }>(),
   {
-    shape: 'rectangle',
+    shape: "rectangle",
     size: undefined,
-    width: '100%',
-    height: '1rem',
+    width: "100%",
+    height: "1rem",
     borderRadius: undefined,
   },
-)
+);
 </script>
 
 <template>

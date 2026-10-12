@@ -1,66 +1,66 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import HfIcon from './HfIcon.vue'
-import type { IconName } from '../icons/icon.types.ts'
+import { computed } from "vue";
+import HfIcon from "./HfIcon.vue";
+import type { IconName } from "../icons/icon.types.ts";
 
 const props = withDefaults(
   defineProps<{
-    label?: string
-    type?: 'button' | 'submit' | 'reset'
-    disabled?: boolean
-    variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'ghost'
-    severity?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'
-    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'small' | 'large'
-    rounded?: boolean
-    text?: boolean
-    icon?: string
-    loading?: boolean
+    label?: string;
+    type?: "button" | "submit" | "reset";
+    disabled?: boolean;
+    variant?: "primary" | "secondary" | "success" | "danger" | "ghost";
+    severity?: "primary" | "secondary" | "success" | "warning" | "danger" | "info";
+    size?: "xs" | "sm" | "md" | "lg" | "xl" | "small" | "large";
+    rounded?: boolean;
+    text?: boolean;
+    icon?: string;
+    loading?: boolean;
   }>(),
   {
-    label: '',
-    type: 'button',
+    label: "",
+    type: "button",
     // No defaults for variant/severity: a defaulted variant always won the
     // `variant || severity` below, so every PrimeVue-style
     // `severity="secondary"` call site silently rendered as primary.
     variant: undefined,
     severity: undefined,
-    size: 'md',
+    size: "md",
     rounded: false,
     text: false,
-    icon: '',
+    icon: "",
     loading: false,
   },
-)
+);
 
-const emit = defineEmits<{ click: [event: MouseEvent] }>()
+const emit = defineEmits<{ click: [event: MouseEvent] }>();
 
-const resolvedVariant = computed(() => props.variant ?? props.severity ?? 'primary')
+const resolvedVariant = computed(() => props.variant ?? props.severity ?? "primary");
 const resolvedSize = computed(() => {
-  const normalized = props.size.toLowerCase()
-  if (normalized === 'small') return 'sm'
-  if (normalized === 'large') return 'lg'
-  return normalized
-})
+  const normalized = props.size.toLowerCase();
+  if (normalized === "small") return "sm";
+  if (normalized === "large") return "lg";
+  return normalized;
+});
 
 const iconName = computed<IconName | undefined>(() => {
   if (!props.icon) {
-    return undefined
+    return undefined;
   }
 
-  const normalized = props.icon.trim()
+  const normalized = props.icon.trim();
   if (!normalized) {
-    return undefined
+    return undefined;
   }
 
-  const matches = normalized.match(/(?:^|\s)([a-zA-Z][a-zA-Z0-9-]*)$/)
-  return (matches ? matches[1] : normalized) as IconName
-})
+  const matches = normalized.match(/(?:^|\s)([a-zA-Z][a-zA-Z0-9-]*)$/);
+  return (matches ? matches[1] : normalized) as IconName;
+});
 
 function handleClick(event: MouseEvent) {
   if (props.disabled || props.loading) {
-    return
+    return;
   }
-  emit('click', event)
+  emit("click", event);
 }
 </script>
 
@@ -117,142 +117,148 @@ function handleClick(event: MouseEvent) {
 @layer properties, theme, base, components, utilities;
 
 @layer components {
-:where(.hf-btn) {
-  --hf-btn-bg: linear-gradient(135deg, rgba(58, 145, 83, 0.98), rgba(42, 107, 60, 0.96));
-  --hf-btn-bg-strong: rgba(20, 61, 39, 0.96);
-  --hf-btn-fg: #f4fff7;
-  --hf-btn-border: rgba(23, 49, 36, 0.18);
-  --hf-btn-shadow: 0 10px 24px rgba(24, 71, 42, 0.22);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid var(--hf-btn-border);
-  border-radius: 0.8rem;
-  padding: 0.7rem 1rem;
-  min-height: 2.75rem;
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1;
-  color: var(--hf-btn-fg);
-  background: var(--hf-btn-bg);
-  box-shadow: var(--hf-btn-shadow);
-  cursor: pointer;
-  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease, border-color 160ms ease;
-}
+  :where(.hf-btn) {
+    --hf-btn-bg: linear-gradient(135deg, rgba(58, 145, 83, 0.98), rgba(42, 107, 60, 0.96));
+    --hf-btn-bg-strong: rgba(20, 61, 39, 0.96);
+    --hf-btn-fg: #f4fff7;
+    --hf-btn-border: rgba(23, 49, 36, 0.18);
+    --hf-btn-shadow: 0 10px 24px rgba(24, 71, 42, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--hf-btn-border);
+    border-radius: 0.8rem;
+    padding: 0.7rem 1rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    color: var(--hf-btn-fg);
+    background: var(--hf-btn-bg);
+    box-shadow: var(--hf-btn-shadow);
+    cursor: pointer;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      opacity 160ms ease,
+      border-color 160ms ease;
+  }
 
-:where(.hf-btn):hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(24, 71, 42, 0.26);
-}
+  :where(.hf-btn):hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(24, 71, 42, 0.26);
+  }
 
-:where(.hf-btn):focus-visible {
-  outline: 2px solid rgba(118, 207, 145, 0.8);
-  outline-offset: 2px;
-}
+  :where(.hf-btn):focus-visible {
+    outline: 2px solid rgba(118, 207, 145, 0.8);
+    outline-offset: 2px;
+  }
 
-:where(.hf-btn):disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+  :where(.hf-btn):disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
 
-:where(.hf-btn--secondary) {
-  --hf-btn-bg: rgba(23, 49, 36, 0.04);
-  --hf-btn-fg: var(--color-text-base, #173124);
-  --hf-btn-border: rgba(23, 49, 36, 0.12);
-  --hf-btn-shadow: none;
-}
+  :where(.hf-btn--secondary) {
+    --hf-btn-bg: rgba(23, 49, 36, 0.04);
+    --hf-btn-fg: var(--color-text-base, #173124);
+    --hf-btn-border: rgba(23, 49, 36, 0.12);
+    --hf-btn-shadow: none;
+  }
 
-:where(.hf-btn--success) {
-  --hf-btn-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(22, 163, 74, 0.92));
-  --hf-btn-shadow: 0 12px 26px rgba(34, 197, 94, 0.22);
-}
+  :where(.hf-btn--success) {
+    --hf-btn-bg: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(22, 163, 74, 0.92));
+    --hf-btn-shadow: 0 12px 26px rgba(34, 197, 94, 0.22);
+  }
 
-:where(.hf-btn--danger) {
-  --hf-btn-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(185, 28, 28, 0.96));
-  --hf-btn-shadow: 0 12px 28px rgba(190, 24, 93, 0.22);
-}
+  :where(.hf-btn--danger) {
+    --hf-btn-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(185, 28, 28, 0.96));
+    --hf-btn-shadow: 0 12px 28px rgba(190, 24, 93, 0.22);
+  }
 
-:where(.hf-btn--ghost) {
-  --hf-btn-bg: transparent;
-  --hf-btn-fg: var(--color-text-base, #173124);
-  --hf-btn-border: rgba(23, 49, 36, 0.12);
-  --hf-btn-shadow: none;
-}
+  :where(.hf-btn--ghost) {
+    --hf-btn-bg: transparent;
+    --hf-btn-fg: var(--color-text-base, #173124);
+    --hf-btn-border: rgba(23, 49, 36, 0.12);
+    --hf-btn-shadow: none;
+  }
 
-:where(.hf-btn--rounded) {
-  border-radius: 999px;
-}
+  :where(.hf-btn--rounded) {
+    border-radius: 999px;
+  }
 
-:where(.hf-btn--text) {
-  --hf-btn-bg: transparent;
-  --hf-btn-fg: var(--color-text-base, #173124);
-  --hf-btn-border: transparent;
-  --hf-btn-shadow: none;
-  padding-inline: 0.4rem;
-}
+  :where(.hf-btn--text) {
+    --hf-btn-bg: transparent;
+    --hf-btn-fg: var(--color-text-base, #173124);
+    --hf-btn-border: transparent;
+    --hf-btn-shadow: none;
+    padding-inline: 0.4rem;
+  }
 
-:where(.hf-btn--xs) {
-  min-height: 1.75rem;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.75rem;
-}
+  :where(.hf-btn--xs) {
+    min-height: 1.75rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+  }
 
-:where(.hf-btn--sm) {
-  min-height: 2.25rem;
-  padding: 0.58rem 0.8rem;
-  font-size: 0.82rem;
-}
+  :where(.hf-btn--sm) {
+    min-height: 2.25rem;
+    padding: 0.58rem 0.8rem;
+    font-size: 0.82rem;
+  }
 
-:where(.hf-btn--md) {
-  min-height: 2.75rem;
-  padding: 0.72rem 1rem;
-  font-size: 0.95rem;
-}
+  :where(.hf-btn--md) {
+    min-height: 2.75rem;
+    padding: 0.72rem 1rem;
+    font-size: 0.95rem;
+  }
 
-:where(.hf-btn--lg) {
-  min-height: 3.2rem;
-  padding: 0.9rem 1.15rem;
-  font-size: 1rem;
-}
+  :where(.hf-btn--lg) {
+    min-height: 3.2rem;
+    padding: 0.9rem 1.15rem;
+    font-size: 1rem;
+  }
 
-:where(.hf-btn--xl) {
-  min-height: 3.6rem;
-  padding: 1rem 1.4rem;
-  font-size: 1.08rem;
-}
+  :where(.hf-btn--xl) {
+    min-height: 3.6rem;
+    padding: 1rem 1.4rem;
+    font-size: 1.08rem;
+  }
 
-:where(.hf-btn--loading) {
-  pointer-events: none;
-}
+  :where(.hf-btn--loading) {
+    pointer-events: none;
+  }
 
-:where(.hf-btn__icon) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1em;
-  height: 1em;
-  flex-shrink: 0;
-}
+  :where(.hf-btn__icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+  }
 
-:where(.hf-btn__label) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
+  :where(.hf-btn__label) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-:where(.hf-btn__spinner) {
-  width: 0.9em;
-  height: 0.9em;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 999px;
-  animation: hf-btn-spin 0.8s linear infinite;
-}
+  :where(.hf-btn__spinner) {
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 999px;
+    animation: hf-btn-spin 0.8s linear infinite;
+  }
 
-@keyframes hf-btn-spin {
-  to { transform: rotate(360deg); }
-}
+  @keyframes hf-btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 </style>

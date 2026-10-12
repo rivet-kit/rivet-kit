@@ -22,7 +22,11 @@ describe("Paginator", () => {
 
   it("marks the page containing `first` as current", () => {
     const w = pager({ first: 20, rows: 20, totalRecords: 45 });
-    expect(pageButtons(w).map((b) => b.attributes("aria-current"))).toEqual([undefined, "page", undefined]);
+    expect(pageButtons(w).map((b) => b.attributes("aria-current"))).toEqual([
+      undefined,
+      "page",
+      undefined,
+    ]);
     expect(pageButtons(w)[1].classes()).toContain("hf-paginator__page--active");
   });
 

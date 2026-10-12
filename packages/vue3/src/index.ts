@@ -5,12 +5,7 @@
  * and server-driven SSG render engines without third-party vendor dependencies.
  */
 
-export {
-  installRivetKit,
-  installHerbFullUi,
-  useToast,
-  toastStore,
-} from './compat'
+export { installRivetKit, installHerbFullUi, useToast, toastStore } from "./compat";
 
 export {
   Accordion,
@@ -63,24 +58,24 @@ export {
   Toast,
   ToggleSwitch,
   Toolbar,
-} from './compat'
+} from "./compat";
 
 // ─── Extended display & layout components ────────────────────────────────────
-export { default as PremiumBadge } from './components/PremiumBadge.vue'
-export { default as StatsCard } from './components/StatsCard.vue'
-export { default as AppNavbar } from './components/AppNavbar.vue'
-export type { AppNavbarLink, AppNavbarLocaleOption } from './components/AppNavbar.vue'
-export { default as AppFooter } from './components/AppFooter.vue'
-export type { AppFooterLink, AppFooterColumn } from './components/AppFooter.vue'
+export { default as PremiumBadge } from "./components/PremiumBadge.vue";
+export { default as StatsCard } from "./components/StatsCard.vue";
+export { default as AppNavbar } from "./components/AppNavbar.vue";
+export type { AppNavbarLink, AppNavbarLocaleOption } from "./components/AppNavbar.vue";
+export { default as AppFooter } from "./components/AppFooter.vue";
+export type { AppFooterLink, AppFooterColumn } from "./components/AppFooter.vue";
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
-export { default as HfIcon } from './components/HfIcon.vue'
-export { default as RkIcon } from './components/HfIcon.vue'
-export type { IconName, IconToken } from './icons/icon.types'
+export { default as HfIcon } from "./components/HfIcon.vue";
+export { default as RkIcon } from "./components/HfIcon.vue";
+export type { IconName, IconToken } from "./icons/icon.types";
 
 // ─── Composables ────────────────────────────────────────────────────────────
-export { useAppBreakpoints, APP_BREAKPOINTS } from './composables/useAppBreakpoints'
-export type { AppBreakpoints } from './composables/useAppBreakpoints'
+export { useAppBreakpoints, APP_BREAKPOINTS } from "./composables/useAppBreakpoints";
+export type { AppBreakpoints } from "./composables/useAppBreakpoints";
 
 // ─── Theme ───────────────────────────────────────────────────────────────────
-export { default as herbFullPreset } from './theme/herbFullPreset'
+export { default as herbFullPreset } from "./theme/herbFullPreset";

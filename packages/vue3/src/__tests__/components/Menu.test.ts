@@ -41,7 +41,10 @@ describe("Menu (inline)", () => {
 
 describe("Menu (popup)", () => {
   it("is closed until toggled, then shows items and separators", async () => {
-    const w = menu({ popup: true, model: [{ label: "A", icon: "heart" }, { separator: true }, { label: "B" }] });
+    const w = menu({
+      popup: true,
+      model: [{ label: "A", icon: "heart" }, { separator: true }, { label: "B" }],
+    });
     expect(w.find(".hf-menu-popup").exists()).toBe(false);
     w.vm.toggle();
     await w.vm.$nextTick();

@@ -21,9 +21,12 @@ describe("HfIcon catalog", () => {
     expect(declared).toContain("fallback");
   });
 
-  it.each(declared.filter((n) => n !== "fallback"))("%s has its own glyph, not the fallback", (name) => {
-    expect(markup(name)).not.toBe(fallback);
-  });
+  it.each(declared.filter((n) => n !== "fallback"))(
+    "%s has its own glyph, not the fallback",
+    (name) => {
+      expect(markup(name)).not.toBe(fallback);
+    },
+  );
 
   it("gives every icon a distinct glyph, except the known heart/heartFill alias", () => {
     const glyph = (n: IconName) => markup(n).replace(/^<svg[^>]*>/, "");

@@ -39,7 +39,7 @@ const mountOptions = {
       },
       Select: {
         template:
-          "<select :value=\"modelValue\" @change=\"$emit('update:modelValue', $event.target.value)\"><option v-for=\"opt in options\" :key=\"opt.value\" :value=\"opt.value\">{{ opt.label }}</option></select>",
+          '<select :value="modelValue" @change="$emit(\'update:modelValue\', $event.target.value)"><option v-for="opt in options" :key="opt.value" :value="opt.value">{{ opt.label }}</option></select>',
         props: ["modelValue", "options", "optionLabel", "optionValue"],
         emits: ["update:modelValue"],
       },
@@ -204,7 +204,9 @@ describe("AppNavbar", () => {
 
     it("emits toggle-theme from the drawer's theme button", async () => {
       const wrapper = await openDrawer();
-      const themeButton = [...(drawer()?.querySelectorAll("button") ?? [])].find((b) => b.textContent?.includes("Dark"));
+      const themeButton = [...(drawer()?.querySelectorAll("button") ?? [])].find((b) =>
+        b.textContent?.includes("Dark"),
+      );
       themeButton?.click();
       expect(wrapper.emitted("toggle-theme")).toHaveLength(1);
       wrapper.unmount();

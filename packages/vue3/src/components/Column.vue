@@ -5,13 +5,13 @@
 // ColumnVNode comment. `<script setup>` has no equivalent for declaring a
 // component that's only ever inspected, never rendered, so this stays on
 // the Options API `setup()` render-function form.
-import { defineComponent, h } from 'vue'
+import { defineComponent, h } from "vue";
 
 export default defineComponent({
-  name: 'HfColumn',
+  name: "HfColumn",
   props: {
-    field: { type: String, default: '' },
-    header: { type: String, default: '' },
+    field: { type: String, default: "" },
+    header: { type: String, default: "" },
     sortable: { type: Boolean, default: false },
     style: { type: String, default: undefined },
     // Read directly off this component's raw VNode props by
@@ -22,12 +22,12 @@ export default defineComponent({
   },
   setup(props, { slots }) {
     return () =>
-      h('td', { class: 'hf-column', style: props.style }, [
+      h("td", { class: "hf-column", style: props.style }, [
         slots.default?.() ?? null,
         slots.body?.({ data: {}, index: 0 }) ?? null,
-      ])
+      ]);
   },
-})
+});
 </script>
 
 <style scoped>
@@ -37,8 +37,8 @@ export default defineComponent({
 @layer properties, theme, base, components, utilities;
 
 @layer components {
-:where(.hf-column) {
-  vertical-align: middle;
-}
+  :where(.hf-column) {
+    vertical-align: middle;
+  }
 }
 </style>

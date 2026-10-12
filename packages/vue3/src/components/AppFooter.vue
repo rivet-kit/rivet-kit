@@ -111,7 +111,9 @@ function handleSubmit(): void {
 </script>
 
 <template>
-  <footer class="bg-[var(--hf-footer-bg)] border-t border-[var(--hf-footer-border-top)] backdrop-blur-lg">
+  <footer
+    class="bg-[var(--hf-footer-bg)] border-t border-[var(--hf-footer-border-top)] backdrop-blur-lg"
+  >
     <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-16">
       <!-- Brand section -->
       <div class="mb-12">

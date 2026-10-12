@@ -35,12 +35,12 @@ const mountOptions = {
     stubs: {
       InputText: {
         template:
-          "<input :value=\"modelValue\" @input=\"$emit('update:modelValue', $event.target.value)\" @focus=\"$emit('focus')\" />",
+          '<input :value="modelValue" @input="$emit(\'update:modelValue\', $event.target.value)" @focus="$emit(\'focus\')" />',
         props: ["modelValue"],
         emits: ["update:modelValue", "focus"],
       },
       Button: {
-        template: "<button type=\"submit\"><slot>{{ label }}</slot></button>",
+        template: '<button type="submit"><slot>{{ label }}</slot></button>',
         props: ["label"],
       },
       Toast: { template: "<div />" },

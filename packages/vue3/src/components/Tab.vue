@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { computed, inject } from 'vue'
-import { tabKey, type TabValue } from './tabContext'
+import { computed, inject } from "vue";
+import { tabKey, type TabValue } from "./tabContext";
 
 const props = defineProps<{
-  value: TabValue
-  disabled?: boolean
-}>()
+  value: TabValue;
+  disabled?: boolean;
+}>();
 
-const tabsContext = inject(tabKey)
-const isActive = computed(() => tabsContext?.activeTab.value === props.value)
+const tabsContext = inject(tabKey);
+const isActive = computed(() => tabsContext?.activeTab.value === props.value);
 
 function handleClick() {
   if (!props.disabled && tabsContext) {
-    tabsContext.selectTab(props.value)
+    tabsContext.selectTab(props.value);
   }
 }
 </script>

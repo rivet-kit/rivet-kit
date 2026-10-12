@@ -1,14 +1,14 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    strokeWidth?: string
-    animationDuration?: string
+    strokeWidth?: string;
+    animationDuration?: string;
   }>(),
   {
-    strokeWidth: '4',
-    animationDuration: '1.5s',
+    strokeWidth: "4",
+    animationDuration: "1.5s",
   },
-)
+);
 </script>
 
 <template>

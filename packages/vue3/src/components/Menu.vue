@@ -1,100 +1,100 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
-import HfIcon from './HfIcon.vue'
-import type { IconName } from '../icons/icon.types.ts'
+import { computed, onBeforeUnmount, ref } from "vue";
+import HfIcon from "./HfIcon.vue";
+import type { IconName } from "../icons/icon.types.ts";
 
 interface MenuItem {
-  label?: string
-  icon?: string
-  command?: () => void
-  separator?: boolean
-  url?: string
-  disabled?: boolean
+  label?: string;
+  icon?: string;
+  command?: () => void;
+  separator?: boolean;
+  url?: string;
+  disabled?: boolean;
 }
 
 const props = withDefaults(
   defineProps<{
-    model?: MenuItem[]
-    popup?: boolean
+    model?: MenuItem[];
+    popup?: boolean;
   }>(),
   {
     model: () => [],
     popup: false,
   },
-)
+);
 
-const MENU_MIN_WIDTH = 220
+const MENU_MIN_WIDTH = 220;
 
-const visible = ref(false)
-const anchorRect = ref({ top: 0, left: 0, width: 0, height: 0 })
+const visible = ref(false);
+const anchorRect = ref({ top: 0, left: 0, width: 0, height: 0 });
 
 function getMenuPosition() {
-  const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : Infinity
-  const maxLeft = viewportWidth - MENU_MIN_WIDTH - 8
+  const viewportWidth = typeof window !== "undefined" ? window.innerWidth : Infinity;
+  const maxLeft = viewportWidth - MENU_MIN_WIDTH - 8;
   return {
     top: `${Math.max(anchorRect.value.top + anchorRect.value.height + 8, 8)}px`,
     left: `${Math.max(Math.min(anchorRect.value.left, maxLeft), 8)}px`,
-  }
+  };
 }
 
 function toggle(event?: Event) {
   if (!event) {
-    visible.value = !visible.value
-    return
+    visible.value = !visible.value;
+    return;
   }
 
-  const target = event.currentTarget as HTMLElement | null
+  const target = event.currentTarget as HTMLElement | null;
   if (target) {
-    const rect = target.getBoundingClientRect()
-    anchorRect.value = rect
+    const rect = target.getBoundingClientRect();
+    anchorRect.value = rect;
   }
 
-  visible.value = !visible.value
+  visible.value = !visible.value;
 }
 
 function show(event?: Event) {
   if (event) {
-    const target = event.currentTarget as HTMLElement | null
+    const target = event.currentTarget as HTMLElement | null;
     if (target) {
-      anchorRect.value = target.getBoundingClientRect()
+      anchorRect.value = target.getBoundingClientRect();
     }
   }
-  visible.value = true
+  visible.value = true;
 }
 
 function hide() {
-  visible.value = false
+  visible.value = false;
 }
 
 // Separators render as <hr>, never as a button, so they can't reach here.
 function handleAction(item: MenuItem) {
-  hide()
-  item.command?.()
+  hide();
+  item.command?.();
 }
 
-const menuItems = computed(() => props.model ?? [])
+const menuItems = computed(() => props.model ?? []);
 
 function handleWindowClick(event: MouseEvent) {
-  const trigger = (event.target as HTMLElement | null)?.closest('[data-hf-menu-trigger]')
+  const trigger = (event.target as HTMLElement | null)?.closest("[data-hf-menu-trigger]");
   if (trigger) {
-    return
+    return;
   }
 
-  const container = (event.target as HTMLElement | null)?.closest('.hf-menu-popup')
+  const container = (event.target as HTMLElement | null)?.closest(".hf-menu-popup");
   if (!container) {
-    hide()
+    hide();
   }
 }
 
 onBeforeUnmount(() => {
-  window.removeEventListener('click', handleWindowClick)
-})
+  window.removeEventListener("click", handleWindowClick);
+});
 
-if (typeof window !== 'undefined') {
-  window.addEventListener('click', handleWindowClick)
+if (typeof window !== "undefined") {
+  window.addEventListener("click", handleWindowClick);
 }
 
-defineExpose({ toggle, show, hide })
+defineExpose({ toggle, show, hide });
 </script>
 
 <template>
@@ -103,13 +103,10 @@ defineExpose({ toggle, show, hide })
       <div v-if="visible" class="hf-menu-popup" :style="getMenuPosition()">
         <div v-for="(item, index) in menuItems" :key="`${item.label ?? 'item'}-${index}`">
           <hr v-if="item.separator" class="hf-menu-separator" />
-          <button
-            v-else
-            type="button"
-            class="hf-menu-item"
-            @click="handleAction(item)"
-          >
-            <span v-if="item.icon" class="hf-menu-item__icon"><HfIcon :name="item.icon as IconName" size="1rem" /></span>
+          <button v-else type="button" class="hf-menu-item" @click="handleAction(item)">
+            <span v-if="item.icon" class="hf-menu-item__icon"
+              ><HfIcon :name="item.icon as IconName" size="1rem"
+            /></span>
             <span>{{ item.label }}</span>
           </button>
         </div>
@@ -118,8 +115,14 @@ defineExpose({ toggle, show, hide })
   </div>
 
   <ul v-else class="hf-menu">
-    <li v-for="(item, index) in menuItems" :key="`${item.label ?? 'item'}-${index}`" @click="item.command?.()">
-      <span v-if="item.icon" class="hf-menu-item__icon"><HfIcon :name="item.icon as IconName" size="1rem" /></span>
+    <li
+      v-for="(item, index) in menuItems"
+      :key="`${item.label ?? 'item'}-${index}`"
+      @click="item.command?.()"
+    >
+      <span v-if="item.icon" class="hf-menu-item__icon"
+        ><HfIcon :name="item.icon as IconName" size="1rem"
+      /></span>
       {{ item.label }}
     </li>
   </ul>
@@ -132,64 +135,66 @@ defineExpose({ toggle, show, hide })
 @layer properties, theme, base, components, utilities;
 
 @layer components {
-:where(.hf-menu-portal) {
-  position: relative;
-  z-index: 100;
-}
+  :where(.hf-menu-portal) {
+    position: relative;
+    z-index: 100;
+  }
 
-:where(.hf-menu-popup) {
-  position: fixed;
-  min-width: 220px;
-  background: var(--color-surface-raised, rgba(255, 255, 255, 0.96));
-  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
-  box-shadow: var(--shadow-card, 0 12px 28px rgba(0, 0, 0, 0.18));
-  border-radius: 0.9rem;
-  padding: 0.5rem;
-  z-index: 200;
-  color: var(--color-text-base, #173124);
-}
+  :where(.hf-menu-popup) {
+    position: fixed;
+    min-width: 220px;
+    background: var(--color-surface-raised, rgba(255, 255, 255, 0.96));
+    border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+    box-shadow: var(--shadow-card, 0 12px 28px rgba(0, 0, 0, 0.18));
+    border-radius: 0.9rem;
+    padding: 0.5rem;
+    z-index: 200;
+    color: var(--color-text-base, #173124);
+  }
 
-:where(.hf-menu-item) {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding: 0.7rem 0.8rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  border-radius: 0.7rem;
-  text-align: left;
-  cursor: pointer;
-}
+  :where(.hf-menu-item) {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.7rem 0.8rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: 0.7rem;
+    text-align: left;
+    cursor: pointer;
+  }
 
-:where(.hf-menu-item):hover {
-  background: var(--color-surface-overlay, rgba(23, 49, 36, 0.04));
-}
+  :where(.hf-menu-item):hover {
+    background: var(--color-surface-overlay, rgba(23, 49, 36, 0.04));
+  }
 
-:where(.hf-menu-item__icon) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1rem;
-  height: 1rem;
-}
+  :where(.hf-menu-item__icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+  }
 
-:where(.hf-menu-separator) {
-  border: 0;
-  border-top: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
-  margin: 0.25rem 0;
-}
+  :where(.hf-menu-separator) {
+    border: 0;
+    border-top: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
+    margin: 0.25rem 0;
+  }
 
-:where(.hf-menu-fade-enter-active),
-:where(.hf-menu-fade-leave-active) {
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
+  :where(.hf-menu-fade-enter-active),
+  :where(.hf-menu-fade-leave-active) {
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
 
-:where(.hf-menu-fade-enter-from),
-:where(.hf-menu-fade-leave-to) {
-  opacity: 0;
-  transform: translateY(-4px);
-}
+  :where(.hf-menu-fade-enter-from),
+  :where(.hf-menu-fade-leave-to) {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 </style>

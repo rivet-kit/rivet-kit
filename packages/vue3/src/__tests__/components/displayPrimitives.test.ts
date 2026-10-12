@@ -37,14 +37,18 @@ describe("Tag", () => {
 
 describe("Message", () => {
   it("renders text with the severity class, defaulting to info", () => {
-    expect(mount(Message, { props: { text: "saved", severity: "error" } }).classes()).toContain("hf-message--error");
+    expect(mount(Message, { props: { text: "saved", severity: "error" } }).classes()).toContain(
+      "hf-message--error",
+    );
     const info = mount(Message, { props: { text: "hi" } });
     expect(info.text()).toBe("hi");
     expect(info.classes()).toContain("hf-message--info");
   });
 
   it("prefers slot content over the text prop", () => {
-    expect(mount(Message, { props: { text: "prop" }, slots: { default: "slot" } }).text()).toBe("slot");
+    expect(mount(Message, { props: { text: "prop" }, slots: { default: "slot" } }).text()).toBe(
+      "slot",
+    );
   });
 });
 
@@ -80,7 +84,10 @@ describe("Dialog slots", () => {
     expect(bare.find(".hf-dialog__header").exists()).toBe(false);
     expect(bare.find(".hf-dialog__footer").exists()).toBe(false);
 
-    const full = mount(Dialog, { props: { visible: true, header: "Title" }, slots: { footer: "OK" } });
+    const full = mount(Dialog, {
+      props: { visible: true, header: "Title" },
+      slots: { footer: "OK" },
+    });
     expect(full.find(".hf-dialog__header").text()).toBe("Title");
     expect(full.find(".hf-dialog__footer").text()).toBe("OK");
   });
@@ -92,7 +99,10 @@ describe("Drawer layout", () => {
     expect(w.find(".hf-drawer").classes()).toContain("hf-drawer--bottom");
     expect(w.find(".hf-drawer__header").exists()).toBe(false);
 
-    const left = mount(Drawer, { props: { visible: true, position: "left" }, slots: { header: "H" } });
+    const left = mount(Drawer, {
+      props: { visible: true, position: "left" },
+      slots: { header: "H" },
+    });
     expect(left.find(".hf-drawer").classes()).toContain("hf-drawer--left");
     expect(left.find(".hf-drawer__header").text()).toBe("H");
   });
@@ -107,7 +117,9 @@ describe("Button", () => {
   });
 
   it("honours a PrimeVue-style severity when no variant is set", () => {
-    expect(mount(Button, { props: { severity: "secondary" } }).classes()).toContain("hf-btn--secondary");
+    expect(mount(Button, { props: { severity: "secondary" } }).classes()).toContain(
+      "hf-btn--secondary",
+    );
   });
 
   it("lets an explicit variant win over severity", () => {
@@ -153,7 +165,11 @@ describe("Button", () => {
   });
 
   it("renders slot content as the label", () => {
-    expect(mount(Button, { slots: { default: "Slot label" } }).find(".hf-btn__label").text()).toBe("Slot label");
+    expect(
+      mount(Button, { slots: { default: "Slot label" } })
+        .find(".hf-btn__label")
+        .text(),
+    ).toBe("Slot label");
   });
 
   it("omits the label element when there is neither label nor slot", () => {
@@ -179,7 +195,11 @@ describe("Button", () => {
   });
 
   it("renders no icon for an empty icon prop", () => {
-    expect(mount(Button, { props: { icon: "" } }).find(".hf-btn__icon").exists()).toBe(false);
+    expect(
+      mount(Button, { props: { icon: "" } })
+        .find(".hf-btn__icon")
+        .exists(),
+    ).toBe(false);
   });
 });
 
@@ -239,7 +259,9 @@ describe("toast store, useToast and Toast", () => {
 
     expect(installHerbFullUi(app)).toBe(app);
     expect(components).toHaveLength(50);
-    expect(components).toEqual(expect.arrayContaining(["Button", "DataTable", "Paginator", "Accordion", "Toast"]));
+    expect(components).toEqual(
+      expect.arrayContaining(["Button", "DataTable", "Paginator", "Accordion", "Toast"]),
+    );
     expect(provided).toEqual({ add: expect.any(Function), clear: expect.any(Function) });
   });
 

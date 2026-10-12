@@ -10,8 +10,16 @@ const rows = [
 ];
 
 const mounted: VueWrapper[] = [];
-const table = (props: Record<string, unknown>, columns: () => VNode[], extra: Record<string, () => unknown> = {}) => {
-  const w = mount(DataTable, { props, slots: { default: columns, ...extra }, attachTo: document.body });
+const table = (
+  props: Record<string, unknown>,
+  columns: () => VNode[],
+  extra: Record<string, () => unknown> = {},
+) => {
+  const w = mount(DataTable, {
+    props,
+    slots: { default: columns, ...extra },
+    attachTo: document.body,
+  });
   mounted.push(w);
   return w;
 };
@@ -20,7 +28,8 @@ afterEach(() => {
   mounted.splice(0).forEach((w) => w.unmount());
 });
 
-const cells = (w: VueWrapper) => w.findAll("tbody tr").map((tr) => tr.findAll("td").map((td) => td.text()));
+const cells = (w: VueWrapper) =>
+  w.findAll("tbody tr").map((tr) => tr.findAll("td").map((td) => td.text()));
 
 describe("DataTable", () => {
   it("renders headers and cells from Column field paths, including nested ones", () => {
@@ -47,14 +56,24 @@ describe("DataTable", () => {
 
   it("renders a Column #body slot with the row, index and column props", () => {
     const w = table({ value: rows }, () => [
-      h(Column, { header: "Label" }, { body: ({ data, index }: { data: { name: string }; index: number }) => `${index}:${data.name}` }),
+      h(
+        Column,
+        { header: "Label" },
+        {
+          body: ({ data, index }: { data: { name: string }; index: number }) =>
+            `${index}:${data.name}`,
+        },
+      ),
     ]);
     expect(cells(w)).toEqual([["0:Sage"], ["1:Mint"]]);
   });
 
   it("unwraps v-for columns (Fragment vnodes) and skips comment nodes", () => {
     const w = table({ value: [rows[0]] }, () => [
-      h(Fragment, [h(Column, { field: "id", header: "ID" }), h(Column, { field: "name", header: "Name" })]),
+      h(Fragment, [
+        h(Column, { field: "id", header: "ID" }),
+        h(Column, { field: "name", header: "Name" }),
+      ]),
       createCommentVNode("v-if"),
     ]);
     expect(w.findAll("th").map((th) => th.text())).toEqual(["ID", "Name"]);
@@ -69,12 +88,20 @@ describe("DataTable", () => {
   });
 
   it("omits the header row when there are no columns", () => {
-    expect(table({ value: rows }, () => []).find("thead").exists()).toBe(false);
+    expect(
+      table({ value: rows }, () => [])
+        .find("thead")
+        .exists(),
+    ).toBe(false);
   });
 
   it("applies striping and per-row classes and emits row-click", async () => {
     const w = table(
-      { value: rows, stripedRows: true, rowClass: (row: { id: number }) => (row.id === 2 ? "is-mint" : undefined) },
+      {
+        value: rows,
+        stripedRows: true,
+        rowClass: (row: { id: number }) => (row.id === 2 ? "is-mint" : undefined),
+      },
       () => [h(Column, { field: "name" })],
     );
     expect(w.find("table").classes()).toContain("hf-data-table--striped");
@@ -86,7 +113,9 @@ describe("DataTable", () => {
 
   describe("empty and loading states", () => {
     it("renders the caller's #empty slot when there are no rows", () => {
-      const w = table({ value: [] }, () => [h(Column, { field: "name" })], { empty: () => "Nothing yet" });
+      const w = table({ value: [] }, () => [h(Column, { field: "name" })], {
+        empty: () => "Nothing yet",
+      });
       expect(w.find(".hf-data-table__empty-row").text()).toBe("Nothing yet");
     });
 
@@ -96,7 +125,9 @@ describe("DataTable", () => {
     });
 
     it("shows no empty message and marks itself busy while loading", () => {
-      const w = table({ value: [], loading: true }, () => [h(Column, { field: "name" })], { empty: () => "Nothing yet" });
+      const w = table({ value: [], loading: true }, () => [h(Column, { field: "name" })], {
+        empty: () => "Nothing yet",
+      });
       expect(w.find(".hf-data-table__empty-row").text()).toBe("");
       expect(w.attributes("aria-busy")).toBe("true");
       expect(w.classes()).toContain("hf-data-table-wrap--loading");
@@ -116,9 +147,21 @@ describe("DataTable", () => {
   describe("column filter popover", () => {
     const filterable = () =>
       table({ value: rows }, () => [
-        h(Column, { field: "name", header: "Name" }, { filter: () => h("input", { class: "name-filter" }) }),
-        h(Column, { field: "id", header: "ID", showFilterMenu: false }, { filter: () => h("input") }),
-        h(Column, { field: "meta.region", header: "Region", showFilterMenu: "false" as unknown as boolean }, { filter: () => h("input") }),
+        h(
+          Column,
+          { field: "name", header: "Name" },
+          { filter: () => h("input", { class: "name-filter" }) },
+        ),
+        h(
+          Column,
+          { field: "id", header: "ID", showFilterMenu: false },
+          { filter: () => h("input") },
+        ),
+        h(
+          Column,
+          { field: "meta.region", header: "Region", showFilterMenu: "false" as unknown as boolean },
+          { filter: () => h("input") },
+        ),
       ]);
 
     it("adds a trigger only to columns that have a filter and have not opted out", () => {

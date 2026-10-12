@@ -24,12 +24,16 @@ const Faq = defineComponent({
         {
           default: () =>
             ["0", "1"].map((v) =>
-              h(AccordionPanel, { value: v, key: v }, {
-                default: () => [
-                  h(AccordionHeader, null, { default: () => `Q${v}` }),
-                  h(AccordionContent, null, { default: () => `A${v}` }),
-                ],
-              }),
+              h(
+                AccordionPanel,
+                { value: v, key: v },
+                {
+                  default: () => [
+                    h(AccordionHeader, null, { default: () => `Q${v}` }),
+                    h(AccordionContent, null, { default: () => `A${v}` }),
+                  ],
+                },
+              ),
             ),
         },
       );
@@ -40,13 +44,18 @@ const faq = (props: { value?: Value; multiple?: boolean } = {}, onUpdate?: (v: V
   mount(Faq, { props: { ...props, onUpdate } });
 
 const visible = (w: ReturnType<typeof faq>) =>
-  w.findAll(".hf-accordion-content").map((c) => (c.element as HTMLElement).style.display !== "none");
+  w
+    .findAll(".hf-accordion-content")
+    .map((c) => (c.element as HTMLElement).style.display !== "none");
 
 describe("Accordion", () => {
   it("opens the panel matching the initial value and collapses the rest", () => {
     const w = faq({ value: "0" });
     expect(visible(w)).toEqual([true, false]);
-    expect(w.findAll(".hf-accordion-header").map((b) => b.attributes("aria-expanded"))).toEqual(["true", "false"]);
+    expect(w.findAll(".hf-accordion-header").map((b) => b.attributes("aria-expanded"))).toEqual([
+      "true",
+      "false",
+    ]);
   });
 
   it("matches numeric and string values interchangeably", () => {
@@ -104,11 +113,15 @@ describe("Accordion", () => {
   it("degrades to always-open static markup outside an Accordion", async () => {
     const panel = mount(AccordionPanel, {
       props: { value: "x" },
-      slots: { default: () => [h(AccordionHeader, null, () => "Q"), h(AccordionContent, null, () => "A")] },
+      slots: {
+        default: () => [h(AccordionHeader, null, () => "Q"), h(AccordionContent, null, () => "A")],
+      },
     });
     expect(panel.classes()).toContain("hf-accordion-panel--open");
     await panel.find(".hf-accordion-header").trigger("click");
-    expect((panel.find(".hf-accordion-content").element as HTMLElement).style.display).not.toBe("none");
+    expect((panel.find(".hf-accordion-content").element as HTMLElement).style.display).not.toBe(
+      "none",
+    );
 
     const header = mount(AccordionHeader, { slots: { default: "Q" } });
     expect(header.attributes("aria-expanded")).toBeUndefined();

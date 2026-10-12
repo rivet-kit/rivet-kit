@@ -1,11 +1,11 @@
 <script setup lang="ts">
 defineProps<{
-  visible?: boolean
-  header?: string
-  modal?: boolean
-}>()
+  visible?: boolean;
+  header?: string;
+  modal?: boolean;
+}>();
 
-const emit = defineEmits<{ 'update:visible': [value: boolean] }>()
+const emit = defineEmits<{ "update:visible": [value: boolean] }>();
 </script>
 
 <template>

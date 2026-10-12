@@ -22,41 +22,41 @@
  * Slots: none.
  * Emits: none.
  */
-import { computed } from 'vue'
-import HfIcon from './HfIcon.vue'
-import type { IconName } from '../icons/icon.types'
+import { computed } from "vue";
+import HfIcon from "./HfIcon.vue";
+import type { IconName } from "../icons/icon.types";
 
 const props = withDefaults(
   defineProps<{
-    label: string
-    value: number | string
-    icon?: string
-    color?: "default" | "green" | "amber" | "red"
-    highlight?: boolean
+    label: string;
+    value: number | string;
+    icon?: string;
+    color?: "default" | "green" | "amber" | "red";
+    highlight?: boolean;
   }>(),
   {
-    icon: 'chartBar',
-    color: 'default',
+    icon: "chartBar",
+    color: "default",
     highlight: false,
   },
-)
+);
 
 const normalizedIcon = computed<IconName>(() => {
-  const raw = (props.icon ?? '').trim()
+  const raw = (props.icon ?? "").trim();
   if (!raw) {
-    return 'chartBar'
+    return "chartBar";
   }
 
-  const matches = raw.match(/(?:^|\s)([a-zA-Z][a-zA-Z0-9-]*)$/)
-  return (matches ? matches[1] : raw) as IconName
-})
+  const matches = raw.match(/(?:^|\s)([a-zA-Z][a-zA-Z0-9-]*)$/);
+  return (matches ? matches[1] : raw) as IconName;
+});
 
 const iconColor = computed(() => {
-  if (props.color === 'green') return '#4ade80'
-  if (props.color === 'amber') return '#fbbf24'
-  if (props.color === 'red') return '#f87171'
-  return '#94a3b8'
-})
+  if (props.color === "green") return "#4ade80";
+  if (props.color === "amber") return "#fbbf24";
+  if (props.color === "red") return "#f87171";
+  return "#94a3b8";
+});
 </script>
 
 <template>

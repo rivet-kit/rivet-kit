@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const props = withDefaults(
   defineProps<{
-    modelValue?: number
-    stars?: number
-    readonly?: boolean
-    cancel?: boolean
+    modelValue?: number;
+    stars?: number;
+    readonly?: boolean;
+    cancel?: boolean;
   }>(),
   {
     modelValue: 0,
@@ -12,15 +12,15 @@ const props = withDefaults(
     readonly: false,
     cancel: false,
   },
-)
+);
 
 const emit = defineEmits<{
-  'update:modelValue': [value: number]
-}>()
+  "update:modelValue": [value: number];
+}>();
 
 function setRating(val: number) {
   if (!props.readonly) {
-    emit('update:modelValue', val)
+    emit("update:modelValue", val);
   }
 }
 </script>
@@ -35,7 +35,7 @@ function setRating(val: number) {
       :class="[
         'text-lg cursor-pointer transition-colors',
         star <= (modelValue ?? 0) ? 'text-amber-400' : 'text-gray-300 dark:text-gray-600',
-        readonly ? 'cursor-default' : 'hover:scale-110'
+        readonly ? 'cursor-default' : 'hover:scale-110',
       ]"
       @click="setRating(star)"
     >

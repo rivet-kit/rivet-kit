@@ -1,64 +1,68 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref } from "vue";
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: unknown
-    options?: unknown[]
-    optionLabel?: string
-    optionValue?: string
-    placeholder?: string
+    modelValue?: unknown;
+    options?: unknown[];
+    optionLabel?: string;
+    optionValue?: string;
+    placeholder?: string;
   }>(),
   {
     modelValue: () => [],
     options: () => [],
-    optionLabel: 'label',
-    optionValue: 'value',
-    placeholder: 'Select items',
+    optionLabel: "label",
+    optionValue: "value",
+    placeholder: "Select items",
   },
-)
+);
 
 const emit = defineEmits<{
-  'update:modelValue': [value: unknown[]]
-  'selection-changed': [value: unknown[]]
-}>()
+  "update:modelValue": [value: unknown[]];
+  "selection-changed": [value: unknown[]];
+}>();
 
-const isOpen = ref(false)
+const isOpen = ref(false);
 
 function isSelected(val: unknown): boolean {
-  return Array.isArray(props.modelValue) ? props.modelValue.includes(val) : false
+  return Array.isArray(props.modelValue) ? props.modelValue.includes(val) : false;
 }
 
 function toggleItem(val: unknown) {
-  const current = Array.isArray(props.modelValue) ? [...props.modelValue] : []
-  const idx = current.indexOf(val)
+  const current = Array.isArray(props.modelValue) ? [...props.modelValue] : [];
+  const idx = current.indexOf(val);
   if (idx > -1) {
-    current.splice(idx, 1)
+    current.splice(idx, 1);
   } else {
-    current.push(val)
+    current.push(val);
   }
-  emit('update:modelValue', current)
-  emit('selection-changed', current)
+  emit("update:modelValue", current);
+  emit("selection-changed", current);
 }
 
 function getOptionLabel(opt: unknown): string {
-  if (typeof opt === 'object' && opt !== null) {
-    return String((opt as Record<string, unknown>)[props.optionLabel] ?? '')
+  if (typeof opt === "object" && opt !== null) {
+    return String((opt as Record<string, unknown>)[props.optionLabel] ?? "");
   }
-  return String(opt)
+  return String(opt);
 }
 
 function getOptionValue(opt: unknown): unknown {
-  if (typeof opt === 'object' && opt !== null && props.optionValue in (opt as Record<string, unknown>)) {
-    return (opt as Record<string, unknown>)[props.optionValue]
+  if (
+    typeof opt === "object" &&
+    opt !== null &&
+    props.optionValue in (opt as Record<string, unknown>)
+  ) {
+    return (opt as Record<string, unknown>)[props.optionValue];
   }
-  return opt
+  return opt;
 }
 
 const displaySummary = computed(() => {
-  if (!Array.isArray(props.modelValue) || props.modelValue.length === 0) return props.placeholder
-  return `${Array.isArray(props.modelValue) ? props.modelValue.length : 0} items selected`
-})
+  if (!Array.isArray(props.modelValue) || props.modelValue.length === 0) return props.placeholder;
+  return `${Array.isArray(props.modelValue) ? props.modelValue.length : 0} items selected`;
+});
 </script>
 
 <template>
@@ -79,7 +83,9 @@ const displaySummary = computed(() => {
         :key="idx"
         :class="[
           'px-3 py-1.5 text-sm flex items-center gap-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700',
-          isSelected(getOptionValue(option)) ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400' : ''
+          isSelected(getOptionValue(option))
+            ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'
+            : '',
         ]"
         @click="toggleItem(getOptionValue(option))"
       >

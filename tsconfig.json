@@ -10,7 +10,5 @@
     "strict": true
   },
   "files": [],
-  "references": [
-    { "path": "./packages/vue3" }
-  ]
+  "references": [{ "path": "./packages/vue3" }]
 }

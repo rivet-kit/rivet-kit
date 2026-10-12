@@ -36,14 +36,24 @@ describe("StatsCard", () => {
   });
 
   it("adds a highlight ring when highlight is true", () => {
-    const withHighlight = mount(StatsCard, { props: { label: "Total", value: 1, highlight: true } });
+    const withHighlight = mount(StatsCard, {
+      props: { label: "Total", value: 1, highlight: true },
+    });
     const withoutHighlight = mount(StatsCard, { props: { label: "Total", value: 1 } });
     expect(withHighlight.classes().join(" ")).toContain("ring-amber-500/50");
     expect(withoutHighlight.classes().join(" ")).not.toContain("ring-amber-500/50");
   });
 
   it("falls back to chartBar for a blank icon and keeps the last token of a class list", () => {
-    expect(mount(StatsCard, { props: { label: "x", value: 1, icon: "   " } }).findComponent(HfIcon).props("name")).toBe("chartBar");
-    expect(mount(StatsCard, { props: { label: "x", value: 1, icon: "icon heart" } }).findComponent(HfIcon).props("name")).toBe("heart");
+    expect(
+      mount(StatsCard, { props: { label: "x", value: 1, icon: "   " } })
+        .findComponent(HfIcon)
+        .props("name"),
+    ).toBe("chartBar");
+    expect(
+      mount(StatsCard, { props: { label: "x", value: 1, icon: "icon heart" } })
+        .findComponent(HfIcon)
+        .props("name"),
+    ).toBe("heart");
   });
 });

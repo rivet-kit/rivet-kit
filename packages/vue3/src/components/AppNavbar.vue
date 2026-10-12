@@ -269,11 +269,7 @@ defineExpose({ closeDrawer });
     <!-- Mobile drawer (full-screen overlay from right) -->
     <Teleport to="body">
       <Transition name="hf-navbar-drawer">
-        <div
-          v-if="showMobileDrawer"
-          class="fixed inset-0 z-[100]"
-          @keydown.escape="closeDrawer"
-        >
+        <div v-if="showMobileDrawer" class="fixed inset-0 z-[100]" @keydown.escape="closeDrawer">
           <!-- Overlay scrim -->
           <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" @click="closeDrawer" />
 
@@ -367,21 +363,21 @@ defineExpose({ closeDrawer });
 @layer properties, theme, base, components, utilities;
 
 @layer components {
-:where(.hf-navbar-drawer-enter-active),
-:where(.hf-navbar-drawer-leave-active) {
-  transition: opacity 0.2s ease;
-}
-:where(.hf-navbar-drawer-enter-active) > :last-child,
-:where(.hf-navbar-drawer-leave-active) > :last-child {
-  transition: transform 0.25s ease;
-}
-:where(.hf-navbar-drawer-enter-from),
-:where(.hf-navbar-drawer-leave-to) {
-  opacity: 0;
-}
-:where(.hf-navbar-drawer-enter-from) > :last-child,
-:where(.hf-navbar-drawer-leave-to) > :last-child {
-  transform: translateX(100%);
-}
+  :where(.hf-navbar-drawer-enter-active),
+  :where(.hf-navbar-drawer-leave-active) {
+    transition: opacity 0.2s ease;
+  }
+  :where(.hf-navbar-drawer-enter-active) > :last-child,
+  :where(.hf-navbar-drawer-leave-active) > :last-child {
+    transition: transform 0.25s ease;
+  }
+  :where(.hf-navbar-drawer-enter-from),
+  :where(.hf-navbar-drawer-leave-to) {
+    opacity: 0;
+  }
+  :where(.hf-navbar-drawer-enter-from) > :last-child,
+  :where(.hf-navbar-drawer-leave-to) > :last-child {
+    transform: translateX(100%);
+  }
 }
 </style>

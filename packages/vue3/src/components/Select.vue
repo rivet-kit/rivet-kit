@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{
-  modelValue?: string | number | null | Array<string | number>
-  options?: Array<Record<string, unknown> | string | number>
+  modelValue?: unknown
+  options?: Array<unknown>
   optionLabel?: string
   optionValue?: string
   placeholder?: string
@@ -14,16 +14,16 @@ const emit = defineEmits<{
   change: [value: string | number | null | Array<string | number>]
 }>()
 
-function resolveOptionValue(option: Record<string, unknown> | string | number) {
+function resolveOptionValue(option: unknown) {
   if (typeof option === 'object' && option !== null) {
-    return props.optionValue ? String(option[props.optionValue] ?? '') : option.value ?? option.label ?? ''
+    return props.optionValue ? String(option[props.optionValue] ?? '') : (option as Record<string, unknown>).value ?? (option as Record<string, unknown>).label ?? ''
   }
   return option
 }
 
-function resolveOptionLabel(option: Record<string, unknown> | string | number) {
+function resolveOptionLabel(option: unknown) {
   if (typeof option === 'object' && option !== null) {
-    return props.optionLabel ? String(option[props.optionLabel] ?? '') : option.label ?? String(option.value ?? '')
+    return props.optionLabel ? String(option[props.optionLabel] ?? '') : (option as Record<string, unknown>).label ?? String((option as Record<string, unknown>).value ?? '')
   }
   return String(option)
 }

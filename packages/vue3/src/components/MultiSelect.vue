@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    modelValue?: unknown[]
+    modelValue?: unknown
     options?: unknown[]
     optionLabel?: string
     optionValue?: string
@@ -26,11 +26,11 @@ const emit = defineEmits<{
 const isOpen = ref(false)
 
 function isSelected(val: unknown): boolean {
-  return props.modelValue.includes(val)
+  return Array.isArray(props.modelValue) ? props.modelValue.includes(val) : false
 }
 
 function toggleItem(val: unknown) {
-  const current = [...props.modelValue]
+  const current = Array.isArray(props.modelValue) ? [...props.modelValue] : []
   const idx = current.indexOf(val)
   if (idx > -1) {
     current.splice(idx, 1)
@@ -56,8 +56,8 @@ function getOptionValue(opt: unknown): unknown {
 }
 
 const displaySummary = computed(() => {
-  if (!props.modelValue || props.modelValue.length === 0) return props.placeholder
-  return `${props.modelValue.length} items selected`
+  if (!Array.isArray(props.modelValue) || props.modelValue.length === 0) return props.placeholder
+  return `${Array.isArray(props.modelValue) ? props.modelValue.length : 0} items selected`
 })
 </script>
 

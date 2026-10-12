@@ -28,7 +28,7 @@ interface ColumnVNode {
 export default defineComponent({
   name: 'HfDataTable',
   props: {
-    value: { type: Array, default: () => [] },
+    value: { type: Array as () => unknown[] | readonly unknown[], default: () => [] },
     loading: { type: Boolean, default: false },
     stripedRows: { type: Boolean, default: false },
     rowClass: { type: Function, default: undefined },

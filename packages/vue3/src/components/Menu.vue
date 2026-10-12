@@ -5,9 +5,11 @@ import type { IconName } from '../icons/icon.types.ts'
 
 interface MenuItem {
   label?: string
-  icon?: IconName
+  icon?: string
   command?: () => void
   separator?: boolean
+  url?: string
+  disabled?: boolean
 }
 
 const props = withDefaults(

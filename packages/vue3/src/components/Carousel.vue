@@ -18,6 +18,11 @@ const props = withDefaults(
   },
 )
 
+defineSlots<{
+  default?: (props: Record<string, never>) => unknown
+  item?: (props: { data: unknown }) => unknown
+}>()
+
 const currentIndex = ref(0)
 
 function prev() {

@@ -1,7 +1,16 @@
 {
   "name": "@rivet-kit/vue3",
   "version": "0.1.0",
-  "private": true,
+  "description": "Rivet Kit UI components and primitives for Vue 3",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rivet-kit/rivet-kit.git",
+    "directory": "packages/vue3"
+  },
+  "files": [
+    "dist",
+    "src/theme"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -18,6 +27,10 @@
     },
     "./theme.css": "./src/theme/theme.css",
     "./style.css": "./dist/style.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "typecheck": "vue-tsc --noEmit",

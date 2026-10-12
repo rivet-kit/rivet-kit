@@ -3,7 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "description": "Rivet Kit UI components for React (coming soon)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rivet-kit/rivet-kit.git",
+    "directory": "packages/react"
+  },
   "type": "module",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "test": "echo \"React package initialized\" && exit 0"
   }

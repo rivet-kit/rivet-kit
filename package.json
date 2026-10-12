@@ -2,6 +2,10 @@
   "name": "rivet-kit",
   "version": "0.0.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rivet-kit/rivet-kit.git"
+  },
   "workspaces": [
     "packages/*"
   ],

@@ -55,7 +55,7 @@ jobs:
               is_private=$(node -p "Boolean(require('./$pkg_dir/package.json').private)")
               if [ "$is_private" = "false" ]; then
                 echo "Publishing $pkg_dir to GitHub Packages..."
-                npm publish -w "$pkg_dir" --access public
+                npm publish -w "$pkg_dir"
               else
                 echo "Skipping $pkg_dir (marked as private)"
               fi

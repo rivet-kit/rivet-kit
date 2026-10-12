@@ -29,7 +29,6 @@
     "./style.css": "./dist/style.css"
   },
   "publishConfig": {
-    "access": "public",
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {

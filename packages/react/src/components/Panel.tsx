@@ -2,7 +2,9 @@ import React, { useState } from "react";
 import type { BasePanelProps } from "@rivet-kit/core";
 
 export interface PanelProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onToggle" | "header">, BasePanelProps {
+  extends
+    Omit<React.HTMLAttributes<HTMLDivElement>, "onToggle" | "header">,
+    BasePanelProps<React.ReactNode> {
   header?: React.ReactNode;
   onToggle?: (collapsed: boolean) => void;
 }

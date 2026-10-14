@@ -536,17 +536,17 @@ export interface BaseButtonProps {
             <Column
               field="react"
               header="React Adapter"
-              body={(data) => <Tag value={data.react} severity="success" rounded />}
+              body={(data) => <Tag value={String(data.react ?? "")} severity="success" rounded />}
             />
             <Column
               field="vue"
               header="Vue 3 Adapter"
-              body={(data) => <Tag value={data.vue} severity="success" rounded />}
+              body={(data) => <Tag value={String(data.vue ?? "")} severity="success" rounded />}
             />
             <Column
               field="astro"
               header="Astro Adapter"
-              body={(data) => <Tag value={data.astro} severity="secondary" rounded />}
+              body={(data) => <Tag value={String(data.astro ?? "")} severity="secondary" rounded />}
             />
           </DataTable>
         </div>

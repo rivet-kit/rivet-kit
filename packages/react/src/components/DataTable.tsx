@@ -1,34 +1,38 @@
 import React, { useState } from "react";
-import type { BaseColumnProps, BaseDataTableProps } from "@rivet-kit/core";
+import type { BaseColumnProps, BaseDataTableProps, BaseDataViewProps } from "@rivet-kit/core";
 import { Paginator } from "./Menu";
 
-export interface ColumnProps extends BaseColumnProps {
+export interface ColumnProps<TData = Record<string, unknown>> extends BaseColumnProps<
+  TData,
+  React.ReactNode,
+  React.ReactNode
+> {
   header?: React.ReactNode;
-  body?: (data: any) => React.ReactNode;
+  body?: (data: TData) => React.ReactNode;
 }
 
 export const Column: React.FC<ColumnProps> = () => null;
 
-export interface DataTableProps extends BaseDataTableProps {
+export interface DataTableProps<TData = Record<string, unknown>> extends BaseDataTableProps<TData> {
   className?: string;
   children?: React.ReactNode;
 }
 
-export const DataTable: React.FC<DataTableProps> = ({
+export const DataTable = <TData extends Record<string, unknown> = Record<string, unknown>>({
   value = [],
   paginator = false,
   rows = 10,
   stripedRows = false,
   className = "",
   children,
-}) => {
+}: DataTableProps<TData>) => {
   const [first, setFirst] = useState(0);
 
   // Extract Column children
-  const columns: ColumnProps[] = [];
+  const columns: ColumnProps<TData>[] = [];
   React.Children.forEach(children, (child) => {
     if (React.isValidElement(child) && child.props) {
-      columns.push(child.props as ColumnProps);
+      columns.push(child.props as ColumnProps<TData>);
     }
   });
 
@@ -50,15 +54,22 @@ export const DataTable: React.FC<DataTableProps> = ({
               <td colSpan={columns.length || 1}>No records found</td>
             </tr>
           ) : (
-            displayData.map((row, rIdx) => (
-              <tr key={row.id ?? rIdx}>
-                {columns.map((col, cIdx) => (
-                  <td key={col.field ?? cIdx}>
-                    {col.body ? col.body(row) : col.field ? row[col.field] : null}
-                  </td>
-                ))}
-              </tr>
-            ))
+            displayData.map((row, rIdx) => {
+              const rowKey = ((row as Record<string, React.Key>).id ?? rIdx) as React.Key;
+              return (
+                <tr key={rowKey}>
+                  {columns.map((col, cIdx) => (
+                    <td key={col.field ?? cIdx}>
+                      {col.body
+                        ? col.body(row)
+                        : col.field
+                          ? ((row as Record<string, React.ReactNode>)[col.field] ?? null)
+                          : null}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })
           )}
         </tbody>
       </table>
@@ -74,21 +85,19 @@ export const DataTable: React.FC<DataTableProps> = ({
   );
 };
 
-export interface DataViewProps {
-  value?: any[];
-  layout?: "list" | "grid";
-  itemTemplate?: (item: any) => React.ReactNode;
+export interface DataViewProps<TItem = Record<string, unknown>> extends BaseDataViewProps<TItem> {
+  itemTemplate?: (item: TItem) => React.ReactNode;
   className?: string;
   children?: React.ReactNode;
 }
 
-export const DataView: React.FC<DataViewProps> = ({
+export const DataView = <TItem extends Record<string, unknown> = Record<string, unknown>>({
   value = [],
   layout = "list",
   itemTemplate,
   className = "",
   children,
-}) => {
+}: DataViewProps<TItem>) => {
   return (
     <div
       className={`rk-dataview ${
@@ -97,11 +106,14 @@ export const DataView: React.FC<DataViewProps> = ({
           : "flex flex-col gap-3"
       } ${className}`.trim()}
     >
-      {value.map((item, idx) => (
-        <React.Fragment key={item.id ?? idx}>
-          {itemTemplate ? itemTemplate(item) : children}
-        </React.Fragment>
-      ))}
+      {value.map((item, idx) => {
+        const itemKey = ((item as Record<string, React.Key>).id ?? idx) as React.Key;
+        return (
+          <React.Fragment key={itemKey}>
+            {itemTemplate ? itemTemplate(item) : children}
+          </React.Fragment>
+        );
+      })}
     </div>
   );
 };

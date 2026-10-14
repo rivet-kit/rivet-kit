@@ -20,7 +20,7 @@ export const Menu: React.FC<MenuProps> = ({ model = [], className = "" }) => {
         const content = (
           <div
             className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg cursor-pointer transition-colors"
-            onClick={item.command}
+            onClick={(e) => item.command?.({ originalEvent: e, item })}
           >
             {item.icon && <i className={item.icon} />}
             <span>{item.label}</span>

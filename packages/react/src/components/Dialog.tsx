@@ -1,7 +1,7 @@
 import React from "react";
 import type { BaseDialogProps } from "@rivet-kit/core";
 
-export interface DialogProps extends BaseDialogProps {
+export interface DialogProps extends BaseDialogProps<React.ReactNode, React.ReactNode> {
   onHide?: () => void;
   header?: React.ReactNode;
   footer?: React.ReactNode;

@@ -1,6 +1,6 @@
 {
   "name": "@rivet-kit/vue3",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Rivet Kit UI components and primitives for Vue 3",
   "repository": {
     "type": "git",

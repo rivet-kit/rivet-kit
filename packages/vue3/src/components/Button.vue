@@ -1,36 +1,23 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import type { BaseButtonProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon.vue";
 import type { IconName } from "../icons/icon.types.ts";
 
-const props = withDefaults(
-  defineProps<{
-    label?: string;
-    type?: "button" | "submit" | "reset";
-    disabled?: boolean;
-    variant?: "primary" | "secondary" | "success" | "danger" | "ghost";
-    severity?: "primary" | "secondary" | "success" | "warning" | "danger" | "info";
-    size?: "xs" | "sm" | "md" | "lg" | "xl" | "small" | "large";
-    rounded?: boolean;
-    text?: boolean;
-    icon?: string;
-    loading?: boolean;
-  }>(),
-  {
-    label: "",
-    type: "button",
-    // No defaults for variant/severity: a defaulted variant always won the
-    // `variant || severity` below, so every PrimeVue-style
-    // `severity="secondary"` call site silently rendered as primary.
-    variant: undefined,
-    severity: undefined,
-    size: "md",
-    rounded: false,
-    text: false,
-    icon: "",
-    loading: false,
-  },
-);
+const props = withDefaults(defineProps<BaseButtonProps>(), {
+  label: "",
+  type: "button",
+  // No defaults for variant/severity: a defaulted variant always won the
+  // `variant || severity` below, so every PrimeVue-style
+  // `severity="secondary"` call site silently rendered as primary.
+  variant: undefined,
+  severity: undefined,
+  size: "md",
+  rounded: false,
+  text: false,
+  icon: "",
+  loading: false,
+});
 
 const emit = defineEmits<{ click: [event: MouseEvent] }>();
 

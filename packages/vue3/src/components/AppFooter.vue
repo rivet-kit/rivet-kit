@@ -60,41 +60,15 @@ import { ref } from "vue";
 import Button from "./Button.vue";
 import InputText from "./InputText.vue";
 import Toast from "./Toast.vue";
+import type { AppFooterLink, AppFooterColumn, BaseAppFooterProps } from "@rivet-kit/core";
 
-export interface AppFooterLink {
-  label: string;
-  disabled?: boolean;
-  onSelect: () => void;
-}
+export type { AppFooterLink, AppFooterColumn };
 
-export interface AppFooterColumn {
-  title: string;
-  links: AppFooterLink[];
-}
-
-withDefaults(
-  defineProps<{
-    appName: string;
-    tagline: string;
-    logoSrc?: string;
-    columns: AppFooterColumn[];
-    newsletterTitle: string;
-    newsletterPlaceholder: string;
-    newsletterCta: string;
-    newsletterSubmittingLabel: string;
-    newsletterEmail: string;
-    isNewsletterSubmitting?: boolean;
-    copyrightText: string;
-    socialInstagramLabel: string;
-    socialGithubLabel: string;
-    appVersion?: string;
-  }>(),
-  {
-    logoSrc: "/logo-mark.svg",
-    isNewsletterSubmitting: false,
-    appVersion: undefined,
-  },
-);
+withDefaults(defineProps<BaseAppFooterProps>(), {
+  logoSrc: "/logo-mark.svg",
+  isNewsletterSubmitting: false,
+  appVersion: undefined,
+});
 
 const emit = defineEmits<{
   "update:newsletterEmail": [value: string];

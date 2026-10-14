@@ -12,6 +12,12 @@
       "package-name": "@rivet-kit/react",
       "component": "react",
       "changelog-path": "CHANGELOG.md"
+    },
+    "packages/core": {
+      "release-type": "node",
+      "package-name": "@rivet-kit/core",
+      "component": "core",
+      "changelog-path": "CHANGELOG.md"
     }
   }
 }

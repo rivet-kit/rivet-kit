@@ -142,3 +142,6 @@ export type { AppBreakpoints } from "./composables/useAppBreakpoints";
 
 // ─── Theme ───────────────────────────────────────────────────────────────────
 export { rivetPreset, default as defaultPreset } from "./theme/rivetPreset";
+
+// ─── Universal Core Types ────────────────────────────────────────────────────
+export type * from "@rivet-kit/core";

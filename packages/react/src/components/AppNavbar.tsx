@@ -1,33 +1,12 @@
 import React, { useEffect, useState } from "react";
+import type { AppNavbarLink, AppNavbarLocaleOption, BaseAppNavbarProps } from "@rivet-kit/core";
 import Button from "./Button";
 import Select from "./Select";
 import HfIcon from "./HfIcon";
 
-export interface AppNavbarLink {
-  label: string;
-  to?: string;
-  href?: string;
-  active?: boolean;
-}
+export type { AppNavbarLink, AppNavbarLocaleOption };
 
-export interface AppNavbarLocaleOption {
-  label: string;
-  value: string;
-}
-
-export interface AppNavbarProps {
-  homeTo: string;
-  links?: AppNavbarLink[];
-  locale: string;
-  localeOptions: AppNavbarLocaleOption[];
-  localeAriaLabel: string;
-  themeIcon: string;
-  themeLabel: string;
-  brandName?: string;
-  logoSrc?: string;
-  menuOpenLabel: string;
-  menuCloseLabel: string;
-  compactMobile?: boolean;
+export interface AppNavbarProps extends BaseAppNavbarProps {
   onUpdateLocale?: (value: string) => void;
   onToggleTheme?: () => void;
   actions?: React.ReactNode;

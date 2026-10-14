@@ -1,34 +1,12 @@
 import React from "react";
+import type { AppFooterLink, AppFooterColumn, BaseAppFooterProps } from "@rivet-kit/core";
 import Button from "./Button";
 import InputText from "./InputText";
 import HfIcon from "./HfIcon";
 
-export interface AppFooterLink {
-  label: string;
-  disabled?: boolean;
-  onSelect: () => void;
-}
+export type { AppFooterLink, AppFooterColumn };
 
-export interface AppFooterColumn {
-  title: string;
-  links: AppFooterLink[];
-}
-
-export interface AppFooterProps {
-  appName: string;
-  tagline: string;
-  logoSrc?: string;
-  columns: AppFooterColumn[];
-  newsletterTitle: string;
-  newsletterPlaceholder: string;
-  newsletterCta: string;
-  newsletterSubmittingLabel: string;
-  newsletterEmail: string;
-  isNewsletterSubmitting?: boolean;
-  copyrightText: string;
-  socialInstagramLabel: string;
-  socialGithubLabel: string;
-  appVersion?: string;
+export interface AppFooterProps extends BaseAppFooterProps {
   onUpdateNewsletterEmail?: (val: string) => void;
   onSubmitNewsletter?: (e: React.FormEvent) => void;
   onNewsletterFocus?: () => void;

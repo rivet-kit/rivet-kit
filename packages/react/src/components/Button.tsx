@@ -1,17 +1,10 @@
 import React from "react";
+import type { BaseButtonProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon";
 import type { IconName } from "../icons/icon.types";
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  label?: string;
-  variant?: "primary" | "secondary" | "success" | "danger" | "ghost";
-  severity?: "primary" | "secondary" | "success" | "warning" | "danger" | "info";
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "small" | "large";
-  rounded?: boolean;
-  text?: boolean;
-  icon?: string;
-  loading?: boolean;
-}
+export interface ButtonProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "size">, BaseButtonProps {}
 
 export const Button: React.FC<ButtonProps> = ({
   label = "",

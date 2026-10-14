@@ -1,12 +1,27 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
+import * as compiler from "vue/compiler-sfc";
+import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { dirname, resolve } from "path";
+
+const require = createRequire(import.meta.url);
+const ts6 = require("@typescript/typescript6");
+if (compiler.registerTS) {
+  compiler.registerTS(() => ts6);
+}
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue({
+      compiler: compiler as any,
+      script: {
+        fs: ts6.sys,
+      },
+    }),
+  ],
   build: {
     lib: {
       entry: resolve(__dirname, "src/index.ts"),

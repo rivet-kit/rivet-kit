@@ -79,41 +79,16 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import Button from "./Button.vue";
 import Select from "./Select.vue";
+import type { AppNavbarLink, AppNavbarLocaleOption, BaseAppNavbarProps } from "@rivet-kit/core";
 
-export interface AppNavbarLink {
-  label: string;
-  to?: string;
-  href?: string;
-  active?: boolean;
-}
+export type { AppNavbarLink, AppNavbarLocaleOption };
 
-export type AppNavbarLocaleOption = {
-  label: string;
-  value: string;
-};
-
-const props = withDefaults(
-  defineProps<{
-    homeTo: string;
-    links?: AppNavbarLink[];
-    locale: string;
-    localeOptions: AppNavbarLocaleOption[];
-    localeAriaLabel: string;
-    themeIcon: string;
-    themeLabel: string;
-    brandName?: string;
-    logoSrc?: string;
-    menuOpenLabel: string;
-    menuCloseLabel: string;
-    compactMobile?: boolean;
-  }>(),
-  {
-    links: () => [],
-    brandName: "Rivet",
-    logoSrc: "/logo-mark.svg",
-    compactMobile: false,
-  },
-);
+const props = withDefaults(defineProps<BaseAppNavbarProps>(), {
+  links: () => [],
+  brandName: "Rivet",
+  logoSrc: "/logo-mark.svg",
+  compactMobile: false,
+});
 
 const emit = defineEmits<{
   "update:locale": [value: string];

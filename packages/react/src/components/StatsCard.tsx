@@ -1,13 +1,9 @@
 import React from "react";
+import type { BaseStatsCardProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon";
 import type { IconName } from "../icons/icon.types";
 
-export interface StatsCardProps {
-  label: string;
-  value: number | string;
-  icon?: string;
-  color?: "default" | "green" | "amber" | "red";
-  highlight?: boolean;
+export interface StatsCardProps extends BaseStatsCardProps {
   className?: string;
 }
 

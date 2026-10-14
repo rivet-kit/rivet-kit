@@ -1,8 +1,8 @@
 import React from "react";
+import type { BasePremiumBadgeProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon";
 
-export interface PremiumBadgeProps {
-  isPremium?: boolean;
+export interface PremiumBadgeProps extends BasePremiumBadgeProps {
   className?: string;
 }
 

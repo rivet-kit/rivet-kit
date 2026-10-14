@@ -1,9 +1,8 @@
 import React from "react";
+import type { BaseDrawerProps } from "@rivet-kit/core";
 
-export interface DrawerProps {
-  visible?: boolean;
+export interface DrawerProps extends BaseDrawerProps {
   onHide?: () => void;
-  position?: "bottom" | "top" | "left" | "right";
   header?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;

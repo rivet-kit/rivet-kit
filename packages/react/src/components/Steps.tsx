@@ -1,12 +1,9 @@
 import React from "react";
+import type { BaseStepItem as StepItem, BaseStepsProps } from "@rivet-kit/core";
 
-export interface StepItem {
-  label?: string;
-}
+export type { StepItem };
 
-export interface StepsProps {
-  model?: StepItem[];
-  activeIndex?: number;
+export interface StepsProps extends BaseStepsProps {
   onSelect?: (index: number) => void;
   className?: string;
 }

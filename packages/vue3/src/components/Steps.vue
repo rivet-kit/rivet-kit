@@ -1,14 +1,10 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    model?: Array<{ label?: string }>;
-    activeStep?: number;
-  }>(),
-  {
-    model: () => [],
-    activeStep: 0,
-  },
-);
+import type { BaseStepsProps } from "@rivet-kit/core";
+
+withDefaults(defineProps<BaseStepsProps>(), {
+  model: () => [],
+  activeStep: 0,
+});
 </script>
 
 <template>

@@ -1,8 +1,10 @@
 import React from "react";
+import type { BaseTextareaProps } from "@rivet-kit/core";
 
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  autoResize?: boolean;
-}
+export interface TextareaProps
+  extends
+    Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "rows" | "cols">,
+    BaseTextareaProps {}
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className = "", rows = 3, ...rest }, ref) => {

@@ -55,32 +55,39 @@ export interface BaseAppFooterProps {
   appVersion?: string;
 }
 
+export type TabValue = string | number;
+
 export interface BaseTabsProps {
-  value?: string | number;
+  value?: TabValue;
+  modelValue?: TabValue;
+  defaultValue?: TabValue;
 }
 
 export interface BaseTabProps {
-  value: string | number;
+  value: TabValue;
   disabled?: boolean;
 }
 
 export interface BaseTabPanelProps {
-  value: string | number;
+  value: TabValue;
 }
 
+export type AccordionValue = string | number;
+
 export interface BaseAccordionProps {
-  value?: string | number | (string | number)[] | null;
+  value?: AccordionValue | AccordionValue[];
   multiple?: boolean;
 }
 
 export interface BaseAccordionPanelProps {
-  value: string | number;
+  value: AccordionValue;
   disabled?: boolean;
 }
 
 export interface BaseBreadcrumbItem {
-  label: string;
+  label?: string;
   url?: string;
+  route?: string;
   to?: string;
   icon?: string;
   disabled?: boolean;
@@ -113,15 +120,19 @@ export interface BasePaginatorProps {
   first?: number;
   pageLinkSize?: number;
   rowsPerPageOptions?: number[];
+  prevLabel?: string;
+  nextLabel?: string;
+  label?: string;
 }
 
 export interface BaseStepItem {
-  label: string;
+  label?: string;
 }
 
 export interface BaseStepsProps {
   model?: BaseStepItem[];
   activeIndex?: number;
+  activeStep?: number;
   readonly?: boolean;
 }
 
@@ -141,3 +152,8 @@ export interface BaseTimelineProps {
 }
 
 export interface BaseToolbarProps {}
+
+export type BreadcrumbItem = BaseBreadcrumbItem;
+export type MenuItem = BaseMenuItem;
+export type StepItem = BaseStepItem;
+export type TimelineItem = BaseTimelineItem;

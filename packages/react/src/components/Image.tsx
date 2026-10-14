@@ -1,8 +1,8 @@
 import React, { useState } from "react";
+import type { BaseImageProps, BaseCarouselProps } from "@rivet-kit/core";
 
-export interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
-  preview?: boolean;
-}
+export interface ImageProps
+  extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "width" | "height">, BaseImageProps {}
 
 export const Image: React.FC<ImageProps> = ({
   preview = false,
@@ -36,10 +36,8 @@ export const Image: React.FC<ImageProps> = ({
   );
 };
 
-export interface CarouselProps {
-  value?: any[];
+export interface CarouselProps extends BaseCarouselProps {
   itemTemplate?: (item: any) => React.ReactNode;
-  numVisible?: number;
   className?: string;
 }
 

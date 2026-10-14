@@ -1,12 +1,9 @@
 import React from "react";
+import type { BaseSliderProps } from "@rivet-kit/core";
 
-export interface SliderProps {
+export interface SliderProps extends BaseSliderProps {
   value?: number;
   onChange?: (value: number) => void;
-  min?: number;
-  max?: number;
-  step?: number;
-  disabled?: boolean;
   className?: string;
 }
 

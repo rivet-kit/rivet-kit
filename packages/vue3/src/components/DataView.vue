@@ -1,14 +1,10 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    value?: Array<Record<string, unknown>>;
-    layout?: "list" | "grid";
-  }>(),
-  {
-    value: () => [],
-    layout: "list",
-  },
-);
+import type { BaseDataViewProps } from "@rivet-kit/core";
+
+withDefaults(defineProps<BaseDataViewProps>(), {
+  value: () => [],
+  layout: "list",
+});
 </script>
 
 <template>

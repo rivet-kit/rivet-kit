@@ -1,10 +1,8 @@
 import React from "react";
+import type { BaseBadgeProps } from "@rivet-kit/core";
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  value?: string | number;
-  severity?: "info" | "success" | "warn" | "danger" | "secondary" | "contrast" | string;
-  size?: "small" | "large" | "xlarge";
-}
+export interface BadgeProps
+  extends Omit<React.HTMLAttributes<HTMLSpanElement>, "size">, BaseBadgeProps {}
 
 export const Badge: React.FC<BadgeProps> = ({
   value = "",

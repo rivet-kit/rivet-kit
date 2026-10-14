@@ -1,9 +1,8 @@
 import React from "react";
+import type { BaseInputTextProps } from "@rivet-kit/core";
 
-export interface InputTextProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
-  size?: "small" | "large" | string;
-  invalid?: boolean;
-}
+export interface InputTextProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">, BaseInputTextProps {}
 
 export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
   ({ className = "", size, invalid = false, type = "text", ...rest }, ref) => {

@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import type { BaseFieldsetProps } from "@rivet-kit/core";
 
-export interface FieldsetProps extends Omit<React.HTMLAttributes<HTMLFieldSetElement>, "onToggle"> {
+export interface FieldsetProps
+  extends
+    Omit<React.HTMLAttributes<HTMLFieldSetElement>, "onToggle" | "legend">,
+    BaseFieldsetProps {
   legend?: React.ReactNode;
-  toggleable?: boolean;
-  collapsed?: boolean;
   onToggle?: (collapsed: boolean) => void;
 }
 

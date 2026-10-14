@@ -1,8 +1,7 @@
 <script setup lang="ts">
-defineProps<{
-  value?: string;
-  severity?: "success" | "info" | "warn" | "danger" | "secondary";
-}>();
+import type { BaseTagProps } from "@rivet-kit/core";
+
+defineProps<BaseTagProps>();
 </script>
 
 <template>

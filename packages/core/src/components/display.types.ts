@@ -14,8 +14,11 @@ export interface BaseBadgeProps {
 }
 
 export interface BaseCardProps {
-  title?: string;
-  subTitle?: string;
+  title?: any;
+  subTitle?: any;
+  subtitle?: any;
+  header?: any;
+  footer?: any;
 }
 
 export interface BaseAvatarProps {
@@ -48,7 +51,8 @@ export interface BaseDividerProps {
 
 export interface BaseDialogProps {
   visible?: boolean;
-  header?: string;
+  header?: any;
+  footer?: any;
   modal?: boolean;
   closable?: boolean;
 }
@@ -124,16 +128,17 @@ export interface BasePremiumBadgeProps {
   label?: string;
   icon?: string;
   size?: "sm" | "md" | "lg" | string;
+  isPremium?: boolean;
 }
 
 export interface BasePanelProps {
-  header?: string;
+  header?: any;
   toggleable?: boolean;
   collapsed?: boolean;
 }
 
 export interface BaseFieldsetProps {
-  legend?: string;
+  legend?: any;
   toggleable?: boolean;
   collapsed?: boolean;
 }

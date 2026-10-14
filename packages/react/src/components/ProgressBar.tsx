@@ -1,9 +1,7 @@
 import React from "react";
+import type { BaseProgressBarProps } from "@rivet-kit/core";
 
-export interface ProgressBarProps {
-  value?: number;
-  showValue?: boolean;
-  mode?: "determinate" | "indeterminate";
+export interface ProgressBarProps extends BaseProgressBarProps {
   className?: string;
 }
 

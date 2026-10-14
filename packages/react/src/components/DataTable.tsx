@@ -1,20 +1,15 @@
 import React, { useState } from "react";
+import type { BaseColumnProps, BaseDataTableProps } from "@rivet-kit/core";
 import { Paginator } from "./Menu";
 
-export interface ColumnProps {
-  field?: string;
+export interface ColumnProps extends BaseColumnProps {
   header?: React.ReactNode;
-  sortable?: boolean;
   body?: (data: any) => React.ReactNode;
 }
 
 export const Column: React.FC<ColumnProps> = () => null;
 
-export interface DataTableProps {
-  value?: any[];
-  paginator?: boolean;
-  rows?: number;
-  stripedRows?: boolean;
+export interface DataTableProps extends BaseDataTableProps {
   className?: string;
   children?: React.ReactNode;
 }

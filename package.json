@@ -7,14 +7,15 @@
     "url": "git+https://github.com/rivet-kit/rivet-kit.git"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "type": "module",
   "scripts": {
     "build": "npm run --workspaces --if-present build",
     "typecheck": "npm run --workspaces --if-present typecheck",
-    "lint": "oxlint packages/**/src --max-warnings 0",
-    "lint:fix": "oxlint packages/**/src --fix",
+    "lint": "oxlint packages/**/src apps/**/src --max-warnings 0",
+    "lint:fix": "oxlint packages/**/src apps/**/src --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "npm run --workspaces --if-present test",

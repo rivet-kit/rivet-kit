@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import { computed, provide, ref, watch } from "vue";
+import type { BaseTabsProps } from "@rivet-kit/core";
 import { tabKey, type TabValue } from "./tabContext";
 
-const props = withDefaults(
-  defineProps<{
-    value?: TabValue;
-    modelValue?: TabValue;
-  }>(),
-  {
-    value: undefined,
-    modelValue: undefined,
-  },
-);
+const props = withDefaults(defineProps<BaseTabsProps>(), {
+  value: undefined,
+  modelValue: undefined,
+});
 
 const emit = defineEmits<{
   "update:value": [value: TabValue];

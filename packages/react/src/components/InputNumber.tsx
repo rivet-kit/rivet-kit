@@ -1,14 +1,12 @@
 import React from "react";
+import type { BaseInputNumberProps } from "@rivet-kit/core";
 
-export interface InputNumberProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "onChange"
-> {
+export interface InputNumberProps
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "size" | "min" | "max" | "step">,
+    BaseInputNumberProps {
   value?: number;
   onChange?: (value: number | undefined) => void;
-  min?: number;
-  max?: number;
-  step?: number;
 }
 
 export const InputNumber: React.FC<InputNumberProps> = ({
@@ -19,6 +17,7 @@ export const InputNumber: React.FC<InputNumberProps> = ({
   step = 1,
   className = "",
   disabled,
+  size: _size,
   ...rest
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

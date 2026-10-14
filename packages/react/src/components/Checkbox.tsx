@@ -1,12 +1,10 @@
 import React from "react";
+import type { BaseCheckboxProps } from "@rivet-kit/core";
 
-export interface CheckboxProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "onChange"
-> {
+export interface CheckboxProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange">, BaseCheckboxProps {
   checked?: boolean;
   onChange?: (checked: boolean) => void;
-  binary?: boolean;
 }
 
 export const Checkbox: React.FC<CheckboxProps> = ({

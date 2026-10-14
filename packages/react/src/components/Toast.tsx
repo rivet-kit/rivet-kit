@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from "react";
+import type { BaseToastProps, ToastMessage, ToastSeverity } from "@rivet-kit/core";
 
-export type ToastSeverity = "success" | "info" | "warn" | "error";
+export type { ToastMessage, ToastSeverity };
 
-export interface ToastMessage {
-  id: number;
-  severity: ToastSeverity;
-  summary?: string;
-  detail?: string;
-  life?: number;
+export interface ToastProps extends BaseToastProps {
+  className?: string;
 }
 
 type ToastListener = (messages: ToastMessage[]) => void;

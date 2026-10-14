@@ -1,13 +1,8 @@
 import React from "react";
+import type { BaseKnobProps } from "@rivet-kit/core";
 
-export interface KnobProps {
+export interface KnobProps extends BaseKnobProps {
   value?: number;
-  min?: number;
-  max?: number;
-  size?: number;
-  strokeWidth?: number;
-  valueColor?: string;
-  rangeColor?: string;
   className?: string;
 }
 

@@ -1,11 +1,9 @@
 import React from "react";
+import type { BaseRatingProps } from "@rivet-kit/core";
 
-export interface RatingProps {
+export interface RatingProps extends BaseRatingProps {
   value?: number;
   onChange?: (value: number) => void;
-  stars?: number;
-  readonly?: boolean;
-  disabled?: boolean;
   className?: string;
 }
 

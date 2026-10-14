@@ -1,8 +1,9 @@
 import React from "react";
+import type { BaseMessageProps, BaseInlineMessageProps } from "@rivet-kit/core";
 
-export interface MessageProps extends React.HTMLAttributes<HTMLDivElement> {
-  severity?: "success" | "info" | "warn" | "error" | "danger" | "secondary" | "contrast";
-}
+export interface MessageProps extends React.HTMLAttributes<HTMLDivElement>, BaseMessageProps {}
+export interface InlineMessageProps
+  extends React.HTMLAttributes<HTMLDivElement>, BaseInlineMessageProps {}
 
 export const Message: React.FC<MessageProps> = ({
   severity = "info",

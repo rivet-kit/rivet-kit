@@ -1,14 +1,9 @@
 import React from "react";
+import type { BaseBreadcrumbItem as BreadcrumbItem, BaseBreadcrumbProps } from "@rivet-kit/core";
 
-export interface BreadcrumbItem {
-  label?: string;
-  url?: string;
-  icon?: string;
-}
+export type { BreadcrumbItem };
 
-export interface BreadcrumbProps {
-  model?: BreadcrumbItem[];
-  home?: { icon?: string; url?: string };
+export interface BreadcrumbProps extends BaseBreadcrumbProps {
   className?: string;
 }
 

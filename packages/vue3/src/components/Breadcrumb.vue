@@ -1,8 +1,7 @@
 <script setup lang="ts">
-defineProps<{
-  model?: Array<{ label?: string; url?: string; route?: string; icon?: string }>;
-  home?: { icon?: string; url?: string };
-}>();
+import type { BaseBreadcrumbProps } from "@rivet-kit/core";
+
+defineProps<BaseBreadcrumbProps>();
 </script>
 
 <template>

@@ -1,13 +1,9 @@
 import React from "react";
+import type { BaseMultiSelectProps } from "@rivet-kit/core";
 
-export interface MultiSelectProps {
+export interface MultiSelectProps extends BaseMultiSelectProps {
   value?: any[];
   onChange?: (value: any[]) => void;
-  options?: any[];
-  optionLabel?: string;
-  optionValue?: string;
-  placeholder?: string;
-  disabled?: boolean;
   className?: string;
 }
 

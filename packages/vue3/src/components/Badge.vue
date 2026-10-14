@@ -1,16 +1,11 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    value?: string | number;
-    severity?: "info" | "success" | "warn" | "danger" | "secondary" | "contrast" | string;
-    size?: "small" | "large" | "xlarge";
-  }>(),
-  {
-    value: "",
-    severity: "info",
-    size: undefined,
-  },
-);
+import type { BaseBadgeProps } from "@rivet-kit/core";
+
+withDefaults(defineProps<BaseBadgeProps>(), {
+  value: "",
+  severity: "info",
+  size: undefined,
+});
 </script>
 
 <template>

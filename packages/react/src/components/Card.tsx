@@ -1,11 +1,8 @@
 import React from "react";
+import type { BaseCardProps } from "@rivet-kit/core";
 
-export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
-  header?: React.ReactNode;
-  title?: React.ReactNode;
-  subtitle?: React.ReactNode;
-  footer?: React.ReactNode;
-}
+export interface CardProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title">, BaseCardProps {}
 
 export const Card: React.FC<CardProps> = ({
   header,

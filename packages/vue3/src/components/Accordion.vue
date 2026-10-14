@@ -7,12 +7,10 @@
  * first panel and still lets users collapse it.
  */
 import { provide, ref, watch } from "vue";
+import type { BaseAccordionProps } from "@rivet-kit/core";
 import { accordionKey, type AccordionValue } from "./accordionContext";
 
-const props = defineProps<{
-  value?: AccordionValue | AccordionValue[] | null;
-  multiple?: boolean;
-}>();
+const props = defineProps<BaseAccordionProps>();
 
 const emit = defineEmits<{ "update:value": [value: AccordionValue | AccordionValue[] | null] }>();
 

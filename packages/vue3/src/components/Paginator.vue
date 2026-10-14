@@ -9,6 +9,14 @@
  * owns the copy.
  */
 import { computed } from "vue";
+import type { BasePaginatorProps } from "@rivet-kit/core";
+
+export interface PaginatorProps extends BasePaginatorProps {
+  prevLabel: string;
+  nextLabel: string;
+  /** Accessible name for the nav landmark. */
+  label: string;
+}
 
 export interface PageState {
   /** Zero-based page index. */
@@ -19,18 +27,7 @@ export interface PageState {
   pageCount: number;
 }
 
-const props = withDefaults(
-  defineProps<{
-    first?: number;
-    rows?: number;
-    totalRecords?: number;
-    prevLabel: string;
-    nextLabel: string;
-    /** Accessible name for the nav landmark. */
-    label: string;
-  }>(),
-  { first: 0, rows: 10, totalRecords: 0 },
-);
+const props = withDefaults(defineProps<PaginatorProps>(), { first: 0, rows: 10, totalRecords: 0 });
 
 const emit = defineEmits<{ page: [state: PageState] }>();
 

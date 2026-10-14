@@ -1,5 +1,7 @@
 <script setup lang="ts">
-defineProps<{ label?: string }>();
+import type { BaseAvatarProps } from "@rivet-kit/core";
+
+defineProps<BaseAvatarProps>();
 </script>
 
 <template>

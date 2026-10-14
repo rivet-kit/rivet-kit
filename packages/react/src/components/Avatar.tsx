@@ -1,12 +1,8 @@
 import React from "react";
+import type { BaseAvatarProps } from "@rivet-kit/core";
 
-export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
-  label?: string;
-  icon?: string;
-  image?: string;
-  size?: "normal" | "large" | "xlarge";
-  shape?: "square" | "circle";
-}
+export interface AvatarProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "size">, BaseAvatarProps {}
 
 export const Avatar: React.FC<AvatarProps> = ({
   label,

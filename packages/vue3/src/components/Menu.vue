@@ -1,27 +1,15 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from "vue";
+import type { BaseMenuItem as MenuItem, BaseMenuProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon.vue";
 import type { IconName } from "../icons/icon.types.ts";
 
-interface MenuItem {
-  label?: string;
-  icon?: string;
-  command?: () => void;
-  separator?: boolean;
-  url?: string;
-  disabled?: boolean;
-}
+export type { MenuItem };
 
-const props = withDefaults(
-  defineProps<{
-    model?: MenuItem[];
-    popup?: boolean;
-  }>(),
-  {
-    model: () => [],
-    popup: false,
-  },
-);
+const props = withDefaults(defineProps<BaseMenuProps>(), {
+  model: () => [],
+  popup: false,
+});
 
 const MENU_MIN_WIDTH = 220;
 

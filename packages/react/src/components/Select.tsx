@@ -1,15 +1,14 @@
 import React from "react";
+import type { BaseSelectOption as SelectOption, BaseSelectProps } from "@rivet-kit/core";
 
-export interface SelectProps extends Omit<
-  React.SelectHTMLAttributes<HTMLSelectElement>,
-  "value" | "onChange"
-> {
+export type { SelectOption };
+
+export interface SelectProps
+  extends
+    Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "value" | "onChange" | "size">,
+    BaseSelectProps {
   value?: any;
   onChange?: (value: any) => void;
-  options?: any[];
-  optionLabel?: string;
-  optionValue?: string;
-  placeholder?: string;
 }
 
 export const Select: React.FC<SelectProps> = ({
@@ -21,6 +20,7 @@ export const Select: React.FC<SelectProps> = ({
   placeholder,
   disabled = false,
   className = "",
+  size: _size,
   ...rest
 }) => {
   const resolveValue = (opt: any) => {

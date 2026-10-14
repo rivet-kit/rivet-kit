@@ -1,10 +1,7 @@
 <script setup lang="ts">
-defineProps<{
-  label?: string;
-  icon?: string;
-  image?: string;
-  removable?: boolean;
-}>();
+import type { BaseChipProps } from "@rivet-kit/core";
+
+defineProps<BaseChipProps>();
 
 const emit = defineEmits<{
   remove: [event: Event];

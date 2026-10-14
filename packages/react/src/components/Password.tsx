@@ -1,9 +1,9 @@
 import React, { useState } from "react";
+import type { BasePasswordProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon";
 
-export interface PasswordProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  toggleMask?: boolean;
-}
+export interface PasswordProps
+  extends React.InputHTMLAttributes<HTMLInputElement>, BasePasswordProps {}
 
 export const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
   ({ toggleMask = true, className = "", disabled, ...rest }, ref) => {

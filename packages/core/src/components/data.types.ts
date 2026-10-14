@@ -2,6 +2,7 @@ export interface BaseColumnProps {
   field?: string;
   header?: any;
   sortable?: boolean;
+  body?: any;
 }
 
 export interface BaseDataTableProps {
@@ -30,3 +31,8 @@ export interface BaseCarouselProps {
   circular?: boolean;
   autoplayInterval?: number;
 }
+
+export type ColumnProps = BaseColumnProps;
+export type DataTableProps = BaseDataTableProps;
+export type DataViewProps = BaseDataViewProps;
+export type CarouselProps = BaseCarouselProps;

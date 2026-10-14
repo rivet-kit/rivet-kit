@@ -1,12 +1,12 @@
 import React from "react";
+import type { BaseRadioButtonProps } from "@rivet-kit/core";
 
-export interface RadioButtonProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "onChange"
-> {
+export interface RadioButtonProps
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "value">,
+    BaseRadioButtonProps {
   checked?: boolean;
   onChange?: (value: any) => void;
-  value?: any;
 }
 
 export const RadioButton: React.FC<RadioButtonProps> = ({

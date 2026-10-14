@@ -1,6 +1,7 @@
 import React from "react";
+import type { BaseToolbarProps } from "@rivet-kit/core";
 
-export interface ToolbarProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ToolbarProps extends React.HTMLAttributes<HTMLDivElement>, BaseToolbarProps {
   start?: React.ReactNode;
   center?: React.ReactNode;
   end?: React.ReactNode;

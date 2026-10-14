@@ -11,15 +11,11 @@
  * Emits: `update:visible` — fired with `false` when the backdrop is clicked.
  * Slots: `header` (optional), default (body content).
  */
-withDefaults(
-  defineProps<{
-    visible?: boolean;
-    position?: "bottom" | "top" | "left" | "right";
-  }>(),
-  {
-    position: "bottom",
-  },
-);
+import type { BaseDrawerProps } from "@rivet-kit/core";
+
+withDefaults(defineProps<BaseDrawerProps>(), {
+  position: "bottom",
+});
 
 const emit = defineEmits<{ "update:visible": [value: boolean] }>();
 </script>

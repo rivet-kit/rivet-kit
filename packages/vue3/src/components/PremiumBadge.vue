@@ -12,8 +12,9 @@
  * Slots: none.
  * Emits: none.
  */
+import type { BasePremiumBadgeProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon.vue";
-defineProps<{ isPremium?: boolean }>();
+defineProps<BasePremiumBadgeProps>();
 </script>
 
 <template>

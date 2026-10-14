@@ -1,10 +1,7 @@
 import React from "react";
+import type { BaseDividerProps } from "@rivet-kit/core";
 
-export interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
-  layout?: "horizontal" | "vertical";
-  type?: "solid" | "dashed" | "dotted";
-  align?: "left" | "center" | "right";
-}
+export interface DividerProps extends React.HTMLAttributes<HTMLDivElement>, BaseDividerProps {}
 
 export const Divider: React.FC<DividerProps> = ({
   layout = "horizontal",

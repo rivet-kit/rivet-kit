@@ -1,15 +1,9 @@
 import React from "react";
+import type { BaseMenuItem, BaseMenuProps, BasePaginatorProps } from "@rivet-kit/core";
 
-export interface MenuItem {
-  label?: string;
-  icon?: string;
-  command?: () => void;
-  url?: string;
-  separator?: boolean;
-}
+export type MenuItem = BaseMenuItem;
 
-export interface MenuProps {
-  model?: MenuItem[];
+export interface MenuProps extends BaseMenuProps {
   className?: string;
 }
 
@@ -45,10 +39,7 @@ export const Menu: React.FC<MenuProps> = ({ model = [], className = "" }) => {
   );
 };
 
-export interface PaginatorProps {
-  first?: number;
-  rows?: number;
-  totalRecords?: number;
+export interface PaginatorProps extends BasePaginatorProps {
   onPageChange?: (event: { first: number; rows: number; page: number }) => void;
   className?: string;
 }

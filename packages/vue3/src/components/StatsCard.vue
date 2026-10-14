@@ -23,23 +23,15 @@
  * Emits: none.
  */
 import { computed } from "vue";
+import type { BaseStatsCardProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon.vue";
 import type { IconName } from "../icons/icon.types";
 
-const props = withDefaults(
-  defineProps<{
-    label: string;
-    value: number | string;
-    icon?: string;
-    color?: "default" | "green" | "amber" | "red";
-    highlight?: boolean;
-  }>(),
-  {
-    icon: "chartBar",
-    color: "default",
-    highlight: false,
-  },
-);
+const props = withDefaults(defineProps<BaseStatsCardProps>(), {
+  icon: "chartBar",
+  color: "default",
+  highlight: false,
+});
 
 const normalizedIcon = computed<IconName>(() => {
   const raw = (props.icon ?? "").trim();

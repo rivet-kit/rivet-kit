@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState } from "react";
+import type { AccordionValue, BaseAccordionProps, BaseAccordionPanelProps } from "@rivet-kit/core";
 
-export type AccordionValue = string | number;
+export type { AccordionValue };
 
 export interface AccordionContextType {
   isOpen: (value: AccordionValue) => boolean;
@@ -18,9 +19,7 @@ export const AccordionPanelContext = createContext<AccordionPanelContextType | n
 export const useAccordion = () => useContext(AccordionContext);
 export const useAccordionPanel = () => useContext(AccordionPanelContext);
 
-export interface AccordionProps {
-  value?: AccordionValue | AccordionValue[];
-  multiple?: boolean;
+export interface AccordionProps extends BaseAccordionProps {
   onValueChange?: (value: AccordionValue | AccordionValue[]) => void;
   className?: string;
   children?: React.ReactNode;
@@ -68,8 +67,7 @@ export const Accordion: React.FC<AccordionProps> = ({
   );
 };
 
-export interface AccordionPanelProps {
-  value: AccordionValue;
+export interface AccordionPanelProps extends BaseAccordionPanelProps {
   className?: string;
   children?: React.ReactNode;
 }

@@ -1,10 +1,7 @@
 import React from "react";
+import type { BaseTagProps } from "@rivet-kit/core";
 
-export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
-  value?: string;
-  severity?: "success" | "info" | "warn" | "danger" | "secondary";
-  rounded?: boolean;
-}
+export interface TagProps extends React.HTMLAttributes<HTMLSpanElement>, BaseTagProps {}
 
 export const Tag: React.FC<TagProps> = ({
   value = "",

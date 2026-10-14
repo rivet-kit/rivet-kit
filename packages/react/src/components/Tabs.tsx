@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState } from "react";
+import type { TabValue, BaseTabsProps, BaseTabProps, BaseTabPanelProps } from "@rivet-kit/core";
 
-export type TabValue = string | number;
+export type { TabValue };
 
 export interface TabContextType {
   activeTab: TabValue;
@@ -10,9 +11,7 @@ export interface TabContextType {
 export const TabContext = createContext<TabContextType | null>(null);
 export const useTab = () => useContext(TabContext);
 
-export interface TabsProps {
-  value?: TabValue;
-  defaultValue?: TabValue;
+export interface TabsProps extends BaseTabsProps {
   onValueChange?: (value: TabValue) => void;
   className?: string;
   children?: React.ReactNode;
@@ -53,8 +52,7 @@ export const TabList: React.FC<{ className?: string; children?: React.ReactNode 
   );
 };
 
-export interface TabProps {
-  value: TabValue;
+export interface TabProps extends BaseTabProps {
   className?: string;
   children?: React.ReactNode;
 }
@@ -87,8 +85,7 @@ export const TabPanels: React.FC<{ className?: string; children?: React.ReactNod
   return <div className={`p-tabpanels pt-3 ${className}`.trim()}>{children}</div>;
 };
 
-export interface TabPanelProps {
-  value: TabValue;
+export interface TabPanelProps extends BaseTabPanelProps {
   className?: string;
   children?: React.ReactNode;
 }

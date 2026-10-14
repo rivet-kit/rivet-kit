@@ -1,10 +1,7 @@
 import React from "react";
+import type { BaseChipProps } from "@rivet-kit/core";
 
-export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
-  label?: string;
-  icon?: string;
-  image?: string;
-  removable?: boolean;
+export interface ChipProps extends React.HTMLAttributes<HTMLDivElement>, BaseChipProps {
   onRemove?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 

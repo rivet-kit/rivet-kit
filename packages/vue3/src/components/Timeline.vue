@@ -1,16 +1,11 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    value?: Array<Record<string, unknown>>;
-    align?: "left" | "right" | "alternate" | "top" | "bottom";
-    layout?: "vertical" | "horizontal";
-  }>(),
-  {
-    value: () => [],
-    align: "left",
-    layout: "vertical",
-  },
-);
+import type { BaseTimelineProps } from "@rivet-kit/core";
+
+withDefaults(defineProps<BaseTimelineProps>(), {
+  value: () => [],
+  align: "left",
+  layout: "vertical",
+});
 </script>
 
 <template>

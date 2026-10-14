@@ -1,9 +1,8 @@
 import React from "react";
+import type { BaseToggleSwitchProps } from "@rivet-kit/core";
 
-export interface ToggleSwitchProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "onChange"
-> {
+export interface ToggleSwitchProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange">, BaseToggleSwitchProps {
   checked?: boolean;
   onChange?: (checked: boolean) => void;
 }

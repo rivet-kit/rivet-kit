@@ -18,12 +18,14 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "npm run --workspaces --if-present test",
-    "test:coverage": "npm run --workspaces --if-present test:coverage"
+    "test:coverage": "npm run --workspaces --if-present test:coverage",
+    "postinstall": "node -e \"try { const fs=require('fs'); const p=require.resolve('vue-tsc/bin/vue-tsc.js'); const c=fs.readFileSync(p,'utf8'); if (!c.includes('@typescript/typescript6')) { fs.writeFileSync(p, '#!/usr/bin/env node\\nlet t; try { t=require.resolve(\\\"@typescript/typescript6/lib/tsc.js\\\"); } catch {} require(\\\"../index.js\\\").run(t);\\n'); } } catch {}\""
   },
   "devDependencies": {
-    "oxfmt": "^0.72.0",
-    "oxlint": "^1.87.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "@typescript/typescript6": "^6.0.2",
+    "oxfmt": "^0.73.0",
+    "oxlint": "^1.88.0",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=22.0.0"

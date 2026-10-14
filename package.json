@@ -12,7 +12,13 @@
   ],
   "type": "module",
   "scripts": {
+    "dev": "npm run dev --workspace=@rivet-kit/landing",
+    "landing": "npm run dev --workspace=@rivet-kit/landing",
+    "landing:dev": "npm run dev --workspace=@rivet-kit/landing",
+    "landing:build": "npm run build --workspace=@rivet-kit/landing",
+    "landing:preview": "npm run preview --workspace=@rivet-kit/landing",
     "build": "npm run --workspaces --if-present build",
+    "pretypecheck": "npm run build --workspace=@rivet-kit/core && npm run build --workspace=@rivet-kit/react",
     "typecheck": "npm run --workspaces --if-present typecheck",
     "lint": "oxlint packages/**/src apps/**/src --max-warnings 0",
     "lint:fix": "oxlint packages/**/src apps/**/src --fix",

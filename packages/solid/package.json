@@ -23,7 +23,7 @@
     "lint": "oxlint src --max-warnings 0"
   },
   "dependencies": {
-    "@rivet-kit/core": "^0.1.0"
+    "@rivet-kit/core": "*"
   },
   "devDependencies": {
     "oxlint": "^1.88.0",

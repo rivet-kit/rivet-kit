@@ -54,11 +54,11 @@ jobs:
       - name: Check code formatting
         run: npm run format:check
 
+      - name: Build packages
+        run: npm run build
+
       - name: Type check
         run: npm run typecheck
 
       - name: Run tests
         run: npm run test
-
-      - name: Build packages
-        run: npm run build

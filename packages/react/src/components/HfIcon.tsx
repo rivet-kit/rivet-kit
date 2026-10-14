@@ -1,10 +1,13 @@
 import React from "react";
-import { tokenToName } from "../icons/iconRegistry";
+import { tokenToName, getRegisteredIcon, isSvgPath, type IconDefinition } from "@rivet-kit/core";
 import type { IconName, IconToken } from "../icons/icon.types";
 
 export interface HfIconProps extends React.SVGProps<SVGSVGElement> {
-  name?: IconName;
+  name?: IconName | string;
   token?: IconToken;
+  path?: string;
+  paths?: string[];
+  viewBox?: string;
   size?: number | string;
   decorative?: boolean;
   ariaLabel?: string;
@@ -14,6 +17,9 @@ export interface HfIconProps extends React.SVGProps<SVGSVGElement> {
 export const HfIcon: React.FC<HfIconProps> = ({
   name,
   token,
+  path,
+  paths,
+  viewBox: customViewBox,
   size = 20,
   decorative = true,
   ariaLabel,
@@ -21,9 +27,53 @@ export const HfIcon: React.FC<HfIconProps> = ({
   style,
   ...rest
 }) => {
-  const resolvedName: IconName = name ?? (token ? tokenToName[token] : "fallback") ?? "fallback";
+  const customDef: IconDefinition | undefined =
+    typeof name === "string" ? getRegisteredIcon(name) : undefined;
+  const isDirectPath = typeof name === "string" && isSvgPath(name);
+  const resolvedName: IconName =
+    (!customDef && !isDirectPath && name ? (name as IconName) : undefined) ??
+    (token ? tokenToName[token] : "fallback") ??
+    "fallback";
   const pixelSize = typeof size === "number" ? `${size}px` : size;
   const ariaLabelValue = decorative ? undefined : ariaLabel || "icon";
+  const effectiveViewBox = customViewBox || customDef?.viewBox || "0 0 24 24";
+
+  const renderContent = () => {
+    if (path) {
+      return <path d={path} fill="currentColor" />;
+    }
+    if (paths && paths.length > 0) {
+      return (
+        <g fill="currentColor">
+          {paths.map((p, idx) => (
+            <path key={idx} d={p} />
+          ))}
+        </g>
+      );
+    }
+    if (isDirectPath && typeof name === "string") {
+      return <path d={name} fill="currentColor" />;
+    }
+    if (customDef) {
+      if (customDef.paths && customDef.paths.length > 0) {
+        return (
+          <g fill={customDef.fill || "currentColor"}>
+            {customDef.paths.map((p, idx) => (
+              <path key={idx} d={p} />
+            ))}
+          </g>
+        );
+      }
+      return (
+        <path
+          d={customDef.path}
+          fill={customDef.fill || "currentColor"}
+          fillRule={customDef.fillRule}
+        />
+      );
+    }
+    return renderGlyph();
+  };
 
   const renderGlyph = () => {
     switch (resolvedName) {
@@ -375,7 +425,7 @@ export const HfIcon: React.FC<HfIconProps> = ({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
+      viewBox={effectiveViewBox}
       fill="none"
       width={pixelSize}
       height={pixelSize}
@@ -386,7 +436,7 @@ export const HfIcon: React.FC<HfIconProps> = ({
       style={style}
       {...rest}
     >
-      {renderGlyph()}
+      {renderContent()}
     </svg>
   );
 };

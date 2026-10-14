@@ -1,0 +1,53 @@
+---
+import type { BaseButtonProps } from "@rivet-kit/core";
+
+export interface Props extends BaseButtonProps {
+  type?: "button" | "submit" | "reset";
+  id?: string;
+  class?: string;
+  disabled?: boolean;
+  [key: string]: unknown;
+}
+
+const {
+  label,
+  icon,
+  severity = "primary",
+  size,
+  loading = false,
+  disabled = false,
+  type = "button",
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  "hf-btn",
+  severity !== "primary" ? `hf-btn--${severity}` : "",
+  size ? `hf-btn--${size}` : "",
+  loading ? "hf-btn--loading" : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<button
+  type={type}
+  id={id}
+  class={classes}
+  disabled={disabled || loading}
+  aria-busy={loading ? "true" : undefined}
+  {...rest}
+>
+  {loading && (
+    <svg class="animate-spin mr-2" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+      <path d="M12 2a10 10 0 0 1 10 10" />
+    </svg>
+  )}
+  {icon && !loading && <span class="hf-btn__icon">{icon}</span>}
+  {label && <span class="hf-btn__label">{label}</span>}
+  <slot />
+</button>

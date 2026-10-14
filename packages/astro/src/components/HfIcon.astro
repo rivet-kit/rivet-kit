@@ -1,0 +1,64 @@
+---
+import {
+  getRegisteredIcon,
+  isSvgPath,
+  type IconDefinition,
+  type BaseHfIconProps,
+} from "@rivet-kit/core";
+
+export interface Props extends BaseHfIconProps {
+  [key: string]: unknown;
+}
+
+const {
+  name,
+  path,
+  paths,
+  viewBox: customViewBox,
+  size = 20,
+  decorative = true,
+  ariaLabel,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const customDef: IconDefinition | undefined =
+  typeof name === "string" ? getRegisteredIcon(name) : undefined;
+const isDirectPath = typeof name === "string" && isSvgPath(name);
+const pixelSize = typeof size === "number" ? `${size}px` : size;
+const ariaLabelValue = decorative ? undefined : ariaLabel || "icon";
+const effectiveViewBox = customViewBox || customDef?.viewBox || "0 0 24 24";
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={effectiveViewBox}
+  fill="none"
+  width={pixelSize}
+  height={pixelSize}
+  aria-hidden={decorative ? "true" : undefined}
+  aria-label={ariaLabelValue}
+  role={decorative ? undefined : "img"}
+  class={`hf-icon ${className}`.trim()}
+  {...rest}
+>
+  {path && <path d={path} fill="currentColor" />}
+  {paths && paths.map((p: string) => <path d={p} fill="currentColor" />)}
+  {isDirectPath && typeof name === "string" && <path d={name} fill="currentColor" />}
+  {customDef && customDef.path && (
+    <path
+      d={customDef.path}
+      fill={customDef.fill || "currentColor"}
+      fill-rule={customDef.fillRule}
+    />
+  )}
+  {customDef && customDef.paths && customDef.paths.map((p: string) => (
+    <path d={p} fill={customDef.fill || "currentColor"} />
+  ))}
+  {!path && !paths && !isDirectPath && !customDef && (
+    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="8" />
+      <path d="M8.5 12h7" />
+    </g>
+  )}
+</svg>

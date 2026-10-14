@@ -226,6 +226,36 @@ describe("@rivet-kit/react UI components", () => {
     expect(screen.getByTestId("icon-user")).toBeDefined();
   });
 
+  it("renders external icons from Pictogrammers / @mdi/js and custom registries", async () => {
+    const { registerIcon } = await import("../icons/iconRegistry");
+    const mdiPath =
+      "M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z";
+
+    registerIcon("mdi:account", mdiPath);
+
+    render(
+      <>
+        <HfIcon path={mdiPath} data-testid="icon-direct-path" />
+        <HfIcon name={mdiPath} data-testid="icon-autopath" />
+        <HfIcon name="mdi:account" data-testid="icon-registered" />
+        <HfIcon path={mdiPath} viewBox="0 0 32 32" data-testid="icon-viewbox" />
+      </>,
+    );
+
+    const direct = screen.getByTestId("icon-direct-path");
+    expect(direct).toBeDefined();
+    expect(direct.querySelector("path")?.getAttribute("d")).toBe(mdiPath);
+
+    const autopath = screen.getByTestId("icon-autopath");
+    expect(autopath.querySelector("path")?.getAttribute("d")).toBe(mdiPath);
+
+    const registered = screen.getByTestId("icon-registered");
+    expect(registered.querySelector("path")?.getAttribute("d")).toBe(mdiPath);
+
+    const customVb = screen.getByTestId("icon-viewbox");
+    expect(customVb.getAttribute("viewBox")).toBe("0 0 32 32");
+  });
+
   it("renders Drawer, Panel, Fieldset, and Toolbar", () => {
     render(
       <>

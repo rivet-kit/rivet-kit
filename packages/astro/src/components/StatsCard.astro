@@ -1,0 +1,35 @@
+---
+import type { BaseStatsCardProps } from "@rivet-kit/core";
+
+export interface Props extends BaseStatsCardProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  label,
+  value,
+  helpText,
+  color = "green",
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<div id={id} class={`hf-stats-card ${className}`.trim()} data-color={color} {...rest}>
+  <div class="hf-stats-card__header flex items-center justify-between">
+    <span class="hf-stats-card__label text-xs uppercase tracking-wider font-semibold text-slate-400">
+      {label}
+    </span>
+  </div>
+  <div class="hf-stats-card__value text-2xl font-black mt-2 text-white">
+    {value}
+  </div>
+  {helpText && (
+    <div class="hf-stats-card__help text-xs text-emerald-400/80 mt-1">
+      {helpText}
+    </div>
+  )}
+</div>

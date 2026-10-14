@@ -59,10 +59,26 @@ export type IconName =
   | "lotus"
   | "fallback";
 
+export interface IconDefinition {
+  path?: string;
+  paths?: string[];
+  viewBox?: string;
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number | string;
+  fillRule?: "nonzero" | "evenodd" | "inherit";
+}
+
+export type IconSource = string | IconDefinition;
+
 export interface BaseIconProps {
-  name?: IconName;
+  name?: IconName | string;
   token?: IconToken;
+  path?: string;
+  paths?: string[];
+  viewBox?: string;
   size?: number | string;
   decorative?: boolean;
+  ariaLabel?: string;
   className?: string;
 }

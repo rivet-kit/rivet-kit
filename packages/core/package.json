@@ -34,7 +34,8 @@
       "types": "./dist/types/components/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./style.css": "./dist/style.css"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -43,7 +44,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src --max-warnings 0",
     "lint:fix": "oxlint src --fix",
-    "build": "vite build && tsc -p tsconfig.build.json"
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/style.css dist/style.css",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

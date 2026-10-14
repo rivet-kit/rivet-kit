@@ -1,0 +1,33 @@
+---
+import type { BaseAppNavbarProps } from "@rivet-kit/core";
+
+export interface Props extends BaseAppNavbarProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  activePath = "/",
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<header id={id} class={`hf-navbar ${className}`.trim()} {...rest}>
+  <div class="hf-navbar__inner flex items-center justify-between px-6 py-4">
+    <div class="hf-navbar__brand flex items-center gap-3">
+      <slot name="brand">
+        <span class="font-bold text-lg text-white">Rivet Kit</span>
+      </slot>
+    </div>
+    <nav class="hf-navbar__nav flex items-center gap-4">
+      <slot name="links" />
+      <slot />
+    </nav>
+    <div class="hf-navbar__actions flex items-center gap-3">
+      <slot name="actions" />
+    </div>
+  </div>
+</header>

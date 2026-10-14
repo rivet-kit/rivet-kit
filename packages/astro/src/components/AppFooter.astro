@@ -1,0 +1,27 @@
+---
+import type { BaseAppFooterProps } from "@rivet-kit/core";
+
+export interface Props extends BaseAppFooterProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  copyright = `© ${new Date().getFullYear()} Rivet Kit. MIT Licensed.`,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<footer id={id} class={`hf-footer py-10 px-6 border-t border-slate-800 ${className}`.trim()} {...rest}>
+  <div class="hf-footer__inner max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="hf-footer__copyright text-sm text-slate-400">
+      {copyright}
+    </div>
+    <div class="hf-footer__links flex items-center gap-6 text-sm text-slate-400">
+      <slot />
+    </div>
+  </div>
+</footer>

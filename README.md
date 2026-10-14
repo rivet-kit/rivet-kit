@@ -50,11 +50,14 @@ Frontend engineering teams often struggle with a painful choice between **bare-b
 
 ## 📦 Packages in This Monorepo
 
-| Package                                | Status     | Version | Description                                                      |
-| :------------------------------------- | :--------- | :------ | :--------------------------------------------------------------- |
-| [`@rivet-kit/core`](./packages/core)   | **Active** | `0.1.0` | Canonical type specifications, design tokens, and icon contracts |
-| [`@rivet-kit/vue3`](./packages/vue3)   | **Active** | `0.2.0` | UI primitives, components, and layout templates for Vue 3        |
-| [`@rivet-kit/react`](./packages/react) | **Active** | `0.2.0` | UI primitives, components, and layout templates for React        |
+| Package                                  | Status     | Version | Description                                                      |
+| :--------------------------------------- | :--------- | :------ | :--------------------------------------------------------------- |
+| [`@rivet-kit/core`](./packages/core)     | **Active** | `0.1.0` | Canonical type specifications, design tokens, and icon contracts |
+| [`@rivet-kit/vue3`](./packages/vue3)     | **Active** | `0.2.0` | UI primitives, components, and layout templates for Vue 3        |
+| [`@rivet-kit/react`](./packages/react)   | **Active** | `0.2.0` | UI primitives, components, and layout templates for React        |
+| [`@rivet-kit/astro`](./packages/astro)   | **Active** | `0.1.0` | Zero-JS SSR UI primitives and layout templates for Astro         |
+| [`@rivet-kit/svelte`](./packages/svelte) | **Active** | `0.1.0` | Reactive UI primitives and layout templates for Svelte 5         |
+| [`@rivet-kit/solid`](./packages/solid)   | **Active** | `0.1.0` | High-performance reactive UI primitives for SolidJS              |
 
 ---
 
@@ -136,8 +139,68 @@ npm install @rivet-kit/vue3
 # For React
 npm install @rivet-kit/react
 
-# For framework-agnostic types & tokens
+# For Astro
+npm install @rivet-kit/astro
+
+# For Svelte
+npm install @rivet-kit/svelte
+
+# For Solid
+npm install @rivet-kit/solid
+
+# For framework-agnostic types, tokens, and icon registry
 npm install @rivet-kit/core
+```
+
+---
+
+## 🎨 Extensible Icons: Pictogrammers & External Libraries
+
+Rivet Kit makes it effortless to use icons from [Pictogrammers](https://pictogrammers.com/) (`@mdi/js`, Memory), FontAwesome, Lucide, or custom SVGs. You have three flexible options:
+
+### 1. Direct SVG Path (e.g. Pictogrammers `@mdi/js`)
+
+```tsx
+import { HfIcon } from "@rivet-kit/react"; // or @rivet-kit/vue3, @rivet-kit/astro, @rivet-kit/svelte, @rivet-kit/solid
+import { mdiRocketLaunch } from "@mdi/js";
+
+export function LaunchWidget() {
+  return <HfIcon path={mdiRocketLaunch} size={28} className="text-emerald-400" />;
+}
+```
+
+### 2. Global Icon Registration
+
+Register icons once in your application entry point, and use them everywhere by name:
+
+```ts
+import { registerIcons } from "@rivet-kit/core";
+import { mdiRocketLaunch, mdiAccount, mdiLightningBolt } from "@mdi/js";
+
+registerIcons({
+  "mdi:rocket": mdiRocketLaunch,
+  "mdi:account": mdiAccount,
+  "mdi:lightning": mdiLightningBolt,
+  "custom:badge": {
+    path: "M10 10 H20 V20 H10 Z",
+    viewBox: "0 0 32 32",
+  },
+});
+```
+
+Then in any component across any framework:
+
+```tsx
+<HfIcon name="mdi:rocket" size={24} />
+<HfIcon name="custom:badge" size={32} />
+```
+
+### 3. Automatic Path Detection & Custom ViewBoxes
+
+Any raw SVG path string passed to `name` or `path` is automatically detected:
+
+```tsx
+<HfIcon name="M12,4A4,4 0 0,1 16,8..." viewBox="0 0 24 24" />
 ```
 
 ---
@@ -150,7 +213,7 @@ Rivet Kit is built with high-velocity, modern tooling:
 - **Vite 8** bundle engine
 - **OxLint** linting with 0 warnings policy
 - **OxFmt** high-speed code formatting
-- **Vitest** with 269 comprehensive unit tests
+- **Vitest** with 277 comprehensive unit tests
 - **Release Please** for automated SemVer tags and changelogs
 
 ```bash

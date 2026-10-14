@@ -58,3 +58,5 @@ export type IconName =
   | "wind"
   | "lotus"
   | "fallback";
+
+export type { IconDefinition, IconSource, BaseIconProps } from "@rivet-kit/core";

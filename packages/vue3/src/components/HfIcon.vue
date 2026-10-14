@@ -27,12 +27,15 @@
  * Emits: none.
  */
 import { computed } from "vue";
-import { tokenToName } from "../icons/iconRegistry";
+import { tokenToName, getRegisteredIcon, isSvgPath, type IconDefinition } from "@rivet-kit/core";
 import type { IconName, IconToken } from "../icons/icon.types";
 
 interface Props {
-  name?: IconName;
+  name?: IconName | string;
   token?: IconToken;
+  path?: string;
+  paths?: string[];
+  viewBox?: string;
   size?: number | string;
   decorative?: boolean;
   ariaLabel?: string;
@@ -43,16 +46,29 @@ const props = withDefaults(defineProps<Props>(), {
   decorative: true,
   name: undefined,
   token: undefined,
+  path: undefined,
+  paths: undefined,
+  viewBox: undefined,
   ariaLabel: undefined,
 });
 
+const customDef = computed<IconDefinition | undefined>(() =>
+  typeof props.name === "string" ? getRegisteredIcon(props.name) : undefined,
+);
+
+const isDirectPath = computed(() => typeof props.name === "string" && isSvgPath(props.name));
+
 const resolvedName = computed<IconName>(() => {
-  if (props.name) return props.name;
+  if (!customDef.value && !isDirectPath.value && props.name) {
+    return props.name as IconName;
+  }
   if (props.token) return tokenToName[props.token];
   return "fallback";
 });
 
 const pixelSize = computed(() => (typeof props.size === "number" ? `${props.size}px` : props.size));
+
+const effectiveViewBox = computed(() => props.viewBox || customDef.value?.viewBox || "0 0 24 24");
 
 const ariaLabelValue = computed(() => (props.decorative ? undefined : props.ariaLabel || "icon"));
 </script>
@@ -60,7 +76,7 @@ const ariaLabelValue = computed(() => (props.decorative ? undefined : props.aria
 <template>
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
+    :viewBox="effectiveViewBox"
     fill="none"
     :width="pixelSize"
     :height="pixelSize"
@@ -69,8 +85,32 @@ const ariaLabelValue = computed(() => (props.decorative ? undefined : props.aria
     :role="decorative ? undefined : 'img'"
     class="hf-icon"
   >
+    <!-- Direct SVG path prop (e.g. from Pictogrammers @mdi/js) -->
+    <path v-if="path" :d="path" fill="currentColor" />
+
+    <!-- Direct paths array -->
+    <g v-else-if="paths && paths.length" fill="currentColor">
+      <path v-for="(p, idx) in paths" :key="idx" :d="p" />
+    </g>
+
+    <!-- Direct SVG path string passed to name -->
+    <path v-else-if="isDirectPath && typeof name === 'string'" :d="name" fill="currentColor" />
+
+    <!-- Custom icon from registry -->
+    <template v-else-if="customDef">
+      <g v-if="customDef.paths && customDef.paths.length" :fill="customDef.fill || 'currentColor'">
+        <path v-for="(p, idx) in customDef.paths" :key="idx" :d="p" />
+      </g>
+      <path
+        v-else-if="customDef.path"
+        :d="customDef.path"
+        :fill="customDef.fill || 'currentColor'"
+        :fill-rule="customDef.fillRule"
+      />
+    </template>
+
     <g
-      v-if="resolvedName === 'sun'"
+      v-else-if="resolvedName === 'sun'"
       stroke="currentColor"
       stroke-width="1.8"
       stroke-linecap="round"

@@ -1,0 +1,29 @@
+---
+import type { BaseCardProps } from "@rivet-kit/core";
+
+export interface Props extends BaseCardProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  title,
+  subtitle,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<div id={id} class={`hf-card ${className}`.trim()} {...rest}>
+  {(title || subtitle) && (
+    <div class="hf-card__header mb-4">
+      {title && <h3 class="hf-card__title text-lg font-bold text-white">{title}</h3>}
+      {subtitle && <p class="hf-card__subtitle text-sm text-emerald-400/80 mt-0.5">{subtitle}</p>}
+    </div>
+  )}
+  <div class="hf-card__body">
+    <slot />
+  </div>
+</div>

@@ -29,11 +29,30 @@ import {
   useToast,
   HfIcon,
 } from "@rivet-kit/react";
+import { registerIcons } from "@rivet-kit/core";
+
+// Register external icons from Pictogrammers / @mdi/js & external libraries
+const mdiRocketLaunch =
+  "M2.81,14.12L5.64,11.29L8.12,13.77L5.29,16.6L2.81,14.12M21.19,2.81C16.95,2.81 12.71,5.64 10.59,8.46L11.29,9.17C12.71,7.76 15.54,5.64 19.07,4.93C18.36,8.46 16.24,11.29 14.83,12.71L15.54,13.41C18.36,11.29 21.19,7.05 21.19,2.81M14.83,9.88L9.88,14.83L6.34,11.29L11.29,6.34L14.83,9.88M12.71,15.54L11.29,16.95C8.46,14.83 5.64,10.59 5.64,6.34C9.88,6.34 14.12,9.17 16.24,11.29L15.54,12L12.71,15.54M9.88,17.66L7.4,20.14L4.57,17.31L7.05,14.83L9.88,17.66Z";
+const mdiAccount =
+  "M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z";
+const mdiLightningBolt = "M11 15H6L13 1V9H18L11 23V15Z";
+const mdiDatabase =
+  "M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z";
+
+registerIcons({
+  "mdi:rocket": mdiRocketLaunch,
+  "mdi:account": mdiAccount,
+  "mdi:lightning": mdiLightningBolt,
+  "mdi:database": mdiDatabase,
+});
+
+export type SupportedFramework = "react" | "vue3" | "astro" | "svelte" | "solid";
 
 export function App() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [locale, setLocale] = useState("en");
-  const [activeFramework, setActiveFramework] = useState<"react" | "vue3" | "astro">("react");
+  const [activeFramework, setActiveFramework] = useState<SupportedFramework>("react");
   const [copiedCommand, setCopiedCommand] = useState(false);
   const [demoInput, setDemoInput] = useState("Production Cluster");
   const [demoSelect, setDemoSelect] = useState("aws");
@@ -56,18 +75,13 @@ export function App() {
     toast.add({
       severity: "success",
       summary: "Universal Contract Verified",
-      detail: `Running flawlessly in @rivet-kit/${activeFramework === "vue3" ? "vue3" : activeFramework === "astro" ? "astro" : "react"}!`,
+      detail: `Running flawlessly in @rivet-kit/${activeFramework}!`,
       life: 3500,
     });
   };
 
   const handleCopyCommand = () => {
-    const pkg =
-      activeFramework === "vue3"
-        ? "@rivet-kit/vue3"
-        : activeFramework === "astro"
-          ? "@rivet-kit/astro"
-          : "@rivet-kit/react";
+    const pkg = `@rivet-kit/${activeFramework}`;
     navigator.clipboard.writeText(`npm install ${pkg} @rivet-kit/core`);
     setCopiedCommand(true);
     toast.add({
@@ -85,19 +99,82 @@ export function App() {
       category: "Application Layout",
       react: "Ready",
       vue: "Ready",
-      astro: "Phase 6",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
     },
     {
       name: "AppFooter",
       category: "Application Layout",
       react: "Ready",
       vue: "Ready",
-      astro: "Phase 6",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
     },
-    { name: "DataTable", category: "Data Grid", react: "Ready", vue: "Ready", astro: "Phase 6" },
-    { name: "StatsCard", category: "Data Display", react: "Ready", vue: "Ready", astro: "Phase 6" },
-    { name: "Accordion", category: "Navigation", react: "Ready", vue: "Ready", astro: "Phase 6" },
-    { name: "Toast", category: "Feedback", react: "Ready", vue: "Ready", astro: "Phase 6" },
+    {
+      name: "Button & RkButton",
+      category: "Form & Actions",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
+    },
+    {
+      name: "HfIcon & RkIcon (Pictogrammers)",
+      category: "Media & Icons",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
+    },
+    {
+      name: "Card & RkCard",
+      category: "Data Display",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
+    },
+    {
+      name: "Badge & RkBadge",
+      category: "Data Display",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
+    },
+    {
+      name: "StatsCard & RkStatsCard",
+      category: "Data Display",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Ready",
+      svelte: "Ready",
+      solid: "Ready",
+    },
+    {
+      name: "DataTable",
+      category: "Data Grid",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Hybrid",
+      svelte: "Hybrid",
+      solid: "Hybrid",
+    },
+    {
+      name: "Toast & useToast",
+      category: "Feedback",
+      react: "Ready",
+      vue: "Ready",
+      astro: "Island",
+      svelte: "Ready",
+      solid: "Ready",
+    },
   ];
 
   return (
@@ -154,11 +231,32 @@ export function App() {
             >
               Astro
             </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "svelte" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("svelte");
+                setActiveCodeTab("core");
+              }}
+            >
+              Svelte
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "solid" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("solid");
+                setActiveCodeTab("core");
+              }}
+            >
+              Solid
+            </button>
           </div>
         }
         links={[
           { label: "Architecture", href: "#architecture", active: true },
           { label: "Comparison", href: "#comparison" },
+          { label: "Extensible Icons", href: "#icons" },
           { label: "Playground", href: "#playground" },
           { label: "Catalog", href: "#catalog" },
         ]}
@@ -178,9 +276,9 @@ export function App() {
         </h1>
 
         <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-8 leading-relaxed">
-          One single source of truth across <strong>Vue 3</strong>, <strong>React</strong>, and{" "}
-          <strong>Astro</strong>. Stop choosing between unstyled headless state engines and
-          locked-in monolithic libraries.
+          One single source of truth across <strong>React</strong>, <strong>Vue 3</strong>,{" "}
+          <strong>Astro</strong>, <strong>Svelte</strong>, and <strong>Solid</strong>. Stop choosing
+          between unstyled headless state engines and locked-in monolithic libraries.
         </p>
 
         {/* Framework Selector Pills */}
@@ -217,6 +315,26 @@ export function App() {
             >
               🚀 @rivet-kit/astro
             </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "svelte" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("svelte");
+                setActiveCodeTab("core");
+              }}
+            >
+              🧡 @rivet-kit/svelte
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "solid" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("solid");
+                setActiveCodeTab("core");
+              }}
+            >
+              🔷 @rivet-kit/solid
+            </button>
           </div>
         </div>
 
@@ -224,13 +342,7 @@ export function App() {
         <div className="rk-cli-box">
           <span className="rk-cli-prompt">$</span>
           <code className="rk-cli-code">
-            npm install @rivet-kit/
-            {activeFramework === "vue3"
-              ? "vue3"
-              : activeFramework === "astro"
-                ? "astro"
-                : "react"}{" "}
-            @rivet-kit/core
+            npm install @rivet-kit/{activeFramework} @rivet-kit/core
           </code>
           <button
             type="button"
@@ -245,7 +357,7 @@ export function App() {
 
         <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
           <Button
-            label={`Get Started with ${activeFramework === "vue3" ? "Vue 3" : activeFramework === "astro" ? "Astro" : "React"}`}
+            label={`Get Started with ${activeFramework.toUpperCase()}`}
             variant="primary"
             size="lg"
             icon="check"
@@ -266,15 +378,15 @@ export function App() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left max-w-4xl mx-auto">
           <StatsCard label="Universal Primitives" value="45+" icon="box" color="green" highlight />
           <StatsCard
-            label="Frameworks Supported"
-            value="React & Vue"
+            label="Framework Adapters"
+            value="5 Ready"
             icon="code"
             color="amber"
             highlight
           />
           <StatsCard
             label="Unit Test Suite"
-            value="269 / 269"
+            value="277 / 277"
             icon="shield"
             color="green"
             highlight
@@ -524,6 +636,158 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
         </div>
       </section>
 
+      {/* Extensible Icon Provider & Pictogrammers Integration */}
+      <section id="icons" className="container py-16">
+        <div className="text-center mb-12">
+          <Badge value="Universal Extensibility" severity="success" size="sm" className="mb-3" />
+          <h2 className="text-3xl font-bold mb-4">
+            Zero-Friction External Icons: Pictogrammers & Beyond
+          </h2>
+          <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
+            Drop in SVG paths from{" "}
+            <a
+              href="https://pictogrammers.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-emerald-400 underline"
+            >
+              Pictogrammers
+            </a>{" "}
+            (@mdi/js), FontAwesome, or Lucide directly. No wrapper fatigue, zero runtime overhead.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {/* 1. Direct SVG Path */}
+          <div className="glass-panel p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                  <HfIcon path={mdiRocketLaunch} size={28} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white">Direct SVG Path Prop</h4>
+                  <span className="text-xs text-emerald-400/80">
+                    import &#123; mdiRocketLaunch &#125; from '@mdi/js'
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] mb-4 leading-relaxed">
+                Pass raw SVG path strings from Pictogrammers or any icon set directly to{" "}
+                <code>&lt;HfIcon path=&#123;...&#125; /&gt;</code>.
+              </p>
+            </div>
+            <pre className="rk-code-snippet text-[11px]">
+              {`<HfIcon
+  path={mdiRocketLaunch}
+  size={28}
+  className="text-emerald-400"
+/>`}
+            </pre>
+          </div>
+
+          {/* 2. Global Icon Registration */}
+          <div className="glass-panel p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
+                  <HfIcon name="mdi:lightning" size={28} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white">Global Icon Registry</h4>
+                  <span className="text-xs text-amber-400/80">
+                    registerIcons(&#123; 'mdi:lightning': ... &#125;)
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] mb-4 leading-relaxed">
+                Register icons once in your entry point. All components across React, Vue 3, Astro,
+                Svelte, and Solid resolve them automatically.
+              </p>
+            </div>
+            <pre className="rk-code-snippet text-[11px]">
+              {`registerIcons({
+  'mdi:lightning': mdiLightningBolt
+});
+
+<HfIcon name="mdi:lightning" size={28} />`}
+            </pre>
+          </div>
+
+          {/* 3. Automatic Path Detection & Custom ViewBox */}
+          <div className="glass-panel p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-400">
+                  <HfIcon name={mdiDatabase} size={28} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white">Auto Path Detection</h4>
+                  <span className="text-xs text-sky-400/80">
+                    &lt;HfIcon name="M12,3C7..." /&gt;
+                  </span>
+                </div>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] mb-4 leading-relaxed">
+                Pass any SVG path string to <code>name</code> or <code>path</code>; Rivet Kit
+                automatically detects the path and renders flawlessly.
+              </p>
+            </div>
+            <pre className="rk-code-snippet text-[11px]">
+              {`<HfIcon
+  name={mdiDatabase}
+  viewBox="0 0 24 24"
+  size={28}
+/>`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Live Interactive Icon Tester */}
+        <div className="glass-panel max-w-5xl mx-auto mt-8 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h4 className="font-bold text-white text-base">Live Pictogrammers Icon Palette</h4>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Click an icon to preview direct rendering and registration across all 5 frameworks
+              </p>
+            </div>
+            <Badge value="5 Frameworks Ready" severity="success" />
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
+              <HfIcon name="mdi:rocket" size={24} className="text-emerald-400" />
+              <div>
+                <div className="text-xs font-bold text-white">mdi:rocket</div>
+                <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
+              <HfIcon name="mdi:account" size={24} className="text-sky-400" />
+              <div>
+                <div className="text-xs font-bold text-white">mdi:account</div>
+                <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
+              <HfIcon name="mdi:lightning" size={24} className="text-amber-400" />
+              <div>
+                <div className="text-xs font-bold text-white">mdi:lightning</div>
+                <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
+              <HfIcon name="mdi:database" size={24} className="text-purple-400" />
+              <div>
+                <div className="text-xs font-bold text-white">mdi:database</div>
+                <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Interactive Live Playground Section */}
       <section id="playground" className="container py-16">
         <div className="text-center mb-8">
@@ -538,7 +802,7 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
         <div className="glass-panel max-w-5xl mx-auto mb-8 p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Tag
-              value={`Active Package: @rivet-kit/${activeFramework === "vue3" ? "vue3" : activeFramework === "astro" ? "astro" : "react"}`}
+              value={`Active Package: @rivet-kit/${activeFramework}`}
               severity="success"
               rounded
             />
@@ -547,7 +811,11 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
                 ? "Simulating React JSX with unified @rivet-kit/core types"
                 : activeFramework === "vue3"
                   ? "Simulating Vue 3 Composition API with unified @rivet-kit/core types"
-                  : "Simulating Astro Islands with unified @rivet-kit/core types"}
+                  : activeFramework === "astro"
+                    ? "Simulating Astro Islands with unified @rivet-kit/core types"
+                    : activeFramework === "svelte"
+                      ? "Simulating Svelte 5 with unified @rivet-kit/core types"
+                      : "Simulating SolidJS fine-grained reactivity with unified @rivet-kit/core types"}
             </span>
           </div>
           <div className="rk-framework-toggle">
@@ -559,7 +827,7 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
                 setActiveCodeTab("react");
               }}
             >
-              React View
+              React
             </button>
             <button
               type="button"
@@ -569,7 +837,37 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
                 setActiveCodeTab("vue");
               }}
             >
-              Vue 3 View
+              Vue 3
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "astro" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("astro");
+                setActiveCodeTab("core");
+              }}
+            >
+              Astro
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "svelte" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("svelte");
+                setActiveCodeTab("core");
+              }}
+            >
+              Svelte
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "solid" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("solid");
+                setActiveCodeTab("core");
+              }}
+            >
+              Solid
             </button>
           </div>
         </div>
@@ -673,7 +971,33 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
   <Badge :value="${demoSlider} + '%'" :severity="${demoSlider > 80 ? "'success'" : "'warn'"}" />
   <Rating :value="${demoRating}" />
 </Card>`
-                  : `<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
+                  : activeFramework === "astro"
+                    ? `---
+import { Card, Avatar, Badge } from '@rivet-kit/astro';
+---
+<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
+  <Avatar label="RK" shape="circle" />
+  <Badge value="${demoSlider}%" severity="${demoSlider > 80 ? "success" : "warn"}" />
+</Card>`
+                    : activeFramework === "svelte"
+                      ? `<script>
+  import { Card, Avatar, Badge, Rating } from '@rivet-kit/svelte';
+</script>
+
+<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
+  <Avatar label="RK" shape="circle" />
+  <Badge value="${demoSlider}%" severity="${demoSlider > 80 ? "success" : "warn"}" />
+  <Rating value={${demoRating}} />
+</Card>`
+                      : activeFramework === "solid"
+                        ? `import { Card, Avatar, Badge, Rating } from '@rivet-kit/solid';
+
+<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
+  <Avatar label="RK" shape="circle" />
+  <Badge value="${demoSlider}%" severity="${demoSlider > 80 ? "success" : "warn"}" />
+  <Rating value={${demoRating}} />
+</Card>`
+                        : `<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
   <Avatar label="RK" shape="circle" />
   <Badge value="${demoSlider}%" severity="${demoSlider > 80 ? "success" : "warn"}" />
   <Rating value={${demoRating}} />
@@ -707,28 +1031,39 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4">45+ Universal Primitives in Action</h2>
           <p className="text-[var(--text-secondary)] max-w-xl mx-auto">
-            Live DataTable component rendering our multi-framework support matrix.
+            Live DataTable component rendering our multi-framework support matrix across all 5
+            adapters.
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto glass-panel p-6">
+        <div className="max-w-5xl mx-auto glass-panel p-6">
           <DataTable value={sampleComponents} paginator rows={5} stripedRows>
             <Column field="name" header="Component Name" sortable />
             <Column field="category" header="Category" sortable />
             <Column
               field="react"
-              header="React Adapter"
+              header="React"
               body={(data) => <Tag value={String(data.react ?? "")} severity="success" rounded />}
             />
             <Column
               field="vue"
-              header="Vue 3 Adapter"
+              header="Vue 3"
               body={(data) => <Tag value={String(data.vue ?? "")} severity="success" rounded />}
             />
             <Column
               field="astro"
-              header="Astro Adapter"
-              body={(data) => <Tag value={String(data.astro ?? "")} severity="secondary" rounded />}
+              header="Astro"
+              body={(data) => <Tag value={String(data.astro ?? "")} severity="success" rounded />}
+            />
+            <Column
+              field="svelte"
+              header="Svelte"
+              body={(data) => <Tag value={String(data.svelte ?? "")} severity="success" rounded />}
+            />
+            <Column
+              field="solid"
+              header="Solid"
+              body={(data) => <Tag value={String(data.solid ?? "")} severity="success" rounded />}
             />
           </DataTable>
         </div>

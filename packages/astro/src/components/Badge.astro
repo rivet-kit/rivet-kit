@@ -1,0 +1,32 @@
+---
+import type { BaseBadgeProps } from "@rivet-kit/core";
+
+export interface Props extends BaseBadgeProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value,
+  severity = "primary",
+  size,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  "hf-badge",
+  severity !== "primary" ? `hf-badge--${severity}` : "",
+  size ? `hf-badge--${size}` : "",
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<span id={id} class={classes} {...rest}>
+  {value}
+  <slot />
+</span>

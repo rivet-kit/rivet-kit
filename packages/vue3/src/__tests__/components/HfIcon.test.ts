@@ -47,4 +47,28 @@ describe("HfIcon", () => {
     const wrapper = mount(HfIcon, { props: { name: "warning" as IconName, decorative: false } });
     expect(wrapper.find("svg").attributes("aria-label")).toBe("icon");
   });
+
+  it("renders external icons from Pictogrammers / @mdi/js and custom registries", async () => {
+    const { registerIcon } = await import("../../icons/iconRegistry");
+    const mdiPath =
+      "M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z";
+
+    registerIcon("mdi:rocket", mdiPath);
+
+    // 1. Direct path prop
+    const pathWrapper = mount(HfIcon, { props: { path: mdiPath } });
+    expect(pathWrapper.find("path").attributes("d")).toBe(mdiPath);
+
+    // 2. Direct path in name prop (auto-detected SVG path)
+    const autopathWrapper = mount(HfIcon, { props: { name: mdiPath } });
+    expect(autopathWrapper.find("path").attributes("d")).toBe(mdiPath);
+
+    // 3. Registered icon from external library
+    const registeredWrapper = mount(HfIcon, { props: { name: "mdi:rocket" } });
+    expect(registeredWrapper.find("path").attributes("d")).toBe(mdiPath);
+
+    // 4. Custom viewBox
+    const vbWrapper = mount(HfIcon, { props: { path: mdiPath, viewBox: "0 0 32 32" } });
+    expect(vbWrapper.find("svg").attributes("viewBox")).toBe("0 0 32 32");
+  });
 });

@@ -149,10 +149,15 @@ function handleClick(event: MouseEvent) {
   }
 
   :where(.hf-btn--secondary) {
-    --hf-btn-bg: rgba(23, 49, 36, 0.04);
-    --hf-btn-fg: var(--color-text-base, #173124);
-    --hf-btn-border: rgba(23, 49, 36, 0.12);
+    --hf-btn-bg: rgba(52, 211, 153, 0.12);
+    --hf-btn-fg: var(--color-text-primary, #ecfdf5);
+    --hf-btn-border: rgba(52, 211, 153, 0.28);
     --hf-btn-shadow: none;
+  }
+  :where(.hf-btn--secondary):hover:not(:disabled) {
+    --hf-btn-bg: rgba(52, 211, 153, 0.22);
+    --hf-btn-border: rgba(52, 211, 153, 0.5);
+    color: #ffffff;
   }
 
   :where(.hf-btn--success) {
@@ -167,9 +172,13 @@ function handleClick(event: MouseEvent) {
 
   :where(.hf-btn--ghost) {
     --hf-btn-bg: transparent;
-    --hf-btn-fg: var(--color-text-base, #173124);
-    --hf-btn-border: rgba(23, 49, 36, 0.12);
+    --hf-btn-fg: var(--color-text-primary, #ecfdf5);
+    --hf-btn-border: rgba(52, 211, 153, 0.16);
     --hf-btn-shadow: none;
+  }
+  :where(.hf-btn--ghost):hover:not(:disabled) {
+    --hf-btn-bg: rgba(52, 211, 153, 0.1);
+    --hf-btn-border: rgba(52, 211, 153, 0.35);
   }
 
   :where(.hf-btn--rounded) {
@@ -178,7 +187,7 @@ function handleClick(event: MouseEvent) {
 
   :where(.hf-btn--text) {
     --hf-btn-bg: transparent;
-    --hf-btn-fg: var(--color-text-base, #173124);
+    --hf-btn-fg: var(--color-text-primary, #ecfdf5);
     --hf-btn-border: transparent;
     --hf-btn-shadow: none;
     padding-inline: 0.4rem;

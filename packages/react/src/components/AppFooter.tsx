@@ -41,25 +41,19 @@ export const AppFooter: React.FC<AppFooterProps> = ({
   };
 
   return (
-    <footer
-      className={`border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 text-gray-700 dark:text-gray-300 pt-16 pb-12 ${className}`.trim()}
-    >
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-5 gap-12">
+    <footer className={`hf-footer ${className}`.trim()}>
+      <div className="hf-footer__inner">
         {/* Brand & Newsletter */}
-        <div className="md:col-span-2 flex flex-col gap-4">
-          <div className="flex items-center gap-2.5">
-            <img src={logoSrc} alt="" className="w-8 h-8" />
-            <span className="font-extrabold text-xl tracking-tight text-gray-900 dark:text-gray-100">
-              {appName}
-            </span>
+        <div className="hf-footer__brand-col">
+          <div className="hf-footer__brand">
+            <img src={logoSrc} alt="" className="hf-footer__logo" />
+            <span className="hf-footer__app-name">{appName}</span>
           </div>
-          <p className="text-sm text-gray-500 italic">{tagline}</p>
+          <p className="hf-footer__tagline">{tagline}</p>
 
-          <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2">
-            <label className="text-xs font-semibold text-gray-600 dark:text-gray-400">
-              {newsletterTitle}
-            </label>
-            <div className="flex gap-2">
+          <form onSubmit={handleSubmit} className="hf-footer__newsletter">
+            <label className="hf-footer__newsletter-label">{newsletterTitle}</label>
+            <div className="hf-footer__newsletter-field">
               <InputText
                 type="email"
                 required
@@ -68,7 +62,7 @@ export const AppFooter: React.FC<AppFooterProps> = ({
                 disabled={isNewsletterSubmitting}
                 onChange={(e) => onUpdateNewsletterEmail?.(e.target.value)}
                 onFocus={onNewsletterFocus}
-                className="flex-1 text-sm"
+                className="hf-footer__newsletter-input"
               />
               <Button
                 type="submit"
@@ -78,25 +72,23 @@ export const AppFooter: React.FC<AppFooterProps> = ({
                 size="md"
               />
             </div>
-            {recaptcha && <div className="mt-1">{recaptcha}</div>}
+            {recaptcha && <div className="hf-footer__recaptcha">{recaptcha}</div>}
           </form>
         </div>
 
         {/* 4 Columns Link Grid */}
-        <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-4 gap-8">
+        <div className="hf-footer__columns">
           {columns.map((col, cIdx) => (
-            <div key={cIdx} className="flex flex-col gap-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100">
-                {col.title}
-              </h4>
-              <ul className="flex flex-col gap-2 list-none p-0 m-0">
+            <div key={cIdx} className="hf-footer__column">
+              <h4 className="hf-footer__column-title">{col.title}</h4>
+              <ul className="hf-footer__links">
                 {col.links.map((link, lIdx) => (
                   <li key={lIdx}>
                     <button
                       type="button"
                       disabled={link.disabled}
                       onClick={link.onSelect}
-                      className="text-sm text-gray-500 hover:text-emerald-600 dark:hover:text-emerald-400 text-left bg-transparent border-none p-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="hf-footer__link"
                     >
                       {link.label}
                     </button>
@@ -109,22 +101,18 @@ export const AppFooter: React.FC<AppFooterProps> = ({
       </div>
 
       {/* Bottom bar */}
-      <div className="max-w-7xl mx-auto px-4 mt-16 pt-8 border-t border-gray-100 dark:border-gray-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-        <div className="flex items-center gap-2">
+      <div className="hf-footer__bottom">
+        <div className="hf-footer__copyright">
           <span>{copyrightText}</span>
-          {appVersion && (
-            <span className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-[10px] font-mono">
-              v{appVersion}
-            </span>
-          )}
+          {appVersion && <span className="hf-footer__version">v{appVersion}</span>}
         </div>
-        <div className="flex items-center gap-4">
+        <div className="hf-footer__socials">
           <a
             href="https://instagram.com"
             target="_blank"
             rel="noreferrer"
             aria-label={socialInstagramLabel}
-            className="text-gray-400 hover:text-gray-600"
+            className="hf-footer__social-link"
           >
             <HfIcon name="heart" size={18} />
           </a>
@@ -133,7 +121,7 @@ export const AppFooter: React.FC<AppFooterProps> = ({
             target="_blank"
             rel="noreferrer"
             aria-label={socialGithubLabel}
-            className="text-gray-400 hover:text-gray-600"
+            className="hf-footer__social-link"
           >
             <HfIcon name="code" size={18} />
           </a>

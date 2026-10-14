@@ -7,8 +7,8 @@ export interface SelectProps
   extends
     Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "value" | "onChange" | "size">,
     BaseSelectProps {
-  value?: any;
-  onChange?: (value: any) => void;
+  value?: string | number | readonly string[];
+  onChange?: (value: string) => void;
 }
 
 export const Select: React.FC<SelectProps> = ({
@@ -23,18 +23,20 @@ export const Select: React.FC<SelectProps> = ({
   size: _size,
   ...rest
 }) => {
-  const resolveValue = (opt: any) => {
+  const resolveValue = (opt: unknown): string | number => {
     if (typeof opt === "object" && opt !== null) {
-      return optionValue ? opt[optionValue] : (opt.value ?? opt.label ?? "");
+      const rec = opt as Record<string, unknown>;
+      return optionValue ? String(rec[optionValue] ?? "") : String(rec.value ?? rec.label ?? "");
     }
-    return opt;
+    return String(opt ?? "");
   };
 
-  const resolveLabel = (opt: any) => {
+  const resolveLabel = (opt: unknown): string => {
     if (typeof opt === "object" && opt !== null) {
-      return optionLabel ? opt[optionLabel] : (opt.label ?? String(opt.value ?? ""));
+      const rec = opt as Record<string, unknown>;
+      return optionLabel ? String(rec[optionLabel] ?? "") : String(rec.label ?? rec.value ?? "");
     }
-    return String(opt);
+    return String(opt ?? "");
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {

@@ -112,6 +112,15 @@ body {
   background-attachment: fixed;
 }
 
+a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-emerald);
+}
+
 /* Ambient glow orb behind hero */
 body::before {
   content: "";
@@ -119,17 +128,132 @@ body::before {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 1000px;
-  height: 600px;
+  width: 1100px;
+  height: 650px;
   background: radial-gradient(
-    ellipse at 50% 20%,
-    rgba(16, 185, 129, 0.15),
-    rgba(6, 182, 212, 0.06),
+    ellipse at 50% 15%,
+    rgba(16, 185, 129, 0.2),
+    rgba(6, 182, 212, 0.08),
     transparent 70%
   );
   pointer-events: none;
   z-index: 0;
-  filter: blur(60px);
+  filter: blur(80px);
+}
+
+/* ==========================================================================
+   Framework Switcher Components
+   ========================================================================== */
+
+.rk-framework-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(8, 23, 12, 0.85);
+  border: 1px solid var(--border-card);
+  border-radius: 9999px;
+  padding: 0.25rem;
+  gap: 0.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.rk-framework-toggle--lg {
+  padding: 0.35rem;
+  gap: 0.35rem;
+}
+
+.rk-framework-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #a7f3d0;
+  font-family: var(--font-sans);
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.rk-framework-btn:hover {
+  color: #ffffff;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.rk-framework-btn--active {
+  background: var(--gradient-brand) !important;
+  color: #041407 !important;
+  font-weight: 700 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+
+.rk-hero-frameworks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.rk-hero-frameworks-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #34d399;
+}
+
+/* CLI install box */
+.rk-cli-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: #030a05;
+  border: 1px solid var(--border-card);
+  border-radius: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  max-width: 90vw;
+}
+
+.rk-cli-prompt {
+  color: #10b981;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  user-select: none;
+}
+
+.rk-cli-code {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: #6ee7b7;
+  word-break: break-all;
+}
+
+.rk-cli-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  color: #ecfdf5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rk-cli-copy:hover {
+  background: rgba(52, 211, 153, 0.25);
+  color: #ffffff;
+  border-color: rgba(52, 211, 153, 0.5);
 }
 
 /* ==========================================================================
@@ -281,6 +405,9 @@ body::before {
 }
 .mb-6 {
   margin-bottom: 1.5rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
 }
 .mb-10 {
   margin-bottom: 2.5rem;
@@ -461,7 +588,6 @@ h6 {
 .glass-panel:hover {
   border-color: var(--border-hover);
   box-shadow: var(--shadow-glass-hover);
-  transform: translateY(-2px);
 }
 
 .rounded-full {
@@ -569,125 +695,8 @@ pre {
   border-color: rgba(16, 185, 129, 0.25);
 }
 
-/* ==========================================================================
-   Interactive Component Enhancements
-   ========================================================================== */
-
-.hf-navbar {
-  backdrop-filter: blur(24px) !important;
-  background: rgba(6, 18, 9, 0.82) !important;
-  border-bottom: 1px solid var(--border-subtle) !important;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-}
-
-.light .hf-navbar {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-bottom: 1px solid var(--border-subtle) !important;
-}
-
-.hf-footer {
-  border-top: 1px solid var(--border-subtle) !important;
-  background: var(--bg-secondary) !important;
-  padding-top: 4rem;
-  padding-bottom: 3rem;
-}
-
-/* Card inner styling */
-.hf-card {
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border-card) !important;
-  border-radius: 1rem !important;
-  padding: 1.25rem !important;
-}
-
-/* Input & Select enhancement */
-.hf-input-text,
-.hf-select {
-  width: 100%;
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border-card) !important;
-  border-radius: 0.625rem !important;
-  color: var(--text-primary) !important;
-  padding: 0.65rem 0.85rem !important;
-  font-size: 0.9rem !important;
-  transition: all 0.2s ease;
-}
-
-.hf-input-text:focus,
-.hf-select:focus {
-  outline: none;
-  border-color: var(--accent-emerald) !important;
-  box-shadow: 0 0 0 3px var(--accent-glow) !important;
-}
-
-/* Accordion in glass panels */
-.rk-accordion,
-.p-accordion {
-  border-radius: 0.875rem;
-  overflow: hidden;
-  border: 1px solid var(--border-card);
-}
-
-.rk-accordion-header,
-.p-accordion-header {
-  background: var(--bg-surface) !important;
-  border-bottom: 1px solid var(--border-subtle) !important;
-  padding: 1rem 1.25rem !important;
-  font-weight: 600 !important;
-  color: var(--text-primary) !important;
-  transition: background-color 0.2s ease;
-}
-
-.rk-accordion-header:hover {
-  background: var(--bg-elevated) !important;
-}
-
-.rk-accordion-content,
-.p-accordion-content {
-  background: var(--bg-card) !important;
-  padding: 1.25rem !important;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-/* Data table styling */
-.hf-data-table-wrap {
-  border-radius: 0.875rem;
-  overflow: hidden;
-  border: 1px solid var(--border-card);
-}
-
-.hf-data-table th {
-  background: var(--bg-surface) !important;
-  color: var(--text-secondary) !important;
-  padding: 0.9rem 1.15rem !important;
-  font-size: 0.825rem !important;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.hf-data-table td {
-  padding: 0.9rem 1.15rem !important;
-  color: var(--text-main) !important;
-  font-size: 0.875rem !important;
-  border-bottom: 1px solid var(--border-subtle) !important;
-}
-
-/* StatsCard glow */
-.hf-stats-card {
-  background: var(--bg-card) !important;
-  border: 1px solid var(--border-card) !important;
-  backdrop-filter: blur(16px);
-  border-radius: 1rem !important;
-  padding: 1.25rem !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-.hf-stats-card:hover {
-  border-color: var(--border-hover) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px var(--accent-glow);
+.rk-code-snippet {
+  margin-top: 1rem;
+  max-height: 180px;
+  overflow-y: auto;
 }

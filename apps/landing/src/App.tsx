@@ -33,6 +33,8 @@ import {
 export function App() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [locale, setLocale] = useState("en");
+  const [activeFramework, setActiveFramework] = useState<"react" | "vue3" | "astro">("react");
+  const [copiedCommand, setCopiedCommand] = useState(false);
   const [demoInput, setDemoInput] = useState("Production Cluster");
   const [demoSelect, setDemoSelect] = useState("aws");
   const [demoSwitch, setDemoSwitch] = useState(true);
@@ -54,9 +56,27 @@ export function App() {
     toast.add({
       severity: "success",
       summary: "Universal Contract Verified",
-      detail: "Exact same props and state contracts running smoothly!",
+      detail: `Running flawlessly in @rivet-kit/${activeFramework === "vue3" ? "vue3" : activeFramework === "astro" ? "astro" : "react"}!`,
       life: 3500,
     });
+  };
+
+  const handleCopyCommand = () => {
+    const pkg =
+      activeFramework === "vue3"
+        ? "@rivet-kit/vue3"
+        : activeFramework === "astro"
+          ? "@rivet-kit/astro"
+          : "@rivet-kit/react";
+    navigator.clipboard.writeText(`npm install ${pkg} @rivet-kit/core`);
+    setCopiedCommand(true);
+    toast.add({
+      severity: "info",
+      summary: "Command Copied!",
+      detail: `npm install ${pkg} @rivet-kit/core`,
+      life: 2500,
+    });
+    setTimeout(() => setCopiedCommand(false), 2000);
   };
 
   const sampleComponents = [
@@ -102,6 +122,40 @@ export function App() {
         menuCloseLabel="Close navigation menu"
         onToggleTheme={toggleTheme}
         onUpdateLocale={(val) => setLocale(val)}
+        actions={
+          <div className="rk-framework-toggle">
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "react" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("react");
+                setActiveCodeTab("react");
+              }}
+            >
+              React
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "vue3" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("vue3");
+                setActiveCodeTab("vue");
+              }}
+            >
+              Vue 3
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "astro" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("astro");
+                setActiveCodeTab("core");
+              }}
+            >
+              Astro
+            </button>
+          </div>
+        }
         links={[
           { label: "Architecture", href: "#architecture", active: true },
           { label: "Comparison", href: "#comparison" },
@@ -123,15 +177,75 @@ export function App() {
           TypeScript
         </h1>
 
-        <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-8 leading-relaxed">
           One single source of truth across <strong>Vue 3</strong>, <strong>React</strong>, and{" "}
           <strong>Astro</strong>. Stop choosing between unstyled headless state engines and
           locked-in monolithic libraries.
         </p>
 
+        {/* Framework Selector Pills */}
+        <div className="rk-hero-frameworks">
+          <span className="rk-hero-frameworks-label">Active Framework Package</span>
+          <div className="rk-framework-toggle rk-framework-toggle--lg">
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "react" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("react");
+                setActiveCodeTab("react");
+              }}
+            >
+              ⚛️ @rivet-kit/react
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "vue3" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("vue3");
+                setActiveCodeTab("vue");
+              }}
+            >
+              🟢 @rivet-kit/vue3
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "astro" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("astro");
+                setActiveCodeTab("core");
+              }}
+            >
+              🚀 @rivet-kit/astro
+            </button>
+          </div>
+        </div>
+
+        {/* CLI Install Box */}
+        <div className="rk-cli-box">
+          <span className="rk-cli-prompt">$</span>
+          <code className="rk-cli-code">
+            npm install @rivet-kit/
+            {activeFramework === "vue3"
+              ? "vue3"
+              : activeFramework === "astro"
+                ? "astro"
+                : "react"}{" "}
+            @rivet-kit/core
+          </code>
+          <button
+            type="button"
+            className="rk-cli-copy"
+            onClick={handleCopyCommand}
+            title="Copy Install Command"
+          >
+            <HfIcon name={copiedCommand ? "check" : "download"} size={16} />
+            <span>{copiedCommand ? "Copied" : "Copy"}</span>
+          </button>
+        </div>
+
         <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
           <Button
-            label="Get Started"
+            label={`Get Started with ${activeFramework === "vue3" ? "Vue 3" : activeFramework === "astro" ? "Astro" : "React"}`}
             variant="primary"
             size="lg"
             icon="check"
@@ -189,7 +303,11 @@ export function App() {
           <Tabs
             value={activeCodeTab}
             defaultValue="react"
-            onValueChange={(val) => setActiveCodeTab(val)}
+            onValueChange={(val) => {
+              setActiveCodeTab(val);
+              if (val === "react") setActiveFramework("react");
+              else if (val === "vue") setActiveFramework("vue3");
+            }}
           >
             <div className="flex border-b border-emerald-500/20 mb-4">
               <Tab value="react">React Component</Tab>
@@ -199,14 +317,14 @@ export function App() {
             <TabPanels>
               <TabPanel value="react">
                 <pre className="p-4 rounded-xl bg-black/60 font-mono text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-                  {`import { Button, StatsCard } from "@rivet-kit/react";
+                  {`import { Button, StatsCard, Card } from "@rivet-kit/react";
 
 export function ClusterNode() {
   return (
-    <div>
-      <StatsCard label="Memory" value="94%" icon="chartBar" color="green" highlight />
+    <Card title="Cluster Node" subtitle="Target: AWS | HA: Active">
+      <StatsCard label="Allocation" value="94%" icon="chartBar" color="green" highlight />
       <Button label="Scale Out" variant="primary" size="md" icon="check" />
-    </div>
+    </Card>
   );
 }`}
                 </pre>
@@ -214,14 +332,14 @@ export function ClusterNode() {
               <TabPanel value="vue">
                 <pre className="p-4 rounded-xl bg-black/60 font-mono text-sm text-emerald-300 overflow-x-auto leading-relaxed">
                   {`<script setup lang="ts">
-import { Button, StatsCard } from "@rivet-kit/vue3";
+import { Button, StatsCard, Card } from "@rivet-kit/vue3";
 </script>
 
 <template>
-  <div>
-    <StatsCard label="Memory" value="94%" icon="chartBar" color="green" highlight />
+  <Card title="Cluster Node" subtitle="Target: AWS | HA: Active">
+    <StatsCard label="Allocation" value="94%" icon="chartBar" color="green" highlight />
     <Button label="Scale Out" variant="primary" size="md" icon="check" />
-  </div>
+  </Card>
 </template>`}
                 </pre>
               </TabPanel>
@@ -234,6 +352,14 @@ export interface BaseButtonProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl";
   loading?: boolean;
   disabled?: boolean;
+}
+
+// packages/core/src/components/card.types.ts
+export interface BaseCardProps<TContent = string | number | boolean | null | undefined> {
+  title?: string | TContent;
+  subtitle?: string | TContent;
+  header?: string | TContent;
+  footer?: string | TContent;
 }`}
                 </pre>
               </TabPanel>
@@ -400,11 +526,52 @@ export interface BaseButtonProps {
 
       {/* Interactive Live Playground Section */}
       <section id="playground" className="container py-16">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="text-3xl font-bold mb-4">Interactive Component Playground</h2>
           <p className="text-[var(--text-secondary)] max-w-xl mx-auto">
-            Test real Rivet Kit primitives live in action.
+            Test real Rivet Kit primitives live. Toggle frameworks to verify identical props and
+            behavior.
           </p>
+        </div>
+
+        {/* Framework Switcher Header */}
+        <div className="glass-panel max-w-5xl mx-auto mb-8 p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Tag
+              value={`Active Package: @rivet-kit/${activeFramework === "vue3" ? "vue3" : activeFramework === "astro" ? "astro" : "react"}`}
+              severity="success"
+              rounded
+            />
+            <span className="text-sm text-[var(--text-secondary)]">
+              {activeFramework === "react"
+                ? "Simulating React JSX with unified @rivet-kit/core types"
+                : activeFramework === "vue3"
+                  ? "Simulating Vue 3 Composition API with unified @rivet-kit/core types"
+                  : "Simulating Astro Islands with unified @rivet-kit/core types"}
+            </span>
+          </div>
+          <div className="rk-framework-toggle">
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "react" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("react");
+                setActiveCodeTab("react");
+              }}
+            >
+              React View
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "vue3" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("vue3");
+                setActiveCodeTab("vue");
+              }}
+            >
+              Vue 3 View
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -472,7 +639,7 @@ export interface BaseButtonProps {
 
               <Card
                 title={demoInput || "Cluster Node"}
-                subtitle={`Target Provider: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}`}
+                subtitle={`Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}`}
               >
                 <div className="flex items-center gap-3 mb-3 pb-3 border-b border-[var(--border-subtle)]">
                   <Avatar label="RK" shape="circle" size="normal" />
@@ -497,6 +664,21 @@ export interface BaseButtonProps {
                   </div>
                 </div>
               </Card>
+
+              {/* Dynamic Code Generator reflecting current state & active framework */}
+              <pre className="rk-code-snippet">
+                {activeFramework === "vue3"
+                  ? `<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
+  <Avatar label="RK" shape="circle" />
+  <Badge :value="${demoSlider} + '%'" :severity="${demoSlider > 80 ? "'success'" : "'warn'"}" />
+  <Rating :value="${demoRating}" />
+</Card>`
+                  : `<Card title="${demoInput}" subtitle="Target: ${demoSelect.toUpperCase()} | HA: ${demoSwitch ? "Enabled" : "Disabled"}">
+  <Avatar label="RK" shape="circle" />
+  <Badge value="${demoSlider}%" severity="${demoSlider > 80 ? "success" : "warn"}" />
+  <Rating value={${demoRating}} />
+</Card>`}
+              </pre>
             </div>
 
             <div className="pt-4 flex gap-3">
@@ -508,7 +690,7 @@ export interface BaseButtonProps {
               />
               <Button
                 label="Reset State"
-                variant="ghost"
+                variant="secondary"
                 onClick={() => {
                   setDemoInput("Production Cluster");
                   setDemoSlider(85);

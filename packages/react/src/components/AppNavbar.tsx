@@ -51,40 +51,27 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
   const closeDrawer = () => setDrawerOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-        scrolled
-          ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-800/80 shadow-sm"
-          : "bg-transparent"
-      } ${className}`.trim()}
-    >
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+    <header className={`hf-navbar ${scrolled ? "hf-navbar--scrolled" : ""} ${className}`.trim()}>
+      <div className="hf-navbar__inner">
+        <div className="hf-navbar__start">
           {leading}
           {logo ? (
             logo
           ) : (
-            <a
-              href={homeTo}
-              className="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-gray-900 dark:text-gray-100"
-            >
-              <img src={logoSrc} alt="" className="w-7 h-7" />
-              <span>{brandName}</span>
+            <a href={homeTo} className="hf-navbar__brand">
+              <img src={logoSrc} alt="" className="hf-navbar__brand-img" />
+              <span className="hf-navbar__brand-text">{brandName}</span>
             </a>
           )}
         </div>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hf-navbar__links">
           {links.map((link, idx) => (
             <a
               key={idx}
               href={link.href ?? link.to ?? "#"}
-              className={`text-sm font-medium transition-colors ${
-                link.active
-                  ? "text-emerald-600 dark:text-emerald-400 font-bold"
-                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-              }`}
+              className={`hf-navbar__link ${link.active ? "hf-navbar__link--active" : ""}`}
             >
               {link.label}
             </a>
@@ -92,9 +79,9 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
         </nav>
 
         {/* Right actions */}
-        <div className="flex items-center gap-2">
+        <div className="hf-navbar__actions">
           {!compactMobile && (
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="hf-navbar__actions-group">
               <Select
                 value={locale}
                 options={localeOptions}
@@ -112,12 +99,12 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
             </div>
           )}
 
-          {actions && <div className="hidden md:flex items-center gap-2">{actions}</div>}
+          {actions && <div className="hf-navbar__custom-actions">{actions}</div>}
 
           {/* Mobile hamburger */}
           <button
             type="button"
-            className="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer bg-transparent border-none"
+            className="hf-navbar__toggle"
             aria-label={drawerOpen ? menuCloseLabel : menuOpenLabel}
             onClick={() => setDrawerOpen((prev) => !prev)}
           >

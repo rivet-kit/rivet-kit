@@ -248,9 +248,9 @@ export default defineComponent({
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(23, 49, 36, 0.12);
-    border-radius: 1rem;
+    background: var(--color-surface, rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.12));
+    border-radius: var(--radius-xl, 1rem);
     overflow: hidden;
     color: var(--color-text-base, #173124);
   }
@@ -259,12 +259,12 @@ export default defineComponent({
   :where(.hf-data-table) td {
     padding: 0.8rem 0.9rem;
     text-align: left;
-    border-bottom: 1px solid rgba(23, 49, 36, 0.08);
+    border-bottom: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
     vertical-align: middle;
   }
 
   :where(.hf-data-table) th {
-    background: rgba(23, 49, 36, 0.03);
+    background: var(--color-tint-subtle, rgba(23, 49, 36, 0.03));
     font-size: 0.78rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -273,7 +273,7 @@ export default defineComponent({
   }
 
   :where(.hf-data-table--striped) tr:nth-child(even) {
-    background: rgba(23, 49, 36, 0.02);
+    background: var(--color-tint-subtle, rgba(23, 49, 36, 0.02));
   }
 
   :where(.hf-data-table) tr:last-child td {
@@ -305,7 +305,7 @@ export default defineComponent({
     height: 1.5rem;
     padding: 0;
     border: none;
-    border-radius: 0.4rem;
+    border-radius: var(--radius-sm, 0.4rem);
     background: transparent;
     color: var(--color-text-soft, #355645);
     cursor: pointer;
@@ -316,7 +316,7 @@ export default defineComponent({
 
   :where(.hf-data-table__filter-trigger):hover,
   :where(.hf-data-table__filter-trigger--active) {
-    background: rgba(23, 49, 36, 0.1);
+    background: var(--color-tint-medium, rgba(23, 49, 36, 0.1));
     color: var(--color-text-base, #173124);
   }
 
@@ -328,10 +328,10 @@ export default defineComponent({
     min-width: 14rem;
     max-width: 20rem;
     padding: 0.75rem;
-    border-radius: 0.6rem;
-    border: 1px solid rgba(23, 49, 36, 0.15);
+    border-radius: var(--radius-md, 0.6rem);
+    border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.15));
     background: var(--color-surface-overlay, #ffffff);
-    box-shadow: 0 0.5rem 1.5rem rgba(23, 49, 36, 0.18);
+    box-shadow: var(--shadow-overlay, 0 0.5rem 1.5rem rgba(23, 49, 36, 0.18));
     text-transform: none;
     letter-spacing: normal;
     font-weight: 400;

@@ -16,7 +16,7 @@ export const Rating: React.FC<RatingProps> = ({
   className = "",
 }) => {
   return (
-    <div className={`hf-rating inline-flex items-center gap-1 ${className}`.trim()}>
+    <div className={`hf-rating rk-rating ${className}`.trim()}>
       {Array.from({ length: stars }).map((_, i) => {
         const starIndex = i + 1;
         const active = starIndex <= value;
@@ -25,7 +25,8 @@ export const Rating: React.FC<RatingProps> = ({
             key={starIndex}
             type="button"
             disabled={disabled || readonly}
-            className={`cursor-pointer bg-transparent border-none p-0.5 text-base ${active ? "text-amber-400" : "text-gray-300 dark:text-gray-600"} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
+            aria-label={`${starIndex} of ${stars} stars`}
+            className={`hf-rating-item ${active ? "hf-rating-item--active" : ""} ${readonly ? "hf-rating-item--readonly" : ""}`}
             onClick={() => !readonly && onChange?.(starIndex)}
           >
             ★

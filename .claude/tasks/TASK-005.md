@@ -3,8 +3,9 @@ id: TASK-005
 planId: PLAN-001
 title: "CI Quality Gates & Coverage Configuration"
 role: devops
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T09:07:00Z
 deps: [TASK-002, TASK-004]
 verificationCommand: "npm run lint && npm run format:check && npm run typecheck"
 ---

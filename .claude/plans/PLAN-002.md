@@ -2,8 +2,9 @@
 id: PLAN-002
 title: "Single Design System & Tailwind Elimination"
 goal: "Eliminate duplicate CSS and unbundled Tailwind utility classes. Consolidate light/dark tokens into `@rivet-kit/core/theme.css`, split monolithic `style.css` into individual component stylesheets, purge all Tailwind classes from React/Astro, and replace hard-coded Vue colors with tokens."
-status: planned
+status: completed
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T11:28:00Z
 ---
 
 # PLAN-002 — Single Design System & Tailwind Elimination

@@ -1,0 +1,52 @@
+:where(.hf-rating),
+:where(.rk-rating) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+:where(.hf-rating-item),
+:where(.hf-rating__item),
+:where(.rk-rating__item) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--color-border-strong, #cbd5e1);
+  transition:
+    transform var(--transition-fast, 0.15s),
+    color var(--transition-fast, 0.15s);
+}
+
+:where(.hf-rating-item:hover),
+:where(.hf-rating__item:hover) {
+  transform: scale(1.15);
+}
+
+:where(.hf-rating-item--readonly),
+:where(.hf-rating__item--readonly) {
+  cursor: default;
+}
+
+:where(.hf-rating-item--readonly:hover),
+:where(.hf-rating__item--readonly:hover) {
+  transform: none;
+}
+
+:where(.hf-rating-star),
+:where(.hf-rating__star),
+:where(.rk-rating__star) {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+:where(.hf-rating-star--active),
+:where(.hf-rating__star--active),
+:where(.hf-rating-item--active),
+:where(.hf-rating__item--active) {
+  color: #f59e0b;
+}

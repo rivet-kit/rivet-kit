@@ -1,0 +1,73 @@
+:where(.hf-message),
+:where(.hf-inline-message),
+:where(.rk-message),
+:where(.rk-inline-message),
+:where(.rk-inlinemessage) {
+  border-radius: var(--radius-lg, 0.75rem);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+:where(.hf-message--primary),
+:where(.hf-inline-message--primary),
+:where(.rk-message--primary) {
+  color: var(--color-primary, #1e4d2b);
+  background: var(--color-primary-subtle, rgba(42, 107, 60, 0.12));
+  border-color: rgba(42, 107, 60, 0.2);
+}
+
+:where(.hf-message--secondary),
+:where(.hf-inline-message--secondary),
+:where(.rk-message--secondary) {
+  color: #475569;
+  background: rgba(100, 116, 139, 0.12);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+:where(.hf-message--success),
+:where(.hf-inline-message--success),
+:where(.rk-message--success) {
+  color: #166534;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.22);
+}
+
+:where(.hf-message--info),
+:where(.hf-inline-message--info),
+:where(.rk-message--info) {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+
+:where(.hf-message--warn),
+:where(.hf-inline-message--warn),
+:where(.rk-message--warn) {
+  color: #a16207;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+
+:where(.hf-message--error),
+:where(.hf-message--danger),
+:where(.hf-inline-message--error),
+:where(.hf-inline-message--danger),
+:where(.rk-message--danger) {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+:where(.hf-message--contrast),
+:where(.hf-inline-message--contrast),
+:where(.rk-message--contrast) {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.1);
+  border-color: rgba(15, 23, 42, 0.18);
+}

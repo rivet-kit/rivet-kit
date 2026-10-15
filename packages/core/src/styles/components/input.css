@@ -1,0 +1,111 @@
+:where(.hf-input),
+:where(.hf-input-text),
+:where(.hf-input--number),
+:where(.rk-input),
+:where(.rk-input-text),
+:where(.rk-inputtext),
+:where(.hf-textarea),
+:where(.rk-textarea) {
+  width: 100%;
+  color: var(--color-text-base, #173124);
+  background: var(--color-surface-card, #ffffff80);
+  border: 1px solid var(--color-border-default, #17312424);
+  border-radius: var(--radius-lg, 0.75rem);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.925rem;
+  transition:
+    border-color var(--transition-fast, 0.15s),
+    box-shadow var(--transition-fast, 0.15s);
+  box-shadow: inset 0 1px 2px rgba(23, 49, 36, 0.05);
+}
+
+:where(.hf-input:focus),
+:where(.hf-input-text:focus),
+:where(.rk-input:focus),
+:where(.rk-input-text:focus) {
+  border-color: var(--color-primary, #3a9153);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-subtle, rgba(58, 145, 83, 0.2));
+}
+
+:where(.hf-input--small),
+:where(.hf-input--sm),
+:where(.rk-input--sm) {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+:where(.hf-input--large),
+:where(.hf-input--lg),
+:where(.rk-input--lg) {
+  padding: 0.85rem 1.1rem;
+  font-size: 1.05rem;
+}
+
+:where(.hf-input--invalid),
+:where(.rk-input--invalid) {
+  border-color: var(--color-danger, #dc2626) !important;
+  box-shadow: 0 0 0 3px var(--color-danger-subtle, rgba(220, 38, 38, 0.2)) !important;
+}
+
+:where(.hf-password),
+:where(.rk-password) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+}
+
+:where(.hf-password__input) {
+  padding-right: 2.5rem;
+  width: 100%;
+}
+
+:where(.hf-password__toggle) {
+  position: absolute;
+  right: 0.75rem;
+  padding: 0.25rem;
+  color: var(--color-text-muted, #5d7868);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm, 0.25rem);
+  transition: color var(--transition-fast, 0.15s);
+}
+
+:where(.hf-password__toggle:hover) {
+  color: var(--color-text-base, #173124);
+}
+
+:where(.hf-checkbox),
+:where(.rk-checkbox) {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-primary, #3a9153);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+:where(.hf-checkbox):disabled,
+:where(.rk-checkbox):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:where(.hf-radio),
+:where(.rk-radio) {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary, #3a9153);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+:where(.hf-radio):disabled,
+:where(.rk-radio):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

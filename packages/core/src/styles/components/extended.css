@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Extended Primitive Components Styles
+   ========================================================================== */
+
+:where(.rk-breadcrumb) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted, #5d7868);
+}
+
+:where(.rk-divider),
+:where(.hf-divider) {
+  display: flex;
+  width: 100%;
+  height: 1px;
+  background: var(--color-border-subtle, rgba(23, 49, 36, 0.12));
+  margin: 1rem 0;
+  border: none;
+}
+
+:where(.rk-progress-bar) {
+  height: 0.5rem;
+  background: var(--color-border-subtle, rgba(23, 49, 36, 0.1));
+  border-radius: var(--radius-full, 9999px);
+  overflow: hidden;
+  width: 100%;
+}
+
+:where(.rk-carousel) {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+:where(.rk-dataview) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+:where(.rk-fieldset) {
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  border-radius: var(--radius-lg, 0.75rem);
+  padding: 1rem 1.25rem;
+  background: var(--color-surface-raised, #ffffff);
+}
+
+:where(.rk-fieldset__content) {
+  padding-top: 0.5rem;
+}
+
+:where(.rk-floatlabel) {
+  position: relative;
+  display: block;
+}
+
+:where(.rk-image) {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+:where(.rk-knob) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+:where(.rk-multiselect) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  border-radius: var(--radius-lg, 0.75rem);
+  background: var(--color-surface-card, #ffffff);
+}
+
+:where(.rk-panel) {
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  border-radius: var(--radius-lg, 0.75rem);
+  background: var(--color-surface-card, #ffffff);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
+  overflow: hidden;
+}
+
+:where(.rk-panel__content) {
+  padding: 1rem 1.25rem;
+}
+
+:where(.rk-password) {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+:where(.rk-progressbar) {
+  height: 0.5rem;
+  background: var(--color-border-subtle, rgba(23, 49, 36, 0.1));
+  border-radius: var(--radius-full, 9999px);
+  overflow: hidden;
+  width: 100%;
+}
+
+:where(.rk-progressspinner) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: hf-btn-spin-anim 1s linear infinite;
+}
+
+:where(.rk-skeleton) {
+  background: linear-gradient(
+    90deg,
+    rgba(23, 49, 36, 0.06) 25%,
+    rgba(23, 49, 36, 0.12) 50%,
+    rgba(23, 49, 36, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: rk-skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+@keyframes rk-skeleton-pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+:where(.rk-steps) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+:where(.rk-step) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  text-align: center;
+}
+
+:where(.rk-timeline__event) {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+:where(.rk-timeline__marker) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--color-primary, #2a6b3c);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+:where(.rk-timeline__content) {
+  flex: 1;
+  color: var(--color-text-soft, #355645);
+}
+
+:where(.rk-toolbar) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  border-radius: var(--radius-lg, 0.75rem);
+  background: var(--color-surface-raised, #ffffff);
+  gap: 1rem;
+}
+
+:where(.rk-toolbar__start),
+:where(.rk-toolbar__center),
+:where(.rk-toolbar__end) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

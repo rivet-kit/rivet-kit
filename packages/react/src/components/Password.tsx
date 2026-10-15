@@ -10,12 +10,12 @@ export const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
     const [visible, setVisible] = useState(false);
 
     return (
-      <div className={`relative inline-flex items-center w-full ${className}`.trim()}>
+      <div className={`hf-password ${className}`.trim()}>
         <input
           ref={ref}
           type={visible ? "text" : "password"}
           disabled={disabled}
-          className="hf-input pr-10 w-full"
+          className="hf-input hf-password__input"
           {...rest}
         />
         {toggleMask && (
@@ -24,7 +24,7 @@ export const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
             tabIndex={-1}
             disabled={disabled}
             aria-label={visible ? "Hide password" : "Show password"}
-            className="absolute right-3 p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer bg-transparent border-none"
+            className="hf-password__toggle"
             onClick={() => setVisible((prev) => !prev)}
           >
             <HfIcon name={visible ? "eye" : "lock"} size={16} />

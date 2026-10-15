@@ -1,0 +1,50 @@
+:where(.hf-paginator),
+:where(.rk-paginator) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0;
+}
+
+:where(.hf-paginator__step),
+:where(.hf-paginator__page),
+:where(.rk-paginator__step),
+:where(.rk-paginator__page) {
+  border: 1px solid var(--color-border-subtle, rgba(0, 0, 0, 0.12));
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  color: var(--color-text-base, inherit);
+  cursor: pointer;
+  background: transparent;
+  border-radius: var(--radius-md, 0.5rem);
+  padding: 0 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all var(--transition-fast, 0.15s);
+}
+
+:where(.hf-paginator__step:hover:not(:disabled)),
+:where(.hf-paginator__page:hover:not(:disabled)),
+:where(.rk-paginator__step:hover:not(:disabled)),
+:where(.rk-paginator__page:hover:not(:disabled)) {
+  background: var(--color-surface-overlay, rgba(23, 49, 36, 0.05));
+  border-color: var(--color-border-default, rgba(23, 49, 36, 0.2));
+}
+
+:where(.hf-paginator__step:disabled),
+:where(.rk-paginator__step:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+:where(.hf-paginator__page--active),
+:where(.rk-paginator__page--active) {
+  background: var(--color-primary, #2a6b3c);
+  border-color: var(--color-primary, #2a6b3c);
+  color: #ffffff;
+}

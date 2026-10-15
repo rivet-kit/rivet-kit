@@ -3,8 +3,9 @@ id: TASK-001
 planId: PLAN-001
 title: "Audit Corrections & Landing Page Honesty Fixes"
 role: frontend
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T08:57:00Z
 deps: []
 verificationCommand: "npm run build --workspace=@rivet-kit/landing"
 ---

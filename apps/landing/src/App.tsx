@@ -93,69 +93,84 @@ export function App() {
     setTimeout(() => setCopiedCommand(false), 2000);
   };
 
+  const getStatusSeverity = (status: string): "success" | "info" | "warn" | "secondary" => {
+    switch (status) {
+      case "Ready":
+        return "success";
+      case "Hybrid":
+      case "Island":
+        return "info";
+      case "Styling In Progress":
+        return "warn";
+      case "Preview":
+      default:
+        return "secondary";
+    }
+  };
+
   const sampleComponents = [
     {
       name: "AppNavbar",
       category: "Application Layout",
       react: "Ready",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "AppFooter",
       category: "Application Layout",
       react: "Ready",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "Button & RkButton",
       category: "Form & Actions",
       react: "Ready",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "HfIcon & RkIcon (Pictogrammers)",
       category: "Media & Icons",
       react: "Ready",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "Card & RkCard",
       category: "Data Display",
-      react: "Ready",
+      react: "Styling In Progress",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "Badge & RkBadge",
       category: "Data Display",
-      react: "Ready",
+      react: "Styling In Progress",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "StatsCard & RkStatsCard",
       category: "Data Display",
-      react: "Ready",
+      react: "Styling In Progress",
       vue: "Ready",
-      astro: "Ready",
-      svelte: "Ready",
-      solid: "Ready",
+      astro: "Preview",
+      svelte: "Preview",
+      solid: "Preview",
     },
     {
       name: "DataTable",
@@ -169,11 +184,11 @@ export function App() {
     {
       name: "Toast & useToast",
       category: "Feedback",
-      react: "Ready",
+      react: "Styling In Progress",
       vue: "Ready",
       astro: "Island",
-      svelte: "Ready",
-      solid: "Ready",
+      svelte: "Preview",
+      solid: "Preview",
     },
   ];
 
@@ -276,9 +291,10 @@ export function App() {
         </h1>
 
         <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-8 leading-relaxed">
-          One single source of truth across <strong>React</strong>, <strong>Vue 3</strong>,{" "}
-          <strong>Astro</strong>, <strong>Svelte</strong>, and <strong>Solid</strong>. Stop choosing
-          between unstyled headless state engines and locked-in monolithic libraries.
+          One single source of truth across <strong>React</strong> and <strong>Vue 3</strong>, with
+          experimental previews for <strong>Astro</strong>, <strong>Svelte</strong>, and{" "}
+          <strong>Solid</strong>. Stop choosing between unstyled headless state engines and
+          locked-in monolithic libraries.
         </p>
 
         {/* Framework Selector Pills */}
@@ -379,14 +395,14 @@ export function App() {
           <StatsCard label="Universal Primitives" value="45+" icon="box" color="green" highlight />
           <StatsCard
             label="Framework Adapters"
-            value="5 Ready"
+            value="2 Active · 3 Preview"
             icon="code"
             color="amber"
             highlight
           />
           <StatsCard
             label="Unit Test Suite"
-            value="277 / 277"
+            value="277+ Tests"
             icon="shield"
             color="green"
             highlight
@@ -808,14 +824,14 @@ export interface BaseCardProps<TContent = string | number | boolean | null | und
             />
             <span className="text-sm text-[var(--text-secondary)]">
               {activeFramework === "react"
-                ? "Simulating React JSX with unified @rivet-kit/core types"
+                ? "Live React JSX component powered by @rivet-kit/core tokens"
                 : activeFramework === "vue3"
-                  ? "Simulating Vue 3 Composition API with unified @rivet-kit/core types"
+                  ? "Live Vue 3 SFC component powered by @rivet-kit/core tokens"
                   : activeFramework === "astro"
-                    ? "Simulating Astro Islands with unified @rivet-kit/core types"
+                    ? "Astro Island preview with unified @rivet-kit/core contract (Experimental)"
                     : activeFramework === "svelte"
-                      ? "Simulating Svelte 5 with unified @rivet-kit/core types"
-                      : "Simulating SolidJS fine-grained reactivity with unified @rivet-kit/core types"}
+                      ? "Svelte 5 runes component preview with unified @rivet-kit/core contract (Experimental)"
+                      : "SolidJS reactive component preview with unified @rivet-kit/core contract (Experimental)"}
             </span>
           </div>
           <div className="rk-framework-toggle">
@@ -1043,27 +1059,57 @@ import { Card, Avatar, Badge } from '@rivet-kit/astro';
             <Column
               field="react"
               header="React"
-              body={(data) => <Tag value={String(data.react ?? "")} severity="success" rounded />}
+              body={(data) => (
+                <Tag
+                  value={String(data.react ?? "")}
+                  severity={getStatusSeverity(String(data.react ?? ""))}
+                  rounded
+                />
+              )}
             />
             <Column
               field="vue"
               header="Vue 3"
-              body={(data) => <Tag value={String(data.vue ?? "")} severity="success" rounded />}
+              body={(data) => (
+                <Tag
+                  value={String(data.vue ?? "")}
+                  severity={getStatusSeverity(String(data.vue ?? ""))}
+                  rounded
+                />
+              )}
             />
             <Column
               field="astro"
               header="Astro"
-              body={(data) => <Tag value={String(data.astro ?? "")} severity="success" rounded />}
+              body={(data) => (
+                <Tag
+                  value={String(data.astro ?? "")}
+                  severity={getStatusSeverity(String(data.astro ?? ""))}
+                  rounded
+                />
+              )}
             />
             <Column
               field="svelte"
               header="Svelte"
-              body={(data) => <Tag value={String(data.svelte ?? "")} severity="success" rounded />}
+              body={(data) => (
+                <Tag
+                  value={String(data.svelte ?? "")}
+                  severity={getStatusSeverity(String(data.svelte ?? ""))}
+                  rounded
+                />
+              )}
             />
             <Column
               field="solid"
               header="Solid"
-              body={(data) => <Tag value={String(data.solid ?? "")} severity="success" rounded />}
+              body={(data) => (
+                <Tag
+                  value={String(data.solid ?? "")}
+                  severity={getStatusSeverity(String(data.solid ?? ""))}
+                  rounded
+                />
+              )}
             />
           </DataTable>
         </div>

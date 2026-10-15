@@ -11,7 +11,7 @@ export const Tag: React.FC<TagProps> = ({
   children,
   ...rest
 }) => {
-  const classNames = ["hf-tag", `hf-tag--${severity}`, rounded ? "rounded-full" : "", className]
+  const classNames = ["hf-tag", `hf-tag--${severity}`, rounded ? "hf-tag--rounded" : "", className]
     .filter(Boolean)
     .join(" ");
 

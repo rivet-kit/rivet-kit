@@ -3,8 +3,9 @@ id: TASK-006
 planId: PLAN-002
 title: "Centralize Design Tokens in @rivet-kit/core/theme.css"
 role: styling
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T11:10:00Z
 deps: [TASK-004]
 verificationCommand: "npm run build --workspace=@rivet-kit/core"
 ---

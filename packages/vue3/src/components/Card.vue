@@ -25,10 +25,11 @@
 @layer components {
   :where(.hf-card) {
     width: 100%;
-    border: 1px solid rgba(23, 49, 36, 0.1);
-    border-radius: 1.1rem;
-    background: rgba(255, 255, 255, 0.72);
-    box-shadow: 0 12px 28px rgba(17, 32, 22, 0.06);
+    border: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.1));
+    border-radius: var(--radius-2xl, 1.1rem);
+    background: var(--color-surface-card, rgba(255, 255, 255, 0.85));
+    color: var(--color-text-base, #173124);
+    box-shadow: var(--shadow-card, 0 12px 28px rgba(17, 32, 22, 0.06));
     overflow: hidden;
   }
 
@@ -55,7 +56,7 @@
 
   :where(.hf-card__footer) {
     padding: 0 1.1rem 1rem;
-    border-top: 1px solid rgba(23, 49, 36, 0.06);
+    border-top: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.06));
   }
 }
 </style>

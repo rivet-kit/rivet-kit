@@ -3,8 +3,9 @@ id: TASK-007
 planId: PLAN-002
 title: "Centralize Glyph Data in Core (icons/glyphs.ts)"
 role: core
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T11:14:00Z
 deps: [TASK-004]
 verificationCommand: "npm test --workspace=@rivet-kit/core"
 ---

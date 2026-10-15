@@ -1,14 +1,9 @@
-export type SeverityLevel =
-  | "info"
-  | "success"
-  | "warn"
-  | "danger"
-  | "secondary"
-  | "contrast"
-  | string;
+import type { ComponentSeverity, ComponentSize } from "../theme/theme.types";
+
+export type SeverityLevel = ComponentSeverity | "error";
 
 export interface BaseBadgeProps {
   value?: string | number;
   severity?: SeverityLevel;
-  size?: "small" | "large" | "xlarge" | string;
+  size?: ComponentSize | "small" | "large" | "xlarge";
 }

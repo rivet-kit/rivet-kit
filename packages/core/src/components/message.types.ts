@@ -1,5 +1,7 @@
+import type { ComponentSeverity } from "../theme/theme.types";
+
 export interface BaseMessageProps {
-  severity?: "success" | "info" | "warn" | "error" | "secondary" | "contrast" | string;
+  severity?: ComponentSeverity | "error";
   closable?: boolean;
   icon?: string;
 }

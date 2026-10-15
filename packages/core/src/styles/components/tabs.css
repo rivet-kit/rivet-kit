@@ -1,0 +1,57 @@
+:where(.hf-tabs),
+:where(.rk-tabs) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+:where(.hf-tabs__list),
+:where(.rk-tabs__list),
+:where(.rk-tablist) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+}
+
+:where(.hf-tabs__trigger),
+:where(.rk-tabs__trigger) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #5d7868);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast, 0.15s);
+  position: relative;
+  bottom: -1px;
+}
+
+:where(.hf-tabs__trigger:hover),
+:where(.rk-tabs__trigger:hover) {
+  color: var(--color-text-base, #173124);
+}
+
+:where(.hf-tabs__trigger--active),
+:where(.rk-tabs__trigger--active),
+:where(.hf-tabs__trigger[data-state="active"]) {
+  color: var(--color-primary, #2a6b3c);
+  border-bottom-color: var(--color-primary, #2a6b3c);
+}
+
+:where(.hf-tabs__content),
+:where(.rk-tabs__content),
+:where(.rk-tabpanel),
+:where(.rk-tabpanels) {
+  padding-top: 1rem;
+  color: var(--color-text-base, #173124);
+}

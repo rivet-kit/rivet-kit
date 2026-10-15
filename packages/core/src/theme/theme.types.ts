@@ -1,5 +1,22 @@
 export type ColorShade = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950;
 
+/**
+ * Canonical semantic color severity across all Rivet Kit components.
+ */
+export type ComponentSeverity =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "info"
+  | "warn"
+  | "danger"
+  | "contrast";
+
+/**
+ * Standard sizing scale for Rivet Kit components.
+ */
+export type ComponentSize = "xs" | "sm" | "md" | "lg" | "xl";
+
 export type ColorScale = Record<ColorShade, string>;
 
 export interface ThemeColors {

@@ -1,7 +1,8 @@
 {
   "name": "@rivet-kit/solid",
   "version": "0.1.0",
-  "description": "Universal SolidJS components powered by Rivet Kit",
+  "private": true,
+  "description": "Universal SolidJS components powered by Rivet Kit (Experimental — under active development)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rivet-kit/rivet-kit.git",

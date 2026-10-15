@@ -1,0 +1,85 @@
+:where(.hf-accordion),
+:where(.rk-accordion) {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  border-radius: var(--radius-lg, 0.75rem);
+  overflow: hidden;
+  background: var(--color-surface-raised, #ffffff);
+}
+
+:where(.hf-accordion-item),
+:where(.hf-accordion__item),
+:where(.rk-accordion__item) {
+  border-bottom: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
+}
+
+:where(.hf-accordion-item:last-child),
+:where(.hf-accordion__item:last-child) {
+  border-bottom: none;
+}
+
+:where(.hf-accordion-header),
+:where(.hf-accordion__header),
+:where(.rk-accordion__header) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.hf-accordion-trigger),
+:where(.hf-accordion__trigger),
+:where(.rk-accordion__trigger) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-base, #173124);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color var(--transition-fast, 0.15s),
+    color var(--transition-fast, 0.15s);
+}
+
+:where(.hf-accordion-trigger:hover),
+:where(.hf-accordion__trigger:hover) {
+  background: var(--color-surface-overlay, rgba(23, 49, 36, 0.03));
+}
+
+:where(.hf-accordion-trigger:focus-visible),
+:where(.hf-accordion__trigger:focus-visible) {
+  outline: 2px solid var(--color-primary, #2a6b3c);
+  outline-offset: -2px;
+}
+
+:where(.hf-accordion-chevron),
+:where(.hf-accordion__chevron),
+:where(.rk-accordion__chevron) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-text-muted, #5d7868);
+  transition: transform var(--transition-normal, 0.2s);
+}
+
+:where([data-state="open"]) :where(.hf-accordion-chevron),
+:where([aria-expanded="true"]) :where(.hf-accordion-chevron),
+:where(.hf-accordion-item--expanded) :where(.hf-accordion-chevron) {
+  transform: rotate(180deg);
+}
+
+:where(.hf-accordion-content),
+:where(.hf-accordion__content),
+:where(.rk-accordion__content) {
+  padding: 0 1.25rem 1rem;
+  color: var(--color-text-soft, #355645);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}

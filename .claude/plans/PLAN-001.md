@@ -2,8 +2,9 @@
 id: PLAN-001
 title: "Foundation, Landing Honesty & Core Contract Unification"
 goal: "Establish repository ground truth: correct all false claims on the landing page, decouple experimental adapters, clean up the core contract (severity vs variant, remove loose widenings and duplicate aliases), and install automated CI quality gates."
-status: planned
+status: completed
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T09:07:00Z
 ---
 
 # PLAN-001 — Foundation, Landing Honesty & Core Contract Unification

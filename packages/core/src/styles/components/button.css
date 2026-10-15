@@ -1,0 +1,193 @@
+:where(.hf-btn),
+:where(.rk-btn) {
+  --hf-btn-bg: linear-gradient(135deg, #3a9153fa, #2a6b3cf5);
+  --hf-btn-bg-strong: #143d27f5;
+  --hf-btn-fg: #f4fff7;
+  --hf-btn-border: #1731242e;
+  --hf-btn-shadow: 0 10px 24px #18472a38;
+  border: 1px solid var(--hf-btn-border);
+  min-height: 2.75rem;
+  color: var(--hf-btn-fg);
+  background: var(--hf-btn-bg);
+  box-shadow: var(--hf-btn-shadow);
+  cursor: pointer;
+  border-radius: var(--radius-lg, 0.8rem);
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    transform var(--transition-fast, 0.16s),
+    box-shadow var(--transition-fast, 0.16s),
+    opacity var(--transition-fast, 0.16s),
+    border-color var(--transition-fast, 0.16s);
+  display: inline-flex;
+}
+
+:where(.hf-btn):hover:not(:disabled),
+:where(.rk-btn):hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px #18472a42;
+}
+
+:where(.hf-btn):focus-visible,
+:where(.rk-btn):focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid var(--color-primary-active, #76cf91cc);
+}
+
+:where(.hf-btn):disabled,
+:where(.rk-btn):disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:where(.hf-btn--secondary),
+:where(.rk-btn--secondary) {
+  --hf-btn-bg: rgba(52, 211, 153, 0.12);
+  --hf-btn-fg: var(--color-text-primary, #ecfdf5);
+  --hf-btn-border: rgba(52, 211, 153, 0.28);
+  --hf-btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+:where(.hf-btn--secondary):hover:not(:disabled),
+:where(.rk-btn--secondary):hover:not(:disabled) {
+  --hf-btn-bg: rgba(52, 211, 153, 0.22);
+  --hf-btn-border: rgba(52, 211, 153, 0.5);
+  color: #ffffff;
+}
+
+:where(.hf-btn--success),
+:where(.rk-btn--success) {
+  --hf-btn-bg: linear-gradient(135deg, #22c55ee6, #16a34aeb);
+  --hf-btn-shadow: 0 12px 26px #22c55e38;
+}
+
+:where(.hf-btn--warn),
+:where(.rk-btn--warn) {
+  --hf-btn-bg: linear-gradient(135deg, #f59e0be6, #d97706eb);
+  --hf-btn-shadow: 0 12px 26px rgba(217, 119, 6, 0.24);
+}
+
+:where(.hf-btn--danger),
+:where(.rk-btn--danger) {
+  --hf-btn-bg: linear-gradient(135deg, #ef4444f2, #b91c1cf5);
+  --hf-btn-shadow: 0 12px 28px #be185d38;
+}
+
+:where(.hf-btn--info),
+:where(.rk-btn--info) {
+  --hf-btn-bg: linear-gradient(135deg, #0284c7e6, #0369a1eb);
+  --hf-btn-shadow: 0 12px 26px rgba(2, 132, 199, 0.24);
+}
+
+:where(.hf-btn--contrast),
+:where(.rk-btn--contrast) {
+  --hf-btn-bg: linear-gradient(135deg, #1e293be6, #0f172aeb);
+  --hf-btn-shadow: 0 12px 26px rgba(15, 23, 42, 0.24);
+}
+
+:where(.hf-btn--ghost),
+:where(.rk-btn--ghost) {
+  --hf-btn-bg: transparent;
+  --hf-btn-fg: var(--color-text-primary, #ecfdf5);
+  --hf-btn-border: rgba(52, 211, 153, 0.2);
+  --hf-btn-shadow: none;
+}
+
+:where(.hf-btn--ghost):hover:not(:disabled),
+:where(.rk-btn--ghost):hover:not(:disabled) {
+  --hf-btn-bg: rgba(52, 211, 153, 0.1);
+  --hf-btn-border: rgba(52, 211, 153, 0.35);
+}
+
+:where(.hf-btn--rounded),
+:where(.rk-btn--rounded) {
+  border-radius: var(--radius-full, 9999px);
+}
+
+:where(.hf-btn--text),
+:where(.rk-btn--text) {
+  --hf-btn-bg: transparent;
+  --hf-btn-fg: var(--color-text-primary, #ecfdf5);
+  --hf-btn-border: transparent;
+  --hf-btn-shadow: none;
+  padding-inline: 0.4rem;
+}
+
+:where(.hf-btn--xs),
+:where(.rk-btn--xs) {
+  min-height: 1.75rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.75rem;
+}
+
+:where(.hf-btn--sm),
+:where(.rk-btn--sm) {
+  min-height: 2.25rem;
+  padding: 0.58rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+:where(.hf-btn--md),
+:where(.rk-btn--md) {
+  min-height: 2.75rem;
+  padding: 0.72rem 1rem;
+  font-size: 0.95rem;
+}
+
+:where(.hf-btn--lg),
+:where(.rk-btn--lg) {
+  min-height: 3.2rem;
+  padding: 0.9rem 1.15rem;
+  font-size: 1rem;
+}
+
+:where(.hf-btn--xl),
+:where(.rk-btn--xl) {
+  min-height: 3.6rem;
+  padding: 1rem 1.4rem;
+  font-size: 1.08rem;
+}
+
+:where(.hf-btn--loading),
+:where(.rk-btn--loading) {
+  pointer-events: none;
+}
+
+:where(.hf-btn__icon),
+:where(.rk-btn__icon) {
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 1em;
+  height: 1em;
+  display: inline-flex;
+}
+
+:where(.hf-btn__label),
+:where(.rk-btn__label) {
+  justify-content: center;
+  align-items: center;
+  display: inline-flex;
+}
+
+:where(.hf-btn__spinner),
+:where(.rk-btn__spinner) {
+  border: 2px solid;
+  border-right-color: #0000;
+  border-radius: var(--radius-full, 9999px);
+  width: 0.9em;
+  height: 0.9em;
+  animation: 0.8s linear infinite hf-btn-spin-anim;
+}
+
+@keyframes hf-btn-spin-anim {
+  to {
+    transform: rotate(360deg);
+  }
+}

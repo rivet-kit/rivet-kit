@@ -3,8 +3,9 @@ id: TASK-003
 planId: PLAN-001
 title: "Unified Color Contract (severity over variant)"
 role: core
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T09:04:00Z
 deps: []
 verificationCommand: "npm run typecheck --workspace=@rivet-kit/core"
 ---

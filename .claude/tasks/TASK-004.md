@@ -3,8 +3,9 @@ id: TASK-004
 planId: PLAN-001
 title: "Core Props Cleanup: Union Narrowing & Duplicate Alias Removal"
 role: core
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T09:04:00Z
 deps: [TASK-003]
 verificationCommand: "npm run typecheck --workspace=@rivet-kit/core"
 ---

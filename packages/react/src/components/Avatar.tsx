@@ -14,28 +14,17 @@ export const Avatar: React.FC<AvatarProps> = ({
   children,
   ...rest
 }) => {
-  const sizeClasses =
-    size === "large"
-      ? "w-12 h-12 text-base"
-      : size === "xlarge"
-        ? "w-16 h-16 text-xl"
-        : "w-8 h-8 text-xs";
+  const sizeClass = size ? `hf-avatar--${size}` : "";
+  const shapeClass = shape ? `hf-avatar--${shape}` : "";
 
-  const shapeClass = shape === "circle" ? "rounded-full" : "rounded-lg";
-
-  const classNames = [
-    "hf-avatar rk-avatar p-avatar inline-flex items-center justify-center font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 overflow-hidden",
-    sizeClasses,
-    shapeClass,
-    className,
-  ]
+  const classNames = ["hf-avatar", "rk-avatar", sizeClass, shapeClass, className]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div className={classNames} {...rest}>
       {image ? (
-        <img src={image} alt="" className="w-full h-full object-cover" />
+        <img src={image} alt="" className="hf-avatar-image" />
       ) : icon ? (
         <i className={icon} />
       ) : children ? (

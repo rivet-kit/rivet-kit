@@ -25,7 +25,7 @@ export const Slider: React.FC<SliderProps> = ({
       step={step}
       disabled={disabled}
       onChange={(e) => onChange?.(Number(e.target.value))}
-      className={`hf-slider w-full ${className}`.trim()}
+      className={`hf-slider ${className}`.trim()}
     />
   );
 };

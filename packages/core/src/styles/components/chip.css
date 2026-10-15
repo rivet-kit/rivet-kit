@@ -1,0 +1,91 @@
+:where(.hf-chip),
+:where(.rk-chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-full, 9999px);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--color-text-base, #173124);
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.05));
+  transition: all var(--transition-fast, 0.15s);
+  cursor: default;
+}
+
+:where(.hf-chip--removable),
+:where(.rk-chip--removable) {
+  padding-right: 0.5rem;
+}
+
+:where(.hf-chip--active),
+:where(.rk-chip--active) {
+  background: var(--color-primary-subtle, rgba(42, 107, 60, 0.14));
+  color: var(--color-primary, #2a6b3c);
+  border-color: var(--color-primary, #2a6b3c);
+}
+
+:where(.hf-chip__icon),
+:where(.rk-chip__icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+:where(.hf-chip__image) {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--radius-full, 9999px);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+:where(.hf-chip__label),
+:where(.rk-chip__label) {
+  line-height: 1.2;
+}
+
+:where(.hf-chip__remove),
+:where(.rk-chip__remove) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: var(--radius-full, 9999px);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted, #5d7868);
+  padding: 0;
+  transition: all var(--transition-fast, 0.12s);
+}
+
+:where(.hf-chip__remove:hover),
+:where(.rk-chip__remove:hover) {
+  background: rgba(23, 49, 36, 0.1);
+  color: var(--color-danger, #dc2626);
+}
+
+:where(.hf-chip--sm),
+:where(.rk-chip--sm) {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+:where(.hf-chip--md),
+:where(.rk-chip--md) {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.825rem;
+}
+
+:where(.hf-chip--lg),
+:where(.rk-chip--lg) {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+}

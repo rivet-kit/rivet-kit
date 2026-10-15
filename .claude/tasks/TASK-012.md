@@ -3,8 +3,9 @@ id: TASK-012
 planId: PLAN-002
 title: "Tokenize Vue Scoped Styles & Verify WCAG AA Contrast"
 role: vue3
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T11:28:00Z
 deps: [TASK-006]
 verificationCommand: "npm test --workspace=@rivet-kit/vue3"
 ---

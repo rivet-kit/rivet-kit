@@ -1,4 +1,6 @@
-export type ToastSeverity = "success" | "info" | "warn" | "error";
+import type { ComponentSeverity } from "../theme/theme.types";
+
+export type ToastSeverity = ComponentSeverity | "error";
 
 export interface ToastMessage {
   id: number;

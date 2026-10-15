@@ -1,0 +1,86 @@
+:where(.hf-avatar),
+:where(.rk-avatar) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--color-surface-high, #e3efe6);
+  color: var(--color-text-base, #173124);
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
+}
+
+:where(.hf-avatar--circle),
+:where(.rk-avatar--circle) {
+  border-radius: var(--radius-full, 9999px);
+}
+
+:where(.hf-avatar--square),
+:where(.rk-avatar--square) {
+  border-radius: var(--radius-md, 0.5rem);
+}
+
+:where(.hf-avatar-image),
+:where(.hf-avatar__image),
+:where(.rk-avatar__image) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+:where(.hf-avatar-fallback),
+:where(.hf-avatar__fallback),
+:where(.rk-avatar__fallback) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+:where(.hf-avatar--xs),
+:where(.rk-avatar--xs) {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.65rem;
+}
+
+:where(.hf-avatar--sm),
+:where(.rk-avatar--sm) {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.78rem;
+}
+
+:where(.hf-avatar--normal),
+:where(.hf-avatar--md),
+:where(.rk-avatar--md) {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.95rem;
+}
+
+:where(.hf-avatar--large),
+:where(.hf-avatar--lg),
+:where(.rk-avatar--lg) {
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.15rem;
+}
+
+:where(.hf-avatar--xlarge),
+:where(.hf-avatar--xl),
+:where(.rk-avatar--xl) {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.4rem;
+}

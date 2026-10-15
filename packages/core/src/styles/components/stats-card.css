@@ -1,0 +1,83 @@
+:where(.hf-stats-card),
+:where(.rk-stats-card) {
+  background: var(--color-surface-raised, #ffffff);
+  border: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.12));
+  border-radius: var(--radius-xl, 1rem);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-card, 0 2px 14px rgba(0, 0, 0, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition:
+    transform var(--transition-fast, 0.16s),
+    box-shadow var(--transition-fast, 0.16s),
+    border-color var(--transition-fast, 0.16s);
+}
+
+:where(.hf-stats-card:hover),
+:where(.rk-stats-card:hover) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+}
+
+:where(.hf-stats-card--highlight),
+:where(.rk-stats-card--highlight) {
+  border-color: var(--color-warn, #d97706);
+  box-shadow: 0 0 0 2px var(--color-warn-subtle, rgba(217, 119, 6, 0.25));
+}
+
+:where(.hf-stats-card__header),
+:where(.rk-stats-card__header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+:where(.hf-stats-card__label),
+:where(.rk-stats-card__label) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #5d7868);
+}
+
+:where(.hf-stats-card__icon),
+:where(.rk-stats-card__icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--color-primary-subtle, rgba(42, 107, 60, 0.12));
+  color: var(--color-primary, #2a6b3c);
+  flex-shrink: 0;
+}
+
+:where(.hf-stats-card__value),
+:where(.rk-stats-card__value) {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text-base, #173124);
+  letter-spacing: -0.02em;
+}
+
+:where(.hf-stats-card__change),
+:where(.rk-stats-card__change) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+:where(.hf-stats-card__change--positive),
+:where(.rk-stats-card__change--positive) {
+  color: var(--color-success, #16a34a);
+}
+
+:where(.hf-stats-card__change--negative),
+:where(.rk-stats-card__change--negative) {
+  color: var(--color-danger, #dc2626);
+}

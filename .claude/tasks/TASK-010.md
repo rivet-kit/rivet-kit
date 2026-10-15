@@ -3,8 +3,9 @@ id: TASK-010
 planId: PLAN-002
 title: "Remove Tailwind Utilities from React Components — Phase A: Form Controls"
 role: react
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T11:23:00Z
 deps: [TASK-008, TASK-009]
 verificationCommand: "npm test --workspace=@rivet-kit/react"
 ---

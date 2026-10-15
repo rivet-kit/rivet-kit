@@ -18,24 +18,6 @@
       "package-name": "@rivet-kit/core",
       "component": "core",
       "changelog-path": "CHANGELOG.md"
-    },
-    "packages/astro": {
-      "release-type": "node",
-      "package-name": "@rivet-kit/astro",
-      "component": "astro",
-      "changelog-path": "CHANGELOG.md"
-    },
-    "packages/svelte": {
-      "release-type": "node",
-      "package-name": "@rivet-kit/svelte",
-      "component": "svelte",
-      "changelog-path": "CHANGELOG.md"
-    },
-    "packages/solid": {
-      "release-type": "node",
-      "package-name": "@rivet-kit/solid",
-      "component": "solid",
-      "changelog-path": "CHANGELOG.md"
     }
   }
 }

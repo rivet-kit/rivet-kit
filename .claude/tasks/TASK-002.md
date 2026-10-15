@@ -3,8 +3,9 @@ id: TASK-002
 planId: PLAN-001
 title: "Adapter Quarantine Strategy & Release Decoupling"
 role: devops
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T08:59:00Z
 deps: [TASK-001]
 verificationCommand: "npm run format:check && npm run lint"
 ---

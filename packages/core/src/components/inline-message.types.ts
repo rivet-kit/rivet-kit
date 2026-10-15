@@ -1,4 +1,6 @@
+import type { ComponentSeverity } from "../theme/theme.types";
+
 export interface BaseInlineMessageProps {
-  severity?: "success" | "info" | "warn" | "error" | string;
+  severity?: ComponentSeverity | "error";
   icon?: string;
 }

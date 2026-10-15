@@ -3,8 +3,9 @@ id: TASK-008
 planId: PLAN-002
 title: "Split Monolithic style.css into Component-Level CSS in Core"
 role: styling
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T11:19:00Z
 deps: [TASK-006]
 verificationCommand: "npm run build --workspace=@rivet-kit/core"
 ---

@@ -50,14 +50,14 @@ Frontend engineering teams often struggle with a painful choice between **bare-b
 
 ## 📦 Packages in This Monorepo
 
-| Package                                  | Status     | Version | Description                                                      |
-| :--------------------------------------- | :--------- | :------ | :--------------------------------------------------------------- |
-| [`@rivet-kit/core`](./packages/core)     | **Active** | `0.1.0` | Canonical type specifications, design tokens, and icon contracts |
-| [`@rivet-kit/vue3`](./packages/vue3)     | **Active** | `0.2.0` | UI primitives, components, and layout templates for Vue 3        |
-| [`@rivet-kit/react`](./packages/react)   | **Active** | `0.2.0` | UI primitives, components, and layout templates for React        |
-| [`@rivet-kit/astro`](./packages/astro)   | **Active** | `0.1.0` | Zero-JS SSR UI primitives and layout templates for Astro         |
-| [`@rivet-kit/svelte`](./packages/svelte) | **Active** | `0.1.0` | Reactive UI primitives and layout templates for Svelte 5         |
-| [`@rivet-kit/solid`](./packages/solid)   | **Active** | `0.1.0` | High-performance reactive UI primitives for SolidJS              |
+| Package                                  | Status                                   | Version | Description                                                      |
+| :--------------------------------------- | :--------------------------------------- | :------ | :--------------------------------------------------------------- |
+| [`@rivet-kit/core`](./packages/core)     | **Foundation / Active**                  | `0.1.0` | Canonical type specifications, design tokens, and icon contracts |
+| [`@rivet-kit/vue3`](./packages/vue3)     | **Production Candidate** (DoD hardening) | `0.2.0` | UI primitives, components, and layout templates for Vue 3        |
+| [`@rivet-kit/react`](./packages/react)   | **Production Candidate** (DoD hardening) | `0.2.0` | UI primitives, components, and layout templates for React        |
+| [`@rivet-kit/astro`](./packages/astro)   | **Experimental** (Quarantined)           | `0.1.0` | Zero-JS SSR UI primitives and layout templates for Astro         |
+| [`@rivet-kit/svelte`](./packages/svelte) | **Experimental** (Quarantined)           | `0.1.0` | Reactive UI primitives and layout templates for Svelte 5         |
+| [`@rivet-kit/solid`](./packages/solid)   | **Experimental** (Quarantined)           | `0.1.0` | High-performance reactive UI primitives for SolidJS              |
 
 ---
 

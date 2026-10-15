@@ -5,30 +5,30 @@
     "nextTaskId": 41,
     "nextPlanId": 8
   },
-  "activePlanId": "PLAN-001",
+  "activePlanId": "PLAN-003",
   "orchestrator": {
-    "status": "idle",
-    "phase": "init",
+    "status": "running",
+    "phase": "executing",
     "base_branch": "main"
   },
-  "queue": ["TASK-001", "TASK-003"],
+  "queue": ["TASK-013", "TASK-014", "TASK-015"],
   "plans": {
     "PLAN-001": {
       "id": "PLAN-001",
       "title": "Foundation, Landing Honesty & Core Contract Unification",
-      "status": "planned",
+      "status": "completed",
       "taskCount": 5
     },
     "PLAN-002": {
       "id": "PLAN-002",
       "title": "Single Design System & Tailwind Elimination",
-      "status": "planned",
+      "status": "completed",
       "taskCount": 7
     },
     "PLAN-003": {
       "id": "PLAN-003",
       "title": "Boss File Decomposition & Vue/React Architectural Parity",
-      "status": "planned",
+      "status": "in-progress",
       "taskCount": 6
     },
     "PLAN-004": {
@@ -62,7 +62,7 @@
       "planId": "PLAN-001",
       "title": "Audit Corrections & Landing Page Honesty Fixes",
       "role": "landing",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": [],
       "verificationCommand": "npm run build --workspace=@rivet-kit/landing"
@@ -72,7 +72,7 @@
       "planId": "PLAN-001",
       "title": "Adapter Quarantine Strategy & Release Decoupling",
       "role": "devops",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-001"],
       "verificationCommand": "npm run format:check && npm run lint"
@@ -82,7 +82,7 @@
       "planId": "PLAN-001",
       "title": "Unified Color Contract (severity over variant)",
       "role": "core",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": [],
       "verificationCommand": "npm run typecheck --workspace=@rivet-kit/core"
@@ -92,7 +92,7 @@
       "planId": "PLAN-001",
       "title": "Core Props Cleanup: Union Narrowing & Duplicate Alias Removal",
       "role": "core",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-003"],
       "verificationCommand": "npm run typecheck --workspace=@rivet-kit/core"
@@ -102,7 +102,7 @@
       "planId": "PLAN-001",
       "title": "CI Quality Gates & Coverage Configuration",
       "role": "devops",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-002", "TASK-004"],
       "verificationCommand": "npm run lint && npm run format:check && npm run typecheck"
@@ -112,7 +112,7 @@
       "planId": "PLAN-002",
       "title": "Centralize Design Tokens in @rivet-kit/core/theme.css",
       "role": "styling",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/core"
@@ -122,7 +122,7 @@
       "planId": "PLAN-002",
       "title": "Centralize Glyph Data in Core (icons/glyphs.ts)",
       "role": "core",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004"],
       "verificationCommand": "npm test --workspace=@rivet-kit/core"
@@ -132,7 +132,7 @@
       "planId": "PLAN-002",
       "title": "Split Monolithic style.css into Component-Level CSS in Core",
       "role": "styling",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-006"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/core"
@@ -142,7 +142,7 @@
       "planId": "PLAN-002",
       "title": "Automated CSS Class Validator Script",
       "role": "tooling",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-008"],
       "verificationCommand": "node scripts/check-css-classes.mjs"
@@ -152,7 +152,7 @@
       "planId": "PLAN-002",
       "title": "Remove Tailwind Utilities from React Components — Phase A: Form Controls",
       "role": "react",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-008", "TASK-009"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react"
@@ -162,7 +162,7 @@
       "planId": "PLAN-002",
       "title": "Remove Tailwind Utilities from React Components — Phase B: Displays & Overlays",
       "role": "react",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-008", "TASK-009"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react"
@@ -172,7 +172,7 @@
       "planId": "PLAN-002",
       "title": "Tokenize Vue Scoped Styles & Verify WCAG AA Contrast",
       "role": "vue3",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-006"],
       "verificationCommand": "npm test --workspace=@rivet-kit/vue3"

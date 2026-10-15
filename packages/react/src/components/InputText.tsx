@@ -6,9 +6,8 @@ export interface InputTextProps
 
 export const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
   ({ className = "", size, invalid = false, type = "text", ...rest }, ref) => {
-    const sizeClass =
-      size === "small" ? "text-sm py-1.5 px-2.5" : size === "large" ? "text-base py-3 px-4" : "";
-    const invalidClass = invalid ? "border-red-500 ring-1 ring-red-500" : "";
+    const sizeClass = size ? `hf-input--${size}` : "";
+    const invalidClass = invalid ? "hf-input--invalid" : "";
 
     return (
       <input

@@ -1,11 +1,9 @@
 <script setup lang="ts">
-defineProps<{
-  src?: string;
-  alt?: string;
-  width?: string | number;
-  height?: string | number;
-  preview?: boolean;
-}>();
+import type { BaseImageProps } from "@rivet-kit/core";
+
+export type ImageProps = BaseImageProps;
+
+defineProps<ImageProps>();
 </script>
 
 <template>

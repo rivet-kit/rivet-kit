@@ -1,13 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{
+import type { BaseSelectProps } from "@rivet-kit/core";
+
+export interface SelectProps<TOption = unknown> extends BaseSelectProps<TOption> {
   modelValue?: unknown;
-  options?: Array<unknown>;
-  optionLabel?: string;
-  optionValue?: string;
-  placeholder?: string;
-  disabled?: boolean;
   multiple?: boolean;
-}>();
+}
+
+const props = defineProps<SelectProps>();
 
 const emit = defineEmits<{
   "update:modelValue": [value: string | number | null | Array<string | number>];

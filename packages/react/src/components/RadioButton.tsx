@@ -1,15 +1,15 @@
 import React from "react";
 import type { BaseRadioButtonProps } from "@rivet-kit/core";
 
-export interface RadioButtonProps
+export interface RadioButtonProps<TValue = string | number | readonly string[]>
   extends
     Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "value">,
-    BaseRadioButtonProps {
+    BaseRadioButtonProps<TValue> {
   checked?: boolean;
-  onChange?: (value: any) => void;
+  onChange?: (value: TValue | undefined) => void;
 }
 
-export const RadioButton: React.FC<RadioButtonProps> = ({
+export const RadioButton = <TValue extends string | number | readonly string[] = string>({
   checked = false,
   onChange,
   value,
@@ -17,7 +17,7 @@ export const RadioButton: React.FC<RadioButtonProps> = ({
   disabled,
   className = "",
   ...rest
-}) => {
+}: RadioButtonProps<TValue>) => {
   return (
     <input
       type="radio"

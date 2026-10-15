@@ -1,11 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{
+import type { BaseRadioButtonProps } from "@rivet-kit/core";
+
+export interface RadioButtonProps<TValue = unknown> extends BaseRadioButtonProps<TValue> {
   modelValue?: unknown;
-  value?: unknown;
-  name?: string;
   inputId?: string;
-  disabled?: boolean;
-}>();
+}
+
+const props = defineProps<RadioButtonProps>();
 
 const emit = defineEmits<{ "update:modelValue": [value: unknown] }>();
 

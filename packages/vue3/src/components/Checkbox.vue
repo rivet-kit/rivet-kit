@@ -1,21 +1,20 @@
 <script setup lang="ts">
+import type { BaseCheckboxProps } from "@rivet-kit/core";
+
 type CheckboxValue = string | number;
 
-const props = withDefaults(
-  defineProps<{
-    modelValue?: boolean | CheckboxValue[];
-    inputId?: string;
-    value?: CheckboxValue;
-    binary?: boolean;
-    disabled?: boolean;
-  }>(),
-  {
-    modelValue: false,
-    inputId: "",
-    value: "",
-    binary: false,
-  },
-);
+export interface CheckboxProps extends BaseCheckboxProps {
+  modelValue?: boolean | CheckboxValue[];
+  inputId?: string;
+  value?: CheckboxValue;
+}
+
+const props = withDefaults(defineProps<CheckboxProps>(), {
+  modelValue: false,
+  inputId: "",
+  value: "",
+  binary: false,
+});
 
 const emit = defineEmits<{
   "update:modelValue": [value: boolean | CheckboxValue[]];

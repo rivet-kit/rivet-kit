@@ -1,13 +1,19 @@
 import React from "react";
-import type { BaseMultiSelectProps } from "@rivet-kit/core";
+import type { BaseMultiSelectProps, BaseSelectOption } from "@rivet-kit/core";
 
-export interface MultiSelectProps extends BaseMultiSelectProps {
-  value?: any[];
-  onChange?: (value: any[]) => void;
+export interface MultiSelectProps<
+  TValue = string | number,
+  TOption = BaseSelectOption<TValue> | string | number | Record<string, unknown>,
+> extends BaseMultiSelectProps<TOption> {
+  value?: TValue[];
+  onChange?: (value: string[]) => void;
   className?: string;
 }
 
-export const MultiSelect: React.FC<MultiSelectProps> = ({
+export const MultiSelect = <
+  TValue = string | number,
+  TOption = BaseSelectOption<TValue> | string | number | Record<string, unknown>,
+>({
   value = [],
   onChange,
   options = [],
@@ -16,17 +22,19 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
   placeholder,
   disabled = false,
   className = "",
-}) => {
-  const resolveValue = (opt: any) => {
+}: MultiSelectProps<TValue, TOption>) => {
+  const resolveValue = (opt: TOption): unknown => {
     if (typeof opt === "object" && opt !== null) {
-      return optionValue ? opt[optionValue] : (opt.value ?? opt.label ?? "");
+      const record = opt as Record<string, unknown>;
+      return optionValue ? record[optionValue] : (record.value ?? record.label ?? "");
     }
     return opt;
   };
 
-  const resolveLabel = (opt: any) => {
+  const resolveLabel = (opt: TOption): string => {
     if (typeof opt === "object" && opt !== null) {
-      return optionLabel ? opt[optionLabel] : (opt.label ?? String(opt.value ?? ""));
+      const record = opt as Record<string, unknown>;
+      return String(optionLabel ? record[optionLabel] : (record.label ?? record.value ?? ""));
     }
     return String(opt);
   };
@@ -39,6 +47,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
   return (
     <select
       multiple
+      aria-multiselectable="true"
       value={value.map(String)}
       onChange={handleChange}
       disabled={disabled}

@@ -1,6 +1,14 @@
 import React from "react";
 import type { BaseProgressBarProps } from "@rivet-kit/core";
 
+export {
+  ProgressSpinner,
+  Spinner,
+  type ProgressSpinnerProps,
+  type SpinnerProps,
+} from "./ProgressSpinner";
+export { Skeleton, type SkeletonProps } from "./Skeleton";
+
 export interface ProgressBarProps extends BaseProgressBarProps {
   className?: string;
 }
@@ -29,52 +37,6 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         </span>
       )}
     </div>
-  );
-};
-
-export const ProgressSpinner: React.FC<{ size?: number; className?: string }> = ({
-  size = 32,
-  className = "",
-}) => {
-  return (
-    <div
-      className={`inline-block animate-spin rounded-full border-2 border-emerald-600 border-t-transparent ${className}`.trim()}
-      style={{ width: size, height: size }}
-      role="status"
-    />
-  );
-};
-
-export interface SkeletonProps {
-  shape?: "rectangle" | "circle";
-  size?: string;
-  width?: string;
-  height?: string;
-  borderRadius?: string;
-  className?: string;
-}
-
-export const Skeleton: React.FC<SkeletonProps> = ({
-  shape = "rectangle",
-  size,
-  width,
-  height,
-  borderRadius,
-  className = "",
-}) => {
-  const isCircle = shape === "circle";
-  const w = size ?? width ?? "100%";
-  const h = size ?? height ?? (isCircle ? "100%" : "1.2rem");
-
-  return (
-    <div
-      className={`rk-skeleton p-skeleton bg-gray-200 dark:bg-gray-800 animate-pulse ${isCircle ? "rounded-full" : "rounded-md"} ${className}`.trim()}
-      style={{
-        width: w,
-        height: h,
-        borderRadius: borderRadius,
-      }}
-    />
   );
 };
 

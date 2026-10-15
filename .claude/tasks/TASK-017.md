@@ -3,7 +3,7 @@ id: TASK-017
 planId: PLAN-003
 title: "Decompose Boss File apps/landing/src/App.tsx"
 role: landing
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-001]
 verificationCommand: "npm run build --workspace=@rivet-kit/landing"

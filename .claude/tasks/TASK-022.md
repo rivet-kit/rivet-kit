@@ -3,8 +3,9 @@ id: TASK-022
 planId: PLAN-004
 title: "Breakpoints & Responsive Composable Parity"
 role: frontend
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T12:27:00Z
 deps: [TASK-004]
 verificationCommand: "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
 ---

@@ -1,24 +1,19 @@
 <script setup lang="ts">
-const props = withDefaults(
-  defineProps<{
-    modelValue?: number;
-    min?: number;
-    max?: number;
-    step?: number;
-    size?: number;
-    readonly?: boolean;
-    strokeWidth?: number;
-  }>(),
-  {
-    modelValue: 0,
-    min: 0,
-    max: 100,
-    step: 1,
-    size: 100,
-    readonly: false,
-    strokeWidth: 14,
-  },
-);
+import type { BaseKnobProps } from "@rivet-kit/core";
+
+export interface KnobProps extends BaseKnobProps {
+  modelValue?: number;
+}
+
+const props = withDefaults(defineProps<KnobProps>(), {
+  modelValue: 0,
+  min: 0,
+  max: 100,
+  step: 1,
+  size: 100,
+  readonly: false,
+  strokeWidth: 14,
+});
 
 const percentage = Math.min(
   Math.max((props.modelValue - props.min) / (props.max - props.min || 1), 0),

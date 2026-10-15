@@ -3,8 +3,9 @@ id: TASK-021
 planId: PLAN-004
 title: "WAI-ARIA Keyboard Navigation & APG Patterns"
 role: frontend
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T12:24:00Z
 deps: [TASK-010, TASK-011]
 verificationCommand: "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
 ---

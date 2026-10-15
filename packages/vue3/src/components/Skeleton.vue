@@ -1,20 +1,15 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    shape?: "rectangle" | "circle";
-    size?: string;
-    width?: string;
-    height?: string;
-    borderRadius?: string;
-  }>(),
-  {
-    shape: "rectangle",
-    size: undefined,
-    width: "100%",
-    height: "1rem",
-    borderRadius: undefined,
-  },
-);
+import type { BaseSkeletonProps } from "@rivet-kit/core";
+
+export type SkeletonProps = BaseSkeletonProps;
+
+withDefaults(defineProps<SkeletonProps>(), {
+  shape: "rectangle",
+  size: undefined,
+  width: "100%",
+  height: "1rem",
+  borderRadius: undefined,
+});
 </script>
 
 <template>

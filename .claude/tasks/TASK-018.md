@@ -3,8 +3,9 @@ id: TASK-018
 planId: PLAN-003
 title: "Decompose Boss Files AppNavbar.vue & DataTable.vue"
 role: vue3
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T12:07:00Z
 deps: [TASK-016]
 verificationCommand: "npm test --workspace=@rivet-kit/vue3"
 ---

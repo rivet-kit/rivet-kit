@@ -1,18 +1,16 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    severity?: "success" | "info" | "warn" | "error" | "secondary" | "contrast" | string;
-    text?: string;
-    closable?: boolean;
-    icon?: string;
-  }>(),
-  {
-    severity: "info",
-    text: "",
-    closable: false,
-    icon: "",
-  },
-);
+import type { BaseMessageProps } from "@rivet-kit/core";
+
+export interface MessageProps extends BaseMessageProps {
+  text?: string;
+}
+
+withDefaults(defineProps<MessageProps>(), {
+  severity: "info",
+  text: "",
+  closable: false,
+  icon: "",
+});
 </script>
 
 <template>

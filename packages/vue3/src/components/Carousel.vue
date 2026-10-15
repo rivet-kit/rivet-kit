@@ -1,22 +1,16 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import type { BaseCarouselProps } from "@rivet-kit/core";
 
-const props = withDefaults(
-  defineProps<{
-    value?: unknown[];
-    numVisible?: number;
-    numScroll?: number;
-    circular?: boolean;
-    autoplayInterval?: number;
-  }>(),
-  {
-    value: () => [],
-    numVisible: 1,
-    numScroll: 1,
-    circular: false,
-    autoplayInterval: 0,
-  },
-);
+export type CarouselProps<T = unknown> = BaseCarouselProps<T>;
+
+const props = withDefaults(defineProps<CarouselProps>(), {
+  value: () => [],
+  numVisible: 1,
+  numScroll: 1,
+  circular: false,
+  autoplayInterval: 0,
+});
 
 defineSlots<{
   default?: (props: Record<string, never>) => unknown;

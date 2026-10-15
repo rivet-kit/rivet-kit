@@ -1,4 +1,3 @@
-<!-- eslint-disable vue/component-api-style -->
 <script lang="ts">
 // HfDataTable reads this component's raw child VNodes (props + #body slot)
 // off its own default slot without ever mounting them — see DataTable.vue's
@@ -6,6 +5,12 @@
 // component that's only ever inspected, never rendered, so this stays on
 // the Options API `setup()` render-function form.
 import { defineComponent, h } from "vue";
+import type { BaseColumnProps } from "@rivet-kit/core";
+
+export interface ColumnProps extends BaseColumnProps {
+  style?: string;
+  showFilterMenu?: boolean;
+}
 
 export default defineComponent({
   name: "HfColumn",

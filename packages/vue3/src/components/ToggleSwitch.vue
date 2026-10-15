@@ -1,5 +1,11 @@
 <script setup lang="ts">
-defineProps<{ modelValue?: boolean }>();
+import type { BaseToggleSwitchProps } from "@rivet-kit/core";
+
+export interface ToggleSwitchProps extends BaseToggleSwitchProps {
+  modelValue?: boolean;
+}
+
+defineProps<ToggleSwitchProps>();
 const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
 </script>
 

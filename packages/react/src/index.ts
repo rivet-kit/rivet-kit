@@ -34,8 +34,11 @@ export type { ButtonProps } from "./components/Button";
 export { Card } from "./components/Card";
 export type { CardProps } from "./components/Card";
 
-export { Carousel, Image } from "./components/Image";
-export type { CarouselProps, ImageProps } from "./components/Image";
+export { Carousel } from "./components/Carousel";
+export type { CarouselProps } from "./components/Carousel";
+
+export { Image } from "./components/Image";
+export type { ImageProps } from "./components/Image";
 
 export { Checkbox } from "./components/Checkbox";
 export type { CheckboxProps } from "./components/Checkbox";
@@ -43,8 +46,14 @@ export type { CheckboxProps } from "./components/Checkbox";
 export { Chip } from "./components/Chip";
 export type { ChipProps } from "./components/Chip";
 
-export { Column, DataTable, DataView } from "./components/DataTable";
-export type { ColumnProps, DataTableProps, DataViewProps } from "./components/DataTable";
+export { Column } from "./components/Column";
+export type { ColumnProps } from "./components/Column";
+
+export { DataTable } from "./components/DataTable";
+export type { DataTableProps } from "./components/DataTable";
+
+export { DataView } from "./components/DataView";
+export type { DataViewProps } from "./components/DataView";
 
 export { Dialog } from "./components/Dialog";
 export type { DialogProps } from "./components/Dialog";
@@ -70,14 +79,20 @@ export type { InputTextProps } from "./components/InputText";
 export { Knob } from "./components/Knob";
 export type { KnobProps } from "./components/Knob";
 
-export { Menu, Paginator } from "./components/Menu";
-export type { MenuProps, MenuItem, PaginatorProps } from "./components/Menu";
+export { Menu } from "./components/Menu";
+export type { MenuProps, MenuItem } from "./components/Menu";
 
-export { Message, InlineMessage } from "./components/Message";
+export { InlineMessage } from "./components/InlineMessage";
+export type { InlineMessageProps } from "./components/InlineMessage";
+
+export { Message } from "./components/Message";
 export type { MessageProps } from "./components/Message";
 
 export { MultiSelect } from "./components/MultiSelect";
 export type { MultiSelectProps } from "./components/MultiSelect";
+
+export { Paginator } from "./components/Paginator";
+export type { PaginatorProps } from "./components/Paginator";
 
 export { Panel } from "./components/Panel";
 export type { PanelProps } from "./components/Panel";
@@ -85,8 +100,14 @@ export type { PanelProps } from "./components/Panel";
 export { Password } from "./components/Password";
 export type { PasswordProps } from "./components/Password";
 
-export { ProgressBar, ProgressSpinner, Skeleton } from "./components/ProgressBar";
-export type { ProgressBarProps, SkeletonProps } from "./components/ProgressBar";
+export { ProgressBar } from "./components/ProgressBar";
+export type { ProgressBarProps } from "./components/ProgressBar";
+
+export { ProgressSpinner, Spinner } from "./components/ProgressSpinner";
+export type { ProgressSpinnerProps, SpinnerProps } from "./components/ProgressSpinner";
+
+export { Skeleton } from "./components/Skeleton";
+export type { SkeletonProps } from "./components/Skeleton";
 
 export { RadioButton } from "./components/RadioButton";
 export type { RadioButtonProps } from "./components/RadioButton";
@@ -100,8 +121,11 @@ export type { SelectProps } from "./components/Select";
 export { Slider } from "./components/Slider";
 export type { SliderProps } from "./components/Slider";
 
-export { Steps, Timeline } from "./components/Steps";
-export type { StepsProps, StepItem, TimelineProps, TimelineEvent } from "./components/Steps";
+export { Steps } from "./components/Steps";
+export type { StepsProps, StepItem } from "./components/Steps";
+
+export { Timeline } from "./components/Timeline";
+export type { TimelineProps, TimelineEvent } from "./components/Timeline";
 
 export { Tabs, TabList, Tab, TabPanels, TabPanel } from "./components/Tabs";
 export type { TabsProps, TabProps, TabPanelProps, TabValue } from "./components/Tabs";

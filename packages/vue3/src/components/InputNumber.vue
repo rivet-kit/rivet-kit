@@ -1,14 +1,13 @@
 <script setup lang="ts">
-defineProps<{
+import type { BaseInputNumberProps } from "@rivet-kit/core";
+
+export interface InputNumberProps extends BaseInputNumberProps {
   modelValue?: number | null;
-  min?: number;
-  max?: number;
-  step?: number;
-  placeholder?: string;
-  disabled?: boolean;
   suffix?: string;
   showButtons?: boolean;
-}>();
+}
+
+defineProps<InputNumberProps>();
 
 const emit = defineEmits<{
   "update:modelValue": [value: number];

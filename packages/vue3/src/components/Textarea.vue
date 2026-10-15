@@ -1,11 +1,11 @@
 <script setup lang="ts">
-defineProps<{
+import type { BaseTextareaProps } from "@rivet-kit/core";
+
+export interface TextareaProps extends BaseTextareaProps {
   modelValue?: string | null;
-  placeholder?: string;
-  disabled?: boolean;
-  required?: boolean;
-  rows?: number;
-}>();
+}
+
+defineProps<TextareaProps>();
 
 const emit = defineEmits<{
   "update:modelValue": [value: string];

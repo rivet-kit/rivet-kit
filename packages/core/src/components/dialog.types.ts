@@ -7,4 +7,9 @@ export interface BaseDialogProps<
   footer?: string | TFooter;
   modal?: boolean;
   closable?: boolean;
+  dismissableMask?: boolean;
+  closeOnEscape?: boolean;
+  blockScroll?: boolean;
+  portal?: boolean;
+  teleport?: boolean;
 }

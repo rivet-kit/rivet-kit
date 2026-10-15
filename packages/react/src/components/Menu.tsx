@@ -1,5 +1,7 @@
 import React from "react";
-import type { BaseMenuItem, BaseMenuProps, BasePaginatorProps } from "@rivet-kit/core";
+import type { BaseMenuItem, BaseMenuProps } from "@rivet-kit/core";
+
+export { Paginator, type PaginatorProps } from "./Paginator";
 
 export type MenuItem = BaseMenuItem;
 
@@ -8,8 +10,44 @@ export interface MenuProps extends BaseMenuProps {
 }
 
 export const Menu: React.FC<MenuProps> = ({ model = [], className = "" }) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      e.currentTarget.querySelectorAll<HTMLElement>(
+        '[role="menuitem"]:not([aria-disabled="true"])',
+      ),
+    );
+    const target = (e.target as HTMLElement | null)?.closest(
+      '[role="menuitem"]',
+    ) as HTMLElement | null;
+    const activeIdx = target
+      ? items.indexOf(target)
+      : items.indexOf(document.activeElement as HTMLElement);
+    if (activeIdx === -1) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = items[(activeIdx + 1) % items.length];
+      next?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = items[(activeIdx - 1 + items.length) % items.length];
+      prev?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      (document.activeElement as HTMLElement)?.click();
+    }
+  };
+
   return (
     <div
+      role="menu"
+      onKeyDown={handleKeyDown}
       className={`hf-menu border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 rounded-xl p-1.5 shadow-md min-w-[180px] ${className}`.trim()}
     >
       {model.map((item, idx) => {
@@ -17,10 +55,16 @@ export const Menu: React.FC<MenuProps> = ({ model = [], className = "" }) => {
           return <hr key={idx} className="my-1 border-t border-gray-100 dark:border-gray-800" />;
         }
 
+        const handleClick = (e: React.MouseEvent) => {
+          item.command?.({ originalEvent: e, item });
+        };
+
         const content = (
           <div
-            className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg cursor-pointer transition-colors"
-            onClick={(e) => item.command?.({ originalEvent: e, item })}
+            role="menuitem"
+            tabIndex={0}
+            className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg cursor-pointer transition-colors outline-none focus:bg-gray-100 dark:focus:bg-gray-800"
+            onClick={handleClick}
           >
             {item.icon && <i className={item.icon} />}
             <span>{item.label}</span>
@@ -35,51 +79,6 @@ export const Menu: React.FC<MenuProps> = ({ model = [], className = "" }) => {
           <div key={idx}>{content}</div>
         );
       })}
-    </div>
-  );
-};
-
-export interface PaginatorProps extends BasePaginatorProps {
-  onPageChange?: (event: { first: number; rows: number; page: number }) => void;
-  className?: string;
-}
-
-export const Paginator: React.FC<PaginatorProps> = ({
-  first = 0,
-  rows = 10,
-  totalRecords = 0,
-  onPageChange,
-  className = "",
-}) => {
-  const pageCount = Math.ceil(totalRecords / (rows || 1)) || 1;
-  const currentPage = Math.floor(first / (rows || 1));
-
-  const changePage = (p: number) => {
-    if (p < 0 || p >= pageCount) return;
-    onPageChange?.({ first: p * rows, rows, page: p });
-  };
-
-  return (
-    <div className={`hf-paginator flex items-center justify-center gap-1 my-3 ${className}`.trim()}>
-      <button
-        type="button"
-        disabled={currentPage === 0}
-        onClick={() => changePage(currentPage - 1)}
-        className="hf-paginator__step px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs disabled:opacity-40 cursor-pointer"
-      >
-        ‹ Prev
-      </button>
-      <span className="text-xs text-gray-500 px-3">
-        Page {currentPage + 1} of {pageCount}
-      </span>
-      <button
-        type="button"
-        disabled={currentPage >= pageCount - 1}
-        onClick={() => changePage(currentPage + 1)}
-        className="hf-paginator__step px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs disabled:opacity-40 cursor-pointer"
-      >
-        Next ›
-      </button>
     </div>
   );
 };

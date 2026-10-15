@@ -1,9 +1,12 @@
 <script setup lang="ts">
 /** HfAccordionPanel — one collapsible section; `value` identifies it to the root. */
 import { computed, inject, provide, useId } from "vue";
-import { accordionKey, accordionPanelKey, type AccordionValue } from "./accordionContext";
+import type { BaseAccordionPanelProps } from "@rivet-kit/core";
+import { accordionKey, accordionPanelKey } from "./accordionContext";
 
-const props = defineProps<{ value: AccordionValue }>();
+export type AccordionPanelProps = BaseAccordionPanelProps;
+
+const props = defineProps<AccordionPanelProps>();
 
 const root = inject(accordionKey, null);
 const id = useId();

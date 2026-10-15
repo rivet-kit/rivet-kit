@@ -1,16 +1,13 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    value?: number;
-    mode?: "determinate" | "indeterminate";
-    showValue?: boolean;
-  }>(),
-  {
-    value: 0,
-    mode: "determinate",
-    showValue: true,
-  },
-);
+import type { BaseProgressBarProps } from "@rivet-kit/core";
+
+export type ProgressBarProps = BaseProgressBarProps;
+
+withDefaults(defineProps<ProgressBarProps>(), {
+  value: 0,
+  mode: "determinate",
+  showValue: true,
+});
 </script>
 
 <template>

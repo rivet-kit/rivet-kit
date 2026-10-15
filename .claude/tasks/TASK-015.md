@@ -3,7 +3,7 @@ id: TASK-015
 planId: PLAN-003
 title: "Eliminate any Types & Local Props in React Components"
 role: react
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-004, TASK-013, TASK-014]
 verificationCommand: "npm run typecheck --workspace=@rivet-kit/react"

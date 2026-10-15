@@ -66,11 +66,19 @@ describe.each([
   ["Drawer", Drawer, ".hf-drawer__backdrop"],
 ])("%s", (_name, component, backdrop) => {
   it("renders nothing while hidden", () => {
-    expect(mount(component).find('[role="dialog"]').exists()).toBe(false);
+    expect(
+      mount(component, { global: { stubs: { teleport: true } } })
+        .find('[role="dialog"]')
+        .exists(),
+    ).toBe(false);
   });
 
   it("renders content when visible and closes on backdrop click", async () => {
-    const w = mount(component, { props: { visible: true }, slots: { default: "body" } });
+    const w = mount(component, {
+      props: { visible: true },
+      slots: { default: "body" },
+      global: { stubs: { teleport: true } },
+    });
     expect(w.find('[role="dialog"]').attributes("aria-modal")).toBe("true");
     expect(w.text()).toContain("body");
     await w.find(backdrop).trigger("click");
@@ -80,13 +88,17 @@ describe.each([
 
 describe("Dialog slots", () => {
   it("renders the header prop and footer slot only when given", () => {
-    const bare = mount(Dialog, { props: { visible: true } });
+    const bare = mount(Dialog, {
+      props: { visible: true },
+      global: { stubs: { teleport: true } },
+    });
     expect(bare.find(".hf-dialog__header").exists()).toBe(false);
     expect(bare.find(".hf-dialog__footer").exists()).toBe(false);
 
     const full = mount(Dialog, {
       props: { visible: true, header: "Title" },
       slots: { footer: "OK" },
+      global: { stubs: { teleport: true } },
     });
     expect(full.find(".hf-dialog__header").text()).toBe("Title");
     expect(full.find(".hf-dialog__footer").text()).toBe("OK");
@@ -95,13 +107,17 @@ describe("Dialog slots", () => {
 
 describe("Drawer layout", () => {
   it("defaults to the bottom edge and renders a header slot when given", () => {
-    const w = mount(Drawer, { props: { visible: true } });
+    const w = mount(Drawer, {
+      props: { visible: true },
+      global: { stubs: { teleport: true } },
+    });
     expect(w.find(".hf-drawer").classes()).toContain("hf-drawer--bottom");
     expect(w.find(".hf-drawer__header").exists()).toBe(false);
 
     const left = mount(Drawer, {
       props: { visible: true, position: "left" },
       slots: { header: "H" },
+      global: { stubs: { teleport: true } },
     });
     expect(left.find(".hf-drawer").classes()).toContain("hf-drawer--left");
     expect(left.find(".hf-drawer__header").text()).toBe("H");
@@ -262,7 +278,9 @@ describe("toast store, useToast and Toast", () => {
     expect(components).toEqual(
       expect.arrayContaining(["Button", "DataTable", "Paginator", "Accordion", "Toast"]),
     );
-    expect(provided).toEqual({ add: expect.any(Function), clear: expect.any(Function) });
+    expect(provided).toEqual(
+      expect.objectContaining({ add: expect.any(Function), clear: expect.any(Function) }),
+    );
   });
 
   it("useToast() returns the app-provided API inside a component", () => {

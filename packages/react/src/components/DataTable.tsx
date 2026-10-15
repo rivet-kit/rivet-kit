@@ -1,17 +1,10 @@
 import React, { useState } from "react";
-import type { BaseColumnProps, BaseDataTableProps, BaseDataViewProps } from "@rivet-kit/core";
-import { Paginator } from "./Menu";
+import type { BaseDataTableProps } from "@rivet-kit/core";
+import { Paginator } from "./Paginator";
+import type { ColumnProps } from "./Column";
 
-export interface ColumnProps<TData = Record<string, unknown>> extends BaseColumnProps<
-  TData,
-  React.ReactNode,
-  React.ReactNode
-> {
-  header?: React.ReactNode;
-  body?: (data: TData) => React.ReactNode;
-}
-
-export const Column: React.FC<ColumnProps> = () => null;
+export { Column, type ColumnProps } from "./Column";
+export { DataView, type DataViewProps } from "./DataView";
 
 export interface DataTableProps<TData = Record<string, unknown>> extends BaseDataTableProps<TData> {
   className?: string;
@@ -81,39 +74,6 @@ export const DataTable = <TData extends Record<string, unknown> = Record<string,
           onPageChange={(e) => setFirst(e.first)}
         />
       )}
-    </div>
-  );
-};
-
-export interface DataViewProps<TItem = Record<string, unknown>> extends BaseDataViewProps<TItem> {
-  itemTemplate?: (item: TItem) => React.ReactNode;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-export const DataView = <TItem extends Record<string, unknown> = Record<string, unknown>>({
-  value = [],
-  layout = "list",
-  itemTemplate,
-  className = "",
-  children,
-}: DataViewProps<TItem>) => {
-  return (
-    <div
-      className={`rk-dataview ${
-        layout === "grid"
-          ? "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
-          : "flex flex-col gap-3"
-      } ${className}`.trim()}
-    >
-      {value.map((item, idx) => {
-        const itemKey = ((item as Record<string, React.Key>).id ?? idx) as React.Key;
-        return (
-          <React.Fragment key={itemKey}>
-            {itemTemplate ? itemTemplate(item) : children}
-          </React.Fragment>
-        );
-      })}
     </div>
   );
 };

@@ -19,16 +19,30 @@ describe("useAppBreakpoints", () => {
   });
 
   it.each([
-    [375, true, false],
-    [767, true, false],
-    [768, false, false],
-    [1023, false, false],
-    [1024, false, true],
-    [1440, false, true],
-  ])("at %ipx: isMobile=%s isDesktop=%s", (width, mobile, desktop) => {
-    atWidth(width);
-    const { isMobile, isDesktop } = useAppBreakpoints();
-    expect(isMobile.value).toBe(mobile);
-    expect(isDesktop.value).toBe(desktop);
+    [375, true, false, false, "mobile"],
+    [767, true, false, false, "mobile"],
+    [768, false, true, false, "tablet"],
+    [1023, false, true, false, "tablet"],
+    [1024, false, false, true, "desktop"],
+    [1440, false, false, true, "desktop"],
+  ] as const)(
+    "at %ipx: isMobile=%s isTablet=%s isDesktop=%s active=%s",
+    (width, mobile, tablet, desktop, active) => {
+      atWidth(width);
+      const { isMobile, isTablet, isDesktop, activeBreakpoint } = useAppBreakpoints();
+      expect(isMobile.value).toBe(mobile);
+      expect(isTablet.value).toBe(tablet);
+      expect(isDesktop.value).toBe(desktop);
+      expect(activeBreakpoint.value).toBe(active);
+    },
+  );
+
+  it("evaluates greaterOrEqual and smallerOrEqual with keys and numeric widths", () => {
+    atWidth(800);
+    const { greaterOrEqual, smallerOrEqual } = useAppBreakpoints();
+    expect(greaterOrEqual("mobile")).toBe(true);
+    expect(smallerOrEqual("desktop")).toBe(true);
+    expect(greaterOrEqual(700)).toBe(true);
+    expect(smallerOrEqual(700)).toBe(false);
   });
 });

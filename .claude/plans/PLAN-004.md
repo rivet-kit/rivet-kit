@@ -2,8 +2,9 @@
 id: PLAN-004
 title: "Overlay Semantics, Accessibility & State Hardening"
 goal: "Implement production-grade overlay semantics (DOM teleports, focus traps, Escape-to-close, body scroll lock, focus return) and full WAI-ARIA APG compliance for Dialog, Drawer, Toast, Menu, Tabs, Accordion, Rating, Slider, and MultiSelect across React and Vue."
-status: planned
+status: completed
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T12:28:00Z
 ---
 
 # PLAN-004 — Overlay Semantics, Accessibility & State Hardening

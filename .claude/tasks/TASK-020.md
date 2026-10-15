@@ -3,8 +3,9 @@ id: TASK-020
 planId: PLAN-004
 title: "Toast Notification Resilience & Lifecycle Management"
 role: frontend
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
+completedAt: 2026-10-15T12:18:00Z
 deps: [TASK-008, TASK-011]
 verificationCommand: "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
 ---

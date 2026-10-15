@@ -82,16 +82,61 @@ if (typeof window !== "undefined") {
   window.addEventListener("click", handleWindowClick);
 }
 
+function handleKeyDown(e: KeyboardEvent) {
+  const container = e.currentTarget as HTMLElement | null;
+  if (!container) return;
+  const items = Array.from(
+    container.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])'),
+  );
+  const target = (e.target as HTMLElement | null)?.closest(
+    '[role="menuitem"]',
+  ) as HTMLElement | null;
+  const idx = target ? items.indexOf(target) : items.indexOf(document.activeElement as HTMLElement);
+  if (idx === -1) return;
+
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    const next = items[(idx + 1) % items.length];
+    next?.focus();
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    const prev = items[(idx - 1 + items.length) % items.length];
+    prev?.focus();
+  } else if (e.key === "Home") {
+    e.preventDefault();
+    items[0]?.focus();
+  } else if (e.key === "End") {
+    e.preventDefault();
+    items[items.length - 1]?.focus();
+  } else if (e.key === "Escape" && props.popup) {
+    e.preventDefault();
+    hide();
+  }
+}
+
 defineExpose({ toggle, show, hide });
 </script>
 
 <template>
   <div v-if="popup" class="hf-menu-portal">
     <Transition name="hf-menu-fade">
-      <div v-if="visible" class="hf-menu-popup" :style="getMenuPosition()">
+      <div
+        v-if="visible"
+        class="hf-menu-popup"
+        role="menu"
+        :style="getMenuPosition()"
+        @keydown="handleKeyDown"
+      >
         <div v-for="(item, index) in menuItems" :key="`${item.label ?? 'item'}-${index}`">
           <hr v-if="item.separator" class="hf-menu-separator" />
-          <button v-else type="button" class="hf-menu-item" @click="handleAction(item)">
+          <button
+            v-else
+            type="button"
+            role="menuitem"
+            tabindex="0"
+            class="hf-menu-item"
+            @click="handleAction(item)"
+          >
             <span v-if="item.icon" class="hf-menu-item__icon"
               ><HfIcon :name="item.icon as IconName" size="1rem"
             /></span>
@@ -102,11 +147,15 @@ defineExpose({ toggle, show, hide });
     </Transition>
   </div>
 
-  <ul v-else class="hf-menu">
+  <ul v-else class="hf-menu" role="menu" @keydown="handleKeyDown">
     <li
       v-for="(item, index) in menuItems"
       :key="`${item.label ?? 'item'}-${index}`"
+      role="menuitem"
+      tabindex="0"
       @click="item.command?.()"
+      @keydown.enter="item.command?.()"
+      @keydown.space.prevent="item.command?.()"
     >
       <span v-if="item.icon" class="hf-menu-item__icon"
         ><HfIcon :name="item.icon as IconName" size="1rem"

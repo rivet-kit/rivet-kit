@@ -1,7 +1,12 @@
 <script setup lang="ts">
 /** HfAccordionContent — the panel body, shown only while its panel is open. */
 import { inject } from "vue";
+import type { BaseAccordionContentProps } from "@rivet-kit/core";
 import { accordionPanelKey } from "./accordionContext";
+
+export type AccordionContentProps = BaseAccordionContentProps;
+
+defineProps<AccordionContentProps>();
 
 const panel = inject(accordionPanelKey, null);
 </script>

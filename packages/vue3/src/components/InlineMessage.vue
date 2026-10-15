@@ -1,14 +1,14 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    severity?: "info" | "success" | "warn" | "error" | "danger" | "secondary" | "contrast" | string;
-    text?: string;
-  }>(),
-  {
-    severity: "info",
-    text: "",
-  },
-);
+import type { BaseInlineMessageProps } from "@rivet-kit/core";
+
+export interface InlineMessageProps extends BaseInlineMessageProps {
+  text?: string;
+}
+
+withDefaults(defineProps<InlineMessageProps>(), {
+  severity: "info",
+  text: "",
+});
 </script>
 
 <template>

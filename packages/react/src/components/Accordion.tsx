@@ -100,9 +100,39 @@ export const AccordionHeader: React.FC<{ className?: string; children?: React.Re
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const root = e.currentTarget.closest(".hf-accordion");
+    if (!root) return;
+    const headers = Array.from(
+      root.querySelectorAll<HTMLButtonElement>(".hf-accordion-header:not([disabled])"),
+    );
+    const idx = headers.indexOf(e.currentTarget);
+    if (idx === -1) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = headers[(idx + 1) % headers.length];
+      next?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = headers[(idx - 1 + headers.length) % headers.length];
+      prev?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      headers[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      headers[headers.length - 1]?.focus();
+    }
+  };
+
   return (
     <button
       type="button"
+      id={panel ? `accordion-header-${panel.value}` : undefined}
+      aria-expanded={panel?.open}
+      aria-controls={panel ? `accordion-content-${panel.value}` : undefined}
+      onKeyDown={handleKeyDown}
       className={`hf-accordion-header w-full flex items-center justify-between p-4 font-semibold text-sm text-left bg-gray-50/50 dark:bg-gray-800/40 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer border-none ${className}`.trim()}
       onClick={handleClick}
     >
@@ -123,6 +153,9 @@ export const AccordionContent: React.FC<{ className?: string; children?: React.R
 
   return (
     <div
+      role="region"
+      id={panel ? `accordion-content-${panel.value}` : undefined}
+      aria-labelledby={panel ? `accordion-header-${panel.value}` : undefined}
       className={`hf-accordion-content p-4 text-sm bg-white dark:bg-gray-900 ${className}`.trim()}
     >
       {children}

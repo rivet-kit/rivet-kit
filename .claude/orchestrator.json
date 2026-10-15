@@ -5,13 +5,22 @@
     "nextTaskId": 41,
     "nextPlanId": 8
   },
-  "activePlanId": "PLAN-003",
+  "activePlanId": "PLAN-005",
   "orchestrator": {
     "status": "running",
     "phase": "executing",
     "base_branch": "main"
   },
-  "queue": ["TASK-013", "TASK-014", "TASK-015"],
+  "queue": [
+    "TASK-023",
+    "TASK-024",
+    "TASK-025",
+    "TASK-026",
+    "TASK-027",
+    "TASK-028",
+    "TASK-029",
+    "TASK-030"
+  ],
   "plans": {
     "PLAN-001": {
       "id": "PLAN-001",
@@ -28,19 +37,19 @@
     "PLAN-003": {
       "id": "PLAN-003",
       "title": "Boss File Decomposition & Vue/React Architectural Parity",
-      "status": "in-progress",
+      "status": "completed",
       "taskCount": 6
     },
     "PLAN-004": {
       "id": "PLAN-004",
       "title": "Overlay Semantics, Accessibility & State Hardening",
-      "status": "planned",
+      "status": "completed",
       "taskCount": 4
     },
     "PLAN-005": {
       "id": "PLAN-005",
       "title": "Testing to Definition of Done & Quality Gates",
-      "status": "planned",
+      "status": "in-progress",
       "taskCount": 8
     },
     "PLAN-006": {
@@ -182,7 +191,7 @@
       "planId": "PLAN-003",
       "title": "React Multi-Component File Decomposition: Data & Navigation",
       "role": "react",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-010", "TASK-011"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react"
@@ -192,7 +201,7 @@
       "planId": "PLAN-003",
       "title": "React Multi-Component File Decomposition: Feedback & Media",
       "role": "react",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-010", "TASK-011"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react"
@@ -202,7 +211,7 @@
       "planId": "PLAN-003",
       "title": "Eliminate any Types & Local Props in React Components",
       "role": "react",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004", "TASK-013", "TASK-014"],
       "verificationCommand": "npm run typecheck --workspace=@rivet-kit/react"
@@ -212,7 +221,7 @@
       "planId": "PLAN-003",
       "title": "Migrate 36 Vue Components to Core Props",
       "role": "vue3",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004"],
       "verificationCommand": "npm run typecheck --workspace=@rivet-kit/vue3"
@@ -222,7 +231,7 @@
       "planId": "PLAN-003",
       "title": "Decompose Boss File apps/landing/src/App.tsx",
       "role": "landing",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-001"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/landing"
@@ -232,7 +241,7 @@
       "planId": "PLAN-003",
       "title": "Decompose Boss Files AppNavbar.vue & DataTable.vue",
       "role": "vue3",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-016"],
       "verificationCommand": "npm test --workspace=@rivet-kit/vue3"
@@ -242,7 +251,7 @@
       "planId": "PLAN-004",
       "title": "Dialog & Drawer Overlay Hardening (React & Vue)",
       "role": "frontend",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-008", "TASK-011"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
@@ -252,7 +261,7 @@
       "planId": "PLAN-004",
       "title": "Toast Notification Resilience & Lifecycle Management",
       "role": "frontend",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-008", "TASK-011"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
@@ -262,7 +271,7 @@
       "planId": "PLAN-004",
       "title": "WAI-ARIA Keyboard Navigation & APG Patterns",
       "role": "frontend",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-010", "TASK-011"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
@@ -272,7 +281,7 @@
       "planId": "PLAN-004",
       "title": "Breakpoints & Responsive Composable Parity",
       "role": "frontend",
-      "status": "todo",
+      "status": "done",
       "priority": "medium",
       "deps": ["TASK-004"],
       "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"

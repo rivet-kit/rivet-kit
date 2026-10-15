@@ -1,12 +1,11 @@
 <script setup lang="ts">
-defineProps<{
+import type { BaseInputTextProps } from "@rivet-kit/core";
+
+export interface InputTextProps extends BaseInputTextProps {
   modelValue?: string | number | null;
-  placeholder?: string;
-  disabled?: boolean;
-  required?: boolean;
-  autocomplete?: string;
-  inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search";
-}>();
+}
+
+defineProps<InputTextProps>();
 
 const emit = defineEmits<{
   "update:modelValue": [value: string];

@@ -1,16 +1,13 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    layout?: "horizontal" | "vertical";
-    type?: "solid" | "dashed" | "dotted";
-    align?: "left" | "center" | "right";
-  }>(),
-  {
-    layout: "horizontal",
-    type: "solid",
-    align: "left",
-  },
-);
+import type { BaseDividerProps } from "@rivet-kit/core";
+
+export type DividerProps = BaseDividerProps;
+
+withDefaults(defineProps<DividerProps>(), {
+  layout: "horizontal",
+  type: "solid",
+  align: "left",
+});
 </script>
 
 <template>

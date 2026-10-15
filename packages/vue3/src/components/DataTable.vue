@@ -1,11 +1,17 @@
-<!-- eslint-disable vue/component-api-style -->
 <script lang="ts">
 // This component inspects its default slot's raw child VNodes (via
 // `slots.default()`) to read each `<Column>`'s declared props and #body
 // slot without mounting them — `<script setup>` has no equivalent for that,
 // so it stays on the Options API `setup()` render-function form.
-import { defineComponent, Fragment, h, onBeforeUnmount, onMounted, ref, type VNode } from "vue";
+import { defineComponent, Fragment, h, ref, type VNode } from "vue";
+import type { BaseDataTableProps } from "@rivet-kit/core";
+import { useFilter } from "../composables/useFilter";
 import HfIcon from "./HfIcon.vue";
+
+export interface DataTableProps<TData = Record<string, unknown>> extends BaseDataTableProps<TData> {
+  loading?: boolean;
+  rowClass?: (data: Record<string, unknown>, index: number) => string | undefined;
+}
 
 // HfDataTable reads column definitions off each child VNode's dynamic
 // slot/prop shape (`<Column field="..." header="...">` with optional
@@ -50,34 +56,9 @@ export default defineComponent({
       });
     const columns = (): VNode[] => flatten(slots.default?.() ?? []);
 
-    // Per-column filter-menu popover (Column's #filter slot). Only one column's popover
-    // is open at a time; `false` (not just `undefined`) on `showFilterMenu` opts a
-    // column out, matching the `:show-filter-menu="false"` API for non-filterable columns.
-    const openFilterIndex = ref<number | null>(null);
+    const { openFilterIndex, toggleFilter, bindDocumentListeners } = useFilter();
     const wrapRef = ref<HTMLElement | null>(null);
-
-    const toggleFilter = (index: number) => {
-      openFilterIndex.value = openFilterIndex.value === index ? null : index;
-    };
-
-    const onDocumentClick = (event: MouseEvent) => {
-      if (openFilterIndex.value === null) return;
-      if (wrapRef.value && !wrapRef.value.contains(event.target as Node)) {
-        openFilterIndex.value = null;
-      }
-    };
-    const onDocumentKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") openFilterIndex.value = null;
-    };
-
-    onMounted(() => {
-      document.addEventListener("click", onDocumentClick);
-      document.addEventListener("keydown", onDocumentKeydown);
-    });
-    onBeforeUnmount(() => {
-      document.removeEventListener("click", onDocumentClick);
-      document.removeEventListener("keydown", onDocumentKeydown);
-    });
+    bindDocumentListeners(wrapRef);
 
     const cellText = (column: VNode, row: Record<string, unknown>, index: number) => {
       const col = column as ColumnVNode;
@@ -155,10 +136,7 @@ export default defineComponent({
                     class: "hf-data-table__filter-popover",
                     onClick: (e: MouseEvent) => e.stopPropagation(),
                   },
-                  // filterSlot()'s return type is intentionally opaque (see ColumnVNode above);
-                  // h()'s children overloads have no variant that accepts an unknown-typed array.
-                  // oxlint-disable-next-line typescript/no-explicit-any
-                  [filterSlot?.()] as any[],
+                  [filterSlot?.() as VNode],
                 )
               : null,
           ],

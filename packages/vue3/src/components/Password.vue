@@ -1,20 +1,17 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import type { BasePasswordProps } from "@rivet-kit/core";
 
-withDefaults(
-  defineProps<{
-    modelValue?: string;
-    toggleMask?: boolean;
-    feedback?: boolean;
-    placeholder?: string;
-  }>(),
-  {
-    modelValue: "",
-    toggleMask: true,
-    feedback: false,
-    placeholder: "",
-  },
-);
+export interface PasswordProps extends BasePasswordProps {
+  modelValue?: string;
+}
+
+withDefaults(defineProps<PasswordProps>(), {
+  modelValue: "",
+  toggleMask: true,
+  feedback: false,
+  placeholder: "",
+});
 
 const emit = defineEmits<{
   "update:modelValue": [value: string];

@@ -1,18 +1,16 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import type { BasePanelProps } from "@rivet-kit/core";
 
-const props = withDefaults(
-  defineProps<{
-    header?: string;
-    toggleable?: boolean;
-    collapsed?: boolean;
-  }>(),
-  {
-    header: "",
-    toggleable: false,
-    collapsed: false,
-  },
-);
+export interface PanelProps extends BasePanelProps {
+  header?: string;
+}
+
+const props = withDefaults(defineProps<PanelProps>(), {
+  header: "",
+  toggleable: false,
+  collapsed: false,
+});
 
 const isCollapsed = ref(props.collapsed);
 function toggle() {

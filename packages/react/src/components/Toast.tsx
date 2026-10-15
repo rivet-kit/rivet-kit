@@ -9,9 +9,19 @@ export interface ToastProps extends BaseToastProps {
 
 type ToastListener = (messages: ToastMessage[]) => void;
 
+interface ActiveToastEntry {
+  id: number;
+  item: ToastMessage;
+  startTime: number;
+  remainingTime: number;
+  timerId: ReturnType<typeof setTimeout> | null;
+  isPaused: boolean;
+}
+
 class ToastStore {
   private messages: ToastMessage[] = [];
   private listeners: Set<ToastListener> = new Set();
+  private activeToasts: Map<number, ActiveToastEntry> = new Map();
 
   getMessages() {
     return this.messages;
@@ -29,30 +39,80 @@ class ToastStore {
   }
 
   add(message: Partial<ToastMessage> & { summary?: string; detail?: string }) {
+    const id = Date.now() + Math.random();
+    const life = message.life ?? 3000;
     const item: ToastMessage = {
-      id: Date.now() + Math.random(),
+      id,
       severity: message.severity ?? "info",
       summary: message.summary ?? "",
       detail: message.detail ?? "",
-      life: message.life ?? 3000,
+      life,
     };
+
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    if (life > 0) {
+      timerId = setTimeout(() => {
+        this.remove(id);
+      }, life);
+    }
+
+    this.activeToasts.set(id, {
+      id,
+      item,
+      startTime: Date.now(),
+      remainingTime: life,
+      timerId,
+      isPaused: false,
+    });
 
     this.messages = [...this.messages, item];
     this.notify();
+    return id;
+  }
 
-    if (item.life && item.life > 0) {
-      setTimeout(() => {
-        this.remove(item.id);
-      }, item.life);
+  pause(id: number) {
+    const entry = this.activeToasts.get(id);
+    if (!entry || entry.isPaused || !entry.timerId) return;
+
+    clearTimeout(entry.timerId);
+    entry.timerId = null;
+    const elapsed = Date.now() - entry.startTime;
+    entry.remainingTime = Math.max(0, entry.remainingTime - elapsed);
+    entry.isPaused = true;
+  }
+
+  resume(id: number) {
+    const entry = this.activeToasts.get(id);
+    if (!entry || !entry.isPaused) return;
+
+    if (entry.remainingTime > 0) {
+      entry.startTime = Date.now();
+      entry.isPaused = false;
+      entry.timerId = setTimeout(() => {
+        this.remove(id);
+      }, entry.remainingTime);
+    } else {
+      this.remove(id);
     }
   }
 
   remove(id: number) {
+    const entry = this.activeToasts.get(id);
+    if (entry?.timerId) {
+      clearTimeout(entry.timerId);
+    }
+    this.activeToasts.delete(id);
     this.messages = this.messages.filter((m) => m.id !== id);
     this.notify();
   }
 
   clear() {
+    for (const entry of this.activeToasts.values()) {
+      if (entry.timerId) {
+        clearTimeout(entry.timerId);
+      }
+    }
+    this.activeToasts.clear();
     this.messages = [];
     this.notify();
   }
@@ -64,6 +124,9 @@ export function useToast() {
   return {
     add: (msg: Partial<ToastMessage> & { summary?: string; detail?: string }) =>
       toastStore.add(msg),
+    remove: (id: number) => toastStore.remove(id),
+    pause: (id: number) => toastStore.pause(id),
+    resume: (id: number) => toastStore.resume(id),
     clear: () => toastStore.clear(),
   };
 }
@@ -78,9 +141,19 @@ export const Toast: React.FC<ToastProps> = ({ position = "top-right", className 
   if (messages.length === 0) return null;
 
   return (
-    <div className={`hf-toast-container hf-toast-container--${position} ${className}`.trim()}>
+    <div
+      className={`hf-toast-container hf-toast-container--${position} ${className}`.trim()}
+      aria-live="polite"
+      aria-atomic="true"
+    >
       {messages.map((msg) => (
-        <div key={msg.id} className={`hf-toast-item hf-toast-item--${msg.severity}`} role="alert">
+        <div
+          key={msg.id}
+          className={`hf-toast-item hf-toast hf-toast-item--${msg.severity}`}
+          role="alert"
+          onMouseEnter={() => toastStore.pause(msg.id)}
+          onMouseLeave={() => toastStore.resume(msg.id)}
+        >
           <div className="hf-toast-content">
             {msg.summary && <div className="hf-toast-title">{msg.summary}</div>}
             {msg.detail && <div className="hf-toast-detail">{msg.detail}</div>}

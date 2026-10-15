@@ -1,4 +1,4 @@
-import { inject, shallowRef, type InjectionKey } from "vue";
+import { inject, getCurrentInstance, shallowRef, type InjectionKey } from "vue";
 
 import Accordion from "./components/Accordion.vue";
 import AccordionContent from "./components/AccordionContent.vue";
@@ -61,12 +61,28 @@ export interface ToastMessage {
   life?: number;
 }
 
-const toastKey: InjectionKey<{
-  add: (message: Partial<ToastMessage> & { summary?: string; detail?: string }) => void;
+export interface ToastApi {
+  add: (message: Partial<ToastMessage> & { summary?: string; detail?: string }) => number;
+  remove: (id: number) => void;
+  pause: (id: number) => void;
+  resume: (id: number) => void;
   clear: () => void;
-}> = Symbol("rivet-kit-toast");
+}
+
+const toastKey: InjectionKey<ToastApi> = Symbol("rivet-kit-toast");
 
 export const toastStore = shallowRef<ToastMessage[]>([]);
+
+interface ActiveToastEntry {
+  id: number;
+  item: ToastMessage;
+  startTime: number;
+  remainingTime: number;
+  timerId: ReturnType<typeof setTimeout> | null;
+  isPaused: boolean;
+}
+
+const activeToasts = new Map<number, ActiveToastEntry>();
 
 function createToastMessage(
   message: Partial<ToastMessage> & { summary?: string; detail?: string },
@@ -80,33 +96,88 @@ function createToastMessage(
   };
 }
 
-function createToastApi() {
+function createToastApi(): ToastApi {
+  const remove = (id: number) => {
+    const entry = activeToasts.get(id);
+    if (entry?.timerId) {
+      clearTimeout(entry.timerId);
+    }
+    activeToasts.delete(id);
+    toastStore.value = toastStore.value.filter((entry) => entry.id !== id);
+  };
+
   const add = (message: Partial<ToastMessage> & { summary?: string; detail?: string }) => {
     const item = createToastMessage(message);
-    toastStore.value = [...toastStore.value, item];
+    const life = item.life ?? 3000;
 
-    if (item.life && item.life > 0) {
-      setTimeout(() => {
-        toastStore.value = toastStore.value.filter((entry) => entry.id !== item.id);
-      }, item.life);
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    if (life > 0) {
+      timerId = setTimeout(() => {
+        remove(item.id);
+      }, life);
+    }
+
+    activeToasts.set(item.id, {
+      id: item.id,
+      item,
+      startTime: Date.now(),
+      remainingTime: life,
+      timerId,
+      isPaused: false,
+    });
+
+    toastStore.value = [...toastStore.value, item];
+    return item.id;
+  };
+
+  const pause = (id: number) => {
+    const entry = activeToasts.get(id);
+    if (!entry || entry.isPaused || !entry.timerId) return;
+
+    clearTimeout(entry.timerId);
+    entry.timerId = null;
+    const elapsed = Date.now() - entry.startTime;
+    entry.remainingTime = Math.max(0, entry.remainingTime - elapsed);
+    entry.isPaused = true;
+  };
+
+  const resume = (id: number) => {
+    const entry = activeToasts.get(id);
+    if (!entry || !entry.isPaused) return;
+
+    if (entry.remainingTime > 0) {
+      entry.startTime = Date.now();
+      entry.isPaused = false;
+      entry.timerId = setTimeout(() => {
+        remove(id);
+      }, entry.remainingTime);
+    } else {
+      remove(id);
     }
   };
 
   const clear = () => {
+    for (const entry of activeToasts.values()) {
+      if (entry.timerId) clearTimeout(entry.timerId);
+    }
+    activeToasts.clear();
     toastStore.value = [];
   };
 
-  return { add, clear };
+  return { add, remove, pause, resume, clear };
 }
 
-export function useToast() {
-  const injected = inject(toastKey, undefined);
+const defaultToastApi = createToastApi();
 
-  if (injected) {
-    return injected;
+export function useToast(): ToastApi {
+  if (getCurrentInstance()) {
+    const injected = inject(toastKey, undefined);
+    if (injected) {
+      return injected;
+    }
   }
 
-  return createToastApi();
+  return defaultToastApi;
 }
 
 export function installRivetKit<

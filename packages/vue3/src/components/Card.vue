@@ -1,20 +1,28 @@
+<script setup lang="ts">
+import type { BaseCardProps } from "@rivet-kit/core";
+
+export type CardProps = BaseCardProps;
+
+const props = defineProps<CardProps>();
+</script>
+
 <template>
   <div class="hf-card rk-card p-card">
-    <div v-if="$slots.header" class="hf-card__header p-card-header">
-      <slot name="header" />
+    <div v-if="$slots.header || props.header" class="hf-card__header p-card-header">
+      <slot name="header">{{ props.header }}</slot>
     </div>
-    <div v-if="$slots.title" class="hf-card__title p-card-title">
-      <slot name="title" />
+    <div v-if="$slots.title || props.title" class="hf-card__title p-card-title">
+      <slot name="title">{{ props.title }}</slot>
     </div>
-    <div v-if="$slots.subtitle" class="hf-card__subtitle p-card-subtitle">
-      <slot name="subtitle" />
+    <div v-if="$slots.subtitle || props.subtitle" class="hf-card__subtitle p-card-subtitle">
+      <slot name="subtitle">{{ props.subtitle }}</slot>
     </div>
     <div class="hf-card__content p-card-content">
       <slot name="content" />
       <slot />
     </div>
-    <div v-if="$slots.footer" class="hf-card__footer p-card-footer">
-      <slot name="footer" />
+    <div v-if="$slots.footer || props.footer" class="hf-card__footer p-card-footer">
+      <slot name="footer">{{ props.footer }}</slot>
     </div>
   </div>
 </template>

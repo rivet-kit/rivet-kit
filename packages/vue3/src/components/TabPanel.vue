@@ -1,17 +1,25 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { tabKey, type TabValue } from "./tabContext";
+import type { BaseTabPanelProps } from "@rivet-kit/core";
+import { tabKey } from "./tabContext";
 
-const props = defineProps<{
-  value: TabValue;
-}>();
+export type TabPanelProps = BaseTabPanelProps;
+
+const props = defineProps<TabPanelProps>();
 
 const tabsContext = inject(tabKey);
 const isActive = computed(() => tabsContext?.activeTab.value === props.value);
 </script>
 
 <template>
-  <div v-show="isActive" role="tabpanel" class="rk-tabpanel p-tabpanel">
+  <div
+    v-show="isActive"
+    :id="`tabpanel-${value}`"
+    role="tabpanel"
+    :aria-labelledby="`tab-${value}`"
+    tabindex="0"
+    class="rk-tabpanel p-tabpanel"
+  >
     <slot />
   </div>
 </template>

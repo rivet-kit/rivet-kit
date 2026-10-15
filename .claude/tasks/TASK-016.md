@@ -3,7 +3,7 @@ id: TASK-016
 planId: PLAN-003
 title: "Migrate 36 Vue Components to Core Props"
 role: vue3
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-004]
 verificationCommand: "npm run typecheck --workspace=@rivet-kit/vue3"

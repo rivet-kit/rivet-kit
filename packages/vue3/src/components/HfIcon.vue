@@ -5,25 +5,13 @@ import {
   getRegisteredIcon,
   isSvgPath,
   getGlyph,
+  type BaseHfIconProps,
   type IconDefinition,
-  type IconName,
-  type IconToken,
 } from "@rivet-kit/core";
 
-interface Props {
-  name?: IconName | string;
-  token?: IconToken;
-  path?: string;
-  paths?: string[];
-  viewBox?: string;
-  size?: number | string;
-  decorative?: boolean;
-  ariaLabel?: string;
-  stroke?: string;
-  strokeWidth?: number | string;
-}
+export type HfIconProps = BaseHfIconProps;
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<HfIconProps>(), {
   size: 20,
   decorative: true,
   name: undefined,

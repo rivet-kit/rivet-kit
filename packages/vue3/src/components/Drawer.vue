@@ -1,49 +1,146 @@
 <script setup lang="ts">
-/**
- * Drawer — slide-in panel anchored to an edge of the viewport, with a
- * click-to-dismiss backdrop. Modeled after Dialog.vue's visible/backdrop
- * pattern but anchored to a screen edge instead of centered.
- *
- * Props:
- * - `visible` (boolean) — controls open/closed state.
- * - `position` ("bottom" | "top" | "left" | "right", default "bottom").
- *
- * Emits: `update:visible` — fired with `false` when the backdrop is clicked.
- * Slots: `header` (optional), default (body content).
- */
+import { ref, watch, nextTick, onMounted, onUnmounted } from "vue";
 import type { BaseDrawerProps } from "@rivet-kit/core";
 
-withDefaults(defineProps<BaseDrawerProps>(), {
+const props = withDefaults(defineProps<BaseDrawerProps>(), {
   position: "bottom",
+  dismissableMask: true,
+  closeOnEscape: true,
+  blockScroll: true,
+  teleport: true,
 });
 
 const emit = defineEmits<{ "update:visible": [value: boolean] }>();
+
+const panelRef = ref<HTMLElement | null>(null);
+let prevActiveElement: HTMLElement | null = null;
+let prevBodyOverflow = "";
+
+function handleBackdropClick() {
+  if (props.dismissableMask) {
+    emit("update:visible", false);
+  }
+}
+
+function handleKeyDown(e: KeyboardEvent) {
+  if (!props.visible) return;
+
+  if (e.key === "Escape" && props.closeOnEscape) {
+    e.stopPropagation();
+    emit("update:visible", false);
+    return;
+  }
+
+  if (e.key === "Tab" && panelRef.value) {
+    const focusables = Array.from(
+      panelRef.value.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+
+    if (focusables.length === 0) {
+      e.preventDefault();
+      return;
+    }
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey) {
+      if (document.activeElement === first || !panelRef.value.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (document.activeElement === last || !panelRef.value.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+}
+
+watch(
+  () => props.visible,
+  (newVal) => {
+    if (typeof document === "undefined") return;
+
+    if (newVal) {
+      prevActiveElement = document.activeElement as HTMLElement | null;
+
+      if (props.blockScroll) {
+        prevBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+      }
+
+      nextTick(() => {
+        if (!panelRef.value) return;
+        const focusables = panelRef.value.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length > 0) {
+          focusables[0].focus();
+        } else {
+          panelRef.value.focus();
+        }
+      });
+    } else {
+      if (props.blockScroll && prevBodyOverflow !== undefined) {
+        document.body.style.overflow = prevBodyOverflow;
+      }
+      if (prevActiveElement) {
+        prevActiveElement.focus?.();
+        prevActiveElement = null;
+      }
+    }
+  },
+  { immediate: true },
+);
+
+onMounted(() => {
+  if (typeof window !== "undefined") {
+    window.addEventListener("keydown", handleKeyDown);
+  }
+});
+
+onUnmounted(() => {
+  if (typeof window !== "undefined") {
+    window.removeEventListener("keydown", handleKeyDown);
+  }
+  if (props.visible) {
+    if (props.blockScroll && typeof document !== "undefined") {
+      document.body.style.overflow = prevBodyOverflow;
+    }
+    if (prevActiveElement) {
+      prevActiveElement.focus?.();
+    }
+  }
+});
 </script>
 
 <template>
-  <div
-    v-if="visible"
-    class="hf-drawer"
-    :class="`hf-drawer--${position}`"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="hf-drawer__backdrop" @click="emit('update:visible', false)" />
-    <div class="hf-drawer__panel">
-      <div v-if="$slots.header" class="hf-drawer__header">
-        <slot name="header" />
-      </div>
-      <div class="hf-drawer__content">
-        <slot />
+  <Teleport to="body" :disabled="teleport === false">
+    <div
+      v-if="visible"
+      class="hf-drawer"
+      :class="`hf-drawer--${position}`"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="hf-drawer__backdrop" @click="handleBackdropClick" />
+      <div ref="panelRef" class="hf-drawer__panel" tabindex="-1">
+        <div v-if="$slots.header" class="hf-drawer__header">
+          <slot name="header" />
+        </div>
+        <div class="hf-drawer__content">
+          <slot />
+        </div>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <style scoped>
-/* @layer components + :where() — see Button.vue's own comment for why this
-   is required (Tailwind v4 layer ordering + Vue scoped-style specificity),
-   the same reasoning applies verbatim here. */
 @layer properties, theme, base, components, utilities;
 
 @layer components {

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { tabKey, type TabValue } from "./tabContext";
+import type { BaseTabProps } from "@rivet-kit/core";
+import { tabKey } from "./tabContext";
 
-const props = defineProps<{
-  value: TabValue;
-  disabled?: boolean;
-}>();
+export type TabProps = BaseTabProps;
+
+const props = defineProps<TabProps>();
 
 const tabsContext = inject(tabKey);
 const isActive = computed(() => tabsContext?.activeTab.value === props.value);
@@ -19,9 +19,12 @@ function handleClick() {
 
 <template>
   <button
+    :id="`tab-${value}`"
     type="button"
     role="tab"
     :aria-selected="isActive"
+    :aria-controls="`tabpanel-${value}`"
+    :tabindex="isActive ? 0 : -1"
     :disabled="disabled"
     :class="[
       'rk-tab p-tab px-4 py-2 font-medium text-sm border-b-2 transition-colors cursor-pointer',

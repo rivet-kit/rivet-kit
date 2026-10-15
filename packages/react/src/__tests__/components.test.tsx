@@ -43,6 +43,10 @@ import {
   TabPanel,
   DataTable,
   Column,
+  DataView,
+  Carousel,
+  MultiSelect,
+  RadioButton,
   useToast,
   toastStore,
 } from "../index";
@@ -321,5 +325,50 @@ describe("@rivet-kit/react UI components", () => {
     expect(toastStore.getMessages()[0].summary).toBe("Test Toast");
     clear();
     expect(toastStore.getMessages()).toHaveLength(0);
+  });
+
+  it("renders MultiSelect and RadioButton with type safety", () => {
+    const handleMultiChange = vi.fn();
+    const handleRadioChange = vi.fn();
+    render(
+      <>
+        <MultiSelect
+          options={[
+            { label: "Option A", value: "a" },
+            { label: "Option B", value: "b" },
+          ]}
+          value={["a"]}
+          onChange={handleMultiChange}
+        />
+        <RadioButton
+          name="group"
+          value="selected-val"
+          checked={false}
+          onChange={handleRadioChange}
+        />
+      </>,
+    );
+    const options = screen.getAllByRole("option");
+    expect(options).toHaveLength(2);
+    const radio = screen.getByRole("radio");
+    fireEvent.click(radio);
+    expect(handleRadioChange).toHaveBeenCalledWith("selected-val");
+  });
+
+  it("renders DataView and Carousel standalone components", () => {
+    render(
+      <>
+        <DataView
+          value={[{ id: "1", name: "Item 1" }]}
+          itemTemplate={(item) => <div>{item.name}</div>}
+        />
+        <Carousel
+          value={[{ id: "1", title: "Slide 1" }]}
+          itemTemplate={(slide) => <div>{slide.title}</div>}
+        />
+      </>,
+    );
+    expect(screen.getByText("Item 1")).toBeDefined();
+    expect(screen.getByText("Slide 1")).toBeDefined();
   });
 });

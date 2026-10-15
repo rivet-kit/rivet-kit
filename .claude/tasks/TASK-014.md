@@ -3,7 +3,7 @@ id: TASK-014
 planId: PLAN-003
 title: "React Multi-Component File Decomposition: Feedback & Media"
 role: react
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-010, TASK-011]
 verificationCommand: "npm test --workspace=@rivet-kit/react"

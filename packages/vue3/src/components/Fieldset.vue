@@ -1,18 +1,16 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import type { BaseFieldsetProps } from "@rivet-kit/core";
 
-const props = withDefaults(
-  defineProps<{
-    legend?: string;
-    toggleable?: boolean;
-    collapsed?: boolean;
-  }>(),
-  {
-    legend: "",
-    toggleable: false,
-    collapsed: false,
-  },
-);
+export interface FieldsetProps extends BaseFieldsetProps {
+  legend?: string;
+}
+
+const props = withDefaults(defineProps<FieldsetProps>(), {
+  legend: "",
+  toggleable: false,
+  collapsed: false,
+});
 
 const isCollapsed = ref(props.collapsed);
 function toggle() {

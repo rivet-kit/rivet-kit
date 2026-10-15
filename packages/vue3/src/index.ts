@@ -76,6 +76,12 @@ export type { IconName, IconToken } from "./icons/icon.types";
 // ─── Composables ────────────────────────────────────────────────────────────
 export { useAppBreakpoints, APP_BREAKPOINTS } from "./composables/useAppBreakpoints";
 export type { AppBreakpoints } from "./composables/useAppBreakpoints";
+export { useSort } from "./composables/useSort";
+export type { SortOrder, UseSortReturn } from "./composables/useSort";
+export { useFilter } from "./composables/useFilter";
+export type { UseFilterReturn } from "./composables/useFilter";
+export { usePagination } from "./composables/usePagination";
+export type { UsePaginationReturn } from "./composables/usePagination";
 
 // ─── Theme ───────────────────────────────────────────────────────────────────
 export { rivetPreset, default as defaultPreset } from "./theme/rivetPreset";

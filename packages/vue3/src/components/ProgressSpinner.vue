@@ -1,14 +1,12 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    strokeWidth?: string;
-    animationDuration?: string;
-  }>(),
-  {
-    strokeWidth: "4",
-    animationDuration: "1.5s",
-  },
-);
+import type { BaseProgressSpinnerProps } from "@rivet-kit/core";
+
+export type ProgressSpinnerProps = BaseProgressSpinnerProps;
+
+withDefaults(defineProps<ProgressSpinnerProps>(), {
+  strokeWidth: "4",
+  animationDuration: "1.5s",
+});
 </script>
 
 <template>

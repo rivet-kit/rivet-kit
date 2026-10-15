@@ -43,8 +43,38 @@ export const TabList: React.FC<{ className?: string; children?: React.ReactNode 
   className = "",
   children,
 }) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const tabs = Array.from(
+      e.currentTarget.querySelectorAll<HTMLButtonElement>('button[role="tab"]:not([disabled])'),
+    );
+    const activeIdx = tabs.findIndex((t) => t === document.activeElement);
+    if (activeIdx === -1) return;
+
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = tabs[(activeIdx + 1) % tabs.length];
+      next?.focus();
+      next?.click();
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = tabs[(activeIdx - 1 + tabs.length) % tabs.length];
+      prev?.focus();
+      prev?.click();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      tabs[0]?.focus();
+      tabs[0]?.click();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      tabs[tabs.length - 1]?.focus();
+      tabs[tabs.length - 1]?.click();
+    }
+  };
+
   return (
     <div
+      role="tablist"
+      onKeyDown={handleKeyDown}
       className={`p-tablist flex border-b border-gray-200 dark:border-gray-800 gap-2 ${className}`.trim()}
     >
       {children}
@@ -65,7 +95,10 @@ export const Tab: React.FC<TabProps> = ({ value, className = "", children }) => 
     <button
       type="button"
       role="tab"
+      id={`tab-${value}`}
+      aria-controls={`tabpanel-${value}`}
       aria-selected={isActive}
+      tabIndex={isActive ? 0 : -1}
       className={`p-tab px-4 py-2 font-semibold text-sm border-b-2 transition-colors cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
         isActive
           ? "border-emerald-600 text-emerald-600 dark:text-emerald-400"
@@ -95,7 +128,13 @@ export const TabPanel: React.FC<TabPanelProps> = ({ value, className = "", child
   if (ctx && ctx.activeTab !== value) return null;
 
   return (
-    <div role="tabpanel" className={`p-tabpanel text-sm ${className}`.trim()}>
+    <div
+      role="tabpanel"
+      id={`tabpanel-${value}`}
+      aria-labelledby={`tab-${value}`}
+      tabIndex={0}
+      className={`p-tabpanel text-sm ${className}`.trim()}
+    >
       {children}
     </div>
   );

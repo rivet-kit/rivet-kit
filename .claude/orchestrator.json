@@ -1,0 +1,461 @@
+{
+  "version": "2",
+  "updatedAt": "2026-10-15T08:30:00Z",
+  "counters": {
+    "nextTaskId": 41,
+    "nextPlanId": 8
+  },
+  "activePlanId": "PLAN-001",
+  "orchestrator": {
+    "status": "idle",
+    "phase": "init",
+    "base_branch": "main"
+  },
+  "queue": ["TASK-001", "TASK-003"],
+  "plans": {
+    "PLAN-001": {
+      "id": "PLAN-001",
+      "title": "Foundation, Landing Honesty & Core Contract Unification",
+      "status": "planned",
+      "taskCount": 5
+    },
+    "PLAN-002": {
+      "id": "PLAN-002",
+      "title": "Single Design System & Tailwind Elimination",
+      "status": "planned",
+      "taskCount": 7
+    },
+    "PLAN-003": {
+      "id": "PLAN-003",
+      "title": "Boss File Decomposition & Vue/React Architectural Parity",
+      "status": "planned",
+      "taskCount": 6
+    },
+    "PLAN-004": {
+      "id": "PLAN-004",
+      "title": "Overlay Semantics, Accessibility & State Hardening",
+      "status": "planned",
+      "taskCount": 4
+    },
+    "PLAN-005": {
+      "id": "PLAN-005",
+      "title": "Testing to Definition of Done & Quality Gates",
+      "status": "planned",
+      "taskCount": 8
+    },
+    "PLAN-006": {
+      "id": "PLAN-006",
+      "title": "Package Documentation, JSDoc & Landing Rebuild",
+      "status": "planned",
+      "taskCount": 4
+    },
+    "PLAN-007": {
+      "id": "PLAN-007",
+      "title": "Adapter Quarantine, Svelte 5 Modernization & Parity",
+      "status": "planned",
+      "taskCount": 6
+    }
+  },
+  "tasks": {
+    "TASK-001": {
+      "id": "TASK-001",
+      "planId": "PLAN-001",
+      "title": "Audit Corrections & Landing Page Honesty Fixes",
+      "role": "landing",
+      "status": "todo",
+      "priority": "high",
+      "deps": [],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/landing"
+    },
+    "TASK-002": {
+      "id": "TASK-002",
+      "planId": "PLAN-001",
+      "title": "Adapter Quarantine Strategy & Release Decoupling",
+      "role": "devops",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-001"],
+      "verificationCommand": "npm run format:check && npm run lint"
+    },
+    "TASK-003": {
+      "id": "TASK-003",
+      "planId": "PLAN-001",
+      "title": "Unified Color Contract (severity over variant)",
+      "role": "core",
+      "status": "todo",
+      "priority": "high",
+      "deps": [],
+      "verificationCommand": "npm run typecheck --workspace=@rivet-kit/core"
+    },
+    "TASK-004": {
+      "id": "TASK-004",
+      "planId": "PLAN-001",
+      "title": "Core Props Cleanup: Union Narrowing & Duplicate Alias Removal",
+      "role": "core",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-003"],
+      "verificationCommand": "npm run typecheck --workspace=@rivet-kit/core"
+    },
+    "TASK-005": {
+      "id": "TASK-005",
+      "planId": "PLAN-001",
+      "title": "CI Quality Gates & Coverage Configuration",
+      "role": "devops",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-002", "TASK-004"],
+      "verificationCommand": "npm run lint && npm run format:check && npm run typecheck"
+    },
+    "TASK-006": {
+      "id": "TASK-006",
+      "planId": "PLAN-002",
+      "title": "Centralize Design Tokens in @rivet-kit/core/theme.css",
+      "role": "styling",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/core"
+    },
+    "TASK-007": {
+      "id": "TASK-007",
+      "planId": "PLAN-002",
+      "title": "Centralize Glyph Data in Core (icons/glyphs.ts)",
+      "role": "core",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/core"
+    },
+    "TASK-008": {
+      "id": "TASK-008",
+      "planId": "PLAN-002",
+      "title": "Split Monolithic style.css into Component-Level CSS in Core",
+      "role": "styling",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-006"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/core"
+    },
+    "TASK-009": {
+      "id": "TASK-009",
+      "planId": "PLAN-002",
+      "title": "Automated CSS Class Validator Script",
+      "role": "tooling",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-008"],
+      "verificationCommand": "node scripts/check-css-classes.mjs"
+    },
+    "TASK-010": {
+      "id": "TASK-010",
+      "planId": "PLAN-002",
+      "title": "Remove Tailwind Utilities from React Components — Phase A: Form Controls",
+      "role": "react",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-008", "TASK-009"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react"
+    },
+    "TASK-011": {
+      "id": "TASK-011",
+      "planId": "PLAN-002",
+      "title": "Remove Tailwind Utilities from React Components — Phase B: Displays & Overlays",
+      "role": "react",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-008", "TASK-009"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react"
+    },
+    "TASK-012": {
+      "id": "TASK-012",
+      "planId": "PLAN-002",
+      "title": "Tokenize Vue Scoped Styles & Verify WCAG AA Contrast",
+      "role": "vue3",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-006"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/vue3"
+    },
+    "TASK-013": {
+      "id": "TASK-013",
+      "planId": "PLAN-003",
+      "title": "React Multi-Component File Decomposition: Data & Navigation",
+      "role": "react",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-010", "TASK-011"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react"
+    },
+    "TASK-014": {
+      "id": "TASK-014",
+      "planId": "PLAN-003",
+      "title": "React Multi-Component File Decomposition: Feedback & Media",
+      "role": "react",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-010", "TASK-011"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react"
+    },
+    "TASK-015": {
+      "id": "TASK-015",
+      "planId": "PLAN-003",
+      "title": "Eliminate any Types & Local Props in React Components",
+      "role": "react",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004", "TASK-013", "TASK-014"],
+      "verificationCommand": "npm run typecheck --workspace=@rivet-kit/react"
+    },
+    "TASK-016": {
+      "id": "TASK-016",
+      "planId": "PLAN-003",
+      "title": "Migrate 36 Vue Components to Core Props",
+      "role": "vue3",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004"],
+      "verificationCommand": "npm run typecheck --workspace=@rivet-kit/vue3"
+    },
+    "TASK-017": {
+      "id": "TASK-017",
+      "planId": "PLAN-003",
+      "title": "Decompose Boss File apps/landing/src/App.tsx",
+      "role": "landing",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-001"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/landing"
+    },
+    "TASK-018": {
+      "id": "TASK-018",
+      "planId": "PLAN-003",
+      "title": "Decompose Boss Files AppNavbar.vue & DataTable.vue",
+      "role": "vue3",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-016"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/vue3"
+    },
+    "TASK-019": {
+      "id": "TASK-019",
+      "planId": "PLAN-004",
+      "title": "Dialog & Drawer Overlay Hardening (React & Vue)",
+      "role": "frontend",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-008", "TASK-011"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
+    },
+    "TASK-020": {
+      "id": "TASK-020",
+      "planId": "PLAN-004",
+      "title": "Toast Notification Resilience & Lifecycle Management",
+      "role": "frontend",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-008", "TASK-011"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
+    },
+    "TASK-021": {
+      "id": "TASK-021",
+      "planId": "PLAN-004",
+      "title": "WAI-ARIA Keyboard Navigation & APG Patterns",
+      "role": "frontend",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-010", "TASK-011"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
+    },
+    "TASK-022": {
+      "id": "TASK-022",
+      "planId": "PLAN-004",
+      "title": "Breakpoints & Responsive Composable Parity",
+      "role": "frontend",
+      "status": "todo",
+      "priority": "medium",
+      "deps": ["TASK-004"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/react && npm test --workspace=@rivet-kit/vue3"
+    },
+    "TASK-023": {
+      "id": "TASK-023",
+      "planId": "PLAN-005",
+      "title": "React Unit Test Expansion to 100% Statement/Branch Coverage",
+      "role": "react/qa",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-010", "TASK-011", "TASK-013", "TASK-014", "TASK-015"],
+      "verificationCommand": "npm run test:coverage --workspace=@rivet-kit/react"
+    },
+    "TASK-024": {
+      "id": "TASK-024",
+      "planId": "PLAN-005",
+      "title": "Vue 3 Unit Test Coverage Gap Close to 100%",
+      "role": "vue3/qa",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-012", "TASK-016", "TASK-018", "TASK-020"],
+      "verificationCommand": "npm run test:coverage --workspace=@rivet-kit/vue3"
+    },
+    "TASK-025": {
+      "id": "TASK-025",
+      "planId": "PLAN-005",
+      "title": "Core Contract Type Tests (expectTypeOf) & Theme Token Tests",
+      "role": "core/qa",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-003", "TASK-004", "TASK-006"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/core"
+    },
+    "TASK-026": {
+      "id": "TASK-026",
+      "planId": "PLAN-005",
+      "title": "Cross-Framework Visual & DOM Parity Test Suite",
+      "role": "parity/qa",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-013", "TASK-014", "TASK-016", "TASK-025"],
+      "verificationCommand": "npm run test:parity"
+    },
+    "TASK-027": {
+      "id": "TASK-027",
+      "planId": "PLAN-005",
+      "title": "Interactive Component Test Harness App",
+      "role": "harness",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-006", "TASK-008", "TASK-010", "TASK-011"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/test-harness"
+    },
+    "TASK-028": {
+      "id": "TASK-028",
+      "planId": "PLAN-005",
+      "title": "Playwright E2E & Axe Accessibility Suite",
+      "role": "e2e/a11y",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-019", "TASK-020", "TASK-021", "TASK-027"],
+      "verificationCommand": "npx playwright test --project=a11y"
+    },
+    "TASK-029": {
+      "id": "TASK-029",
+      "planId": "PLAN-005",
+      "title": "Playwright Visual Regression Testing",
+      "role": "visual/qa",
+      "status": "todo",
+      "priority": "medium",
+      "deps": ["TASK-027", "TASK-028"],
+      "verificationCommand": "npx playwright test --project=visual"
+    },
+    "TASK-030": {
+      "id": "TASK-030",
+      "planId": "PLAN-005",
+      "title": "Stryker Mutation Testing Setup & Quality Thresholds",
+      "role": "mutation",
+      "status": "todo",
+      "priority": "medium",
+      "deps": ["TASK-023", "TASK-024", "TASK-025"],
+      "verificationCommand": "npx stryker run"
+    },
+    "TASK-031": {
+      "id": "TASK-031",
+      "planId": "PLAN-006",
+      "title": "JSDoc Documentation for Every Core Component Prop",
+      "role": "core/docs",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004"],
+      "verificationCommand": "npm run typecheck --workspace=@rivet-kit/core"
+    },
+    "TASK-032": {
+      "id": "TASK-032",
+      "planId": "PLAN-006",
+      "title": "Per-Package README & Package Metadata Overhaul",
+      "role": "docs",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-002", "TASK-006"],
+      "verificationCommand": "npm run format:check"
+    },
+    "TASK-033": {
+      "id": "TASK-033",
+      "planId": "PLAN-006",
+      "title": "Interactive Documentation Site Setup",
+      "role": "docs-site",
+      "status": "todo",
+      "priority": "medium",
+      "deps": ["TASK-027", "TASK-031"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/test-harness"
+    },
+    "TASK-034": {
+      "id": "TASK-034",
+      "planId": "PLAN-006",
+      "title": "Rebuild Landing Page on Verified Rivet Kit Components",
+      "role": "landing",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-006", "TASK-008", "TASK-010", "TASK-011", "TASK-017"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/landing"
+    },
+    "TASK-035": {
+      "id": "TASK-035",
+      "planId": "PLAN-007",
+      "title": "Svelte Adapter Modernization to Svelte 5 Runes",
+      "role": "svelte",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004", "TASK-007", "TASK-008"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/svelte"
+    },
+    "TASK-036": {
+      "id": "TASK-036",
+      "planId": "PLAN-007",
+      "title": "Svelte Build Pipeline, svelte-check & Tests",
+      "role": "svelte/qa",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-035"],
+      "verificationCommand": "npm run typecheck --workspace=@rivet-kit/svelte && npm test --workspace=@rivet-kit/svelte"
+    },
+    "TASK-037": {
+      "id": "TASK-037",
+      "planId": "PLAN-007",
+      "title": "Astro Adapter Real Build & astro check",
+      "role": "astro",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004", "TASK-007", "TASK-008"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/astro && npm run typecheck --workspace=@rivet-kit/astro"
+    },
+    "TASK-038": {
+      "id": "TASK-038",
+      "planId": "PLAN-007",
+      "title": "Solid Adapter Build & Vitest Suite",
+      "role": "solid",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-004", "TASK-007", "TASK-008"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/solid && npm test --workspace=@rivet-kit/solid"
+    },
+    "TASK-039": {
+      "id": "TASK-039",
+      "planId": "PLAN-007",
+      "title": "Full Component Catalog Parity for Experimental Adapters",
+      "role": "adapters",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-035", "TASK-037", "TASK-038"],
+      "verificationCommand": "npm run test"
+    },
+    "TASK-040": {
+      "id": "TASK-040",
+      "planId": "PLAN-007",
+      "title": "Final Release Readiness Audit & Release Pipeline Verification",
+      "role": "release",
+      "status": "todo",
+      "priority": "high",
+      "deps": ["TASK-005", "TASK-023", "TASK-024", "TASK-028", "TASK-034", "TASK-039"],
+      "verificationCommand": "npm run typecheck && npm test && npm run build"
+    }
+  }
+}

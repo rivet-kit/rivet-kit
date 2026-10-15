@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "verify": "npm run format:check && npm run lint && source ~/.nvm/nvm.sh && nvm use 24 && npm run typecheck && npm test",
+  "maxFileLines": 500,
+  "testsFirst": true,
+  "remember": true,
+  "rules": [
+    "Core contract is single source of truth: all component props must extend @rivet-kit/core types.",
+    "Unified styling: no Tailwind utility classes in components; all styles must come from @rivet-kit/core CSS tokens and classes.",
+    "Split boss files: maximum 500 lines per source file. Decompose large files into focused submodules.",
+    "Tests first: write failing unit/contract tests before implementing features or bug fixes.",
+    "100% Definition of Done: unit coverage gates must be enforced in CI; no masked types or any casts.",
+    "Document every exported prop: all @rivet-kit/core types must include comprehensive JSDoc/TSDoc comments.",
+    "Adapter isolation: Astro, Svelte, and Solid are quarantined as experimental until core/react/vue3 meet DoD.",
+    "Deterministic verification: every task must pass its verificationCommand before being marked done."
+  ]
+}

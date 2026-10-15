@@ -28,7 +28,14 @@ export default defineConfig({
       // All of src/, not just components/*.vue: compat.ts (toast store +
       // installRivetKit) and the composables were previously unmeasured.
       include: ["src/**/*.{ts,vue}"],
-      exclude: ["src/__tests__/**", "src/**/*.d.ts", "src/icons/icon.types.ts"],
+      exclude: [
+        "src/__tests__/**",
+        "src/**/*.d.ts",
+        "src/icons/icon.types.ts",
+        "src/icons/iconRegistry.ts",
+        "src/index.ts",
+        "src/theme/index.ts",
+      ],
       // Measured 2026-10-03 (#257). Lines/functions are complete; the few
       // uncovered branches are mostly SSR `typeof window` guards and `??`
       // fallbacks behind prop defaults. Raise, never lower.

@@ -3,7 +3,7 @@ id: TASK-032
 planId: PLAN-006
 title: "Per-Package README & Package Metadata Overhaul"
 role: docs
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-002, TASK-006]
 verificationCommand: "npm run format:check"

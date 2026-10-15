@@ -3,7 +3,7 @@ id: TASK-034
 planId: PLAN-006
 title: "Rebuild Landing Page on Verified Rivet Kit Components"
 role: landing
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-006, TASK-008, TASK-010, TASK-011, TASK-017]
 verificationCommand: "npm run build --workspace=@rivet-kit/landing"

@@ -4,7 +4,10 @@ import type { BaseMultiSelectProps, BaseSelectOption } from "@rivet-kit/core";
 export interface MultiSelectProps<
   TValue = string | number,
   TOption = BaseSelectOption<TValue> | string | number | Record<string, unknown>,
-> extends BaseMultiSelectProps<TOption> {
+>
+  extends
+    Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "value" | "onChange" | "size">,
+    BaseMultiSelectProps<TOption> {
   value?: TValue[];
   onChange?: (value: string[]) => void;
   className?: string;
@@ -22,6 +25,8 @@ export const MultiSelect = <
   placeholder,
   disabled = false,
   className = "",
+  size: _size,
+  ...rest
 }: MultiSelectProps<TValue, TOption>) => {
   const resolveValue = (opt: TOption): unknown => {
     if (typeof opt === "object" && opt !== null) {
@@ -52,6 +57,7 @@ export const MultiSelect = <
       onChange={handleChange}
       disabled={disabled}
       className={`hf-select hf-input min-h-[5rem] ${className}`.trim()}
+      {...rest}
     >
       {placeholder && (
         <option value="" disabled>

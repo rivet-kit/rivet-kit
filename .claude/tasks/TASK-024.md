@@ -3,7 +3,7 @@ id: TASK-024
 planId: PLAN-005
 title: "Vue 3 Unit Test Coverage Gap Close to 100%"
 role: vue3/qa
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-012, TASK-016, TASK-018, TASK-020]
 verificationCommand: "npm run test:coverage --workspace=@rivet-kit/vue3"

@@ -2,13 +2,25 @@
   "name": "@rivet-kit/core",
   "version": "0.1.0",
   "description": "Universal type specifications, design tokens, and icon contracts for Rivet Kit",
+  "keywords": [
+    "component-contracts",
+    "design-tokens",
+    "icon-registry",
+    "rivet-kit",
+    "typescript",
+    "ui-primitives"
+  ],
+  "homepage": "https://github.com/rivet-kit/rivet-kit#readme",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rivet-kit/rivet-kit.git",
     "directory": "packages/core"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

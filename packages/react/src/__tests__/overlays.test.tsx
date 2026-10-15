@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Dialog } from "../components/Dialog";
 import { Drawer } from "../components/Drawer";
-import { Toast, toastStore } from "../components/Toast";
+import { Toast, toastStore, useToast } from "../components/Toast";
 
 describe("Overlay Hardening: Dialog & Drawer (React)", () => {
   let originalOverflow: string;
@@ -172,7 +172,7 @@ describe("Overlay Hardening: Dialog & Drawer (React)", () => {
 
     it("respects dismissableMask on backdrop click", () => {
       const handleHide = vi.fn();
-      render(
+      const { rerender } = render(
         <Drawer visible={true} dismissableMask={false} onHide={handleHide}>
           <p>Drawer Content</p>
         </Drawer>,
@@ -181,6 +181,69 @@ describe("Overlay Hardening: Dialog & Drawer (React)", () => {
       const backdrop = document.body.querySelector(".hf-drawer__backdrop")!;
       fireEvent.click(backdrop);
       expect(handleHide).not.toHaveBeenCalled();
+
+      rerender(
+        <Drawer visible={true} dismissableMask={true} onHide={handleHide}>
+          <p>Drawer Content</p>
+        </Drawer>,
+      );
+      fireEvent.click(document.body.querySelector(".hf-drawer__backdrop")!);
+      expect(handleHide).toHaveBeenCalledTimes(1);
+    });
+
+    it("supports various positions and portal=false", () => {
+      const { container } = render(
+        <Drawer visible={true} position="right" portal={false}>
+          Inline Drawer
+        </Drawer>,
+      );
+      expect(container.querySelector(".hf-drawer--right")).not.toBeNull();
+    });
+
+    it("traps focus and restores previous active element", async () => {
+      vi.useFakeTimers();
+      const TestDrawerWrapper = () => {
+        const [open, setOpen] = useState(false);
+        return (
+          <div>
+            <button id="drawer-btn" onClick={() => setOpen(true)}>
+              Open Drawer
+            </button>
+            <Drawer visible={open} onHide={() => setOpen(false)}>
+              <button id="in-btn-1">Inside 1</button>
+              <button id="in-btn-2">Inside 2</button>
+            </Drawer>
+          </div>
+        );
+      };
+
+      render(<TestDrawerWrapper />);
+      const openBtn = screen.getByText("Open Drawer");
+      openBtn.focus();
+      expect(document.activeElement).toBe(openBtn);
+
+      fireEvent.click(openBtn);
+
+      act(() => {
+        vi.runAllTimers();
+      });
+
+      const inBtn1 = screen.getByText("Inside 1");
+      const inBtn2 = screen.getByText("Inside 2");
+      expect(document.activeElement).toBe(inBtn1);
+
+      inBtn2.focus();
+      fireEvent.keyDown(document, { key: "Tab" });
+      expect(document.activeElement).toBe(inBtn1);
+
+      fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
+      expect(document.activeElement).toBe(inBtn2);
+
+      // Close via Escape and verify restored focus
+      fireEvent.keyDown(document, { key: "Escape" });
+      expect(document.activeElement).toBe(openBtn);
+
+      vi.useRealTimers();
     });
   });
 
@@ -238,6 +301,20 @@ describe("Overlay Hardening: Dialog & Drawer (React)", () => {
       expect(screen.queryByText("Hoverable")).toBeNull();
 
       vi.useRealTimers();
+    });
+
+    it("supports pause, resume, and remove via useToast hook", () => {
+      const { add, pause, resume, remove, clear } = useToast();
+      clear();
+      add({ summary: "Manual Control", life: 5000 });
+      const msgs = toastStore.getMessages();
+      expect(msgs).toHaveLength(1);
+      const id = msgs[0].id;
+
+      pause(id);
+      resume(id);
+      remove(id);
+      expect(toastStore.getMessages()).toHaveLength(0);
     });
   });
 });

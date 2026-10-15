@@ -15,12 +15,12 @@ const {
 } = Astro.props;
 ---
 
-<footer id={id} class={`hf-footer py-10 px-6 border-t border-slate-800 ${className}`.trim()} {...rest}>
-  <div class="hf-footer__inner max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-    <div class="hf-footer__copyright text-sm text-slate-400">
+<footer id={id} class={`hf-footer ${className}`.trim()} {...rest}>
+  <div class="hf-footer__inner">
+    <div class="hf-footer__copyright">
       {copyright}
     </div>
-    <div class="hf-footer__links flex items-center gap-6 text-sm text-slate-400">
+    <div class="hf-footer__links">
       <slot />
     </div>
   </div>

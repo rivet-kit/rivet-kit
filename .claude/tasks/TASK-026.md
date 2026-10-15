@@ -3,7 +3,7 @@ id: TASK-026
 planId: PLAN-005
 title: "Cross-Framework Visual & DOM Parity Test Suite"
 role: parity/qa
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-013, TASK-014, TASK-016, TASK-025]
 verificationCommand: "npm run test:parity"

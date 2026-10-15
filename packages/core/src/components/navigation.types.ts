@@ -1,3 +1,6 @@
+/**
+ * Type contract aggregates for Navigation, Header, Footer, and Workflow primitives.
+ */
 export * from "./app-navbar.types";
 export * from "./app-footer.types";
 export * from "./tabs.types";

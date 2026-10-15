@@ -2,6 +2,17 @@
   "name": "@rivet-kit/react",
   "version": "0.2.0",
   "description": "Rivet Kit UI components and primitives for React",
+  "keywords": [
+    "accessibility",
+    "design-tokens",
+    "react",
+    "react-components",
+    "rivet-kit",
+    "ui-kit",
+    "wcag"
+  ],
+  "homepage": "https://github.com/rivet-kit/rivet-kit#readme",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rivet-kit/rivet-kit.git",
@@ -9,7 +20,9 @@
   },
   "files": [
     "dist",
-    "src/theme"
+    "src/theme",
+    "README.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

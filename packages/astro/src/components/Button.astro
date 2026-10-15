@@ -1,7 +1,8 @@
 ---
 import type { BaseButtonProps } from "@rivet-kit/core";
+import HfIcon from "./HfIcon.astro";
 
-export interface Props extends BaseButtonProps {
+export interface Props extends Partial<BaseButtonProps> {
   type?: "button" | "submit" | "reset";
   id?: string;
   class?: string;
@@ -13,7 +14,8 @@ const {
   label,
   icon,
   severity = "primary",
-  size,
+  variant,
+  size = "md",
   loading = false,
   disabled = false,
   type = "button",
@@ -22,9 +24,11 @@ const {
   ...rest
 } = Astro.props;
 
+const visualStyle = variant || severity || "primary";
+
 const classes = [
   "hf-btn",
-  severity !== "primary" ? `hf-btn--${severity}` : "",
+  visualStyle !== "primary" ? `hf-btn--${visualStyle}` : "",
   size ? `hf-btn--${size}` : "",
   loading ? "hf-btn--loading" : "",
   className,
@@ -42,12 +46,15 @@ const classes = [
   {...rest}
 >
   {loading && (
-    <svg class="animate-spin mr-2" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
-      <path d="M12 2a10 10 0 0 1 10 10" />
-    </svg>
+    <span class="hf-btn__spinner" aria-hidden="true">
+      <HfIcon name="progressSpinner" size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+    </span>
   )}
-  {icon && !loading && <span class="hf-btn__icon">{icon}</span>}
+  {icon && !loading && (
+    <span class="hf-btn__icon" aria-hidden="true">
+      <HfIcon name={icon} size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+    </span>
+  )}
   {label && <span class="hf-btn__label">{label}</span>}
   <slot />
 </button>

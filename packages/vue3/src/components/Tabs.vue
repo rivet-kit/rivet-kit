@@ -6,6 +6,7 @@ import { tabKey, type TabValue } from "./tabContext";
 const props = withDefaults(defineProps<BaseTabsProps>(), {
   value: undefined,
   modelValue: undefined,
+  defaultValue: undefined,
 });
 
 const emit = defineEmits<{
@@ -13,7 +14,7 @@ const emit = defineEmits<{
   "update:modelValue": [value: TabValue];
 }>();
 
-const activeTab = ref<TabValue>(props.modelValue ?? props.value ?? "");
+const activeTab = ref<TabValue>(props.modelValue ?? props.value ?? props.defaultValue ?? "");
 
 watch(
   () => props.modelValue ?? props.value,

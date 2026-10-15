@@ -1,13 +1,15 @@
 import type { BaseButtonProps } from "@rivet-kit/core";
 import type { Component, JSX } from "solid-js";
 import { Show } from "solid-js";
+import { HfIcon } from "./HfIcon";
 
 export interface ButtonProps extends BaseButtonProps {
   type?: "button" | "submit" | "reset";
   id?: string;
+  class?: string;
+  className?: string;
   onClick?: JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent>;
   children?: JSX.Element;
-  [key: string]: unknown;
 }
 
 export const Button: Component<ButtonProps> = (props) => {
@@ -22,6 +24,16 @@ export const Button: Component<ButtonProps> = (props) => {
       .filter(Boolean)
       .join(" ");
 
+  const handleClick: JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent> = (e) => {
+    if (props.disabled || props.loading) {
+      e.preventDefault();
+      return;
+    }
+    if (typeof props.onClick === "function") {
+      props.onClick(e);
+    }
+  };
+
   return (
     <button
       type={props.type || "button"}
@@ -29,11 +41,11 @@ export const Button: Component<ButtonProps> = (props) => {
       class={classes()}
       disabled={props.disabled || props.loading}
       aria-busy={props.loading ? "true" : undefined}
-      onClick={props.onClick}
+      onClick={handleClick}
     >
       <Show when={props.loading}>
         <svg
-          class="animate-spin mr-2"
+          class="hf-btn__spinner"
           viewBox="0 0 24 24"
           width="16"
           height="16"
@@ -46,7 +58,11 @@ export const Button: Component<ButtonProps> = (props) => {
         </svg>
       </Show>
       <Show when={props.icon && !props.loading}>
-        <span class="hf-btn__icon">{props.icon}</span>
+        <span class="hf-btn__icon">
+          <Show when={typeof props.icon === "string"} fallback={props.icon}>
+            <HfIcon name={props.icon as string} />
+          </Show>
+        </span>
       </Show>
       <Show when={props.label}>
         <span class="hf-btn__label">{props.label}</span>

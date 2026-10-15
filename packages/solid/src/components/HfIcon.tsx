@@ -8,7 +8,9 @@ import type { Component } from "solid-js";
 import { createMemo, Show, For } from "solid-js";
 
 export interface HfIconProps extends BaseHfIconProps {
-  [key: string]: unknown;
+  id?: string;
+  class?: string;
+  className?: string;
 }
 
 export const HfIcon: Component<HfIconProps> = (props) => {

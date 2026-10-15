@@ -1,3 +1,6 @@
+/**
+ * Type contract aggregates for Form and Input control primitives.
+ */
 export * from "./input-text.types";
 export * from "./input-number.types";
 export * from "./select.types";

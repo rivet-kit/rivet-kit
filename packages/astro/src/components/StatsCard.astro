@@ -1,5 +1,6 @@
 ---
 import type { BaseStatsCardProps } from "@rivet-kit/core";
+import HfIcon from "./HfIcon.astro";
 
 export interface Props extends BaseStatsCardProps {
   class?: string;
@@ -10,26 +11,39 @@ export interface Props extends BaseStatsCardProps {
 const {
   label,
   value,
+  icon,
   helpText,
   color = "green",
+  highlight = false,
   class: className = "",
   id,
   ...rest
 } = Astro.props;
 ---
 
-<div id={id} class={`hf-stats-card ${className}`.trim()} data-color={color} {...rest}>
-  <div class="hf-stats-card__header flex items-center justify-between">
-    <span class="hf-stats-card__label text-xs uppercase tracking-wider font-semibold text-slate-400">
+<div
+  id={id}
+  class={`hf-stats-card ${highlight ? "hf-stats-card--highlight" : ""} ${className}`.trim()}
+  data-color={color}
+  {...rest}
+>
+  <div class="hf-stats-card__header">
+    <span class="hf-stats-card__label">
       {label}
     </span>
+    {icon && (
+      <span class="hf-stats-card__icon" aria-hidden="true">
+        <HfIcon name={icon} size={20} />
+      </span>
+    )}
   </div>
-  <div class="hf-stats-card__value text-2xl font-black mt-2 text-white">
+  <div class="hf-stats-card__value">
     {value}
   </div>
   {helpText && (
-    <div class="hf-stats-card__help text-xs text-emerald-400/80 mt-1">
+    <div class="hf-stats-card__help">
       {helpText}
     </div>
   )}
+  <slot />
 </div>

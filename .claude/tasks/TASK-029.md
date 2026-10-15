@@ -3,7 +3,7 @@ id: TASK-029
 planId: PLAN-005
 title: "Playwright Visual Regression Testing"
 role: visual/qa
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-027, TASK-028]
 verificationCommand: "npx playwright test --project=visual"

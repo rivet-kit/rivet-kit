@@ -3,8 +3,9 @@ import type { Component, JSX } from "solid-js";
 
 export interface BadgeProps extends BaseBadgeProps {
   id?: string;
+  class?: string;
+  className?: string;
   children?: JSX.Element;
-  [key: string]: unknown;
 }
 
 export const Badge: Component<BadgeProps> = (props) => {

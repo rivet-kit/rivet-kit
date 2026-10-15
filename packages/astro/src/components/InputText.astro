@@ -1,0 +1,37 @@
+---
+import type { BaseInputTextProps } from "@rivet-kit/core";
+
+export interface Props extends BaseInputTextProps {
+  type?: astroHTML.JSX.HTMLInputTypeAttribute;
+  value?: string | number;
+  placeholder?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  type = "text",
+  value,
+  placeholder,
+  size,
+  invalid = false,
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const sizeClass = size ? `hf-input--${size}` : "";
+const invalidClass = invalid ? "hf-input--invalid" : "";
+---
+
+<input
+  type={type}
+  id={id}
+  value={value}
+  placeholder={placeholder}
+  disabled={disabled}
+  class={`hf-input ${sizeClass} ${invalidClass} ${className}`.trim()}
+  {...rest}
+/>

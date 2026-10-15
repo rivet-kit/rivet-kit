@@ -2,7 +2,7 @@
 id: PLAN-006
 title: "Package Documentation, JSDoc & Landing Page Rebuild"
 goal: "Provide complete documentation meeting Definition of Done: add comprehensive JSDoc/TSDoc to all 52 core type files, create dedicated README files for all packages, establish an interactive documentation site, and rebuild the landing page directly on verified Rivet Kit components without utility CSS workarounds."
-status: planned
+status: completed
 createdAt: 2026-10-15T08:30:00Z
 ---
 

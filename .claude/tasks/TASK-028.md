@@ -3,7 +3,7 @@ id: TASK-028
 planId: PLAN-005
 title: "Playwright E2E & Axe Accessibility Suite"
 role: e2e/a11y
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-019, TASK-020, TASK-021, TASK-027]
 verificationCommand: "npx playwright test --project=a11y"

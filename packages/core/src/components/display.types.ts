@@ -1,3 +1,6 @@
+/**
+ * Type contract aggregates for Display, Feedback, and Overlay primitives.
+ */
 export * from "./badge.types";
 export * from "./card.types";
 export * from "./avatar.types";

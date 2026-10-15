@@ -18,12 +18,17 @@ const {
 
 <div id={id} class={`hf-card ${className}`.trim()} {...rest}>
   {(title || subtitle) && (
-    <div class="hf-card__header mb-4">
-      {title && <h3 class="hf-card__title text-lg font-bold text-white">{title}</h3>}
-      {subtitle && <p class="hf-card__subtitle text-sm text-emerald-400/80 mt-0.5">{subtitle}</p>}
+    <div class="hf-card__header">
+      {title && <h3 class="hf-card__title">{title}</h3>}
+      {subtitle && <p class="hf-card__subtitle">{subtitle}</p>}
     </div>
   )}
-  <div class="hf-card__body">
+  <div class="hf-card__content">
     <slot />
   </div>
+  {Astro.slots.has("footer") && (
+    <div class="hf-card__footer">
+      <slot name="footer" />
+    </div>
+  )}
 </div>

@@ -2,7 +2,7 @@
 id: PLAN-005
 title: "Testing to Definition of Done & Quality Gates"
 goal: "Bring test coverage to 100% Definition of Done: expand React unit coverage from 58% to 100%, close Vue 3 branch coverage gaps, introduce core type contract tests, build a shared cross-framework DOM parity suite, set up Playwright E2E with axe-core a11y testing, and establish Stryker mutation testing."
-status: planned
+status: completed
 createdAt: 2026-10-15T08:30:00Z
 ---
 

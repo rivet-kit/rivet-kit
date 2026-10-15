@@ -6,12 +6,12 @@ import type { ColumnProps } from "./Column";
 export { Column, type ColumnProps } from "./Column";
 export { DataView, type DataViewProps } from "./DataView";
 
-export interface DataTableProps<TData = Record<string, unknown>> extends BaseDataTableProps<TData> {
+export interface DataTableProps<TData = any> extends BaseDataTableProps<TData> {
   className?: string;
   children?: React.ReactNode;
 }
 
-export const DataTable = <TData extends Record<string, unknown> = Record<string, unknown>>({
+export const DataTable = <TData = any,>({
   value = [],
   paginator = false,
   rows = 10,

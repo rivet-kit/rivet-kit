@@ -1,25 +1,54 @@
 <script lang="ts">
   import type { BaseButtonProps } from "@rivet-kit/core";
+  import type { Snippet } from "svelte";
+  import HfIcon from "./HfIcon.svelte";
 
-  export let label: string | undefined = undefined;
-  export let icon: string | undefined = undefined;
-  export let severity: BaseButtonProps["severity"] = "primary";
-  export let size: BaseButtonProps["size"] = undefined;
-  export let loading: boolean = false;
-  export let disabled: boolean = false;
-  export let type: "button" | "submit" | "reset" = "button";
-  let className: string = "";
-  export { className as class };
+  interface Props extends Partial<BaseButtonProps> {
+    label?: string;
+    icon?: string;
+    type?: "button" | "submit" | "reset";
+    onclick?: (event: MouseEvent) => void;
+    children?: Snippet;
+    class?: string;
+    [key: string]: unknown;
+  }
 
-  $: classes = [
-    "hf-btn",
-    severity !== "primary" ? `hf-btn--${severity}` : "",
-    size ? `hf-btn--${size}` : "",
-    loading ? "hf-btn--loading" : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  let {
+    label,
+    icon,
+    severity = "primary",
+    variant,
+    size = "md",
+    loading = false,
+    disabled = false,
+    type = "button",
+    onclick,
+    children,
+    class: className = "",
+    ...restProps
+  }: Props = $props();
+
+  const visualStyle = $derived(variant || severity || "primary");
+
+  const classes = $derived(
+    [
+      "hf-btn",
+      visualStyle !== "primary" ? `hf-btn--${visualStyle}` : "",
+      size ? `hf-btn--${size}` : "",
+      loading ? "hf-btn--loading" : "",
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ")
+  );
+  function handleClick(e: MouseEvent) {
+    if (disabled || loading) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    onclick?.(e);
+  }
 </script>
 
 <button
@@ -27,20 +56,22 @@
   class={classes}
   disabled={disabled || loading}
   aria-busy={loading ? "true" : undefined}
-  on:click
-  {...$$restProps}
+  onclick={handleClick}
+  {...restProps}
 >
   {#if loading}
-    <svg class="animate-spin mr-2" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
-      <path d="M12 2a10 10 0 0 1 10 10" />
-    </svg>
-  {/if}
-  {#if icon && !loading}
-    <span class="hf-btn__icon">{icon}</span>
+    <span class="hf-btn__spinner" aria-hidden="true">
+      <HfIcon name="progressSpinner" size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+    </span>
+  {:else if icon}
+    <span class="hf-btn__icon" aria-hidden="true">
+      <HfIcon name={icon} size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+    </span>
   {/if}
   {#if label}
     <span class="hf-btn__label">{label}</span>
   {/if}
-  <slot />
+  {#if children}
+    {@render children()}
+  {/if}
 </button>

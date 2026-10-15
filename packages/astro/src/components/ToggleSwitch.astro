@@ -1,0 +1,30 @@
+---
+import type { BaseToggleSwitchProps } from "@rivet-kit/core";
+
+export interface Props extends BaseToggleSwitchProps {
+  checked?: boolean;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  checked = false,
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<button
+  type="button"
+  role="switch"
+  id={id}
+  aria-checked={checked ? "true" : "false"}
+  disabled={disabled}
+  class={`hf-toggle-switch ${checked ? "hf-toggle-switch--active" : ""} ${className}`.trim()}
+  {...rest}
+>
+  <span class="hf-toggle-switch__thumb"></span>
+</button>

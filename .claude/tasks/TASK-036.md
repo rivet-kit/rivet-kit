@@ -3,7 +3,7 @@ id: TASK-036
 planId: PLAN-007
 title: "Svelte Build Pipeline, svelte-check & Tests"
 role: svelte/qa
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-035]
 verificationCommand: "npm run typecheck --workspace=@rivet-kit/svelte && npm test --workspace=@rivet-kit/svelte"

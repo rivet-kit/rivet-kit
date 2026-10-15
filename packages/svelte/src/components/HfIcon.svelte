@@ -2,27 +2,41 @@
   import {
     getRegisteredIcon,
     isSvgPath,
-    type IconDefinition,
     type IconName,
     type IconToken,
   } from "@rivet-kit/core";
 
-  export let name: string | IconName | undefined = undefined;
-  export let token: IconToken | undefined = undefined;
-  export let path: string | undefined = undefined;
-  export let paths: string[] | undefined = undefined;
-  export let viewBox: string | undefined = undefined;
-  export let size: number | string = 20;
-  export let decorative: boolean = true;
-  export let ariaLabel: string | undefined = undefined;
-  let className: string = "";
-  export { className as class };
+  interface Props {
+    name?: string | IconName;
+    token?: IconToken;
+    path?: string;
+    paths?: string[];
+    viewBox?: string;
+    size?: number | string;
+    decorative?: boolean;
+    ariaLabel?: string;
+    class?: string;
+    [key: string]: unknown;
+  }
 
-  $: customDef = typeof name === "string" ? getRegisteredIcon(name) : undefined;
-  $: isDirectPath = typeof name === "string" && isSvgPath(name);
-  $: pixelSize = typeof size === "number" ? `${size}px` : size;
-  $: ariaLabelValue = decorative ? undefined : ariaLabel || "icon";
-  $: effectiveViewBox = viewBox || customDef?.viewBox || "0 0 24 24";
+  let {
+    name,
+    token,
+    path,
+    paths,
+    viewBox,
+    size = 20,
+    decorative = true,
+    ariaLabel,
+    class: className = "",
+    ...restProps
+  }: Props = $props();
+
+  const customDef = $derived(typeof name === "string" ? getRegisteredIcon(name) : undefined);
+  const isDirectPath = $derived(typeof name === "string" && isSvgPath(name));
+  const pixelSize = $derived(typeof size === "number" ? `${size}px` : size);
+  const ariaLabelValue = $derived(decorative ? undefined : ariaLabel || "icon");
+  const effectiveViewBox = $derived(viewBox || customDef?.viewBox || "0 0 24 24");
 </script>
 
 <svg
@@ -35,7 +49,7 @@
   aria-label={ariaLabelValue}
   role={decorative ? undefined : "img"}
   class={`hf-icon ${className}`.trim()}
-  {...$$restProps}
+  {...restProps}
 >
   {#if path}
     <path d={path} fill="currentColor" />

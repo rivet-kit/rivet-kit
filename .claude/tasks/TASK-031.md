@@ -3,7 +3,7 @@ id: TASK-031
 planId: PLAN-006
 title: "JSDoc Documentation for Every Core Component Prop"
 role: core/docs
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-004]
 verificationCommand: "npm run typecheck --workspace=@rivet-kit/core"

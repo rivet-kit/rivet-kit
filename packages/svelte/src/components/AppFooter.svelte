@@ -1,16 +1,30 @@
 <script lang="ts">
-  export let copyright: string = `© ${new Date().getFullYear()} Rivet Kit. MIT Licensed.`;
-  let className: string = "";
-  export { className as class };
+  import type { Snippet } from "svelte";
+
+  interface Props {
+    copyright?: string;
+    class?: string;
+    children?: Snippet;
+    [key: string]: unknown;
+  }
+
+  let {
+    copyright = `© ${new Date().getFullYear()} Rivet Kit. MIT Licensed.`,
+    class: className = "",
+    children,
+    ...restProps
+  }: Props = $props();
 </script>
 
-<footer class={`hf-footer py-10 px-6 border-t border-slate-800 ${className}`.trim()} {...$$restProps}>
-  <div class="hf-footer__inner max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-    <div class="hf-footer__copyright text-sm text-slate-400">
+<footer class={`hf-footer ${className}`.trim()} {...restProps}>
+  <div class="hf-footer__inner">
+    <div class="hf-footer__copyright">
       {copyright}
     </div>
-    <div class="hf-footer__links flex items-center gap-6 text-sm text-slate-400">
-      <slot />
-    </div>
+    {#if children}
+      <div class="hf-footer__links">
+        {@render children()}
+      </div>
+    {/if}
   </div>
 </footer>

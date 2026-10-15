@@ -2,12 +2,16 @@
 import type { BaseAppNavbarProps } from "@rivet-kit/core";
 
 export interface Props extends BaseAppNavbarProps {
+  brandName?: string;
+  logoSrc?: string;
   class?: string;
   id?: string;
   [key: string]: unknown;
 }
 
 const {
+  brandName = "Rivet Kit",
+  logoSrc,
   activePath = "/",
   class: className = "",
   id,
@@ -16,17 +20,18 @@ const {
 ---
 
 <header id={id} class={`hf-navbar ${className}`.trim()} {...rest}>
-  <div class="hf-navbar__inner flex items-center justify-between px-6 py-4">
-    <div class="hf-navbar__brand flex items-center gap-3">
+  <div class="hf-navbar__inner">
+    <div class="hf-navbar__brand">
       <slot name="brand">
-        <span class="font-bold text-lg text-white">Rivet Kit</span>
+        {logoSrc && <img src={logoSrc} alt="" class="hf-navbar__logo" />}
+        <span class="hf-navbar__title">{brandName}</span>
       </slot>
     </div>
-    <nav class="hf-navbar__nav flex items-center gap-4">
+    <nav class="hf-navbar__nav">
       <slot name="links" />
       <slot />
     </nav>
-    <div class="hf-navbar__actions flex items-center gap-3">
+    <div class="hf-navbar__actions">
       <slot name="actions" />
     </div>
   </div>

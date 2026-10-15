@@ -95,13 +95,19 @@ describe("extendedPrimitives", () => {
     expect(wrapper.attributes("style")).toContain("width: 100px");
   });
 
-  it("renders Panel with header and content", () => {
+  it("renders Panel with header, content, and supports toggleable collapse", async () => {
     const wrapper = mount(Panel, {
-      props: { header: "Panel Title" },
+      props: { header: "Panel Title", toggleable: true },
       slots: { default: "Inner body" },
     });
-    expect(wrapper.find(".rk-panel__header").text()).toBe("Panel Title");
+    expect(wrapper.find(".rk-panel__header").text()).toContain("Panel Title");
     expect(wrapper.text()).toContain("Inner body");
+
+    await wrapper.find(".rk-panel__header").trigger("click");
+    expect(wrapper.find(".rk-panel__content").exists()).toBe(false);
+
+    await wrapper.find(".rk-panel__header").trigger("click");
+    expect(wrapper.find(".rk-panel__content").exists()).toBe(true);
   });
 
   it("renders Timeline events", () => {
@@ -154,10 +160,11 @@ describe("extendedPrimitives", () => {
     expect(wrapper.text()).toContain("Save");
   });
 
-  it("renders DataView with items", () => {
+  it("renders DataView with items and supports grid layout", () => {
     const wrapper = mount(DataView, {
       props: {
         value: [{ id: 1, name: "Item A" }],
+        layout: "grid",
       },
       slots: {
         item: ({ data }) => h("div", {}, (data as { name: string }).name),
@@ -165,6 +172,9 @@ describe("extendedPrimitives", () => {
     });
     expect(wrapper.classes()).toContain("rk-dataview");
     expect(wrapper.text()).toContain("Item A");
+
+    const fallback = mount(DataView, { props: { value: ["Raw item"] } });
+    expect(fallback.text()).toContain("Raw item");
   });
 
   it("renders Image with src and alt", () => {
@@ -173,13 +183,18 @@ describe("extendedPrimitives", () => {
     expect(wrapper.find("img").attributes("src")).toBe("/test.png");
   });
 
-  it("renders InlineMessage with severity", () => {
+  it("renders InlineMessage with severity and text prop", () => {
     const wrapper = mount(InlineMessage, {
-      props: { severity: "warn" },
-      slots: { default: "Warning note" },
+      props: { severity: "error", text: "Error prop text" },
     });
     expect(wrapper.classes()).toContain("rk-inlinemessage");
-    expect(wrapper.text()).toContain("Warning note");
+    expect(wrapper.text()).toContain("Error prop text");
+
+    const sec = mount(InlineMessage, { props: { severity: "secondary", text: "Secondary" } });
+    expect(sec.classes()).toContain("bg-gray-100");
+
+    const con = mount(InlineMessage, { props: { severity: "contrast", text: "Contrast" } });
+    expect(con.classes()).toContain("bg-gray-900");
   });
 
   it("renders Password with mask toggling and emits update:modelValue", async () => {
@@ -194,18 +209,29 @@ describe("extendedPrimitives", () => {
     expect(input.attributes("type")).toBe("text");
   });
 
-  it("renders MultiSelect and shows summary count", () => {
+  it("renders MultiSelect, toggles dropdown and selects items", async () => {
     const wrapper = mount(MultiSelect, {
       props: {
-        modelValue: ["a", "b"],
+        modelValue: ["a"],
         options: [
-          { label: "A", value: "a" },
-          { label: "B", value: "b" },
+          { label: "Option A", value: "a" },
+          { label: "Option B", value: "b" },
         ],
       },
     });
     expect(wrapper.classes()).toContain("rk-multiselect");
-    expect(wrapper.text()).toContain("2 items selected");
+    expect(wrapper.text()).toContain("1 items selected");
+
+    const combobox = wrapper.find('[role="combobox"]');
+    await combobox.trigger("click");
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(true);
+
+    const options = wrapper.findAll('[role="option"]');
+    await options[1].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([["a", "b"]]);
+
+    await combobox.trigger("keydown.esc");
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(false);
   });
 
   it("renders Rating stars and emits rating click", async () => {
@@ -217,14 +243,33 @@ describe("extendedPrimitives", () => {
     expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([5]);
   });
 
-  it("renders Carousel navigation", async () => {
+  it("renders Carousel navigation with next/prev and circular wrapping", async () => {
     const wrapper = mount(Carousel, {
       props: {
         value: ["Slide 1", "Slide 2", "Slide 3"],
         numVisible: 1,
+        circular: true,
       },
     });
     expect(wrapper.classes()).toContain("rk-carousel");
+    expect(wrapper.text()).toContain("Slide 1");
+
+    const buttons = wrapper.findAll("button");
+    const prevBtn = buttons[0];
+    const nextBtn = buttons[1];
+
+    await nextBtn.trigger("click");
+    expect(wrapper.text()).toContain("Slide 2");
+
+    await prevBtn.trigger("click");
+    expect(wrapper.text()).toContain("Slide 1");
+
+    // Circular prev wrapping to last slide
+    await prevBtn.trigger("click");
+    expect(wrapper.text()).toContain("Slide 3");
+
+    // Circular next wrapping to first slide
+    await nextBtn.trigger("click");
     expect(wrapper.text()).toContain("Slide 1");
   });
 

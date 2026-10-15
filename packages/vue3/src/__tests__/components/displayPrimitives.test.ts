@@ -59,6 +59,21 @@ describe("Card", () => {
     expect(w.find(".hf-card__title").text()).toBe("T");
     expect(w.find(".hf-card__content").text()).toBe("CD");
   });
+
+  it("renders header, title, subtitle, and footer from props when slots are not provided", () => {
+    const w = mount(Card, {
+      props: {
+        header: "Card Header Prop",
+        title: "Card Title Prop",
+        subtitle: "Card Subtitle Prop",
+        footer: "Card Footer Prop",
+      },
+    });
+    expect(w.find(".hf-card__header").text()).toBe("Card Header Prop");
+    expect(w.find(".hf-card__title").text()).toBe("Card Title Prop");
+    expect(w.find(".hf-card__subtitle").text()).toBe("Card Subtitle Prop");
+    expect(w.find(".hf-card__footer").text()).toBe("Card Footer Prop");
+  });
 });
 
 describe.each([

@@ -3,7 +3,7 @@ id: TASK-033
 planId: PLAN-006
 title: "Interactive Documentation Site Setup"
 role: docs-site
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-027, TASK-031]
 verificationCommand: "npm run build --workspace=@rivet-kit/docs || npm run build --workspace=@rivet-kit/test-harness"

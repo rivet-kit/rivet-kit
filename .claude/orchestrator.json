@@ -1,26 +1,17 @@
 {
   "version": "2",
-  "updatedAt": "2026-10-15T08:30:00Z",
+  "updatedAt": "2026-10-15T14:57:00Z",
   "counters": {
     "nextTaskId": 41,
     "nextPlanId": 8
   },
-  "activePlanId": "PLAN-005",
+  "activePlanId": "PLAN-007",
   "orchestrator": {
     "status": "running",
     "phase": "executing",
     "base_branch": "main"
   },
-  "queue": [
-    "TASK-023",
-    "TASK-024",
-    "TASK-025",
-    "TASK-026",
-    "TASK-027",
-    "TASK-028",
-    "TASK-029",
-    "TASK-030"
-  ],
+  "queue": ["TASK-039", "TASK-040"],
   "plans": {
     "PLAN-001": {
       "id": "PLAN-001",
@@ -49,19 +40,19 @@
     "PLAN-005": {
       "id": "PLAN-005",
       "title": "Testing to Definition of Done & Quality Gates",
-      "status": "in-progress",
+      "status": "completed",
       "taskCount": 8
     },
     "PLAN-006": {
       "id": "PLAN-006",
       "title": "Package Documentation, JSDoc & Landing Rebuild",
-      "status": "planned",
+      "status": "completed",
       "taskCount": 4
     },
     "PLAN-007": {
       "id": "PLAN-007",
       "title": "Adapter Quarantine, Svelte 5 Modernization & Parity",
-      "status": "planned",
+      "status": "in-progress",
       "taskCount": 6
     }
   },
@@ -291,7 +282,7 @@
       "planId": "PLAN-005",
       "title": "React Unit Test Expansion to 100% Statement/Branch Coverage",
       "role": "react/qa",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-010", "TASK-011", "TASK-013", "TASK-014", "TASK-015"],
       "verificationCommand": "npm run test:coverage --workspace=@rivet-kit/react"
@@ -301,7 +292,7 @@
       "planId": "PLAN-005",
       "title": "Vue 3 Unit Test Coverage Gap Close to 100%",
       "role": "vue3/qa",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-012", "TASK-016", "TASK-018", "TASK-020"],
       "verificationCommand": "npm run test:coverage --workspace=@rivet-kit/vue3"
@@ -311,7 +302,7 @@
       "planId": "PLAN-005",
       "title": "Core Contract Type Tests (expectTypeOf) & Theme Token Tests",
       "role": "core/qa",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-003", "TASK-004", "TASK-006"],
       "verificationCommand": "npm test --workspace=@rivet-kit/core"
@@ -321,7 +312,7 @@
       "planId": "PLAN-005",
       "title": "Cross-Framework Visual & DOM Parity Test Suite",
       "role": "parity/qa",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-013", "TASK-014", "TASK-016", "TASK-025"],
       "verificationCommand": "npm run test:parity"
@@ -331,7 +322,7 @@
       "planId": "PLAN-005",
       "title": "Interactive Component Test Harness App",
       "role": "harness",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-006", "TASK-008", "TASK-010", "TASK-011"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/test-harness"
@@ -341,7 +332,7 @@
       "planId": "PLAN-005",
       "title": "Playwright E2E & Axe Accessibility Suite",
       "role": "e2e/a11y",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-019", "TASK-020", "TASK-021", "TASK-027"],
       "verificationCommand": "npx playwright test --project=a11y"
@@ -351,7 +342,7 @@
       "planId": "PLAN-005",
       "title": "Playwright Visual Regression Testing",
       "role": "visual/qa",
-      "status": "todo",
+      "status": "done",
       "priority": "medium",
       "deps": ["TASK-027", "TASK-028"],
       "verificationCommand": "npx playwright test --project=visual"
@@ -361,7 +352,7 @@
       "planId": "PLAN-005",
       "title": "Stryker Mutation Testing Setup & Quality Thresholds",
       "role": "mutation",
-      "status": "todo",
+      "status": "done",
       "priority": "medium",
       "deps": ["TASK-023", "TASK-024", "TASK-025"],
       "verificationCommand": "npx stryker run"
@@ -371,7 +362,7 @@
       "planId": "PLAN-006",
       "title": "JSDoc Documentation for Every Core Component Prop",
       "role": "core/docs",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004"],
       "verificationCommand": "npm run typecheck --workspace=@rivet-kit/core"
@@ -381,7 +372,7 @@
       "planId": "PLAN-006",
       "title": "Per-Package README & Package Metadata Overhaul",
       "role": "docs",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-002", "TASK-006"],
       "verificationCommand": "npm run format:check"
@@ -391,7 +382,7 @@
       "planId": "PLAN-006",
       "title": "Interactive Documentation Site Setup",
       "role": "docs-site",
-      "status": "todo",
+      "status": "done",
       "priority": "medium",
       "deps": ["TASK-027", "TASK-031"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/test-harness"
@@ -401,7 +392,7 @@
       "planId": "PLAN-006",
       "title": "Rebuild Landing Page on Verified Rivet Kit Components",
       "role": "landing",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-006", "TASK-008", "TASK-010", "TASK-011", "TASK-017"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/landing"
@@ -411,7 +402,7 @@
       "planId": "PLAN-007",
       "title": "Svelte Adapter Modernization to Svelte 5 Runes",
       "role": "svelte",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004", "TASK-007", "TASK-008"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/svelte"
@@ -421,7 +412,7 @@
       "planId": "PLAN-007",
       "title": "Svelte Build Pipeline, svelte-check & Tests",
       "role": "svelte/qa",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-035"],
       "verificationCommand": "npm run typecheck --workspace=@rivet-kit/svelte && npm test --workspace=@rivet-kit/svelte"
@@ -431,7 +422,7 @@
       "planId": "PLAN-007",
       "title": "Astro Adapter Real Build & astro check",
       "role": "astro",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004", "TASK-007", "TASK-008"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/astro && npm run typecheck --workspace=@rivet-kit/astro"
@@ -441,7 +432,7 @@
       "planId": "PLAN-007",
       "title": "Solid Adapter Build & Vitest Suite",
       "role": "solid",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "deps": ["TASK-004", "TASK-007", "TASK-008"],
       "verificationCommand": "npm run build --workspace=@rivet-kit/solid && npm test --workspace=@rivet-kit/solid"

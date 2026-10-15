@@ -207,17 +207,21 @@ Any raw SVG path string passed to `name` or `path` is automatically detected:
 
 ## 🛠️ Development & Quality Standards
 
-Rivet Kit is built with high-velocity, modern tooling:
+Rivet Kit is built with high-velocity, modern tooling and strict quality gates:
 
-- **TypeScript 7.0.2** native compiler
+- **TypeScript 7.0.2** native compiler with zero `any` policy
 - **Vite 8** bundle engine
 - **OxLint** linting with 0 warnings policy
 - **OxFmt** high-speed code formatting
-- **Vitest** with 277 comprehensive unit tests
+- **Vitest** with 410+ comprehensive unit, contract, and parity tests (>95% coverage)
+- **Playwright + Axe** automated WCAG 2.1 AA accessibility validation
+- **Playwright Visual Regression** multi-viewport golden snapshot suites
+- **Stryker Mutator** mutation testing (>90% mutation kill rate)
+- **CSS Architecture Validator** ensuring 100% tokenized `--hf-*` styles
 - **Release Please** for automated SemVer tags and changelogs
 
 ```bash
-# Run linting across all packages
+# Run linting across all packages and CSS validator
 npm run lint
 
 # Check code formatting
@@ -226,8 +230,20 @@ npm run format:check
 # Run TypeScript typechecks across all packages
 npm run typecheck
 
-# Run test suites
-npm test
+# Run all unit and contract tests with coverage
+npm run test:coverage
+
+# Run cross-framework parity tests
+npm run test:parity
+
+# Run automated WCAG 2.1 AA accessibility tests
+npm run test:a11y
+
+# Run multi-viewport visual regression tests
+npm run test:visual
+
+# Run mutation testing
+npm run test:mutation
 
 # Build all package bundles (ESM, CJS, CSS, types)
 npm run build

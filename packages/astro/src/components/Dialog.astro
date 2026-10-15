@@ -1,0 +1,44 @@
+---
+import type { BaseDialogProps } from "@rivet-kit/core";
+
+export interface Props extends BaseDialogProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  visible = false,
+  header,
+  closable = true,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+{
+  visible && (
+    <div id={id} class={`hf-dialog ${className}`.trim()} role="dialog" aria-modal="true" {...rest}>
+      <div class="hf-dialog__backdrop" role="button" tabindex="-1" />
+      <div class="hf-dialog__panel">
+        {(header || closable) && (
+          <div class="hf-dialog__header">
+            {header && <h3 class="hf-dialog__title">{header}</h3>}
+            {closable && (
+              <button type="button" class="hf-dialog__close" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            )}
+          </div>
+        )}
+        <div class="hf-dialog__content">
+          <slot />
+        </div>
+        <div class="hf-dialog__footer">
+          <slot name="footer" />
+        </div>
+      </div>
+    </div>
+  )
+}

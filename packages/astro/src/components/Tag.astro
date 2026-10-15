@@ -1,0 +1,30 @@
+---
+import type { BaseTagProps } from "@rivet-kit/core";
+
+export interface Props extends BaseTagProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value,
+  severity = "primary",
+  rounded = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const severityClass = severity ? `hf-tag--${severity}` : "";
+const roundedClass = rounded ? "hf-tag--rounded" : "";
+---
+
+<span
+  id={id}
+  class={`hf-tag ${severityClass} ${roundedClass} ${className}`.trim()}
+  {...rest}
+>
+  {value && value}
+  <slot />
+</span>

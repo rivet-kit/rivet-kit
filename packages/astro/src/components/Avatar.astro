@@ -1,0 +1,32 @@
+---
+import type { BaseAvatarProps } from "@rivet-kit/core";
+
+export interface Props extends BaseAvatarProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  label,
+  image,
+  size = "normal",
+  shape = "circle",
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const sizeClass = size ? `hf-avatar--${size}` : "";
+const shapeClass = shape ? `hf-avatar--${shape}` : "";
+---
+
+<div
+  id={id}
+  class={`hf-avatar ${sizeClass} ${shapeClass} ${className}`.trim()}
+  {...rest}
+>
+  {image && <img src={image} alt={label || "Avatar"} class="hf-avatar__image" />}
+  {!image && label && <span class="hf-avatar__fallback">{label}</span>}
+  {!image && !label && <slot />}
+</div>

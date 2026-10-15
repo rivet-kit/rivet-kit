@@ -3,16 +3,36 @@
   "version": "0.1.0",
   "private": true,
   "description": "Universal SolidJS components powered by Rivet Kit (Experimental — under active development)",
+  "keywords": [
+    "design-tokens",
+    "rivet-kit",
+    "solid",
+    "solid-components",
+    "solidjs",
+    "ui-kit"
+  ],
+  "homepage": "https://github.com/rivet-kit/rivet-kit#readme",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rivet-kit/rivet-kit.git",
     "directory": "packages/solid"
   },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
     "./components/*": "./src/components/*",
     "./style.css": "./src/style.css"
   },
@@ -20,15 +40,19 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "lint": "oxlint src --max-warnings 0"
   },
   "dependencies": {
     "@rivet-kit/core": "*"
   },
   "devDependencies": {
+    "@solidjs/testing-library": "^0.8.10",
     "oxlint": "^1.88.0",
     "solid-js": "^1.9.4",
-    "typescript": "7.0.2"
+    "typescript": "7.0.2",
+    "vite-plugin-solid": "^2.11.14"
   }
 }

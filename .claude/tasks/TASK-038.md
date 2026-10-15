@@ -3,7 +3,7 @@ id: TASK-038
 planId: PLAN-007
 title: "Solid Adapter Build & Vitest Suite"
 role: solid
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-004, TASK-007, TASK-008]
 verificationCommand: "npm run build --workspace=@rivet-kit/solid && npm test --workspace=@rivet-kit/solid"

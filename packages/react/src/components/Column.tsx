@@ -1,7 +1,7 @@
 import React from "react";
 import type { BaseColumnProps } from "@rivet-kit/core";
 
-export interface ColumnProps<TData = Record<string, unknown>> extends BaseColumnProps<
+export interface ColumnProps<TData = any> extends BaseColumnProps<
   TData,
   React.ReactNode,
   React.ReactNode
@@ -10,6 +10,6 @@ export interface ColumnProps<TData = Record<string, unknown>> extends BaseColumn
   body?: (data: TData) => React.ReactNode;
 }
 
-export const Column: React.FC<ColumnProps> = () => null;
+export const Column = <TData = any,>(_props: ColumnProps<TData>): React.ReactNode => null;
 
 export default Column;

@@ -1,22 +1,44 @@
 <script lang="ts">
-  export let title: string | undefined = undefined;
-  export let subtitle: string | undefined = undefined;
-  let className: string = "";
-  export { className as class };
+  import type { Snippet } from "svelte";
+
+  interface Props {
+    title?: string;
+    subtitle?: string;
+    class?: string;
+    children?: Snippet;
+    footer?: Snippet;
+    [key: string]: unknown;
+  }
+
+  let {
+    title,
+    subtitle,
+    class: className = "",
+    children,
+    footer,
+    ...restProps
+  }: Props = $props();
 </script>
 
-<div class={`hf-card ${className}`.trim()} {...$$restProps}>
+<div class={`hf-card ${className}`.trim()} {...restProps}>
   {#if title || subtitle}
-    <div class="hf-card__header mb-4">
+    <div class="hf-card__header">
       {#if title}
-        <h3 class="hf-card__title text-lg font-bold text-white">{title}</h3>
+        <h3 class="hf-card__title">{title}</h3>
       {/if}
       {#if subtitle}
-        <p class="hf-card__subtitle text-sm text-emerald-400/80 mt-0.5">{subtitle}</p>
+        <p class="hf-card__subtitle">{subtitle}</p>
       {/if}
     </div>
   {/if}
-  <div class="hf-card__body">
-    <slot />
-  </div>
+  {#if children}
+    <div class="hf-card__content">
+      {@render children()}
+    </div>
+  {/if}
+  {#if footer}
+    <div class="hf-card__footer">
+      {@render footer()}
+    </div>
+  {/if}
 </div>

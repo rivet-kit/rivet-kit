@@ -3,7 +3,7 @@ id: TASK-030
 planId: PLAN-005
 title: "Stryker Mutation Testing Setup & Quality Thresholds"
 role: mutation
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-023, TASK-024, TASK-025]
 verificationCommand: "npx stryker run"

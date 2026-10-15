@@ -1,26 +1,57 @@
 <script lang="ts">
   import type { BaseStatsCardProps } from "@rivet-kit/core";
+  import type { Snippet } from "svelte";
+  import HfIcon from "./HfIcon.svelte";
 
-  export let label: string;
-  export let value: string | number;
-  export let helpText: string | undefined = undefined;
-  export let color: BaseStatsCardProps["color"] = "green";
-  let className: string = "";
-  export { className as class };
+  interface Props {
+    label: string;
+    value: string | number;
+    icon?: string;
+    helpText?: string;
+    color?: BaseStatsCardProps["color"];
+    highlight?: boolean;
+    class?: string;
+    children?: Snippet;
+    [key: string]: unknown;
+  }
+
+  let {
+    label,
+    value,
+    icon,
+    helpText,
+    color = "green",
+    highlight = false,
+    class: className = "",
+    children,
+    ...restProps
+  }: Props = $props();
 </script>
 
-<div class={`hf-stats-card ${className}`.trim()} data-color={color} {...$$restProps}>
-  <div class="hf-stats-card__header flex items-center justify-between">
-    <span class="hf-stats-card__label text-xs uppercase tracking-wider font-semibold text-slate-400">
+<div
+  class={`hf-stats-card ${highlight ? "hf-stats-card--highlight" : ""} ${className}`.trim()}
+  data-color={color}
+  {...restProps}
+>
+  <div class="hf-stats-card__header">
+    <span class="hf-stats-card__label">
       {label}
     </span>
+    {#if icon}
+      <span class="hf-stats-card__icon" aria-hidden="true">
+        <HfIcon name={icon} size={20} />
+      </span>
+    {/if}
   </div>
-  <div class="hf-stats-card__value text-2xl font-black mt-2 text-white">
+  <div class="hf-stats-card__value">
     {value}
   </div>
   {#if helpText}
-    <div class="hf-stats-card__help text-xs text-emerald-400/80 mt-1">
+    <div class="hf-stats-card__help">
       {helpText}
     </div>
+  {/if}
+  {#if children}
+    {@render children()}
   {/if}
 </div>

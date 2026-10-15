@@ -1,0 +1,27 @@
+---
+import type { BaseCheckboxProps } from "@rivet-kit/core";
+
+export interface Props extends BaseCheckboxProps {
+  checked?: boolean;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  checked = false,
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<input
+  type="checkbox"
+  id={id}
+  checked={checked}
+  disabled={disabled}
+  class={`hf-checkbox ${className}`.trim()}
+  {...rest}
+/>

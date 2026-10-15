@@ -3,31 +3,73 @@
   "version": "0.1.0",
   "private": true,
   "description": "Universal Svelte components powered by Rivet Kit (Experimental — under active development)",
+  "keywords": [
+    "design-tokens",
+    "rivet-kit",
+    "svelte",
+    "svelte-components",
+    "svelte5",
+    "ui-kit"
+  ],
+  "homepage": "https://github.com/rivet-kit/rivet-kit#readme",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rivet-kit/rivet-kit.git",
     "directory": "packages/svelte"
   },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "svelte": "./dist/index.js",
   "exports": {
-    ".": "./src/index.ts",
-    "./components/*": "./src/components/*",
-    "./style.css": "./src/style.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.svelte.d.ts",
+      "svelte": "./dist/components/*.svelte",
+      "default": "./dist/components/*.svelte"
+    },
+    "./style.css": "./dist/style.css"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "lint": "oxlint src --max-warnings 0"
+    "typecheck": "node ./scripts/svelte-check.cjs --tsconfig ./tsconfig.json",
+    "lint": "oxlint src --max-warnings 0",
+    "test": "vitest run",
+    "build": "svelte-package -i src -o dist"
   },
   "dependencies": {
     "@rivet-kit/core": "*"
   },
   "devDependencies": {
+    "@sveltejs/package": "^3.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@testing-library/svelte": "^5.4.2",
+    "jsdom": "^30.1.3",
     "oxlint": "^1.88.0",
-    "typescript": "7.0.2"
+    "svelte": "^5.57.2",
+    "svelte-check": "^4.7.6",
+    "typescript": "7.0.2",
+    "vitest": "^5.0.4"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    }
   }
 }

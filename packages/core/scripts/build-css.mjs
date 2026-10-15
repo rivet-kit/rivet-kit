@@ -11,8 +11,11 @@ if (!fs.existsSync(distDir)) {
   fs.mkdirSync(distDir, { recursive: true });
 }
 
-// 1. Copy theme.css
+// 1. Copy theme.css and theme-dark.css
 fs.copyFileSync(path.join(srcDir, "theme.css"), path.join(distDir, "theme.css"));
+if (fs.existsSync(path.join(srcDir, "theme-dark.css"))) {
+  fs.copyFileSync(path.join(srcDir, "theme-dark.css"), path.join(distDir, "theme-dark.css"));
+}
 
 // 2. Copy modular styles directory
 const srcStyles = path.join(srcDir, "styles");

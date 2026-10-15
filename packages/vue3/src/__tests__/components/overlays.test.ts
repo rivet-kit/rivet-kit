@@ -134,6 +134,54 @@ describe("Overlay Hardening: Dialog & Drawer (Vue 3)", () => {
       await w.find(".hf-drawer__backdrop").trigger("click");
       expect(w.emitted("update:visible")).toBeUndefined();
     });
+
+    it("dismisses on backdrop click when dismissableMask is true", async () => {
+      const w = mount(Drawer, {
+        props: { visible: true, dismissableMask: true },
+        slots: { default: "Drawer body" },
+        global: { stubs: { teleport: true } },
+      });
+
+      await w.find(".hf-drawer__backdrop").trigger("click");
+      expect(w.emitted("update:visible")).toEqual([[false]]);
+    });
+
+    it("traps focus inside the drawer panel on Tab and Shift+Tab", async () => {
+      const w = mount(Drawer, {
+        props: { visible: true },
+        slots: {
+          default: '<button id="dbtn1">Btn 1</button><button id="dbtn2">Btn 2</button>',
+        },
+        global: { stubs: { teleport: true } },
+        attachTo: document.body,
+      });
+
+      await nextTick();
+      const btn1 = document.getElementById("dbtn1");
+      const btn2 = document.getElementById("dbtn2");
+
+      btn2?.focus();
+      expect(document.activeElement).toBe(btn2);
+
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab" }));
+      expect(document.activeElement).toBe(btn1);
+
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey: true }));
+      expect(document.activeElement).toBe(btn2);
+
+      w.unmount();
+    });
+
+    it("supports different position props and header slot", () => {
+      const w = mount(Drawer, {
+        props: { visible: true, position: "top" },
+        slots: { header: "Top Drawer", default: "Body" },
+        global: { stubs: { teleport: true } },
+      });
+
+      expect(w.find(".hf-drawer--top").exists()).toBe(true);
+      expect(w.find(".hf-drawer__header").text()).toBe("Top Drawer");
+    });
   });
 
   describe("Toast", () => {
@@ -177,6 +225,14 @@ describe("Overlay Hardening: Dialog & Drawer (Vue 3)", () => {
       // Trigger mouseleave -> resumes
       await w.find(".hf-toast-item").trigger("mouseleave");
       expect(toastStore.value).toHaveLength(1);
+
+      // Test resume when remainingTime <= 0
+      toast.resume(99999); // non-existent safe no-op
+      const currentId = toastStore.value[0]?.id;
+      if (currentId !== undefined) {
+        toast.remove(currentId);
+      }
+      expect(toastStore.value).toHaveLength(0);
     });
   });
 });

@@ -4,20 +4,21 @@ import { Show } from "solid-js";
 
 export interface CardProps extends BaseCardProps {
   id?: string;
+  class?: string;
+  className?: string;
   children?: JSX.Element;
-  [key: string]: unknown;
 }
 
 export const Card: Component<CardProps> = (props) => {
   return (
     <div id={props.id} class={`hf-card ${props.className || props.class || ""}`.trim()}>
       <Show when={props.title || props.subtitle}>
-        <div class="hf-card__header mb-4">
+        <div class="hf-card__header">
           <Show when={props.title}>
-            <h3 class="hf-card__title text-lg font-bold text-white">{props.title}</h3>
+            <h3 class="hf-card__title">{props.title}</h3>
           </Show>
           <Show when={props.subtitle}>
-            <p class="hf-card__subtitle text-sm text-emerald-400/80 mt-0.5">{props.subtitle}</p>
+            <p class="hf-card__subtitle">{props.subtitle}</p>
           </Show>
         </div>
       </Show>

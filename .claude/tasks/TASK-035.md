@@ -3,7 +3,7 @@ id: TASK-035
 planId: PLAN-007
 title: "Svelte Adapter Modernization to Svelte 5 Runes"
 role: svelte
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-004, TASK-007, TASK-008]
 verificationCommand: "npm run build --workspace=@rivet-kit/svelte"

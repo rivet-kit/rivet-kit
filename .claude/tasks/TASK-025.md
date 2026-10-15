@@ -3,7 +3,7 @@ id: TASK-025
 planId: PLAN-005
 title: "Core Contract Type Tests (expectTypeOf) & Theme Token Tests"
 role: core/qa
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-003, TASK-004, TASK-006]
 verificationCommand: "npm test --workspace=@rivet-kit/core"

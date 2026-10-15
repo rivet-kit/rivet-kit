@@ -1,7 +1,13 @@
 import React from "react";
 import type { BaseSliderProps } from "@rivet-kit/core";
 
-export interface SliderProps extends BaseSliderProps {
+export interface SliderProps
+  extends
+    Omit<
+      React.InputHTMLAttributes<HTMLInputElement>,
+      "value" | "onChange" | "min" | "max" | "step"
+    >,
+    BaseSliderProps {
   value?: number;
   onChange?: (value: number) => void;
   className?: string;
@@ -15,6 +21,7 @@ export const Slider: React.FC<SliderProps> = ({
   step = 1,
   disabled = false,
   className = "",
+  ...rest
 }) => {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (disabled) return;
@@ -42,6 +49,7 @@ export const Slider: React.FC<SliderProps> = ({
       onKeyDown={handleKeyDown}
       onChange={(e) => onChange?.(Number(e.target.value))}
       className={`hf-slider ${className}`.trim()}
+      {...rest}
     />
   );
 };

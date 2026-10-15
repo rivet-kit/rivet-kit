@@ -27,6 +27,33 @@ describe("DataTable composables (useSort, useFilter, usePagination)", () => {
       toggleSort("name");
       expect(sortOrder.value).toBe(0);
       expect(sortField.value).toBeNull();
+
+      // Test toggle when sortOrder is 0 on the same field
+      const inst = useSort("age", 0);
+      inst.toggleSort("age");
+      expect(inst.sortOrder.value).toBe(1);
+
+      // Test numeric values, null comparisons, and equal non-string values
+      const numericItems = [
+        { id: 1, age: 30 },
+        { id: 2, age: null },
+        { id: 3, age: 10 },
+        { id: 4, age: 30 },
+        { id: 5, age: undefined },
+      ];
+      inst.toggleSort("age"); // -1 descending
+      const descNumeric = inst.sortData(numericItems);
+      expect(descNumeric.map((i) => i.id)).toEqual([2, 5, 1, 4, 3]);
+
+      inst.toggleSort("age"); // 0 none
+      expect(inst.sortData(numericItems)).toBe(numericItems);
+
+      const ascNumeric = useSort("age", 1).sortData(numericItems);
+      expect(ascNumeric.map((i) => i.id)).toEqual([3, 1, 4, 2, 5]);
+
+      // Both null
+      const bothNull = [{ v: null }, { v: null }];
+      expect(useSort("v", 1).sortData(bothNull)).toEqual(bothNull);
     });
   });
 

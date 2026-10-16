@@ -25,9 +25,7 @@ describe("Solid Components Suite", () => {
     });
 
     it("applies severity and size modifiers", () => {
-      const { unmount } = render(() => (
-        <Button label="Delete" severity="danger" size="small" />
-      ));
+      const { unmount } = render(() => <Button label="Delete" severity="danger" size="small" />);
       const btn = screen.getByRole("button", { name: "Delete" });
       expect(btn.classList.contains("hf-btn--danger")).toBe(true);
       expect(btn.classList.contains("hf-btn--small")).toBe(true);
@@ -45,9 +43,7 @@ describe("Solid Components Suite", () => {
 
     it("prevents clicks when disabled or loading", () => {
       const handleClick = vi.fn();
-      const { unmount } = render(() => (
-        <Button label="Disabled" disabled onClick={handleClick} />
-      ));
+      const { unmount } = render(() => <Button label="Disabled" disabled onClick={handleClick} />);
       const btn = screen.getByRole("button", { name: "Disabled" }) as HTMLButtonElement;
       expect(btn.disabled).toBe(true);
       fireEvent.click(btn);
@@ -148,9 +144,7 @@ describe("Solid Components Suite", () => {
   describe("Checkbox", () => {
     it("renders checkbox input and handles change", () => {
       const handleChange = vi.fn();
-      const { unmount } = render(() => (
-        <Checkbox checked={true} onChange={handleChange} />
-      ));
+      const { unmount } = render(() => <Checkbox checked={true} onChange={handleChange} />);
       const cb = document.querySelector(".hf-checkbox") as HTMLInputElement;
       expect(cb).not.toBeNull();
       expect(cb.checked).toBe(true);
@@ -163,9 +157,7 @@ describe("Solid Components Suite", () => {
   describe("ToggleSwitch", () => {
     it("renders switch button and fires onChange", () => {
       const handleChange = vi.fn();
-      const { unmount } = render(() => (
-        <ToggleSwitch checked={false} onChange={handleChange} />
-      ));
+      const { unmount } = render(() => <ToggleSwitch checked={false} onChange={handleChange} />);
       const sw = screen.getByRole("switch");
       expect(sw.getAttribute("aria-checked")).toBe("false");
       fireEvent.click(sw);
@@ -176,9 +168,7 @@ describe("Solid Components Suite", () => {
 
   describe("Tag", () => {
     it("renders tag with severity and rounded modifiers", () => {
-      const { unmount } = render(() => (
-        <Tag value="v2.0" severity="info" rounded />
-      ));
+      const { unmount } = render(() => <Tag value="v2.0" severity="info" rounded />);
       const tag = screen.getByText("v2.0");
       expect(tag.classList.contains("hf-tag")).toBe(true);
       expect(tag.classList.contains("hf-tag--info")).toBe(true);
@@ -189,9 +179,7 @@ describe("Solid Components Suite", () => {
 
   describe("Avatar", () => {
     it("renders fallback text and image avatar", () => {
-      const { unmount: unmount1 } = render(() => (
-        <Avatar label="JD" size="large" shape="circle" />
-      ));
+      const { unmount: unmount1 } = render(() => <Avatar label="JD" size="large" shape="circle" />);
       const fallback = screen.getByText("JD");
       expect(fallback.parentElement?.classList.contains("hf-avatar")).toBe(true);
       expect(fallback.parentElement?.classList.contains("hf-avatar--large")).toBe(true);

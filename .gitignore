@@ -3,6 +3,7 @@ node_modules/
 
 # Production build outputs
 dist/
+.svelte-kit/
 
 # Test coverage and reports
 coverage/

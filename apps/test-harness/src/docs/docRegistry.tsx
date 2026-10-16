@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Button,
   Card,
@@ -282,7 +281,13 @@ export const componentDocs: ComponentDoc[] = [
           label={controls.text || "Active Instances"}
           value="1,429"
           icon="chartBar"
-          color={controls.variant as "blue" | "green" | "purple" | "orange" | "red"}
+          color={
+            controls.variant === "green" ||
+            controls.variant === "amber" ||
+            controls.variant === "red"
+              ? controls.variant
+              : "default"
+          }
           highlight
         />
       </div>
@@ -292,7 +297,7 @@ export const componentDocs: ComponentDoc[] = [
   label="${controls.text || "Active Instances"}"
   value="1,429"
   icon="chartBar"
-  color="${controls.variant || "blue"}"
+  color="${controls.variant || "default"}"
   highlight
 />`,
     generateVueCode: (controls) =>
@@ -300,7 +305,7 @@ export const componentDocs: ComponentDoc[] = [
   label="${controls.text || "Active Instances"}"
   value="1,429"
   icon="chartBar"
-  color="${controls.variant || "blue"}"
+  color="${controls.variant || "default"}"
   highlight
 />`,
   },
@@ -316,7 +321,7 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "value", type: "T[]", description: "Data array of row records" },
       {
-        name: "striped",
+        name: "stripedRows",
         type: "boolean",
         defaultValue: "false",
         description: "Alternating row backgrounds",
@@ -337,8 +342,7 @@ export const componentDocs: ComponentDoc[] = [
             { id: 2, node: "Worker-02", region: "eu-central-1", status: "Healthy" },
             { id: 3, node: "Worker-03", region: "ap-northeast-1", status: "Running" },
           ]}
-          striped
-          hoverable
+          stripedRows
           aria-label="Cluster Nodes"
         >
           <Column field="node" header="Node Name" sortable />
@@ -391,7 +395,7 @@ export const componentDocs: ComponentDoc[] = [
           Dialog modals trap focus inside their content container and meet WCAG 2.1 AA overlay
           standards.
         </p>
-        <Badge label="WAI-ARIA Dialog Pattern Verified" variant="success" />
+        <Badge value="WAI-ARIA Dialog Pattern Verified" severity="success" />
       </div>
     ),
     generateReactCode: () =>

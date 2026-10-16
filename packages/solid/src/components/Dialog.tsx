@@ -36,9 +36,7 @@ export const Dialog: Component<DialogProps> = (props) => {
               <Show when={typeof props.header === "string"}>
                 <h3 class="hf-dialog__title">{props.header as string}</h3>
               </Show>
-              <Show when={typeof props.header !== "string" && props.header}>
-                {props.header}
-              </Show>
+              <Show when={typeof props.header !== "string" && props.header}>{props.header}</Show>
               <Show when={props.closable !== false}>
                 <button
                   type="button"

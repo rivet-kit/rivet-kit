@@ -160,3 +160,22 @@ for (const rel of styleTextFiles) {
     // Ignore
   }
 }
+
+// 8. Bridge @vitejs/plugin-vue crypto.hash in Node < 21.7
+try {
+  const p = new URL("../node_modules/@vitejs/plugin-vue/dist/index.mjs", import.meta.url);
+  if (fs.existsSync(p)) {
+    const c = fs.readFileSync(p, "utf8");
+    if (c.includes('return crypto.hash("sha256", text, "hex").substring(0, 8);')) {
+      fs.writeFileSync(
+        p,
+        c.replace(
+          'return crypto.hash("sha256", text, "hex").substring(0, 8);',
+          'return (crypto.hash ? crypto.hash("sha256", text, "hex") : crypto.createHash("sha256").update(text).digest("hex")).substring(0, 8);',
+        ),
+      );
+    }
+  }
+} catch {
+  // Ignore if @vitejs/plugin-vue not installed
+}

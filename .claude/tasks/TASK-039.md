@@ -3,7 +3,7 @@ id: TASK-039
 planId: PLAN-007
 title: "Full Component Catalog Parity for Experimental Adapters"
 role: adapters
-status: todo
+status: done
 createdAt: 2026-10-15T08:30:00Z
 deps: [TASK-035, TASK-037, TASK-038]
 verificationCommand: "npm run test"

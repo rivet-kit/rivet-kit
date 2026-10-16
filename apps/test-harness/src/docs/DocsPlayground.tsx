@@ -126,7 +126,7 @@ export const DocsPlayground: React.FC = () => {
             <h1 className="text-3xl font-extrabold tracking-tight text-[var(--color-text,#ffffff)]">
               {currentDoc.name}
             </h1>
-            <Badge label={currentDoc.category} variant="info" size="sm" />
+            <Badge value={currentDoc.category} severity="info" size="sm" />
           </div>
           <p className="mt-2 text-base text-[var(--hf-text-muted,#9ca3af)]">
             {currentDoc.description}

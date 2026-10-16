@@ -2,7 +2,7 @@
 id: PLAN-007
 title: "Adapter Quarantine, Svelte 5 Modernization & Parity"
 goal: "Modernize and complete experimental adapters: refactor Svelte components to modern Svelte 5 runes ($props, $state), build with `svelte-package` and test with `svelte-check`; configure real Astro component compilation and `astro check`; configure SolidJS build with `tsup` solid preset and Vitest; bring adapter components to catalog parity."
-status: planned
+status: completed
 createdAt: 2026-10-15T08:30:00Z
 ---
 

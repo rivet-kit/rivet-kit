@@ -7,7 +7,10 @@ export { default as AppNavbar, default as RkNavbar } from "./components/AppNavba
 export { default as AppFooter, default as RkFooter } from "./components/AppFooter.astro";
 export { default as InputText, default as RkInputText } from "./components/InputText.astro";
 export { default as Checkbox, default as RkCheckbox } from "./components/Checkbox.astro";
-export { default as ToggleSwitch, default as RkToggleSwitch } from "./components/ToggleSwitch.astro";
+export {
+  default as ToggleSwitch,
+  default as RkToggleSwitch,
+} from "./components/ToggleSwitch.astro";
 export { default as Tag, default as RkTag } from "./components/Tag.astro";
 export { default as Avatar, default as RkAvatar } from "./components/Avatar.astro";
 export { default as Dialog, default as RkDialog } from "./components/Dialog.astro";

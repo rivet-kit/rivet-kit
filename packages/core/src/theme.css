@@ -9,6 +9,8 @@
 
 :root,
 :host,
+:root.light,
+.light,
 [data-theme="light"] {
   /* Color Palette — Forest */
   --color-forest-950: #020b05;

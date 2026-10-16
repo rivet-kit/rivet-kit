@@ -113,6 +113,13 @@ export const ComparisonSection: React.FC = () => {
 
       {/* Deep Dive Accordion */}
       <div className="max-w-3xl mx-auto">
+        <div className="text-center mb-6">
+          <h3 className="text-2xl font-bold mb-2">Why Not The Common Alternatives?</h3>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Detailed architectural breakdown comparing state management, framework boundaries, and
+            maintenance cost.
+          </p>
+        </div>
         <Accordion value="0">
           <AccordionPanel value="0">
             <AccordionHeader>Why not just use Ark UI / Zag.js?</AccordionHeader>

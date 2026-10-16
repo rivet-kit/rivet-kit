@@ -58,11 +58,7 @@ export const Accordion: React.FC<AccordionProps> = ({
 
   return (
     <AccordionContext.Provider value={{ isOpen, toggle }}>
-      <div
-        className={`hf-accordion divide-y divide-gray-200 dark:divide-gray-800 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden ${className}`.trim()}
-      >
-        {children}
-      </div>
+      <div className={`hf-accordion ${className}`.trim()}>{children}</div>
     </AccordionContext.Provider>
   );
 };
@@ -82,7 +78,12 @@ export const AccordionPanel: React.FC<AccordionPanelProps> = ({
 
   return (
     <AccordionPanelContext.Provider value={{ value, open }}>
-      <div className={`hf-accordion-panel ${className}`.trim()}>{children}</div>
+      <div
+        className={`hf-accordion-item ${open ? "hf-accordion-item--expanded" : ""} ${className}`.trim()}
+        data-state={open ? "open" : "closed"}
+      >
+        {children}
+      </div>
     </AccordionPanelContext.Provider>
   );
 };
@@ -104,7 +105,7 @@ export const AccordionHeader: React.FC<{ className?: string; children?: React.Re
     const root = e.currentTarget.closest(".hf-accordion");
     if (!root) return;
     const headers = Array.from(
-      root.querySelectorAll<HTMLButtonElement>(".hf-accordion-header:not([disabled])"),
+      root.querySelectorAll<HTMLButtonElement>(".hf-accordion-trigger:not([disabled])"),
     );
     const idx = headers.indexOf(e.currentTarget);
     if (idx === -1) return;
@@ -133,12 +134,23 @@ export const AccordionHeader: React.FC<{ className?: string; children?: React.Re
       aria-expanded={panel?.open}
       aria-controls={panel ? `accordion-content-${panel.value}` : undefined}
       onKeyDown={handleKeyDown}
-      className={`hf-accordion-header w-full flex items-center justify-between p-4 font-semibold text-sm text-left bg-gray-50/50 dark:bg-gray-800/40 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer border-none ${className}`.trim()}
+      className={`hf-accordion-header hf-accordion-trigger ${className}`.trim()}
       onClick={handleClick}
     >
       <span>{children}</span>
-      <span className="text-xs text-gray-500 transition-transform duration-200">
-        {panel?.open ? "▲" : "▼"}
+      <span className="hf-accordion-chevron" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
       </span>
     </button>
   );
@@ -156,7 +168,7 @@ export const AccordionContent: React.FC<{ className?: string; children?: React.R
       role="region"
       id={panel ? `accordion-content-${panel.value}` : undefined}
       aria-labelledby={panel ? `accordion-header-${panel.value}` : undefined}
-      className={`hf-accordion-content p-4 text-sm bg-white dark:bg-gray-900 ${className}`.trim()}
+      className={`hf-accordion-content ${className}`.trim()}
     >
       {children}
     </div>

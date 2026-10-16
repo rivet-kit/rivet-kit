@@ -42,12 +42,15 @@ export const Button: React.FC<ButtonProps> = ({
     onClick?.(e);
   };
 
+  const isIconOnly = Boolean(iconName && !label && !children);
+
   const classNames = [
     "hf-btn",
     `hf-btn--${resolvedVariant}`,
     `hf-btn--${resolvedSize}`,
     rounded ? "hf-btn--rounded" : "",
     text ? "hf-btn--text" : "",
+    isIconOnly ? "hf-btn--icon-only" : "",
     loading ? "hf-btn--loading" : "",
     className,
   ]

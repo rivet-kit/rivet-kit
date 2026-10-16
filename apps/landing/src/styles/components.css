@@ -45,6 +45,27 @@
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
 }
 
+:root.light .rk-framework-toggle,
+.light .rk-framework-toggle,
+[data-theme="light"] .rk-framework-toggle {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+:root.light .rk-framework-btn,
+.light .rk-framework-btn,
+[data-theme="light"] .rk-framework-btn {
+  color: #0f4a24;
+}
+
+:root.light .rk-framework-btn:hover,
+.light .rk-framework-btn:hover,
+[data-theme="light"] .rk-framework-btn:hover {
+  background: rgba(16, 185, 129, 0.15);
+  color: #061c0d;
+}
+
 .rk-hero-frameworks {
   display: flex;
   flex-direction: column;
@@ -87,6 +108,28 @@
   font-size: 0.9rem;
   color: #6ee7b7;
   word-break: break-all;
+}
+
+:root.light .rk-cli-box,
+.light .rk-cli-box,
+[data-theme="light"] .rk-cli-box {
+  background: #ffffff;
+  border-color: rgba(16, 185, 129, 0.28);
+  box-shadow: 0 8px 24px rgba(6, 28, 13, 0.08);
+}
+
+:root.light .rk-cli-code,
+.light .rk-cli-code,
+[data-theme="light"] .rk-cli-code {
+  color: #065f46;
+}
+
+:root.light .rk-cli-copy,
+.light .rk-cli-copy,
+[data-theme="light"] .rk-cli-copy {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #064e3b;
 }
 
 .rk-cli-copy {

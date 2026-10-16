@@ -2,8 +2,8 @@
   "version": "2",
   "updatedAt": "2026-10-15T16:51:00Z",
   "counters": {
-    "nextTaskId": 41,
-    "nextPlanId": 8
+    "nextTaskId": 52,
+    "nextPlanId": 10
   },
   "activePlanId": null,
   "orchestrator": {
@@ -61,6 +61,12 @@
       "title": "Universal Component Polish, Theme Switching & Deep Defect Remediation",
       "status": "completed",
       "taskCount": 5
+    },
+    "PLAN-009": {
+      "id": "PLAN-009",
+      "title": "Comprehensive Component Ecosystem Showcase, Theme Switching Remediation & Visual Harmony",
+      "status": "completed",
+      "taskCount": 6
     }
   },
   "tasks": {
@@ -513,6 +519,72 @@
       "deps": ["TASK-041", "TASK-042", "TASK-043", "TASK-044"],
       "verificationCommand": "npm run typecheck && npm test && npm run test:parity && npm run build",
       "completedAt": "2026-10-16T09:18:26.404Z"
+    },
+    "TASK-046": {
+      "id": "TASK-046",
+      "planId": "PLAN-009",
+      "title": "Fix Dark/Light Mode Tokens & Synchronize Root Attributes across Core & Landing",
+      "role": "theme/core",
+      "status": "done",
+      "priority": "high",
+      "deps": [],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/core && npm run lint",
+      "completedAt": "2026-10-16T12:01:30.000Z"
+    },
+    "TASK-047": {
+      "id": "TASK-047",
+      "planId": "PLAN-009",
+      "title": "AppNavbar Visual Polish, Prominent Theme Control Pill & Layout Optimization",
+      "role": "components/navbar",
+      "status": "done",
+      "priority": "high",
+      "deps": ["TASK-046"],
+      "verificationCommand": "npm run test --workspace=@rivet-kit/react && npm run lint",
+      "completedAt": "2026-10-16T12:04:05.000Z"
+    },
+    "TASK-048": {
+      "id": "TASK-048",
+      "planId": "PLAN-009",
+      "title": "Accordion Glass Tokens, Chevron Animation & Comparison Section Remodeling",
+      "role": "components/accordion",
+      "status": "done",
+      "priority": "high",
+      "deps": ["TASK-046"],
+      "verificationCommand": "node scripts/check-css-classes.mjs && npm run test --workspace=@rivet-kit/react",
+      "completedAt": "2026-10-16T12:05:00.000Z"
+    },
+    "TASK-049": {
+      "id": "TASK-049",
+      "planId": "PLAN-009",
+      "title": "Full 52-Component Catalog Explorer & Multi-Framework Matrix Expansion",
+      "role": "landing/catalog",
+      "status": "done",
+      "priority": "high",
+      "deps": ["TASK-046"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/landing",
+      "completedAt": "2026-10-16T12:07:35.000Z"
+    },
+    "TASK-050": {
+      "id": "TASK-050",
+      "planId": "PLAN-009",
+      "title": "Multi-Domain Interactive Playground with Comprehensive Live Use-Cases",
+      "role": "landing/playground",
+      "status": "done",
+      "priority": "high",
+      "deps": ["TASK-046", "TASK-048"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/landing && npm run test:parity",
+      "completedAt": "2026-10-16T12:09:30.000Z"
+    },
+    "TASK-051": {
+      "id": "TASK-051",
+      "planId": "PLAN-009",
+      "title": "Full Quality Verification (Build, Tests, Parity, Lint, Typecheck, Mutation & Playwright)",
+      "role": "qa/release",
+      "status": "done",
+      "priority": "high",
+      "deps": ["TASK-046", "TASK-047", "TASK-048", "TASK-049", "TASK-050"],
+      "verificationCommand": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:parity && npm run build",
+      "completedAt": "2026-10-16T12:15:00.000Z"
     }
   }
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AppNavbar, AppFooter, Toast, useToast } from "@rivet-kit/react";
 import { registerExternalIcons } from "./data/features";
 import { HeroSection, type SupportedFramework } from "./sections/HeroSection";
@@ -26,10 +26,14 @@ export function App() {
 
   const toast = useToast();
 
+  useEffect(() => {
+    document.documentElement.classList.remove("light", "dark");
+    document.documentElement.classList.add(theme);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.classList.toggle("light", next === "light");
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
   const showDemoToast = () => {

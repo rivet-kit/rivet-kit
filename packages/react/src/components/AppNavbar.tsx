@@ -93,7 +93,9 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
                 variant="ghost"
                 size="sm"
                 icon={themeIcon}
+                label={themeIcon === "moon" ? "Dark" : "Light"}
                 aria-label={themeLabel}
+                className="hf-navbar__theme-btn"
                 onClick={onToggleTheme}
               />
             </div>
@@ -150,6 +152,7 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
                 size="sm"
                 icon={themeIcon}
                 label={themeLabel}
+                className="hf-navbar__theme-btn"
                 onClick={() => {
                   onToggleTheme?.();
                   closeDrawer();

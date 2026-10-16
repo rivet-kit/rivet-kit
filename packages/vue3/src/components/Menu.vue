@@ -83,16 +83,22 @@ if (typeof window !== "undefined") {
 }
 
 function handleKeyDown(e: KeyboardEvent) {
-  const container = e.currentTarget as HTMLElement | null;
+  const container = (e.currentTarget ||
+    (e.target as HTMLElement)?.closest('[role="menu"]')) as HTMLElement | null;
   if (!container) return;
   const items = Array.from(
     container.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])'),
   );
+  if (items.length === 0) return;
+
   const target = (e.target as HTMLElement | null)?.closest(
     '[role="menuitem"]',
   ) as HTMLElement | null;
-  const idx = target ? items.indexOf(target) : items.indexOf(document.activeElement as HTMLElement);
-  if (idx === -1) return;
+  let idx = target ? items.indexOf(target) : -1;
+  if (idx === -1 && typeof document !== "undefined" && document.activeElement) {
+    idx = items.indexOf(document.activeElement as HTMLElement);
+  }
+  if (idx === -1) idx = 0;
 
   if (e.key === "ArrowDown") {
     e.preventDefault();

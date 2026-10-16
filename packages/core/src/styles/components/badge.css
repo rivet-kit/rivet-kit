@@ -13,7 +13,7 @@
   letter-spacing: 0.02em;
   background: var(--color-primary-subtle, rgba(42, 107, 60, 0.12));
   color: var(--color-primary, #2a6b3c);
-  border: 1px solid rgba(42, 107, 60, 0.2);
+  border: 1px solid var(--color-primary-border, rgba(42, 107, 60, 0.25));
   transition: all var(--transition-fast, 0.15s);
 }
 
@@ -21,28 +21,28 @@
 :where(.rk-badge--primary) {
   background: var(--color-primary-subtle, rgba(42, 107, 60, 0.12));
   color: var(--color-primary, #2a6b3c);
-  border-color: rgba(42, 107, 60, 0.25);
+  border-color: var(--color-primary-border, rgba(42, 107, 60, 0.25));
 }
 
 :where(.hf-badge--secondary),
 :where(.rk-badge--secondary) {
   background: var(--color-secondary-subtle, rgba(86, 121, 56, 0.12));
   color: var(--color-secondary, #567938);
-  border-color: rgba(86, 121, 56, 0.25);
+  border-color: var(--color-secondary-border, rgba(86, 121, 56, 0.25));
 }
 
 :where(.hf-badge--success),
 :where(.rk-badge--success) {
   background: var(--color-success-subtle, rgba(22, 163, 74, 0.12));
   color: var(--color-success, #16a34a);
-  border-color: rgba(22, 163, 74, 0.25);
+  border-color: var(--color-success-border, rgba(22, 163, 74, 0.25));
 }
 
 :where(.hf-badge--warn),
 :where(.rk-badge--warn) {
   background: var(--color-warn-subtle, rgba(217, 119, 6, 0.12));
   color: var(--color-warn, #d97706);
-  border-color: rgba(217, 119, 6, 0.25);
+  border-color: var(--color-warn-border, rgba(217, 119, 6, 0.25));
 }
 
 :where(.hf-badge--danger),
@@ -51,14 +51,14 @@
 :where(.rk-badge--error) {
   background: var(--color-danger-subtle, rgba(220, 38, 38, 0.12));
   color: var(--color-danger, #dc2626);
-  border-color: rgba(220, 38, 38, 0.25);
+  border-color: var(--color-danger-border, rgba(220, 38, 38, 0.25));
 }
 
 :where(.hf-badge--info),
 :where(.rk-badge--info) {
   background: var(--color-info-subtle, rgba(2, 132, 199, 0.12));
   color: var(--color-info, #0284c7);
-  border-color: rgba(2, 132, 199, 0.25);
+  border-color: var(--color-info-border, rgba(2, 132, 199, 0.25));
 }
 
 :where(.hf-badge--contrast),

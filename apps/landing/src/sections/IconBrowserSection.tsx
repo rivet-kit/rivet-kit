@@ -121,34 +121,30 @@ export const IconBrowserSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
-            <HfIcon name="mdi:rocket" size={24} className="text-emerald-400" />
-            <div>
-              <div className="text-xs font-bold text-white">mdi:rocket</div>
-              <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
-            </div>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
-            <HfIcon name="mdi:account" size={24} className="text-sky-400" />
-            <div>
-              <div className="text-xs font-bold text-white">mdi:account</div>
-              <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
-            </div>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
-            <HfIcon name="mdi:lightning" size={24} className="text-amber-400" />
-            <div>
-              <div className="text-xs font-bold text-white">mdi:lightning</div>
-              <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
-            </div>
-          </div>
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 transition">
-            <HfIcon name="mdi:database" size={24} className="text-purple-400" />
-            <div>
-              <div className="text-xs font-bold text-white">mdi:database</div>
-              <div className="text-[10px] text-slate-400">Pictogrammers MDI</div>
-            </div>
-          </div>
+          {[
+            { name: "mdi:rocket", color: "text-emerald-400", desc: "Pictogrammers MDI" },
+            { name: "mdi:account", color: "text-sky-400", desc: "Pictogrammers MDI" },
+            { name: "mdi:lightning", color: "text-amber-400", desc: "Pictogrammers MDI" },
+            { name: "mdi:database", color: "text-purple-400", desc: "Pictogrammers MDI" },
+          ].map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              onClick={() => {
+                navigator.clipboard.writeText(`<HfIcon name="${item.name}" size={24} />`);
+              }}
+              className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 hover:bg-slate-800/60 transition text-left cursor-pointer group"
+              title="Click to copy JSX code"
+            >
+              <HfIcon name={item.name} size={24} className={item.color} />
+              <div>
+                <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition">
+                  {item.name}
+                </div>
+                <div className="text-[10px] text-slate-400">{item.desc}</div>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </section>

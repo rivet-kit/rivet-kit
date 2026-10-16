@@ -9,7 +9,8 @@
   "orchestrator": {
     "status": "idle",
     "phase": "completed",
-    "base_branch": "main"
+    "base_branch": "main",
+    "activePlanId": null
   },
   "queue": [],
   "plans": {
@@ -54,6 +55,13 @@
       "title": "Adapter Quarantine, Svelte 5 Modernization & Parity",
       "status": "completed",
       "taskCount": 6
+    },
+    "PLAN-008": {
+      "id": "PLAN-008",
+      "title": "Universal Component Polish, Theme Switching & Deep Defect Remediation",
+      "status": "completed",
+      "tasks": ["TASK-041", "TASK-042", "TASK-043", "TASK-044", "TASK-045"],
+      "completedTasks": ["TASK-041", "TASK-042", "TASK-043", "TASK-044", "TASK-045"]
     }
   },
   "tasks": {
@@ -456,6 +464,56 @@
       "priority": "high",
       "deps": ["TASK-005", "TASK-023", "TASK-024", "TASK-028", "TASK-034", "TASK-039"],
       "verificationCommand": "npm run typecheck && npm test && npm run build"
+    },
+    "TASK-041": {
+      "id": "TASK-041",
+      "planId": "PLAN-008",
+      "title": "Theme Tokenization for Navbar, Footer & Dark/Light Mode Polish",
+      "role": "theme/css",
+      "status": "done",
+      "deps": ["TASK-040"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/core && npm run lint",
+      "completedAt": "2026-10-16T09:18:26.401Z"
+    },
+    "TASK-042": {
+      "id": "TASK-042",
+      "planId": "PLAN-008",
+      "title": "Internal Padding, Touch Targets & Optical Spacing Standard",
+      "role": "components/ui",
+      "status": "done",
+      "deps": ["TASK-041"],
+      "verificationCommand": "node scripts/check-css-classes.mjs && npm test",
+      "completedAt": "2026-10-16T09:18:26.404Z"
+    },
+    "TASK-043": {
+      "id": "TASK-043",
+      "planId": "PLAN-008",
+      "title": "Icon Registry, Pictogrammers & Interactive Palette Polish",
+      "role": "icons",
+      "status": "done",
+      "deps": ["TASK-041"],
+      "verificationCommand": "npm test --workspace=@rivet-kit/core && npm test --workspace=@rivet-kit/react",
+      "completedAt": "2026-10-16T09:18:26.404Z"
+    },
+    "TASK-044": {
+      "id": "TASK-044",
+      "planId": "PLAN-008",
+      "title": "Landing Page UI/UX, Dynamic Two-Way Binding & Accessibility",
+      "role": "landing/ux",
+      "status": "done",
+      "deps": ["TASK-041", "TASK-042", "TASK-043"],
+      "verificationCommand": "npm run build --workspace=@rivet-kit/landing && npm run test:parity",
+      "completedAt": "2026-10-16T09:18:26.404Z"
+    },
+    "TASK-045": {
+      "id": "TASK-045",
+      "planId": "PLAN-008",
+      "title": "Universal Component Specifications & Final Release Verification",
+      "role": "docs/release",
+      "status": "done",
+      "deps": ["TASK-041", "TASK-042", "TASK-043", "TASK-044"],
+      "verificationCommand": "npm run typecheck && npm test && npm run test:parity && npm run build",
+      "completedAt": "2026-10-16T09:18:26.404Z"
     }
   }
 }

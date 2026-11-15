@@ -27,7 +27,11 @@ describe("Navigation Components Cross-Framework DOM Parity", () => {
   });
 
   it("Menu renders matching inline list, menuitem roles, icons, and separators", () => {
-    const model = [{ label: "Edit", icon: "check" }, { separator: true }, { label: "Delete", disabled: true }];
+    const model = [
+      { label: "Edit", icon: "check" },
+      { separator: true },
+      { label: "Delete", disabled: true },
+    ];
     const { container: rContainer } = render(<ReactMenu model={model} />);
     const vWrapper = mount(VueMenu, { props: { model } });
 
@@ -45,9 +49,18 @@ describe("Navigation Components Cross-Framework DOM Parity", () => {
   });
 
   it("Paginator renders matching navigation container and buttons", () => {
-    const { container: rContainer } = render(<ReactPaginator first={0} rows={10} totalRecords={30} />);
+    const { container: rContainer } = render(
+      <ReactPaginator first={0} rows={10} totalRecords={30} />,
+    );
     const vWrapper = mount(VuePaginator, {
-      props: { first: 0, rows: 10, totalRecords: 30, prevLabel: "‹", nextLabel: "›", label: "Pagination" },
+      props: {
+        first: 0,
+        rows: 10,
+        totalRecords: 30,
+        prevLabel: "‹",
+        nextLabel: "›",
+        label: "Pagination",
+      },
     });
 
     expect(rContainer.querySelector(".hf-paginator")).not.toBeNull();

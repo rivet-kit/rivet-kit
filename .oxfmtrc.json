@@ -1,3 +1,17 @@
 {
-  "$schema": "./node_modules/oxfmt/configuration_schema.json"
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    ".github/**",
+    "target/**",
+    "crates/rivet-kit/target/**",
+    ".agents/**",
+    "dist/**",
+    ".svelte-kit/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**",
+    ".stryker-tmp/**",
+    "reports/**",
+    "stryker-setup-*.js"
+  ]
 }

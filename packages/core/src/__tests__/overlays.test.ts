@@ -117,7 +117,11 @@ describe("focusTrap utility", () => {
 
     // Shift+Tab on first element should cycle to last
     btn1.focus();
-    const shiftTabEvent = new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, cancelable: true });
+    const shiftTabEvent = new KeyboardEvent("keydown", {
+      key: "Tab",
+      shiftKey: true,
+      cancelable: true,
+    });
     trapFocus(container, shiftTabEvent);
     expect(shiftTabEvent.defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(btn2);
@@ -146,7 +150,11 @@ describe("focusTrap utility", () => {
 
     // activeElement is first
     first.focus();
-    const shiftTab2 = new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, cancelable: true });
+    const shiftTab2 = new KeyboardEvent("keydown", {
+      key: "Tab",
+      shiftKey: true,
+      cancelable: true,
+    });
     trapFocus(container, shiftTab2);
     expect(shiftTab2.defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(second);

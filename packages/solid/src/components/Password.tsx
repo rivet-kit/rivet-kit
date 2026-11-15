@@ -20,7 +20,10 @@ export const Password: Component<PasswordProps> = (props) => {
   const toggleMask = () => props.toggleMask !== false;
 
   return (
-    <div id={props.id} class={`hf-password rk-password ${props.className || props.class || ""}`.trim()}>
+    <div
+      id={props.id}
+      class={`hf-password rk-password ${props.className || props.class || ""}`.trim()}
+    >
       <input
         type={visible() ? "text" : "password"}
         name={props.name}

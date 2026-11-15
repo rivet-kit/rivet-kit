@@ -17,8 +17,7 @@ export function Carousel<T = unknown>(props: CarouselProps<T>): JSX.Element {
   const numVisible = () => props.numVisible || 1;
 
   const prev = () => setIndex((i) => Math.max(i - 1, 0));
-  const next = () =>
-    setIndex((i) => Math.min(i + 1, Math.max(items().length - numVisible(), 0)));
+  const next = () => setIndex((i) => Math.min(i + 1, Math.max(items().length - numVisible(), 0)));
 
   return (
     <div

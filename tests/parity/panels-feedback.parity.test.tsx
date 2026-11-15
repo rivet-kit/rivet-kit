@@ -14,7 +14,10 @@ import { Panel as ReactPanel } from "../../packages/react/src/components/Panel";
 import { ProgressBar as ReactProgressBar } from "../../packages/react/src/components/ProgressBar";
 import { ProgressSpinner as ReactProgressSpinner } from "../../packages/react/src/components/ProgressSpinner";
 import { Skeleton as ReactSkeleton } from "../../packages/react/src/components/Skeleton";
-import { Toast as ReactToast, useToast as useReactToast } from "../../packages/react/src/components/Toast";
+import {
+  Toast as ReactToast,
+  useToast as useReactToast,
+} from "../../packages/react/src/components/Toast";
 import { Toolbar as ReactToolbar } from "../../packages/react/src/components/Toolbar";
 import VueCarousel from "../../packages/vue3/src/components/Carousel.vue";
 import VueDataView from "../../packages/vue3/src/components/DataView.vue";

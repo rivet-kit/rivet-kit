@@ -143,8 +143,12 @@
 }
 
 @keyframes hf-progressbar-indeterminate {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(300%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
 }
 
 :where(.hf-progressbar__label),
@@ -401,7 +405,9 @@
   justify-content: space-between;
   cursor: pointer;
   outline: none;
-  transition: border-color var(--transition-fast, 0.15s), box-shadow var(--transition-fast, 0.15s);
+  transition:
+    border-color var(--transition-fast, 0.15s),
+    box-shadow var(--transition-fast, 0.15s);
 }
 
 :where(.hf-multiselect__trigger:focus-visible),
@@ -605,7 +611,9 @@
 }
 
 @keyframes hf-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 :where(.hf-progressspinner__svg),

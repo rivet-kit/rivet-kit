@@ -38,9 +38,7 @@ function next() {
 
 <template>
   <div class="hf-carousel rk-carousel">
-    <button type="button" class="hf-carousel__prev" @click="prev">
-      ‹
-    </button>
+    <button type="button" class="hf-carousel__prev" @click="prev">‹</button>
     <div class="hf-carousel__content">
       <div class="hf-carousel__items">
         <div
@@ -54,8 +52,6 @@ function next() {
         </div>
       </div>
     </div>
-    <button type="button" class="hf-carousel__next" @click="next">
-      ›
-    </button>
+    <button type="button" class="hf-carousel__next" @click="next">›</button>
   </div>
 </template>

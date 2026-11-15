@@ -27,11 +27,7 @@ const showPreview = ref(false);
       class="hf-image__preview-mask"
       @click="showPreview = false"
     >
-      <img
-        :src="props.src"
-        :alt="props.alt"
-        class="hf-image__preview-img"
-      />
+      <img :src="props.src" :alt="props.alt" class="hf-image__preview-img" />
     </div>
   </span>
 </template>

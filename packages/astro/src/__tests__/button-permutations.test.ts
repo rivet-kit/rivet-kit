@@ -55,9 +55,13 @@ describe("Astro Button Adversarial Combinations & Parity", () => {
   });
 
   it("normalizes size small and large", async () => {
-    const htmlSm = await container.renderToString(Button, { props: { label: "Test", size: "small" as any } });
+    const htmlSm = await container.renderToString(Button, {
+      props: { label: "Test", size: "small" as any },
+    });
     expect(htmlSm).toContain("hf-btn--sm");
-    const htmlLg = await container.renderToString(Button, { props: { label: "Test", size: "large" as any } });
+    const htmlLg = await container.renderToString(Button, {
+      props: { label: "Test", size: "large" as any },
+    });
     expect(htmlLg).toContain("hf-btn--lg");
   });
 });

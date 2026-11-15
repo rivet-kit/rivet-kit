@@ -71,7 +71,11 @@ defineExpose({ closeDrawer });
         <slot name="leading" />
         <a :href="homeTo" :to="homeTo" class="hf-navbar__brand rk-navbar__brand">
           <slot name="logo">
-            <img :src="logoSrc" :alt="brandName" class="hf-navbar__brand-img rk-navbar__brand-img" />
+            <img
+              :src="logoSrc"
+              :alt="brandName"
+              class="hf-navbar__brand-img rk-navbar__brand-img"
+            />
             <span class="hf-navbar__brand-text rk-navbar__brand-text">{{ brandName }}</span>
           </slot>
         </a>
@@ -107,7 +111,10 @@ defineExpose({ closeDrawer });
           size="sm"
           :title="themeLabel"
           :aria-label="themeLabel"
-          :class="['hf-navbar__theme-btn rk-navbar__theme-btn', { 'hf-navbar__theme-btn--compact': compactMobile }]"
+          :class="[
+            'hf-navbar__theme-btn rk-navbar__theme-btn',
+            { 'hf-navbar__theme-btn--compact': compactMobile },
+          ]"
           @click="emit('toggle-theme')"
         />
 

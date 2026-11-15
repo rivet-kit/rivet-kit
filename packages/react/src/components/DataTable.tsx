@@ -81,8 +81,10 @@ export const DataTable = <TData = Record<string, unknown>,>({
   }, [controlledFirst]);
 
   const currentFirst = controlledFirst !== undefined ? controlledFirst : internalFirst;
-  const activeSortField = controlledSortField !== undefined ? controlledSortField : internalSortField;
-  const activeSortOrder = controlledSortOrder !== undefined ? controlledSortOrder : internalSortOrder;
+  const activeSortField =
+    controlledSortField !== undefined ? controlledSortField : internalSortField;
+  const activeSortOrder =
+    controlledSortOrder !== undefined ? controlledSortOrder : internalSortOrder;
 
   // Extract Column children
   const columns: ColumnProps<TData>[] = [];
@@ -194,7 +196,9 @@ export const DataTable = <TData = Record<string, unknown>,>({
                 const title = col.header ?? col.field ?? `Column ${idx + 1}`;
                 const filterSlot = col.filter;
                 const filterEnabled = Boolean(
-                  filterSlot && col.showFilterMenu !== false && String(col.showFilterMenu) !== "false",
+                  filterSlot &&
+                  col.showFilterMenu !== false &&
+                  String(col.showFilterMenu) !== "false",
                 );
                 const isSortable = Boolean(col.sortable);
                 const isCurrentSorted = col.field && activeSortField === col.field;
@@ -227,7 +231,7 @@ export const DataTable = <TData = Record<string, unknown>,>({
                           type="button"
                           className={`hf-data-table__filter-trigger ${isOpen ? "hf-data-table__filter-trigger--active" : ""}`}
                           aria-expanded={isOpen}
-                          aria-label={`Filter ${typeof title === "string" ? title : col.field ?? idx}`}
+                          aria-label={`Filter ${typeof title === "string" ? title : (col.field ?? idx)}`}
                           onClick={(e) => {
                             e.stopPropagation();
                             setOpenFilterIndex(isOpen ? null : idx);
@@ -290,11 +294,7 @@ export const DataTable = <TData = Record<string, unknown>,>({
                     : undefined;
 
               return (
-                <tr
-                  key={rowKey}
-                  className={evaluatedRowClass}
-                  onClick={() => onRowClick?.(row)}
-                >
+                <tr key={rowKey} className={evaluatedRowClass} onClick={() => onRowClick?.(row)}>
                   {columns.map((col, cIdx) => {
                     let cellContent: React.ReactNode = null;
                     if (col.body) {

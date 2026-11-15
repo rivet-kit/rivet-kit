@@ -33,9 +33,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         }
       />
       {showValue && mode === "determinate" && (
-        <span className="hf-progressbar__label">
-          {value}%
-        </span>
+        <span className="hf-progressbar__label">{value}%</span>
       )}
     </div>
   );

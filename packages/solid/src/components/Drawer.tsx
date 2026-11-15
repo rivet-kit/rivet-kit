@@ -1,5 +1,11 @@
 import type { BaseDrawerProps } from "@rivet-kit/core";
-import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
+import {
+  lockBodyScroll,
+  unlockBodyScroll,
+  trapFocus,
+  initFocus,
+  restoreFocus,
+} from "@rivet-kit/core";
 import type { Component, JSX } from "solid-js";
 import { Show, createEffect, createUniqueId, onCleanup } from "solid-js";
 import { HfIcon } from "./HfIcon";

@@ -179,8 +179,18 @@ export const componentDocs: ComponentDoc[] = [
     availableVariants: ["primary", "secondary", "success", "info", "warn", "danger", "contrast"],
     props: [
       { name: "value", type: "string | number", description: "Badge display text or count" },
-      { name: "severity", type: "ComponentSeverity", defaultValue: "'info'", description: "Semantic color severity" },
-      { name: "dot", type: "boolean", defaultValue: "false", description: "Dot-only indicator mode" },
+      {
+        name: "severity",
+        type: "ComponentSeverity",
+        defaultValue: "'info'",
+        description: "Semantic color severity",
+      },
+      {
+        name: "dot",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Dot-only indicator mode",
+      },
       { name: "pill", type: "boolean", defaultValue: "false", description: "Rounded pill styling" },
     ],
     renderPreview: (controls) => (
@@ -204,8 +214,18 @@ export const componentDocs: ComponentDoc[] = [
       text: "Premium",
     },
     props: [
-      { name: "isPremium", type: "boolean", defaultValue: "false", description: "Whether premium badge is active" },
-      { name: "label", type: "string", defaultValue: "'Premium'", description: "Custom badge label" },
+      {
+        name: "isPremium",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Whether premium badge is active",
+      },
+      {
+        name: "label",
+        type: "string",
+        defaultValue: "'Premium'",
+        description: "Custom badge label",
+      },
     ],
     renderPreview: (controls) => <PremiumBadge isPremium label={controls.text || "Premium"} />,
     generateReactCode: (controls) =>
@@ -225,8 +245,18 @@ export const componentDocs: ComponentDoc[] = [
     availableVariants: ["primary", "secondary", "success", "info", "warn", "danger", "contrast"],
     props: [
       { name: "value", type: "string", description: "Tag text content" },
-      { name: "severity", type: "ComponentSeverity", defaultValue: "'info'", description: "Color theme" },
-      { name: "rounded", type: "boolean", defaultValue: "false", description: "Rounded pill border" },
+      {
+        name: "severity",
+        type: "ComponentSeverity",
+        defaultValue: "'info'",
+        description: "Color theme",
+      },
+      {
+        name: "rounded",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Rounded pill border",
+      },
     ],
     renderPreview: (controls) => (
       <Tag
@@ -251,10 +281,17 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "label", type: "string", description: "Chip text label" },
       { name: "icon", type: "IconName | string", description: "Leading icon" },
-      { name: "removable", type: "boolean", defaultValue: "false", description: "Shows remove button" },
+      {
+        name: "removable",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Shows remove button",
+      },
       { name: "onRemove", type: "() => void", description: "Remove callback" },
     ],
-    renderPreview: (controls) => <Chip label={controls.text || "TypeScript"} icon="tag" removable />,
+    renderPreview: (controls) => (
+      <Chip label={controls.text || "TypeScript"} icon="tag" removable />
+    ),
     generateReactCode: (controls) =>
       `<Chip label="${controls.text || "TypeScript"}" icon="tag" removable onRemove={handleRemove} />`,
     generateVueCode: (controls) =>
@@ -271,10 +308,22 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "label", type: "string", description: "Initials displayed inside avatar" },
       { name: "image", type: "string", description: "Image URL" },
-      { name: "shape", type: "'square' | 'circle'", defaultValue: "'circle'", description: "Avatar shape" },
-      { name: "size", type: "'normal' | 'large' | 'xlarge'", defaultValue: "'normal'", description: "Avatar scale" },
+      {
+        name: "shape",
+        type: "'square' | 'circle'",
+        defaultValue: "'circle'",
+        description: "Avatar shape",
+      },
+      {
+        name: "size",
+        type: "'normal' | 'large' | 'xlarge'",
+        defaultValue: "'normal'",
+        description: "Avatar scale",
+      },
     ],
-    renderPreview: (controls) => <Avatar label={controls.text || "RK"} size="large" shape="circle" />,
+    renderPreview: (controls) => (
+      <Avatar label={controls.text || "RK"} size="large" shape="circle" />
+    ),
     generateReactCode: (controls) =>
       `<Avatar label="${controls.text || "RK"}" size="large" shape="circle" />`,
     generateVueCode: (controls) =>
@@ -352,8 +401,18 @@ export const componentDocs: ComponentDoc[] = [
     },
     availableVariants: ["solid", "dashed", "dotted"],
     props: [
-      { name: "layout", type: "'horizontal' | 'vertical'", defaultValue: "'horizontal'", description: "Orientation" },
-      { name: "type", type: "'solid' | 'dashed' | 'dotted'", defaultValue: "'solid'", description: "Line style" },
+      {
+        name: "layout",
+        type: "'horizontal' | 'vertical'",
+        defaultValue: "'horizontal'",
+        description: "Orientation",
+      },
+      {
+        name: "type",
+        type: "'solid' | 'dashed' | 'dotted'",
+        defaultValue: "'solid'",
+        description: "Line style",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ width: "100%", maxWidth: "320px" }}>
@@ -377,7 +436,12 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "width", type: "string", defaultValue: "'100%'", description: "Width CSS value" },
       { name: "height", type: "string", defaultValue: "'1rem'", description: "Height CSS value" },
-      { name: "shape", type: "'rectangle' | 'circle'", defaultValue: "'rectangle'", description: "Shape variant" },
+      {
+        name: "shape",
+        type: "'rectangle' | 'circle'",
+        defaultValue: "'rectangle'",
+        description: "Shape variant",
+      },
     ],
     renderPreview: (controls) => (
       <Skeleton
@@ -395,15 +459,31 @@ export const componentDocs: ComponentDoc[] = [
     id: "progress-bar",
     name: "ProgressBar",
     category: "Displays",
-    description: "Process status indicator supporting determinate percentages and indeterminate animations.",
+    description:
+      "Process status indicator supporting determinate percentages and indeterminate animations.",
     defaultControls: {
       variant: "determinate",
     },
     availableVariants: ["determinate", "indeterminate"],
     props: [
-      { name: "value", type: "number", defaultValue: "0", description: "Completion percentage (0-100)" },
-      { name: "showValue", type: "boolean", defaultValue: "false", description: "Renders percentage text" },
-      { name: "mode", type: "'determinate' | 'indeterminate'", defaultValue: "'determinate'", description: "Progress mode" },
+      {
+        name: "value",
+        type: "number",
+        defaultValue: "0",
+        description: "Completion percentage (0-100)",
+      },
+      {
+        name: "showValue",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Renders percentage text",
+      },
+      {
+        name: "mode",
+        type: "'determinate' | 'indeterminate'",
+        defaultValue: "'determinate'",
+        description: "Progress mode",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ width: "100%", maxWidth: "320px" }}>
@@ -444,7 +524,12 @@ export const componentDocs: ComponentDoc[] = [
     },
     availableVariants: ["info", "success", "warn", "error", "danger"],
     props: [
-      { name: "severity", type: "'info' | 'success' | 'warn' | 'error' | 'danger'", defaultValue: "'info'", description: "Alert severity" },
+      {
+        name: "severity",
+        type: "'info' | 'success' | 'warn' | 'error' | 'danger'",
+        defaultValue: "'info'",
+        description: "Alert severity",
+      },
       { name: "children", type: "ReactNode", description: "Message content" },
     ],
     renderPreview: (controls) => (
@@ -472,11 +557,18 @@ export const componentDocs: ComponentDoc[] = [
     },
     availableVariants: ["info", "success", "warn", "error", "danger"],
     props: [
-      { name: "severity", type: "'info' | 'success' | 'warn' | 'error' | 'danger'", defaultValue: "'info'", description: "Inline alert severity" },
+      {
+        name: "severity",
+        type: "'info' | 'success' | 'warn' | 'error' | 'danger'",
+        defaultValue: "'info'",
+        description: "Inline alert severity",
+      },
       { name: "children", type: "ReactNode", description: "Inline message text" },
     ],
     renderPreview: (controls) => (
-      <InlineMessage severity={(controls.variant as "info" | "success" | "warn" | "error") || "warn"}>
+      <InlineMessage
+        severity={(controls.variant as "info" | "success" | "warn" | "error") || "warn"}
+      >
         {controls.text || "API token expires in 24 hours"}
       </InlineMessage>
     ),
@@ -495,17 +587,20 @@ export const componentDocs: ComponentDoc[] = [
     },
     availableVariants: ["top-right", "top-left", "bottom-right", "bottom-left"],
     props: [
-      { name: "position", type: "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", defaultValue: "'top-right'", description: "Viewport corner placement" },
+      {
+        name: "position",
+        type: "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'",
+        defaultValue: "'top-right'",
+        description: "Viewport corner placement",
+      },
     ],
     renderPreview: () => (
       <div style={{ padding: "0.75rem" }}>
         <Badge value="Toast notification queue ready" severity="info" />
       </div>
     ),
-    generateReactCode: (controls) =>
-      `<Toast position="${controls.variant || "top-right"}" />`,
-    generateVueCode: (controls) =>
-      `<Toast position="${controls.variant || "top-right"}" />`,
+    generateReactCode: (controls) => `<Toast position="${controls.variant || "top-right"}" />`,
+    generateVueCode: (controls) => `<Toast position="${controls.variant || "top-right"}" />`,
   },
   {
     id: "image",
@@ -518,7 +613,12 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "src", type: "string", description: "Image source URL" },
       { name: "alt", type: "string", description: "Accessible alternative text" },
-      { name: "preview", type: "boolean", defaultValue: "false", description: "Enables fullscreen click preview" },
+      {
+        name: "preview",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Enables fullscreen click preview",
+      },
     ],
     renderPreview: (controls) => (
       <Image
@@ -540,16 +640,18 @@ export const componentDocs: ComponentDoc[] = [
     defaultControls: {},
     props: [
       { name: "value", type: "T[]", description: "Array of slide items" },
-      { name: "numVisible", type: "number", defaultValue: "1", description: "Visible items per page" },
+      {
+        name: "numVisible",
+        type: "number",
+        defaultValue: "1",
+        description: "Visible items per page",
+      },
       { name: "itemTemplate", type: "(item: T) => ReactNode", description: "Slide item renderer" },
     ],
     renderPreview: () => (
       <div style={{ width: "100%", maxWidth: "360px" }}>
         <Carousel
-          value={[
-            { title: "Zero Runtime Overhead" },
-            { title: "Multi-Framework Parity" },
-          ]}
+          value={[{ title: "Zero Runtime Overhead" }, { title: "Multi-Framework Parity" }]}
           itemTemplate={(item) => (
             <div style={{ padding: "1rem", textAlign: "center" }}>{item.title}</div>
           )}
@@ -571,9 +673,7 @@ export const componentDocs: ComponentDoc[] = [
     category: "Data & Layout",
     description: "Chronological event sequence display with status markers and connectors.",
     defaultControls: {},
-    props: [
-      { name: "value", type: "TimelineEvent[]", description: "Chronological events list" },
-    ],
+    props: [{ name: "value", type: "TimelineEvent[]", description: "Chronological events list" }],
     renderPreview: () => (
       <Timeline
         value={[
@@ -591,14 +691,20 @@ export const componentDocs: ComponentDoc[] = [
     id: "data-view",
     name: "DataView",
     category: "Data & Layout",
-    description: "Flexible list or grid layout container for rendering structured data collections.",
+    description:
+      "Flexible list or grid layout container for rendering structured data collections.",
     defaultControls: {
       variant: "list",
     },
     availableVariants: ["list", "grid"],
     props: [
       { name: "value", type: "T[]", description: "Collection of data records" },
-      { name: "layout", type: "'list' | 'grid'", defaultValue: "'list'", description: "Presentation layout mode" },
+      {
+        name: "layout",
+        type: "'list' | 'grid'",
+        defaultValue: "'list'",
+        description: "Presentation layout mode",
+      },
       { name: "itemTemplate", type: "(item: T) => ReactNode", description: "Custom item template" },
     ],
     renderPreview: (controls) => (
@@ -632,8 +738,18 @@ export const componentDocs: ComponentDoc[] = [
     },
     props: [
       { name: "header", type: "string", description: "Panel header title" },
-      { name: "toggleable", type: "boolean", defaultValue: "false", description: "Allows collapsing the panel body" },
-      { name: "collapsed", type: "boolean", defaultValue: "false", description: "Controlled collapsed state" },
+      {
+        name: "toggleable",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Allows collapsing the panel body",
+      },
+      {
+        name: "collapsed",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Controlled collapsed state",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ width: "100%", maxWidth: "380px" }}>
@@ -661,7 +777,12 @@ export const componentDocs: ComponentDoc[] = [
     },
     props: [
       { name: "legend", type: "string", description: "Fieldset legend caption" },
-      { name: "toggleable", type: "boolean", defaultValue: "false", description: "Enables legend click collapse" },
+      {
+        name: "toggleable",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Enables legend click collapse",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ width: "100%", maxWidth: "380px" }}>
@@ -720,7 +841,12 @@ export const componentDocs: ComponentDoc[] = [
     defaultControls: {},
     props: [
       { name: "value", type: "string | string[] | null", description: "Active panel value(s)" },
-      { name: "multiple", type: "boolean", defaultValue: "false", description: "Allows multiple panels open simultaneously" },
+      {
+        name: "multiple",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Allows multiple panels open simultaneously",
+      },
     ],
     renderPreview: () => (
       <div style={{ width: "100%", maxWidth: "420px" }}>
@@ -810,7 +936,12 @@ export const componentDocs: ComponentDoc[] = [
     defaultControls: {},
     props: [
       { name: "model", type: "StepItem[]", description: "Ordered list of workflow steps" },
-      { name: "activeIndex", type: "number", defaultValue: "0", description: "Zero-based active step index" },
+      {
+        name: "activeIndex",
+        type: "number",
+        defaultValue: "0",
+        description: "Zero-based active step index",
+      },
     ],
     renderPreview: () => (
       <Steps
@@ -848,11 +979,17 @@ export const componentDocs: ComponentDoc[] = [
     id: "menu",
     name: "Menu",
     category: "Data & Layout",
-    description: "Accessible inline or popup action menu supporting icons, separators, and keyboard navigation.",
+    description:
+      "Accessible inline or popup action menu supporting icons, separators, and keyboard navigation.",
     defaultControls: {},
     props: [
       { name: "model", type: "MenuItem[]", description: "Menu item definitions" },
-      { name: "popup", type: "boolean", defaultValue: "false", description: "Renders as floating popup menu" },
+      {
+        name: "popup",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Renders as floating popup menu",
+      },
     ],
     renderPreview: () => (
       <div style={{ width: "220px" }}>
@@ -878,9 +1015,24 @@ export const componentDocs: ComponentDoc[] = [
     description: "Page navigation control for stepping through multi-page datasets.",
     defaultControls: {},
     props: [
-      { name: "first", type: "number", defaultValue: "0", description: "Zero-based index of first record" },
-      { name: "rows", type: "number", defaultValue: "10", description: "Number of records per page" },
-      { name: "totalRecords", type: "number", defaultValue: "0", description: "Total dataset record count" },
+      {
+        name: "first",
+        type: "number",
+        defaultValue: "0",
+        description: "Zero-based index of first record",
+      },
+      {
+        name: "rows",
+        type: "number",
+        defaultValue: "10",
+        description: "Number of records per page",
+      },
+      {
+        name: "totalRecords",
+        type: "number",
+        defaultValue: "0",
+        description: "Total dataset record count",
+      },
     ],
     renderPreview: () => <Paginator first={0} rows={10} totalRecords={45} />,
     generateReactCode: () =>
@@ -892,8 +1044,7 @@ export const componentDocs: ComponentDoc[] = [
     id: "data-table",
     name: "DataTable",
     category: "Data & Layout",
-    description:
-      "Sortable, filterable, paginated data table with customizable column templates.",
+    description: "Sortable, filterable, paginated data table with customizable column templates.",
     defaultControls: {
       disabled: false,
     },
@@ -954,8 +1105,18 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "field", type: "string", description: "Property path in row data object" },
       { name: "header", type: "string", description: "Column header title" },
-      { name: "sortable", type: "boolean", defaultValue: "false", description: "Enables interactive column sorting" },
-      { name: "filterable", type: "boolean", defaultValue: "false", description: "Enables column filter popover" },
+      {
+        name: "sortable",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Enables interactive column sorting",
+      },
+      {
+        name: "filterable",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Enables column filter popover",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ width: "100%", overflowX: "auto" }}>
@@ -1024,15 +1185,26 @@ export const componentDocs: ComponentDoc[] = [
     id: "drawer",
     name: "Drawer",
     category: "Overlays",
-    description: "Slide-over side panel overlay with focus trapping, scroll locking, and Escape dismissal.",
+    description:
+      "Slide-over side panel overlay with focus trapping, scroll locking, and Escape dismissal.",
     defaultControls: {
       variant: "right",
       text: "Inspector Drawer",
     },
     availableVariants: ["left", "right", "top", "bottom"],
     props: [
-      { name: "visible", type: "boolean", defaultValue: "false", description: "Controls drawer visibility" },
-      { name: "position", type: "'left' | 'right' | 'top' | 'bottom'", defaultValue: "'left'", description: "Edge anchor position" },
+      {
+        name: "visible",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Controls drawer visibility",
+      },
+      {
+        name: "position",
+        type: "'left' | 'right' | 'top' | 'bottom'",
+        defaultValue: "'left'",
+        description: "Edge anchor position",
+      },
       { name: "header", type: "string", description: "Drawer title header" },
       { name: "onHide", type: "() => void", description: "Close handler" },
     ],
@@ -1060,12 +1232,18 @@ export const componentDocs: ComponentDoc[] = [
     id: "app-navbar",
     name: "AppNavbar",
     category: "Data & Layout",
-    description: "Responsive application navigation header with brand identity, navigation links, locale selector, and mobile drawer.",
+    description:
+      "Responsive application navigation header with brand identity, navigation links, locale selector, and mobile drawer.",
     defaultControls: {
       text: "Rivet Cloud",
     },
     props: [
-      { name: "brandName", type: "string", defaultValue: "'Rivet'", description: "Application brand title" },
+      {
+        name: "brandName",
+        type: "string",
+        defaultValue: "'Rivet'",
+        description: "Application brand title",
+      },
       { name: "links", type: "AppNavbarLink[]", description: "Navigation links" },
       { name: "locale", type: "string", description: "Active locale code" },
       { name: "localeOptions", type: "AppNavbarLocaleOption[]", description: "Available locales" },
@@ -1121,7 +1299,8 @@ export const componentDocs: ComponentDoc[] = [
     id: "app-footer",
     name: "AppFooter",
     category: "Data & Layout",
-    description: "Structured application footer with multi-column navigation links, newsletter signup, and social links.",
+    description:
+      "Structured application footer with multi-column navigation links, newsletter signup, and social links.",
     defaultControls: {
       text: "Rivet Kit",
     },
@@ -1148,7 +1327,7 @@ export const componentDocs: ComponentDoc[] = [
           newsletterPlaceholder="developer@example.com"
           newsletterCta="Subscribe"
           newsletterSubmittingLabel="Subscribing..."
-           newsletterEmail=""
+          newsletterEmail=""
           copyrightText="© 2026 Rivet Kit"
           socialInstagramLabel="Instagram"
           socialGithubLabel="GitHub"
@@ -1185,25 +1364,33 @@ export const componentDocs: ComponentDoc[] = [
     id: "hf-icon",
     name: "HfIcon",
     category: "Displays",
-    description: "Zero-dependency SVG icon renderer supporting 48 built-in glyphs, semantic tokens, and external SVG paths.",
+    description:
+      "Zero-dependency SVG icon renderer supporting 48 built-in glyphs, semantic tokens, and external SVG paths.",
     defaultControls: {
       variant: "sun",
     },
     availableVariants: ["sun", "moon", "check", "search", "user", "chartBar", "sparkles", "shield"],
     props: [
-      { name: "name", type: "IconName | string", description: "Built-in glyph name or custom SVG path" },
+      {
+        name: "name",
+        type: "IconName | string",
+        description: "Built-in glyph name or custom SVG path",
+      },
       { name: "token", type: "IconToken", description: "Semantic icon token" },
-      { name: "size", type: "number | string", defaultValue: "20", description: "Width and height in px or CSS units" },
+      {
+        name: "size",
+        type: "number | string",
+        defaultValue: "20",
+        description: "Width and height in px or CSS units",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
         <HfIcon name={(controls.variant as "sun") || "sun"} size={28} />
       </div>
     ),
-    generateReactCode: (controls) =>
-      `<HfIcon name="${controls.variant || "sun"}" size={28} />`,
-    generateVueCode: (controls) =>
-      `<HfIcon name="${controls.variant || "sun"}" :size="28" />`,
+    generateReactCode: (controls) => `<HfIcon name="${controls.variant || "sun"}" size={28} />`,
+    generateVueCode: (controls) => `<HfIcon name="${controls.variant || "sun"}" :size="28" />`,
   },
   {
     id: "input-text",
@@ -1304,7 +1491,12 @@ export const componentDocs: ComponentDoc[] = [
     hasDisabled: true,
     props: [
       { name: "value", type: "string", description: "Password string value" },
-      { name: "toggleMask", type: "boolean", defaultValue: "true", description: "Shows eye visibility toggle button" },
+      {
+        name: "toggleMask",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Shows eye visibility toggle button",
+      },
       { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables input" },
     ],
     renderPreview: (controls) => (
@@ -1362,12 +1554,22 @@ export const componentDocs: ComponentDoc[] = [
     hasDisabled: true,
     props: [
       { name: "checked", type: "boolean", defaultValue: "false", description: "Checked state" },
-      { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables interaction" },
+      {
+        name: "disabled",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Disables interaction",
+      },
       { name: "onChange", type: "(checked: boolean) => void", description: "Change handler" },
     ],
     renderPreview: (controls) => (
       <label style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-        <Checkbox checked disabled={controls.disabled} onChange={() => {}} aria-label="Enable telemetry" />
+        <Checkbox
+          checked
+          disabled={controls.disabled}
+          onChange={() => {}}
+          aria-label="Enable telemetry"
+        />
         <span>Enable telemetry</span>
       </label>
     ),
@@ -1418,8 +1620,18 @@ export const componentDocs: ComponentDoc[] = [
     },
     hasDisabled: true,
     props: [
-      { name: "checked", type: "boolean", defaultValue: "false", description: "Switch active state" },
-      { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables toggling" },
+      {
+        name: "checked",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Switch active state",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Disables toggling",
+      },
       { name: "onChange", type: "(checked: boolean) => void", description: "Toggle callback" },
     ],
     renderPreview: (controls) => (
@@ -1460,7 +1672,11 @@ export const componentDocs: ComponentDoc[] = [
         defaultValue: "false",
         description: "Disables interaction",
       },
-      { name: "onChange", type: "(value: string) => void", description: "Selection change handler" },
+      {
+        name: "onChange",
+        type: "(value: string) => void",
+        description: "Selection change handler",
+      },
     ],
     renderPreview: (controls) => (
       <div style={{ maxWidth: "320px", width: "100%" }}>
@@ -1586,7 +1802,12 @@ export const componentDocs: ComponentDoc[] = [
       { name: "value", type: "number", defaultValue: "0", description: "Current dial value" },
       { name: "min", type: "number", defaultValue: "0", description: "Minimum range value" },
       { name: "max", type: "number", defaultValue: "100", description: "Maximum range value" },
-      { name: "size", type: "number", defaultValue: "100", description: "SVG width and height in pixels" },
+      {
+        name: "size",
+        type: "number",
+        defaultValue: "100",
+        description: "SVG width and height in pixels",
+      },
     ],
     renderPreview: () => <Knob value={72} min={0} max={100} size={88} />,
     generateReactCode: () => `<Knob value={72} min={0} max={100} size={88} />`,
@@ -1604,7 +1825,12 @@ export const componentDocs: ComponentDoc[] = [
     props: [
       { name: "value", type: "number", defaultValue: "0", description: "Selected star count" },
       { name: "stars", type: "number", defaultValue: "5", description: "Total stars displayed" },
-      { name: "readonly", type: "boolean", defaultValue: "false", description: "Prevents modification" },
+      {
+        name: "readonly",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Prevents modification",
+      },
     ],
     renderPreview: (controls) => <Rating value={4} stars={5} disabled={controls.disabled} />,
     generateReactCode: (controls) =>
@@ -1616,12 +1842,17 @@ export const componentDocs: ComponentDoc[] = [
     id: "float-label",
     name: "FloatLabel",
     category: "Forms",
-    description: "Floating label wrapper that animates its label when the child input is focused or populated.",
+    description:
+      "Floating label wrapper that animates its label when the child input is focused or populated.",
     defaultControls: {
       text: "Cluster Name",
     },
     props: [
-      { name: "children", type: "ReactNode", description: "Input element paired with a label element" },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "Input element paired with a label element",
+      },
     ],
     renderPreview: (controls) => (
       <FloatLabel>

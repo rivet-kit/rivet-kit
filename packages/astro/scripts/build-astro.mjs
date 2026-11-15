@@ -28,4 +28,3 @@ const coreCssPath = path.resolve("../core/dist/style.css");
 if (fs.existsSync(coreCssPath)) {
   fs.copyFileSync(coreCssPath, path.resolve("dist/style.css"));
 }
-

@@ -56,4 +56,3 @@ function onChange(event: Event) {
     @blur="$emit('blur', $event)"
   />
 </template>
-

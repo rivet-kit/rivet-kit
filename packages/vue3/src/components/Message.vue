@@ -21,4 +21,3 @@ const severityClass = computed(() => `hf-message--${props.severity ?? "info"}`);
     <slot>{{ text }}</slot>
   </div>
 </template>
-

@@ -123,7 +123,6 @@
   background: var(--color-surface-overlay, rgba(255, 255, 255, 0.02));
 }
 
-
 /* --- avatar.css --- */
 :where(.hf-avatar),
 :where(.rk-avatar) {
@@ -211,7 +210,6 @@
   height: 4rem;
   font-size: 1.4rem;
 }
-
 
 /* --- badge.css --- */
 :where(.hf-badge),
@@ -323,7 +321,6 @@
   font-size: 0.95rem;
   padding: 0.45rem 0.9rem;
 }
-
 
 /* --- button.css --- */
 :where(.hf-btn),
@@ -545,7 +542,6 @@
   }
 }
 
-
 /* --- card.css --- */
 :where(.hf-card),
 :where(.rk-card) {
@@ -601,7 +597,6 @@
   color: var(--color-text-soft, #355645);
   padding: 0.8rem 1.1rem 1.1rem;
 }
-
 
 /* --- chip.css --- */
 :where(.hf-chip),
@@ -695,7 +690,6 @@
   padding: 0.5rem 1.1rem;
   font-size: 0.95rem;
 }
-
 
 /* --- datatable.css --- */
 :where(.hf-column),
@@ -842,8 +836,6 @@
   color: var(--color-primary, #2a6b3c);
 }
 
-
-
 /* --- dialog.css --- */
 :where(.hf-dialog),
 :where(.rk-dialog) {
@@ -947,7 +939,6 @@
   border-top: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
   background: var(--color-surface-ground, rgba(23, 49, 36, 0.02));
 }
-
 
 /* --- drawer.css --- */
 :where(.hf-drawer),
@@ -1073,7 +1064,6 @@
   background: var(--color-surface-high, rgba(23, 49, 36, 0.08));
   color: var(--color-text-base, #173124);
 }
-
 
 /* --- footer.css --- */
 :where(.hf-footer),
@@ -1285,7 +1275,6 @@
   color: #34d399;
 }
 
-
 /* --- input.css --- */
 :where(.hf-input),
 :where(.hf-input-text),
@@ -1410,7 +1399,6 @@
 :where(.rk-textarea) {
   resize: vertical;
 }
-
 
 /* --- menu.css --- */
 :where(.hf-menu),
@@ -1552,8 +1540,6 @@
   display: contents;
 }
 
-
-
 /* --- message.css --- */
 :where(.hf-message),
 :where(.hf-inline-message),
@@ -1628,7 +1614,6 @@
   background: rgba(15, 23, 42, 0.1);
   border-color: rgba(15, 23, 42, 0.18);
 }
-
 
 /* --- navbar.css --- */
 :where(.hf-navbar),
@@ -2054,7 +2039,6 @@
   gap: 2rem;
 }
 
-
 /* --- paginator.css --- */
 :where(.hf-paginator),
 :where(.rk-paginator) {
@@ -2162,7 +2146,6 @@
   padding: 0 0.5rem;
 }
 
-
 /* --- rating.css --- */
 :where(.hf-rating),
 :where(.rk-rating) {
@@ -2224,7 +2207,6 @@
   border-radius: var(--radius-md, 0.5rem);
 }
 
-
 /* --- select.css --- */
 :where(.hf-select),
 :where(.rk-select) {
@@ -2257,7 +2239,6 @@
   background-color: var(--color-surface-card, #ffffff);
   color: var(--color-text-base, #173124);
 }
-
 
 /* --- slider.css --- */
 :where(.hf-slider),
@@ -2333,7 +2314,6 @@
   align-items: center;
   width: 100%;
 }
-
 
 /* --- stats-card.css --- */
 :where(.hf-stats-card),
@@ -2426,7 +2406,6 @@
   color: var(--color-text-muted, #5d7868);
   margin-top: 0.25rem;
 }
-
 
 /* --- tabs.css --- */
 :where(.hf-tabs),
@@ -2541,8 +2520,6 @@
   color: var(--color-text-soft, #355645);
 }
 
-
-
 /* --- tag.css --- */
 :where(.hf-tag),
 :where(.hf-tag--rounded),
@@ -2602,7 +2579,6 @@
   color: var(--color-contrast, #0f172a);
   background: var(--color-contrast-subtle, rgba(15, 23, 42, 0.12));
 }
-
 
 /* --- toast.css --- */
 :where(.hf-toast-container),
@@ -2741,7 +2717,6 @@
   color: var(--color-text-base, #173124);
 }
 
-
 /* --- toggle.css --- */
 :where(.hf-toggle-switch),
 :where(.rk-toggle-switch) {
@@ -2786,7 +2761,6 @@
 :where(.rk-toggle-switch--active) :where(.rk-toggle-switch__thumb) {
   transform: translate(1.25rem);
 }
-
 
 /* --- extended.css --- */
 /* ==========================================================================
@@ -2934,8 +2908,12 @@
 }
 
 @keyframes hf-progressbar-indeterminate {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(300%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
 }
 
 :where(.hf-progressbar__label),
@@ -3192,7 +3170,9 @@
   justify-content: space-between;
   cursor: pointer;
   outline: none;
-  transition: border-color var(--transition-fast, 0.15s), box-shadow var(--transition-fast, 0.15s);
+  transition:
+    border-color var(--transition-fast, 0.15s),
+    box-shadow var(--transition-fast, 0.15s);
 }
 
 :where(.hf-multiselect__trigger:focus-visible),
@@ -3396,7 +3376,9 @@
 }
 
 @keyframes hf-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 :where(.hf-progressspinner__svg),
@@ -3605,4 +3587,3 @@
   align-items: center;
   gap: 0.5rem;
 }
-

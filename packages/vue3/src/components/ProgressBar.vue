@@ -26,7 +26,9 @@ const isIndeterminate = computed(() => props.mode === "indeterminate");
       class="hf-progressbar__value"
       :style="{ width: `${Math.min(Math.max(value, 0), 100)}%` }"
     />
-    <span v-if="showValue && mode === 'determinate'" class="hf-progressbar__label">{{ value }}%</span>
+    <span v-if="showValue && mode === 'determinate'" class="hf-progressbar__label"
+      >{{ value }}%</span
+    >
     <div v-else-if="mode === 'indeterminate'" class="hf-progressbar__value" />
   </div>
 </template>

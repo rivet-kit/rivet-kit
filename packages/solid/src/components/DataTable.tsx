@@ -129,7 +129,9 @@ export function DataTable<TData = Record<string, unknown>>(
       class={`hf-data-table-wrap rk-data-table-wrap ${props.loading ? "hf-data-table-wrap--loading" : ""} ${props.className || props.class || ""}`.trim()}
       aria-busy={props.loading ? "true" : undefined}
     >
-      <table class={`hf-data-table rk-data-table ${props.stripedRows ? "hf-data-table--striped" : ""}`.trim()}>
+      <table
+        class={`hf-data-table rk-data-table ${props.stripedRows ? "hf-data-table--striped" : ""}`.trim()}
+      >
         <Show when={columns().length > 0}>
           <thead>
             <tr>
@@ -137,7 +139,8 @@ export function DataTable<TData = Record<string, unknown>>(
                 {(col, idx) => {
                   const title = () => col.header ?? col.field ?? `Column ${idx() + 1}`;
                   const isSortable = () => Boolean(col.sortable);
-                  const isCurrentSorted = () => Boolean(col.field && activeSortField() === col.field);
+                  const isCurrentSorted = () =>
+                    Boolean(col.field && activeSortField() === col.field);
                   return (
                     <th
                       class={isSortable() ? "hf-data-table__th--sortable" : undefined}

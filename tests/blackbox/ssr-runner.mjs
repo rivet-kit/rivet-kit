@@ -4,8 +4,16 @@ import assert from "node:assert/strict";
 console.log("\n🌐 Running Multi-Framework SSR & Node Hydration Verification...\n");
 
 // Ensure pure Node environment without window/document
-assert.equal(typeof globalThis.window, "undefined", "Expected window to be undefined in pure Node SSR");
-assert.equal(typeof globalThis.document, "undefined", "Expected document to be undefined in pure Node SSR");
+assert.equal(
+  typeof globalThis.window,
+  "undefined",
+  "Expected window to be undefined in pure Node SSR",
+);
+assert.equal(
+  typeof globalThis.document,
+  "undefined",
+  "Expected document to be undefined in pure Node SSR",
+);
 
 // 1. Core Tokens & Icons in pure Node SSR
 console.log("Testing @rivet-kit/core in Node SSR...");
@@ -29,7 +37,10 @@ const reactButtonHtml = reactRender(
   }),
 );
 assert.ok(reactButtonHtml.includes("hf-btn"), "React Button must render hf-btn class");
-assert.ok(reactButtonHtml.includes("hf-btn--primary"), "React Button must render severity modifier");
+assert.ok(
+  reactButtonHtml.includes("hf-btn--primary"),
+  "React Button must render severity modifier",
+);
 assert.ok(reactButtonHtml.includes("React SSR Button"), "React Button must render label");
 
 const reactBadgeHtml = reactRender(

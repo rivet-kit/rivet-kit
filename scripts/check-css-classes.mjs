@@ -29,9 +29,7 @@ const definedClasses = new Set();
 for (const file of cssFiles) {
   const content = fs.readFileSync(file, "utf-8");
   // Clean out comments and @import statements to prevent false tokens
-  const cleaned = content
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/@import[^;]+;/g, "");
+  const cleaned = content.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@import[^;]+;/g, "");
   const classMatches = cleaned.matchAll(/(?<![0-9])\.([a-zA-Z_-][a-zA-Z0-9_-]*)/g);
   for (const match of classMatches) {
     definedClasses.add(match[1]);
@@ -41,66 +39,143 @@ for (const file of cssFiles) {
 // 2. Explicit dictionary of allowed dynamic class stems and their allowed variant sets
 const ALLOWED_DYNAMIC_STEMS = {
   "hf-btn--": new Set([
-    "solid", "outlined", "ghost", "link",
-    "primary", "secondary", "success", "info", "warn", "warning", "danger", "contrast",
-    "xs", "sm", "small", "md", "lg", "large", "xl",
-    "rounded", "text", "icon-only", "loading",
+    "solid",
+    "outlined",
+    "ghost",
+    "link",
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "danger",
+    "contrast",
+    "xs",
+    "sm",
+    "small",
+    "md",
+    "lg",
+    "large",
+    "xl",
+    "rounded",
+    "text",
+    "icon-only",
+    "loading",
   ]),
   "hf-avatar--": new Set([
-    "circle", "square",
-    "xs", "sm", "normal", "md", "large", "lg", "xlarge", "xl",
+    "circle",
+    "square",
+    "xs",
+    "sm",
+    "normal",
+    "md",
+    "large",
+    "lg",
+    "xlarge",
+    "xl",
   ]),
   "hf-badge--": new Set([
-    "primary", "secondary", "success", "warn", "warning", "danger", "error", "info", "contrast",
-    "pill", "dot",
-    "sm", "normal", "md", "large", "lg", "xlarge", "xl",
+    "primary",
+    "secondary",
+    "success",
+    "warn",
+    "warning",
+    "danger",
+    "error",
+    "info",
+    "contrast",
+    "pill",
+    "dot",
+    "sm",
+    "normal",
+    "md",
+    "large",
+    "lg",
+    "xlarge",
+    "xl",
   ]),
-  "hf-drawer--": new Set([
-    "left", "right", "top", "bottom",
-  ]),
-  "hf-input--": new Set([
-    "number", "small", "sm", "large", "lg", "invalid",
-  ]),
+  "hf-drawer--": new Set(["left", "right", "top", "bottom"]),
+  "hf-input--": new Set(["number", "small", "sm", "large", "lg", "invalid"]),
   "hf-message--": new Set([
-    "primary", "secondary", "success", "info", "warn", "warning", "error", "danger", "contrast",
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "error",
+    "danger",
+    "contrast",
   ]),
   "hf-tag--": new Set([
-    "rounded", "primary", "secondary", "success", "info", "warn", "warning", "danger", "contrast",
+    "rounded",
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "danger",
+    "contrast",
   ]),
   "hf-toast-container--": new Set([
-    "top-right", "top-left", "bottom-right", "bottom-left", "top-center", "bottom-center",
+    "top-right",
+    "top-left",
+    "bottom-right",
+    "bottom-left",
+    "top-center",
+    "bottom-center",
   ]),
   "hf-toast-item--": new Set([
-    "primary", "secondary", "success", "info", "warn", "warning", "danger", "error", "contrast",
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "danger",
+    "error",
+    "contrast",
   ]),
   "hf-toast--": new Set([
-    "primary", "secondary", "success", "info", "warn", "warning", "danger", "error", "contrast",
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "danger",
+    "error",
+    "contrast",
   ]),
   "hf-divider--": new Set([
-    "horizontal", "vertical", "solid", "dashed", "dotted",
-    "align-left", "align-center", "align-right",
+    "horizontal",
+    "vertical",
+    "solid",
+    "dashed",
+    "dotted",
+    "align-left",
+    "align-center",
+    "align-right",
   ]),
-  "hf-divider--align-": new Set([
-    "left", "center", "right",
-  ]),
+  "hf-divider--align-": new Set(["left", "center", "right"]),
   "hf-inline-message--": new Set([
-    "primary", "secondary", "success", "info", "warn", "warning", "error", "danger", "contrast",
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "error",
+    "danger",
+    "contrast",
   ]),
-  "hf-dataview--": new Set([
-    "grid", "list",
-  ]),
-  "hf-timeline--": new Set([
-    "horizontal", "vertical",
-  ]),
-  "hf-accordion-panel--": new Set([
-    "open",
-  ]),
-  "hf-navbar__locale-select--": new Set([
-    "full", "compact",
-  ]),
-  "hf-progressbar--": new Set([
-    "indeterminate",
-  ]),
+  "hf-dataview--": new Set(["grid", "list"]),
+  "hf-timeline--": new Set(["horizontal", "vertical"]),
+  "hf-accordion-panel--": new Set(["open"]),
+  "hf-navbar__locale-select--": new Set(["full", "compact"]),
+  "hf-progressbar--": new Set(["indeterminate"]),
 };
 
 // Patterns matching unbundled Tailwind utility classes
@@ -150,11 +225,7 @@ for (const dir of componentDirs) {
       const trimmed = line.trim();
 
       // Exclude comments
-      if (
-        trimmed.startsWith("//") ||
-        trimmed.startsWith("/*") ||
-        trimmed.startsWith("*")
-      ) {
+      if (trimmed.startsWith("//") || trimmed.startsWith("/*") || trimmed.startsWith("*")) {
         continue;
       }
 
@@ -179,7 +250,7 @@ for (const dir of componentDirs) {
 
         // Check if dynamic template expression prefix
         if (after.startsWith("${") || cls.endsWith("--") || cls.endsWith("-")) {
-          const stem = cls.endsWith("--") ? cls : (cls.endsWith("-") ? cls : `${cls}--`);
+          const stem = cls.endsWith("--") ? cls : cls.endsWith("-") ? cls : `${cls}--`;
           if (ALLOWED_DYNAMIC_STEMS[stem] || ALLOWED_DYNAMIC_STEMS[cls]) {
             continue;
           }
@@ -212,7 +283,8 @@ for (const dir of componentDirs) {
       }
 
       // Check 3: Static class attributes
-      const staticAttrRegex = /(?<![:\w])(?:class|className)\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)/g;
+      const staticAttrRegex =
+        /(?<![:\w])(?:class|className)\s*=\s*(?:"([^"]*)"|\x27([^\x27]*)\x27)/g;
       for (const m of line.matchAll(staticAttrRegex)) {
         const val = m[1] ?? m[2] ?? "";
         for (const w of val.split(/\s+/)) {
@@ -287,9 +359,7 @@ if (errors.length > 0) {
   );
 
   for (const err of errors.slice(0, 50)) {
-    console.error(
-      `  - \x1b[33m[${err.type}]\x1b[0m ${err.message} at ${err.file}:${err.line}`,
-    );
+    console.error(`  - \x1b[33m[${err.type}]\x1b[0m ${err.message} at ${err.file}:${err.line}`);
   }
   if (errors.length > 50) {
     console.error(`  ... and ${errors.length - 50} more violations.`);

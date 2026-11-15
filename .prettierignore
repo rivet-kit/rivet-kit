@@ -1,0 +1,20 @@
+# Version control & dependencies
+.git/
+node_modules/
+
+# CI / GitHub Workflows
+.github/
+.github/**
+
+# Build artifacts & caches
+dist/
+.svelte-kit/
+coverage/
+test-results/
+playwright-report/
+.stryker-tmp/
+reports/
+target/
+.agents/
+.turbo/
+stryker-setup-*.js

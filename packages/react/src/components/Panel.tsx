@@ -34,10 +34,7 @@ export const Panel: React.FC<PanelProps> = ({
       {...rest}
     >
       {header && (
-        <div
-          className="hf-panel__header"
-          onClick={handleToggle}
-        >
+        <div className="hf-panel__header" onClick={handleToggle}>
           <div>{header}</div>
           {toggleable && <span className="hf-panel__toggle">{isCollapsed ? "▼" : "▲"}</span>}
         </div>

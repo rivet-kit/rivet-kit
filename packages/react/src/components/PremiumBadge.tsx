@@ -10,9 +10,7 @@ export const PremiumBadge: React.FC<PremiumBadgeProps> = ({ isPremium, className
   if (!isPremium) return null;
 
   return (
-    <span
-      className={`hf-premium-badge rk-premium-badge ${className}`.trim()}
-    >
+    <span className={`hf-premium-badge rk-premium-badge ${className}`.trim()}>
       <HfIcon name="crown" size="0.75rem" />
       Premium
     </span>

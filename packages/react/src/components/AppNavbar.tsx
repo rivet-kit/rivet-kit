@@ -51,7 +51,9 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
   const closeDrawer = () => setDrawerOpen(false);
 
   return (
-    <header className={`hf-navbar rk-navbar ${scrolled ? "hf-navbar--scrolled" : ""} ${className}`.trim()}>
+    <header
+      className={`hf-navbar rk-navbar ${scrolled ? "hf-navbar--scrolled" : ""} ${className}`.trim()}
+    >
       <div className="hf-navbar__inner rk-navbar__inner">
         <div className="hf-navbar__start rk-navbar__start">
           {leading}
@@ -101,7 +103,9 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
             </div>
           )}
 
-          {actions && <div className="hf-navbar__custom-actions rk-navbar__custom-actions">{actions}</div>}
+          {actions && (
+            <div className="hf-navbar__custom-actions rk-navbar__custom-actions">{actions}</div>
+          )}
 
           {/* Mobile hamburger */}
           <button
@@ -118,7 +122,10 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
       {/* Mobile Drawer */}
       {drawerOpen && (
         <div className="hf-navbar__drawer rk-navbar__drawer">
-          <div className="hf-navbar__drawer-backdrop rk-navbar__drawer-backdrop" onClick={closeDrawer} />
+          <div
+            className="hf-navbar__drawer-backdrop rk-navbar__drawer-backdrop"
+            onClick={closeDrawer}
+          />
           <div className="hf-navbar__drawer-panel rk-navbar__drawer-panel">
             <div className="hf-navbar__drawer-header rk-navbar__drawer-header">
               <span className="hf-navbar__drawer-title rk-navbar__drawer-title">{brandName}</span>

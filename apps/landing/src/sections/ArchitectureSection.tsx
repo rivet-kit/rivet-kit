@@ -17,9 +17,12 @@ export const ArchitectureSection: React.FC<ArchitectureSectionProps> = ({
   return (
     <section id="architecture" className="container py-16">
       <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold mb-4">One Shared Contract. Seven Output Targets. Zero API Drift.</h2>
+        <h2 className="text-3xl font-bold mb-4">
+          One Shared Contract. Seven Output Targets. Zero API Drift.
+        </h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
-          Switch between React, Vue 3, Svelte 5, Astro, Solid, Rust, or Go without rewriting your token names, CSS classes, or component contracts.
+          Switch between React, Vue 3, Svelte 5, Astro, Solid, Rust, or Go without rewriting your
+          token names, CSS classes, or component contracts.
         </p>
       </div>
 
@@ -51,7 +54,7 @@ export const ArchitectureSection: React.FC<ArchitectureSectionProps> = ({
           <TabPanels>
             <TabPanel value="react">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`import { Button, StatsCard, Card, Badge } from "@rivet-kit/react";
+                {`import { Button, StatsCard, Card, Badge } from "@rivet-kit/react";
 import "@rivet-kit/react/style.css";
 
 export function ClusterNode() {
@@ -70,7 +73,7 @@ export function ClusterNode() {
 
             <TabPanel value="vue">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`<script setup lang="ts">
+                {`<script setup lang="ts">
 import { Button, StatsCard, Card, Badge } from "@rivet-kit/vue3";
 import "@rivet-kit/vue3/style.css";
 </script>
@@ -89,7 +92,7 @@ import "@rivet-kit/vue3/style.css";
 
             <TabPanel value="svelte">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`<script lang="ts">
+                {`<script lang="ts">
   import { Button, StatsCard, Card, Badge } from "@rivet-kit/svelte";
   import "@rivet-kit/svelte/style.css";
 </script>
@@ -106,7 +109,7 @@ import "@rivet-kit/vue3/style.css";
 
             <TabPanel value="astro">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`---
+                {`---
 import { Button, StatsCard, Card, Badge } from "@rivet-kit/astro";
 import "@rivet-kit/astro/style.css";
 ---
@@ -123,7 +126,7 @@ import "@rivet-kit/astro/style.css";
 
             <TabPanel value="solid">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`import { Button, StatsCard, Card, Badge } from "@rivet-kit/solid";
+                {`import { Button, StatsCard, Card, Badge } from "@rivet-kit/solid";
 import "@rivet-kit/solid/style.css";
 
 export function ClusterNode() {
@@ -142,7 +145,7 @@ export function ClusterNode() {
 
             <TabPanel value="rust">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`// Cargo.toml -> rivet-kit = { path = "crates/rivet-kit" }
+                {`// Cargo.toml -> rivet-kit = { path = "crates/rivet-kit" }
 use rivet_kit::components::{Button, ButtonVariant, ButtonSeverity, ButtonSize, Badge, BadgeSeverity};
 use rivet_kit::icons::render_svg;
 use rivet_kit::css::THEME_CSS;
@@ -168,7 +171,7 @@ pub fn render_server_side() -> String {
 
             <TabPanel value="go">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`// go.mod -> github.com/rivet-kit/rivet-kit/pkg/rivetkit
+                {`// go.mod -> github.com/rivet-kit/rivet-kit/pkg/rivetkit
 package main
 
 import (
@@ -196,7 +199,7 @@ func main() {
 
             <TabPanel value="core">
               <pre className="p-4 rounded-xl bg-black/60 font-mono text-xs md:text-sm text-emerald-300 overflow-x-auto leading-relaxed">
-{`// Canonical contracts in @rivet-kit/core
+                {`// Canonical contracts in @rivet-kit/core
 export interface BaseButtonProps {
   label?: string;
   variant?: "solid" | "outlined" | "ghost" | "link" | "text";

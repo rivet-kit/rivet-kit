@@ -25,10 +25,7 @@ const strokeDashoffset = circumference - percentage * circumference;
 </script>
 
 <template>
-  <div
-    class="hf-knob rk-knob"
-    :style="{ width: `${size}px`, height: `${size}px` }"
-  >
+  <div class="hf-knob rk-knob" :style="{ width: `${size}px`, height: `${size}px` }">
     <svg :width="size" :height="size" viewBox="0 0 100 100" class="hf-knob__svg">
       <circle
         cx="50"

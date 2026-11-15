@@ -47,11 +47,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </h1>
 
       <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-3xl mx-auto mb-8 leading-relaxed">
-        One unified design token foundation, zero Tailwind runtime requirement, and 100% contract parity across{" "}
-        <strong className="text-emerald-400">React</strong>, <strong className="text-emerald-400">Vue 3</strong>,{" "}
-        <strong className="text-emerald-400">Svelte 5</strong>, <strong className="text-emerald-400">Astro</strong>, and{" "}
+        One unified design token foundation, zero Tailwind runtime requirement, and 100% contract
+        parity across <strong className="text-emerald-400">React</strong>,{" "}
+        <strong className="text-emerald-400">Vue 3</strong>,{" "}
+        <strong className="text-emerald-400">Svelte 5</strong>,{" "}
+        <strong className="text-emerald-400">Astro</strong>, and{" "}
         <strong className="text-emerald-400">SolidJS</strong>, with official native packages for{" "}
-        <strong className="text-emerald-400">Rust</strong> and <strong className="text-emerald-400">Go</strong>.
+        <strong className="text-emerald-400">Rust</strong> and{" "}
+        <strong className="text-emerald-400">Go</strong>.
       </p>
 
       {/* Framework Selector Pills */}
@@ -176,7 +179,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Real Metrics Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left max-w-4xl mx-auto">
-        <StatsCard label="Universal Primitives" value="48 Components" icon="box" color="green" highlight />
+        <StatsCard
+          label="Universal Primitives"
+          value="48 Components"
+          icon="box"
+          color="green"
+          highlight
+        />
         <StatsCard
           label="Ecosystem Packages"
           value="7 Ready Targets"

@@ -241,27 +241,51 @@ export function App() {
             links: [
               {
                 label: "@rivet-kit/core",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/core", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/packages/core",
+                    "_blank",
+                  ),
               },
               {
                 label: "@rivet-kit/react",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/react", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/packages/react",
+                    "_blank",
+                  ),
               },
               {
                 label: "@rivet-kit/vue3",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/vue3", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/packages/vue3",
+                    "_blank",
+                  ),
               },
               {
                 label: "@rivet-kit/svelte",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/svelte", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/packages/svelte",
+                    "_blank",
+                  ),
               },
               {
                 label: "@rivet-kit/astro",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/astro", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/packages/astro",
+                    "_blank",
+                  ),
               },
               {
                 label: "@rivet-kit/solid",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/solid", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/packages/solid",
+                    "_blank",
+                  ),
               },
             ],
           },
@@ -270,15 +294,27 @@ export function App() {
             links: [
               {
                 label: "Rust (crates/rivet-kit)",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/crates/rivet-kit", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/crates/rivet-kit",
+                    "_blank",
+                  ),
               },
               {
                 label: "Go (pkg/rivetkit)",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/pkg/rivetkit", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/tree/main/pkg/rivetkit",
+                    "_blank",
+                  ),
               },
               {
                 label: "Universal Manifest (JSON)",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/blob/main/rivet-kit-manifest.json", "_blank"),
+                onSelect: () =>
+                  window.open(
+                    "https://github.com/rivet-kit/rivet-kit/blob/main/rivet-kit-manifest.json",
+                    "_blank",
+                  ),
               },
             ],
           },

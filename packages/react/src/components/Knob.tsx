@@ -22,10 +22,7 @@ export const Knob: React.FC<KnobProps> = ({
   const strokeDashoffset = circumference - percentage * circumference;
 
   return (
-    <div
-      className={`hf-knob rk-knob ${className}`.trim()}
-      style={{ width: size, height: size }}
-    >
+    <div className={`hf-knob rk-knob ${className}`.trim()} style={{ width: size, height: size }}>
       <svg width={size} height={size} className="hf-knob__svg">
         <circle
           cx={size / 2}

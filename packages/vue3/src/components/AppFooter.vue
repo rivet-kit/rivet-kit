@@ -41,8 +41,14 @@ function handleSubmit(): void {
         </div>
         <p class="hf-footer__tagline rk-footer__tagline">{{ tagline }}</p>
 
-        <form ref="newsletterFormRef" class="hf-footer__newsletter rk-footer__newsletter" @submit.prevent="handleSubmit">
-          <label class="hf-footer__newsletter-label rk-footer__newsletter-label">{{ newsletterTitle }}</label>
+        <form
+          ref="newsletterFormRef"
+          class="hf-footer__newsletter rk-footer__newsletter"
+          @submit.prevent="handleSubmit"
+        >
+          <label class="hf-footer__newsletter-label rk-footer__newsletter-label">{{
+            newsletterTitle
+          }}</label>
           <div class="hf-footer__newsletter-field rk-footer__newsletter-field">
             <InputText
               :model-value="newsletterEmail"
@@ -73,7 +79,11 @@ function handleSubmit(): void {
 
       <!-- 4 Columns Link Grid -->
       <div class="hf-footer__columns rk-footer__columns">
-        <div v-for="column in columns" :key="column.title" class="hf-footer__column rk-footer__column">
+        <div
+          v-for="column in columns"
+          :key="column.title"
+          class="hf-footer__column rk-footer__column"
+        >
           <h4 class="hf-footer__column-title rk-footer__column-title">{{ column.title }}</h4>
           <ul class="hf-footer__links rk-footer__links">
             <li v-for="link in column.links" :key="link.label">
@@ -95,7 +105,9 @@ function handleSubmit(): void {
     <div class="hf-footer__bottom rk-footer__bottom">
       <div class="hf-footer__copyright rk-footer__copyright">
         <span>{{ copyrightText }}</span>
-        <span v-if="appVersion" class="hf-footer__version rk-footer__version">v{{ appVersion }}</span>
+        <span v-if="appVersion" class="hf-footer__version rk-footer__version"
+          >v{{ appVersion }}</span
+        >
       </div>
       <div class="hf-footer__socials rk-footer__socials">
         <a

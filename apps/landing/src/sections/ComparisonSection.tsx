@@ -14,8 +14,8 @@ export const ComparisonSection: React.FC = () => {
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold mb-4">Why Rivet Kit Outperforms the Alternatives</h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
-          See how Rivet Kit solves the critical architectural traps that hold back Ark UI, Radix Themes,
-          Tailwind Catalyst, Headless UI, and Shadcn.
+          See how Rivet Kit solves the critical architectural traps that hold back Ark UI, Radix
+          Themes, Tailwind Catalyst, Headless UI, and Shadcn.
         </p>
       </div>
 
@@ -179,11 +179,11 @@ export const ComparisonSection: React.FC = () => {
             <AccordionHeader>Why not just use Radix Themes or Shadcn?</AccordionHeader>
             <AccordionContent>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                Radix and Shadcn are hard-locked to React and Tailwind. If your organization operates
-                a Vue 3 dashboard, an Astro marketing site, a Svelte frontend, or a high-performance
-                Rust/Go backend, they cannot be shared. Shadcn is also a copy-paste model where every
-                component forks your codebase. Rivet Kit provides one unified specification package
-                (`@rivet-kit/core`), published packages, and strict SemVer.
+                Radix and Shadcn are hard-locked to React and Tailwind. If your organization
+                operates a Vue 3 dashboard, an Astro marketing site, a Svelte frontend, or a
+                high-performance Rust/Go backend, they cannot be shared. Shadcn is also a copy-paste
+                model where every component forks your codebase. Rivet Kit provides one unified
+                specification package (`@rivet-kit/core`), published packages, and strict SemVer.
               </p>
             </AccordionContent>
           </AccordionPanel>
@@ -200,7 +200,9 @@ export const ComparisonSection: React.FC = () => {
             </AccordionContent>
           </AccordionPanel>
           <AccordionPanel value="3">
-            <AccordionHeader>Why did Rivet Kit eliminate Tailwind as a consumer dependency?</AccordionHeader>
+            <AccordionHeader>
+              Why did Rivet Kit eliminate Tailwind as a consumer dependency?
+            </AccordionHeader>
             <AccordionContent>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                 Many modern component libraries force consumer applications to install Tailwind,

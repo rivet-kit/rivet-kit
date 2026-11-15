@@ -60,9 +60,17 @@ const swatchBg = computed(() => {
 </script>
 
 <template>
-  <div :class="['hf-stats-card rk-stats-card', { 'hf-stats-card--highlight rk-stats-card--highlight': highlight }]">
+  <div
+    :class="[
+      'hf-stats-card rk-stats-card',
+      { 'hf-stats-card--highlight rk-stats-card--highlight': highlight },
+    ]"
+  >
     <div class="hf-stats-card__header rk-stats-card__header">
-      <div class="hf-stats-card__icon rk-stats-card__icon" :style="{ backgroundColor: swatchBg, color: iconColor }">
+      <div
+        class="hf-stats-card__icon rk-stats-card__icon"
+        :style="{ backgroundColor: swatchBg, color: iconColor }"
+      >
         <HfIcon :name="normalizedIcon" :size="22" />
       </div>
       <span
@@ -70,8 +78,10 @@ const swatchBg = computed(() => {
         :class="[
           'hf-stats-card__change rk-stats-card__change',
           {
-            'hf-stats-card__change--positive rk-stats-card__change--positive': changeDirection === 'positive',
-            'hf-stats-card__change--negative rk-stats-card__change--negative': changeDirection === 'negative',
+            'hf-stats-card__change--positive rk-stats-card__change--positive':
+              changeDirection === 'positive',
+            'hf-stats-card__change--negative rk-stats-card__change--negative':
+              changeDirection === 'negative',
           },
         ]"
       >

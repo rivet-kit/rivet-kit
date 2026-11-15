@@ -23,4 +23,3 @@ const pillClass = computed(() => (props.pill ? "hf-badge--pill" : ""));
     </template>
   </span>
 </template>
-

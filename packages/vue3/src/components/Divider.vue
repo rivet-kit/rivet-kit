@@ -16,15 +16,7 @@ const alignClass = computed(() => `hf-divider--align-${props.align}`);
 </script>
 
 <template>
-  <div
-    :class="[
-      'hf-divider rk-divider',
-      layoutClass,
-      typeClass,
-      alignClass,
-    ]"
-    role="separator"
-  >
+  <div :class="['hf-divider rk-divider', layoutClass, typeClass, alignClass]" role="separator">
     <div v-if="$slots.default" class="hf-divider__content">
       <slot />
     </div>

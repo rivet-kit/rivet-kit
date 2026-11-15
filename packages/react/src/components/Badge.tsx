@@ -19,7 +19,15 @@ export const Badge: React.FC<BadgeProps> = ({
   const dotClass = dot ? "hf-badge--dot" : "";
   const pillClass = pill ? "hf-badge--pill" : "";
 
-  const classNames = ["hf-badge", "rk-badge", sizeClass, severityClass, dotClass, pillClass, className]
+  const classNames = [
+    "hf-badge",
+    "rk-badge",
+    sizeClass,
+    severityClass,
+    dotClass,
+    pillClass,
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 

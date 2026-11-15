@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, onUnmounted, useId } from "vue";
 import type { BaseDialogProps } from "@rivet-kit/core";
-import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
+import {
+  lockBodyScroll,
+  unlockBodyScroll,
+  trapFocus,
+  initFocus,
+  restoreFocus,
+} from "@rivet-kit/core";
 import HfIcon from "./HfIcon.vue";
 
 export interface DialogProps extends BaseDialogProps {

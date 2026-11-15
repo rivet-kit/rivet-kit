@@ -26,10 +26,7 @@ export const Toast: Component<ToastProps> = (props) => {
       >
         <For each={items()}>
           {(msg) => (
-            <div
-              class={`hf-toast-item hf-toast hf-toast-item--${msg.severity}`}
-              role="alert"
-            >
+            <div class={`hf-toast-item hf-toast hf-toast-item--${msg.severity}`} role="alert">
               <div class="hf-toast-content">
                 <Show when={msg.summary}>
                   <div class="hf-toast-title">{msg.summary}</div>

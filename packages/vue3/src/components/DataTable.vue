@@ -40,7 +40,8 @@ export default defineComponent({
   },
   emits: ["row-click", "page", "update:first", "sort"],
   setup(props, { emit, slots }) {
-    const rawRows = (): Record<string, unknown>[] => (props.value ?? []) as Record<string, unknown>[];
+    const rawRows = (): Record<string, unknown>[] =>
+      (props.value ?? []) as Record<string, unknown>[];
 
     const flatten = (nodes: unknown[]): VNode[] =>
       nodes.flatMap((node) => {
@@ -132,12 +133,7 @@ export default defineComponent({
                 class: "hf-data-table__th--sortable",
                 onClick: () => handleSort(col.props?.field),
               },
-              [
-                h("div", { class: "hf-data-table__th-inner" }, [
-                  h("span", title),
-                  sortIcon,
-                ]),
-              ],
+              [h("div", { class: "hf-data-table__th-inner" }, [h("span", title), sortIcon])],
             );
           }
           return h("th", { key: `header-${index}`, style: col.props?.style }, title);
@@ -149,10 +145,7 @@ export default defineComponent({
           {
             key: `header-${index}`,
             style: col.props?.style,
-            class: [
-              "hf-data-table__th--filterable",
-              { "hf-data-table__th--sortable": isSortable },
-            ],
+            class: ["hf-data-table__th--filterable", { "hf-data-table__th--sortable": isSortable }],
           },
           [
             h("div", { class: "hf-data-table__th-inner" }, [
@@ -269,7 +262,12 @@ export default defineComponent({
                 prevLabel: "‹",
                 nextLabel: "›",
                 label: "Pagination",
-                onPage: (state: { page: number; first: number; rows: number; pageCount: number }) => {
+                onPage: (state: {
+                  page: number;
+                  first: number;
+                  rows: number;
+                  pageCount: number;
+                }) => {
                   internalFirst.value = state.first;
                   emit("page", state);
                   emit("update:first", state.first);

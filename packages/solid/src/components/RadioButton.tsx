@@ -1,8 +1,9 @@
 import type { BaseRadioButtonProps } from "@rivet-kit/core";
 import type { JSX } from "solid-js";
 
-export interface RadioButtonProps<TValue = string | number | string[]>
-  extends BaseRadioButtonProps<TValue> {
+export interface RadioButtonProps<
+  TValue = string | number | string[],
+> extends BaseRadioButtonProps<TValue> {
   id?: string;
   checked?: boolean;
   onChange?: (value: TValue | undefined) => void;

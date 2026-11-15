@@ -52,7 +52,9 @@ export const AppFooter: React.FC<AppFooterProps> = ({
           <p className="hf-footer__tagline rk-footer__tagline">{tagline}</p>
 
           <form onSubmit={handleSubmit} className="hf-footer__newsletter rk-footer__newsletter">
-            <label className="hf-footer__newsletter-label rk-footer__newsletter-label">{newsletterTitle}</label>
+            <label className="hf-footer__newsletter-label rk-footer__newsletter-label">
+              {newsletterTitle}
+            </label>
             <div className="hf-footer__newsletter-field rk-footer__newsletter-field">
               <InputText
                 type="email"
@@ -73,7 +75,9 @@ export const AppFooter: React.FC<AppFooterProps> = ({
                 size="md"
               />
             </div>
-            {recaptcha && <div className="hf-footer__recaptcha rk-footer__recaptcha">{recaptcha}</div>}
+            {recaptcha && (
+              <div className="hf-footer__recaptcha rk-footer__recaptcha">{recaptcha}</div>
+            )}
           </form>
         </div>
 
@@ -105,7 +109,9 @@ export const AppFooter: React.FC<AppFooterProps> = ({
       <div className="hf-footer__bottom rk-footer__bottom">
         <div className="hf-footer__copyright rk-footer__copyright">
           <span>{copyrightText}</span>
-          {appVersion && <span className="hf-footer__version rk-footer__version">v{appVersion}</span>}
+          {appVersion && (
+            <span className="hf-footer__version rk-footer__version">v{appVersion}</span>
+          )}
         </div>
         <div className="hf-footer__socials rk-footer__socials">
           <a

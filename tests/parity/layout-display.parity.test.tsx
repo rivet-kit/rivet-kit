@@ -114,13 +114,13 @@ describe("Layout & Extended Display Cross-Framework DOM Parity", () => {
   it("PremiumBadge and HfIcon render matching classes and SVG glyphs", () => {
     const { container: rBadge } = render(<ReactPremiumBadge isPremium />);
     const vBadge = mount(VuePremiumBadge, { props: { isPremium: true } });
-    expect((rBadge.firstElementChild as HTMLElement).classList.contains("hf-premium-badge")).toBe(true);
+    expect((rBadge.firstElementChild as HTMLElement).classList.contains("hf-premium-badge")).toBe(
+      true,
+    );
     expect((vBadge.element as HTMLElement).classList.contains("hf-premium-badge")).toBe(true);
 
     const { container: rIcon } = render(<ReactHfIcon name="check" size={20} />);
     const vIcon = mount(VueHfIcon, { props: { name: "check", size: 20 } });
-    expect(rIcon.querySelector("path")?.getAttribute("d")).toBe(
-      vIcon.find("path").attributes("d"),
-    );
+    expect(rIcon.querySelector("path")?.getAttribute("d")).toBe(vIcon.find("path").attributes("d"));
   });
 });

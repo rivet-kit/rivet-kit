@@ -9,17 +9,13 @@ const props = withDefaults(defineProps<BaseTimelineProps>(), {
 });
 
 const layoutClass = computed(() =>
-  props.layout === "horizontal" ? "hf-timeline--horizontal" : "hf-timeline--vertical"
+  props.layout === "horizontal" ? "hf-timeline--horizontal" : "hf-timeline--vertical",
 );
 </script>
 
 <template>
   <div :class="['hf-timeline rk-timeline', layoutClass]">
-    <div
-      v-for="(item, index) in value"
-      :key="index"
-      class="hf-timeline__event rk-timeline__event"
-    >
+    <div v-for="(item, index) in value" :key="index" class="hf-timeline__event rk-timeline__event">
       <div class="hf-timeline__marker rk-timeline__marker">
         <slot name="marker" :item="item" :index="index">
           <span class="hf-timeline__marker-dot rk-timeline__marker-dot" />
@@ -33,7 +29,9 @@ const layoutClass = computed(() =>
         <slot name="content" :item="item" :index="index">
           <p class="hf-timeline__status rk-timeline__status">{{ item.status ?? item.title }}</p>
           <p v-if="item.date" class="hf-timeline__date rk-timeline__date">{{ item.date }}</p>
-          <p v-if="item.description" class="hf-timeline__desc rk-timeline__desc">{{ item.description }}</p>
+          <p v-if="item.description" class="hf-timeline__desc rk-timeline__desc">
+            {{ item.description }}
+          </p>
         </slot>
       </div>
     </div>

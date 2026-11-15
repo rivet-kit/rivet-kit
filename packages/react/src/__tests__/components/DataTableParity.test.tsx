@@ -75,11 +75,7 @@ describe("React DataTable Extended Features", () => {
   it("opens filter popover on filter trigger click and closes on Escape", () => {
     render(
       <DataTable value={rows}>
-        <Column
-          field="name"
-          header="Name"
-          filter={<input data-testid="filter-input" />}
-        />
+        <Column field="name" header="Name" filter={<input data-testid="filter-input" />} />
       </DataTable>,
     );
     const trigger = screen.getByLabelText("Filter Name");

@@ -160,11 +160,7 @@ export const Menu = React.forwardRef<MenuHandle, MenuProps>(
     }
 
     return (
-      <ul
-        role="menu"
-        onKeyDown={handleKeyDown}
-        className={`hf-menu rk-menu ${className}`.trim()}
-      >
+      <ul role="menu" onKeyDown={handleKeyDown} className={`hf-menu rk-menu ${className}`.trim()}>
         {model.map((item, idx) => {
           if (item.separator) {
             return (

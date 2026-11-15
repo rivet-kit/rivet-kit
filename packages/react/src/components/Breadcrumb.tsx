@@ -9,10 +9,7 @@ export interface BreadcrumbProps extends BaseBreadcrumbProps {
 
 export const Breadcrumb: React.FC<BreadcrumbProps> = ({ model = [], home, className = "" }) => {
   return (
-    <nav
-      className={`hf-breadcrumb rk-breadcrumb ${className}`.trim()}
-      aria-label="Breadcrumb"
-    >
+    <nav className={`hf-breadcrumb rk-breadcrumb ${className}`.trim()} aria-label="Breadcrumb">
       {home && (
         <span className="hf-breadcrumb__item">
           {home.url ? (

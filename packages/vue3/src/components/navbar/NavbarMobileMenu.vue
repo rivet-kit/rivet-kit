@@ -89,4 +89,3 @@ const emit = defineEmits<{
     </Transition>
   </Teleport>
 </template>
-

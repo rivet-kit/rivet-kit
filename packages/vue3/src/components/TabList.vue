@@ -37,11 +37,7 @@ function handleKeyDown(e: KeyboardEvent) {
 </script>
 
 <template>
-  <div
-    class="hf-tabs__list rk-tablist"
-    role="tablist"
-    @keydown="handleKeyDown"
-  >
+  <div class="hf-tabs__list rk-tablist" role="tablist" @keydown="handleKeyDown">
     <slot />
   </div>
 </template>

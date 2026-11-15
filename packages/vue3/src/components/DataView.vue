@@ -8,7 +8,7 @@ const props = withDefaults(defineProps<BaseDataViewProps>(), {
 });
 
 const layoutClass = computed(() =>
-  props.layout === "grid" ? "hf-dataview--grid" : "hf-dataview--list"
+  props.layout === "grid" ? "hf-dataview--grid" : "hf-dataview--list",
 );
 </script>
 

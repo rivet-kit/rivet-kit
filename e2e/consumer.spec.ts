@@ -44,14 +44,18 @@ test.describe("Zero-Tailwind Blackbox Consumer Verification", () => {
 </html>`;
   });
 
-  test("renders components with correct computed styles with zero external CSS frameworks", async ({ page }) => {
+  test("renders components with correct computed styles with zero external CSS frameworks", async ({
+    page,
+  }) => {
     await page.setContent(htmlContent);
 
     const primaryBtn = page.locator("#btn-primary");
     await expect(primaryBtn).toBeVisible();
 
     // Check primary solid button styling
-    const primaryBgImage = await primaryBtn.evaluate((el) => window.getComputedStyle(el).backgroundImage);
+    const primaryBgImage = await primaryBtn.evaluate(
+      (el) => window.getComputedStyle(el).backgroundImage,
+    );
     const primaryColor = await primaryBtn.evaluate((el) => window.getComputedStyle(el).color);
     const primaryCursor = await primaryBtn.evaluate((el) => window.getComputedStyle(el).cursor);
 
@@ -62,8 +66,12 @@ test.describe("Zero-Tailwind Blackbox Consumer Verification", () => {
 
     // Check outlined button styling (tinted background, solid border)
     const outlinedBtn = page.locator("#btn-outlined");
-    const outlinedBg = await outlinedBtn.evaluate((el) => window.getComputedStyle(el).backgroundColor);
-    const outlinedBorder = await outlinedBtn.evaluate((el) => window.getComputedStyle(el).borderStyle);
+    const outlinedBg = await outlinedBtn.evaluate(
+      (el) => window.getComputedStyle(el).backgroundColor,
+    );
+    const outlinedBorder = await outlinedBtn.evaluate(
+      (el) => window.getComputedStyle(el).borderStyle,
+    );
     expect(outlinedBg).toBe("rgba(52, 211, 153, 0.12)");
     expect(outlinedBorder).toBe("solid");
 
@@ -104,12 +112,16 @@ test.describe("Zero-Tailwind Blackbox Consumer Verification", () => {
 
     // Tab to primary button
     await page.keyboard.press("Tab");
-    const isPrimaryFocused = await page.locator("#btn-primary").evaluate((el) => document.activeElement === el);
+    const isPrimaryFocused = await page
+      .locator("#btn-primary")
+      .evaluate((el) => document.activeElement === el);
     expect(isPrimaryFocused).toBe(true);
 
     // Tab to outlined button
     await page.keyboard.press("Tab");
-    const isOutlinedFocused = await page.locator("#btn-outlined").evaluate((el) => document.activeElement === el);
+    const isOutlinedFocused = await page
+      .locator("#btn-outlined")
+      .evaluate((el) => document.activeElement === el);
     expect(isOutlinedFocused).toBe(true);
   });
 });

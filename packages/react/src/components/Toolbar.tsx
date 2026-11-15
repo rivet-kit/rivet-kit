@@ -16,11 +16,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   ...rest
 }) => {
   return (
-    <div
-      className={`hf-toolbar rk-toolbar ${className}`.trim()}
-      role="toolbar"
-      {...rest}
-    >
+    <div className={`hf-toolbar rk-toolbar ${className}`.trim()} role="toolbar" {...rest}>
       <div className="hf-toolbar__start rk-toolbar__start">{start}</div>
       {center && <div className="hf-toolbar__center rk-toolbar__center">{center}</div>}
       <div className="hf-toolbar__end rk-toolbar__end">{end ?? children}</div>

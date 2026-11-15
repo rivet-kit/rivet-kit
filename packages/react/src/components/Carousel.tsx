@@ -20,12 +20,7 @@ export const Carousel = <T = unknown,>({
 
   return (
     <div className={`hf-carousel rk-carousel ${className}`.trim()}>
-      <button
-        type="button"
-        disabled={index === 0}
-        onClick={prev}
-        className="hf-carousel__prev"
-      >
+      <button type="button" disabled={index === 0} onClick={prev} className="hf-carousel__prev">
         ‹
       </button>
       <div className="hf-carousel__content">
@@ -34,7 +29,11 @@ export const Carousel = <T = unknown,>({
           style={{ transform: `translateX(-${index * (100 / numVisible)}%)` }}
         >
           {value.map((item, idx) => (
-            <div key={idx} className="hf-carousel__item" style={{ minWidth: `calc(${100 / numVisible}% - 1rem)` }}>
+            <div
+              key={idx}
+              className="hf-carousel__item"
+              style={{ minWidth: `calc(${100 / numVisible}% - 1rem)` }}
+            >
               {itemTemplate ? itemTemplate(item) : null}
             </div>
           ))}

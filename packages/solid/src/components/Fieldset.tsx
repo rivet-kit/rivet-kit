@@ -12,8 +12,7 @@ export interface FieldsetProps extends BaseFieldsetProps<JSX.Element> {
 
 export const Fieldset: Component<FieldsetProps> = (props) => {
   const [internalCollapsed, setInternalCollapsed] = createSignal(false);
-  const isCollapsed = () =>
-    props.collapsed !== undefined ? props.collapsed : internalCollapsed();
+  const isCollapsed = () => (props.collapsed !== undefined ? props.collapsed : internalCollapsed());
 
   const handleToggle = () => {
     if (!props.toggleable) return;

@@ -69,4 +69,6 @@ mod tests {
 `;
 
 fs.writeFileSync("crates/rivet-kit/src/icons.rs", out, "utf8");
-console.log(`Generated crates/rivet-kit/src/icons.rs with ${Object.keys(BUILTIN_GLYPHS).length} icons!`);
+console.log(
+  `Generated crates/rivet-kit/src/icons.rs with ${Object.keys(BUILTIN_GLYPHS).length} icons!`,
+);

@@ -106,4 +106,3 @@ function onRangeMaxInput(event: Event) {
     />
   </div>
 </template>
-

@@ -22,11 +22,7 @@ function toggle() {
 
 <template>
   <div :class="['hf-panel rk-panel', { 'hf-panel--toggleable': toggleable }]">
-    <div
-      v-if="header || $slots.header"
-      class="hf-panel__header rk-panel__header"
-      @click="toggle"
-    >
+    <div v-if="header || $slots.header" class="hf-panel__header rk-panel__header" @click="toggle">
       <slot name="header">{{ header }}</slot>
       <button v-if="toggleable" type="button" class="hf-panel__toggle rk-panel__toggle">
         {{ isCollapsed ? "+" : "-" }}

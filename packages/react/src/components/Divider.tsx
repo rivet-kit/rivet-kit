@@ -23,9 +23,7 @@ export const Divider: React.FC<DividerProps> = ({
 
   return (
     <div className={classNames} role="separator" {...rest}>
-      {children && (
-        <div className="hf-divider__content">{children}</div>
-      )}
+      {children && <div className="hf-divider__content">{children}</div>}
     </div>
   );
 };

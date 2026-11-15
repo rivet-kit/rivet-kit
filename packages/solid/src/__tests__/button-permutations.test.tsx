@@ -43,9 +43,7 @@ describe("Solid Button Adversarial Combinations & Parity", () => {
 
   it("handles legacy contract where severity is passed as variant", () => {
     for (const s of [...SEVERITIES, "warning"]) {
-      const { unmount } = render(() => (
-        <Button label="Test" variant={s as any} />
-      ));
+      const { unmount } = render(() => <Button label="Test" variant={s as any} />);
       const btn = screen.getByRole("button", { name: "Test" });
       expect(btn.classList.contains("hf-btn--solid")).toBe(true);
       const expectedSev = s === "warning" ? "warn" : s;

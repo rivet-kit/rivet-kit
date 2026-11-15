@@ -1,7 +1,13 @@
 import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { BaseDrawerProps } from "@rivet-kit/core";
-import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
+import {
+  lockBodyScroll,
+  unlockBodyScroll,
+  trapFocus,
+  initFocus,
+  restoreFocus,
+} from "@rivet-kit/core";
 import HfIcon from "./HfIcon";
 
 export interface DrawerProps extends BaseDrawerProps<React.ReactNode> {

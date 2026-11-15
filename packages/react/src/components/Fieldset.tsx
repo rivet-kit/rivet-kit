@@ -34,14 +34,9 @@ export const Fieldset: React.FC<FieldsetProps> = ({
       {...rest}
     >
       {legend && (
-        <legend
-          className="hf-fieldset__legend"
-          onClick={handleToggle}
-        >
+        <legend className="hf-fieldset__legend" onClick={handleToggle}>
           {legend}
-          {toggleable && (
-            <span className="hf-fieldset__toggle">{isCollapsed ? "▼" : "▲"}</span>
-          )}
+          {toggleable && <span className="hf-fieldset__toggle">{isCollapsed ? "▼" : "▲"}</span>}
         </legend>
       )}
       {!isCollapsed && <div className="hf-fieldset__content">{children}</div>}

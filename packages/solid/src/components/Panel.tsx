@@ -12,8 +12,7 @@ export interface PanelProps extends BasePanelProps<JSX.Element> {
 
 export const Panel: Component<PanelProps> = (props) => {
   const [internalCollapsed, setInternalCollapsed] = createSignal(false);
-  const isCollapsed = () =>
-    props.collapsed !== undefined ? props.collapsed : internalCollapsed();
+  const isCollapsed = () => (props.collapsed !== undefined ? props.collapsed : internalCollapsed());
 
   const handleToggle = () => {
     if (!props.toggleable) return;

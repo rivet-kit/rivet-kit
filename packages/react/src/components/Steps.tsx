@@ -16,9 +16,7 @@ export const Steps: React.FC<StepsProps> = ({
   className = "",
 }) => {
   return (
-    <nav
-      className={`hf-steps rk-steps ${className}`.trim()}
-    >
+    <nav className={`hf-steps rk-steps ${className}`.trim()}>
       {model.map((step, index) => {
         const isCurrent = index === activeIndex;
         const isCompleted = index < activeIndex;
@@ -29,14 +27,8 @@ export const Steps: React.FC<StepsProps> = ({
             className={`hf-steps__item ${isCurrent ? "hf-steps__item--active" : ""} ${isCompleted ? "hf-steps__item--completed" : ""}`.trim()}
             onClick={() => onSelect?.(index)}
           >
-            <div className="hf-steps__number">
-              {isCompleted ? "✓" : index + 1}
-            </div>
-            {step.label && (
-              <span className="hf-steps__label">
-                {step.label}
-              </span>
-            )}
+            <div className="hf-steps__number">{isCompleted ? "✓" : index + 1}</div>
+            {step.label && <span className="hf-steps__label">{step.label}</span>}
           </div>
         );
       })}

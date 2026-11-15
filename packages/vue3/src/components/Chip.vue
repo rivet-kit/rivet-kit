@@ -12,7 +12,9 @@ const emit = defineEmits<{
   <div :class="['hf-chip rk-chip', { 'hf-chip--removable': removable }]">
     <img v-if="image" :src="image" class="hf-chip__image" alt="" />
     <i v-else-if="icon" :class="icon" />
-    <span class="hf-chip__label"><slot>{{ label }}</slot></span>
+    <span class="hf-chip__label"
+      ><slot>{{ label }}</slot></span
+    >
     <button
       v-if="removable"
       type="button"

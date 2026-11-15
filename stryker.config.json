@@ -8,10 +8,7 @@
   },
   "coverageAnalysis": "off",
   "concurrency": 4,
-  "mutate": [
-    "packages/core/src/utils/scrollLock.ts",
-    "packages/core/src/utils/focusTrap.ts"
-  ],
+  "mutate": ["packages/core/src/utils/scrollLock.ts", "packages/core/src/utils/focusTrap.ts"],
   "thresholds": {
     "high": 90,
     "low": 85,

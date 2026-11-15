@@ -1,6 +1,6 @@
 {
   "name": "@rivet-kit/astro",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Universal Astro components powered by Rivet Kit (Experimental — under active development)",
   "keywords": [

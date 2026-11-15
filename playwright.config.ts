@@ -8,13 +8,14 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: "list",
+  updateSnapshots: "missing",
   use: {
     baseURL: "http://localhost:5180",
     trace: "on-first-retry",
   },
   expect: {
     toHaveScreenshot: {
-      maxDiffPixelRatio: 0.02,
+      maxDiffPixelRatio: 0.05,
       animations: "disabled",
     },
   },

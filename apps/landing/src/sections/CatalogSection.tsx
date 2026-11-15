@@ -37,7 +37,7 @@ export const CatalogSection: React.FC = () => {
   return (
     <section id="catalog" className="container py-16">
       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold mb-3">52+ Universal Primitives & Ecosystem Matrix</h2>
+        <h2 className="text-3xl font-bold mb-3">48 Universal Primitives & Multi-Ecosystem Matrix</h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
           Explore our complete component ecosystem. Every primitive adheres to the strict
           @rivet-kit/core specification, sharing identical design tokens and accessibility
@@ -174,6 +174,28 @@ export const CatalogSection: React.FC = () => {
                 <Tag
                   value={String(data.solid ?? "")}
                   severity={getStatusSeverity(String(data.solid ?? ""))}
+                  rounded
+                />
+              )}
+            />
+            <Column
+              field="rust"
+              header="Rust"
+              body={(data: CatalogComponent) => (
+                <Tag
+                  value={String(data.rust ?? "Codegen")}
+                  severity={getStatusSeverity(String(data.rust ?? "Codegen"))}
+                  rounded
+                />
+              )}
+            />
+            <Column
+              field="go"
+              header="Go"
+              body={(data: CatalogComponent) => (
+                <Tag
+                  value={String(data.go ?? "Codegen")}
+                  severity={getStatusSeverity(String(data.go ?? "Codegen"))}
                   rounded
                 />
               )}

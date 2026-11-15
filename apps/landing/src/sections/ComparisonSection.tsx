@@ -14,8 +14,8 @@ export const ComparisonSection: React.FC = () => {
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold mb-4">Why Rivet Kit Outperforms the Alternatives</h2>
         <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
-          See how Rivet Kit solves the critical pain points that hold back Ark UI, Radix Themes,
-          Catalyst, and Headless UI.
+          See how Rivet Kit solves the critical architectural traps that hold back Ark UI, Radix Themes,
+          Tailwind Catalyst, Headless UI, and Shadcn.
         </p>
       </div>
 
@@ -34,10 +34,10 @@ export const ComparisonSection: React.FC = () => {
           <tbody>
             <tr>
               <td>
-                <strong>Multi-Framework</strong>
+                <strong>Multi-Framework Reach</strong>
               </td>
               <td>
-                <Tag value="React + Vue + Astro" severity="success" rounded />
+                <Tag value="React + Vue + Svelte + Astro + Solid" severity="success" rounded />
               </td>
               <td>React, Vue, Solid</td>
               <td>
@@ -50,22 +50,50 @@ export const ComparisonSection: React.FC = () => {
             </tr>
             <tr>
               <td>
-                <strong>Visual Styling</strong>
+                <strong>Rust & Go Ecosystem</strong>
               </td>
               <td>
-                <Tag value="Pre-styled HSL Theme" severity="success" rounded />
+                <Tag value="Official Rust Crate & Go Module" severity="success" rounded />
+              </td>
+              <td>None</td>
+              <td>None</td>
+              <td>None</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Visual Styling & Tokens</strong>
+              </td>
+              <td>
+                <Tag value="Self-Contained HSL Tokens" severity="success" rounded />
               </td>
               <td>None (100% Unstyled)</td>
               <td>Fixed Radix CSS</td>
-              <td>Tailwind classes</td>
+              <td>Tailwind Classes</td>
               <td>None (100% Unstyled)</td>
             </tr>
             <tr>
               <td>
-                <strong>Enterprise Layouts</strong>
+                <strong>Zero Tailwind Dependency</strong>
               </td>
               <td>
-                <Tag value="Navbar + Footer + Grids" severity="success" rounded />
+                <Tag value="Pure CSS (81 KB raw / 11 KB gz)" severity="success" rounded />
+              </td>
+              <td>N/A (Unstyled)</td>
+              <td>No Tailwind Needed</td>
+              <td>
+                <Tag value="Tailwind Locked" severity="warn" rounded />
+              </td>
+              <td>
+                <Tag value="Tailwind Locked" severity="warn" rounded />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Enterprise Layout Primitives</strong>
+              </td>
+              <td>
+                <Tag value="Navbar + Footer + Grid + Overlays" severity="success" rounded />
               </td>
               <td>None (Atomic only)</td>
               <td>None (Atomic only)</td>
@@ -77,7 +105,7 @@ export const ComparisonSection: React.FC = () => {
                 <strong>Catalog Breadth</strong>
               </td>
               <td>
-                <strong>45+ Components</strong>
+                <strong>48 Full Primitives</strong>
               </td>
               <td>~25 Primitives</td>
               <td>~30 Components</td>
@@ -86,10 +114,10 @@ export const ComparisonSection: React.FC = () => {
             </tr>
             <tr>
               <td>
-                <strong>Icon Registry & Tokens</strong>
+                <strong>Icon Registry & Extensibility</strong>
               </td>
               <td>
-                <Tag value="Built-in Catalog" severity="success" rounded />
+                <Tag value="48 Builtin SVG + Extensible" severity="success" rounded />
               </td>
               <td>None</td>
               <td>Fixed glyphs</td>
@@ -98,14 +126,26 @@ export const ComparisonSection: React.FC = () => {
             </tr>
             <tr>
               <td>
-                <strong>Distribution</strong>
+                <strong>Mutation Testing Rigor</strong>
               </td>
               <td>
-                <strong>Automated SemVer npm</strong>
+                <strong>92.13% Stryker Score</strong>
+              </td>
+              <td>Unreported</td>
+              <td>Unreported</td>
+              <td>None</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Distribution & Updates</strong>
+              </td>
+              <td>
+                <strong>Versioned SemVer Packages</strong>
               </td>
               <td>npm package</td>
               <td>npm package</td>
-              <td>Copy-paste code dump</td>
+              <td>Manual Copy-Paste</td>
               <td>npm package</td>
             </tr>
           </tbody>
@@ -136,35 +176,49 @@ export const ComparisonSection: React.FC = () => {
             </AccordionContent>
           </AccordionPanel>
           <AccordionPanel value="1">
-            <AccordionHeader>Why not just use Radix Themes?</AccordionHeader>
+            <AccordionHeader>Why not just use Radix Themes or Shadcn?</AccordionHeader>
             <AccordionContent>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                Radix Themes is hard-locked to React. If your organization operates a Vue 3
-                dashboard, an Astro marketing site, or micro-frontends, Radix is completely unusable
-                outside React. Rivet Kit provides one unified specification package
-                (`@rivet-kit/core`) ensuring your entire tech stack shares the exact same UI
-                contracts.
+                Radix and Shadcn are hard-locked to React and Tailwind. If your organization operates
+                a Vue 3 dashboard, an Astro marketing site, a Svelte frontend, or a high-performance
+                Rust/Go backend, they cannot be shared. Shadcn is also a copy-paste model where every
+                component forks your codebase. Rivet Kit provides one unified specification package
+                (`@rivet-kit/core`), published packages, and strict SemVer.
               </p>
             </AccordionContent>
           </AccordionPanel>
           <AccordionPanel value="2">
-            <AccordionHeader>Why not just use Tailwind Catalyst?</AccordionHeader>
+            <AccordionHeader>What makes the Rust and Go ecosystem packages unique?</AccordionHeader>
             <AccordionContent>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                Catalyst is not a package—it is a closed, paid copy-paste repository of React files
-                that you must manually merge into your codebase. You don't receive upstream bug
-                fixes, dependency management, or SemVer releases, and it doesn't support Vue or
-                Astro.
+                For developers building desktop apps (via Tauri or Wails) or server-rendered HTML
+                (using Go Templ, HTMX, or Rust Leptos), `crates/rivet-kit` and `pkg/rivetkit` embed
+                the exact same design tokens, 48 SVG glyphs, and universal HTML markup contracts.
+                Your backend-rendered templates match your frontend client components down to the
+                exact CSS custom properties and dual BEM classes.
               </p>
             </AccordionContent>
           </AccordionPanel>
           <AccordionPanel value="3">
-            <AccordionHeader>Why not just use Headless UI?</AccordionHeader>
+            <AccordionHeader>Why did Rivet Kit eliminate Tailwind as a consumer dependency?</AccordionHeader>
             <AccordionContent>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                Headless UI has a tiny catalog (~10 components) and lacks essential enterprise
-                requirements: no DataTable, no Paginator, no AppNavbar, no AppFooter, no StatsCard,
-                no Slider, no Timeline, and no token system.
+                Many modern component libraries force consumer applications to install Tailwind,
+                PostCSS, and specific compiler plugins, creating build pipeline lock-in and class
+                purging issues. Rivet Kit compiles all 779 classes into a self-contained, highly
+                optimized 81 KB CSS bundle (11 KB gzip). Consumers simply import `style.css` and get
+                full responsiveness, themes, and animations with zero build tooling overhead.
+              </p>
+            </AccordionContent>
+          </AccordionPanel>
+          <AccordionPanel value="4">
+            <AccordionHeader>How is 92.13% mutation score achieved?</AccordionHeader>
+            <AccordionContent>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                We execute Stryker mutation testing against all core overlay managers, ref-counted
+                scroll locks, focus traps, and state transition logic. Mutant branches that alter
+                conditions, reverse booleans, or skip cleanup routines are caught and killed by our
+                vitest suite, guaranteeing true resilience beyond superficial line coverage metrics.
               </p>
             </AccordionContent>
           </AccordionPanel>

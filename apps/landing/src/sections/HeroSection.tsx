@@ -2,7 +2,7 @@
 import React from "react";
 import { Button, PremiumBadge, Chip, StatsCard, HfIcon } from "@rivet-kit/react";
 
-export type SupportedFramework = "react" | "vue3" | "astro" | "svelte" | "solid";
+export type SupportedFramework = "react" | "vue3" | "astro" | "svelte" | "solid" | "rust" | "go";
 
 export interface HeroSectionProps {
   activeFramework: SupportedFramework;
@@ -21,30 +21,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   handleCopyCommand,
   showDemoToast,
 }) => {
+  const getCliCommand = (fw: SupportedFramework) => {
+    switch (fw) {
+      case "rust":
+        return "cargo add rivet-kit";
+      case "go":
+        return "go get github.com/rivet-kit/rivet-kit/pkg/rivetkit";
+      default:
+        return `npm install @rivet-kit/${fw} @rivet-kit/core`;
+    }
+  };
+
   return (
     <section className="container pt-36 pb-20 text-center relative">
-      <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-semibold">
+      <div className="inline-flex flex-wrap items-center justify-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs md:text-sm font-semibold">
         <PremiumBadge isPremium />
-        <span>v0.2.0 Universal Type Specification Live</span>
-        <Chip label="TS 7.0.2" className="ml-1" />
+        <span>v1.0.0 Production Release Ready</span>
+        <span className="hidden sm:inline text-emerald-600">·</span>
+        <span className="text-emerald-300">Dual BEM Contract (.hf-* / .rk-*)</span>
+        <Chip label="92.13% Mutation Score" className="ml-1" />
       </div>
 
       <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 max-w-4xl mx-auto leading-tight">
-        The <span className="text-gradient">Universal Component Standard</span> for Modern
-        TypeScript
+        The <span className="text-gradient">Universal Frontend Kit</span> for Modern Applications
       </h1>
 
-      <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto mb-8 leading-relaxed">
-        One single source of truth across <strong>React</strong> and <strong>Vue 3</strong>, with
-        experimental previews for <strong>Astro</strong>, <strong>Svelte</strong>, and{" "}
-        <strong>Solid</strong>. Stop choosing between unstyled headless state engines and locked-in
-        monolithic libraries.
+      <p className="text-lg md:text-xl text-[var(--text-secondary)] max-w-3xl mx-auto mb-8 leading-relaxed">
+        One unified design token foundation, zero Tailwind runtime requirement, and 100% contract parity across{" "}
+        <strong className="text-emerald-400">React</strong>, <strong className="text-emerald-400">Vue 3</strong>,{" "}
+        <strong className="text-emerald-400">Svelte 5</strong>, <strong className="text-emerald-400">Astro</strong>, and{" "}
+        <strong className="text-emerald-400">SolidJS</strong>, with official native packages for{" "}
+        <strong className="text-emerald-400">Rust</strong> and <strong className="text-emerald-400">Go</strong>.
       </p>
 
       {/* Framework Selector Pills */}
       <div className="rk-hero-frameworks">
-        <span className="rk-hero-frameworks-label">Active Framework Package</span>
-        <div className="rk-framework-toggle rk-framework-toggle--lg">
+        <span className="rk-hero-frameworks-label">Choose Target Ecosystem</span>
+        <div className="rk-framework-toggle rk-framework-toggle--lg flex-wrap justify-center">
           <button
             type="button"
             className={`rk-framework-btn ${activeFramework === "react" ? "rk-framework-btn--active" : ""}`}
@@ -53,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               setActiveCodeTab("react");
             }}
           >
-            ⚛️ @rivet-kit/react
+            ⚛️ React
           </button>
           <button
             type="button"
@@ -63,37 +76,57 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               setActiveCodeTab("vue");
             }}
           >
-            🟢 @rivet-kit/vue3
-          </button>
-          <button
-            type="button"
-            className={`rk-framework-btn ${activeFramework === "astro" ? "rk-framework-btn--active" : ""}`}
-            onClick={() => {
-              setActiveFramework("astro");
-              setActiveCodeTab("core");
-            }}
-          >
-            🚀 @rivet-kit/astro
+            🟢 Vue 3
           </button>
           <button
             type="button"
             className={`rk-framework-btn ${activeFramework === "svelte" ? "rk-framework-btn--active" : ""}`}
             onClick={() => {
               setActiveFramework("svelte");
-              setActiveCodeTab("core");
+              setActiveCodeTab("svelte");
             }}
           >
-            🧡 @rivet-kit/svelte
+            🧡 Svelte 5
+          </button>
+          <button
+            type="button"
+            className={`rk-framework-btn ${activeFramework === "astro" ? "rk-framework-btn--active" : ""}`}
+            onClick={() => {
+              setActiveFramework("astro");
+              setActiveCodeTab("astro");
+            }}
+          >
+            🚀 Astro
           </button>
           <button
             type="button"
             className={`rk-framework-btn ${activeFramework === "solid" ? "rk-framework-btn--active" : ""}`}
             onClick={() => {
               setActiveFramework("solid");
-              setActiveCodeTab("core");
+              setActiveCodeTab("solid");
             }}
           >
-            🔷 @rivet-kit/solid
+            🔷 SolidJS
+          </button>
+          <button
+            type="button"
+            className={`rk-framework-btn ${activeFramework === "rust" ? "rk-framework-btn--active" : ""}`}
+            onClick={() => {
+              setActiveFramework("rust");
+              setActiveCodeTab("rust");
+            }}
+          >
+            🦀 Rust (crates)
+          </button>
+          <button
+            type="button"
+            className={`rk-framework-btn ${activeFramework === "go" ? "rk-framework-btn--active" : ""}`}
+            onClick={() => {
+              setActiveFramework("go");
+              setActiveCodeTab("go");
+            }}
+          >
+            🦫 Go (pkg)
           </button>
         </div>
       </div>
@@ -101,9 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* CLI Install Box */}
       <div className="rk-cli-box">
         <span className="rk-cli-prompt">$</span>
-        <code className="rk-cli-code">
-          npm install @rivet-kit/{activeFramework} @rivet-kit/core
-        </code>
+        <code className="rk-cli-code">{getCliCommand(activeFramework)}</code>
         <button
           type="button"
           className="rk-cli-copy"
@@ -124,10 +155,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           onClick={showDemoToast}
         />
         <Button
-          label="Explore Playground"
+          label="Explore 48 Primitives"
           variant="secondary"
           size="lg"
-          icon="arrowLeft"
+          icon="box"
+          onClick={() => {
+            document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+          }}
+        />
+        <Button
+          label="Interactive Playground"
+          variant="outlined"
+          size="lg"
+          icon="sparkles"
           onClick={() => {
             document.getElementById("playground")?.scrollIntoView({ behavior: "smooth" });
           }}
@@ -136,24 +176,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Real Metrics Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left max-w-4xl mx-auto">
-        <StatsCard label="Universal Primitives" value="45+" icon="box" color="green" highlight />
+        <StatsCard label="Universal Primitives" value="48 Components" icon="box" color="green" highlight />
         <StatsCard
-          label="Framework Adapters"
-          value="2 Active · 3 Preview"
+          label="Ecosystem Packages"
+          value="7 Ready Targets"
           icon="code"
-          color="amber"
+          color="green"
           highlight
         />
         <StatsCard
-          label="Unit Test Suite"
-          value="277+ Tests"
+          label="Mutation Testing"
+          value="92.13% Score"
           icon="shield"
           color="green"
           highlight
         />
         <StatsCard
-          label="Compiler Engine"
-          value="TypeScript 7"
+          label="Zero Tailwind Engine"
+          value="81 KB CSS (11 KB gzip)"
           icon="sparkles"
           color="default"
           highlight

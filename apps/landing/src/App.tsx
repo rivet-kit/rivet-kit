@@ -47,13 +47,18 @@ export function App() {
   };
 
   const handleCopyCommand = () => {
-    const pkg = `@rivet-kit/${activeFramework}`;
-    navigator.clipboard.writeText(`npm install ${pkg} @rivet-kit/core`);
+    let cmd = `npm install @rivet-kit/${activeFramework} @rivet-kit/core`;
+    if (activeFramework === "rust") {
+      cmd = `cargo add rivet-kit`;
+    } else if (activeFramework === "go") {
+      cmd = `go get github.com/rivet-kit/rivet-kit/pkg/rivetkit`;
+    }
+    navigator.clipboard.writeText(cmd);
     setCopiedCommand(true);
     toast.add({
       severity: "info",
       summary: "Command Copied!",
-      detail: `npm install ${pkg} @rivet-kit/core`,
+      detail: cmd,
       life: 2500,
     });
     setTimeout(() => setCopiedCommand(false), 2000);
@@ -67,7 +72,7 @@ export function App() {
       <AppNavbar
         homeTo="#"
         brandName="Rivet Kit"
-        logoSrc="/logo-mark.svg"
+        logoSrc="./logo-mark.svg"
         locale={locale}
         localeOptions={[
           { label: "English", value: "en" },
@@ -128,10 +133,30 @@ export function App() {
               className={`rk-framework-btn ${activeFramework === "solid" ? "rk-framework-btn--active" : ""}`}
               onClick={() => {
                 setActiveFramework("solid");
-                setActiveCodeTab("core");
+                setActiveCodeTab("solid");
               }}
             >
               Solid
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "rust" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("rust");
+                setActiveCodeTab("rust");
+              }}
+            >
+              Rust
+            </button>
+            <button
+              type="button"
+              className={`rk-framework-btn ${activeFramework === "go" ? "rk-framework-btn--active" : ""}`}
+              onClick={() => {
+                setActiveFramework("go");
+                setActiveCodeTab("go");
+              }}
+            >
+              Go
             </button>
           </div>
         }
@@ -184,8 +209,8 @@ export function App() {
 
       <AppFooter
         appName="Rivet Kit"
-        tagline="Universal UI Component Ecosystem for High-Performance TypeScript"
-        logoSrc="/logo-mark.svg"
+        tagline="Universal UI Component Standard across Web, Desktop & Server"
+        logoSrc="./logo-mark.svg"
         newsletterTitle="Stay Ahead of Universal UI"
         newsletterPlaceholder="Enter your engineering email..."
         newsletterCta="Subscribe"
@@ -209,22 +234,51 @@ export function App() {
         copyrightText="© 2026 Rivet Kit Authors. Released under the MIT License."
         socialInstagramLabel="Instagram"
         socialGithubLabel="GitHub"
-        appVersion="v0.2.0"
+        appVersion="v1.0.0"
         columns={[
           {
-            title: "Ecosystem",
+            title: "Web Packages",
             links: [
               {
                 label: "@rivet-kit/core",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit", "_blank"),
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/core", "_blank"),
               },
               {
                 label: "@rivet-kit/react",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit", "_blank"),
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/react", "_blank"),
               },
               {
                 label: "@rivet-kit/vue3",
-                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit", "_blank"),
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/vue3", "_blank"),
+              },
+              {
+                label: "@rivet-kit/svelte",
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/svelte", "_blank"),
+              },
+              {
+                label: "@rivet-kit/astro",
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/astro", "_blank"),
+              },
+              {
+                label: "@rivet-kit/solid",
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/packages/solid", "_blank"),
+              },
+            ],
+          },
+          {
+            title: "Native & Backend",
+            links: [
+              {
+                label: "Rust (crates/rivet-kit)",
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/crates/rivet-kit", "_blank"),
+              },
+              {
+                label: "Go (pkg/rivetkit)",
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/tree/main/pkg/rivetkit", "_blank"),
+              },
+              {
+                label: "Universal Manifest (JSON)",
+                onSelect: () => window.open("https://github.com/rivet-kit/rivet-kit/blob/main/rivet-kit-manifest.json", "_blank"),
               },
             ],
           },

@@ -10,6 +10,18 @@ export interface Props extends Partial<BaseButtonProps> {
   [key: string]: unknown;
 }
 
+const SEVERITIES = new Set([
+  "primary",
+  "secondary",
+  "success",
+  "info",
+  "warn",
+  "warning",
+  "danger",
+  "contrast",
+]);
+const VARIANTS = new Set(["solid", "outlined", "ghost", "link"]);
+
 const {
   label,
   icon,
@@ -18,18 +30,45 @@ const {
   size = "md",
   loading = false,
   disabled = false,
+  rounded = false,
+  text = false,
   type = "button",
   class: className = "",
   id,
   ...rest
 } = Astro.props;
 
-const visualStyle = variant || severity || "primary";
+let resolvedSeverity = "primary";
+let resolvedVariant = "solid";
+
+if (variant && SEVERITIES.has(variant)) {
+  resolvedSeverity = variant === "warning" ? "warn" : variant;
+} else if (variant && VARIANTS.has(variant)) {
+  resolvedVariant = variant;
+}
+
+if (severity) {
+  resolvedSeverity = severity === "warning" ? "warn" : severity;
+}
+
+if (variant && SEVERITIES.has(variant)) {
+  resolvedSeverity = variant === "warning" ? "warn" : variant;
+}
+
+const normalizedSize = (size || "md").toLowerCase();
+const resolvedSize =
+  normalizedSize === "small" ? "sm" : normalizedSize === "large" ? "lg" : normalizedSize;
+
+const isIconOnly = Boolean(icon && !label && !Astro.slots.has("default"));
 
 const classes = [
   "hf-btn",
-  visualStyle !== "primary" ? `hf-btn--${visualStyle}` : "",
-  size ? `hf-btn--${size}` : "",
+  `hf-btn--${resolvedVariant}`,
+  `hf-btn--${resolvedSeverity}`,
+  `hf-btn--${resolvedSize}`,
+  rounded ? "hf-btn--rounded" : "",
+  text ? "hf-btn--text" : "",
+  isIconOnly ? "hf-btn--icon-only" : "",
   loading ? "hf-btn--loading" : "",
   className,
 ]
@@ -47,12 +86,12 @@ const classes = [
 >
   {loading && (
     <span class="hf-btn__spinner" aria-hidden="true">
-      <HfIcon name="progressSpinner" size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+      <HfIcon name="progressSpinner" size={resolvedSize === "sm" ? 14 : resolvedSize === "lg" ? 20 : 16} />
     </span>
   )}
   {icon && !loading && (
     <span class="hf-btn__icon" aria-hidden="true">
-      <HfIcon name={icon} size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+      <HfIcon name={icon} size={resolvedSize === "sm" ? 14 : resolvedSize === "lg" ? 20 : 16} />
     </span>
   )}
   {label && <span class="hf-btn__label">{label}</span>}

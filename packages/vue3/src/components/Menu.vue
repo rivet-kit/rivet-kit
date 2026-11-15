@@ -124,120 +124,64 @@ defineExpose({ toggle, show, hide });
 </script>
 
 <template>
-  <div v-if="popup" class="hf-menu-portal">
+  <div v-if="popup" class="hf-menu-portal rk-menu-portal">
     <Transition name="hf-menu-fade">
       <div
         v-if="visible"
-        class="hf-menu-popup"
+        class="hf-menu-popup rk-menu-popup"
         role="menu"
         :style="getMenuPosition()"
         @keydown="handleKeyDown"
       >
         <div v-for="(item, index) in menuItems" :key="`${item.label ?? 'item'}-${index}`">
-          <hr v-if="item.separator" class="hf-menu-separator" />
+          <hr v-if="item.separator" class="hf-menu-separator rk-menu-separator" />
           <button
             v-else
             type="button"
             role="menuitem"
             tabindex="0"
-            class="hf-menu-item"
-            @click="handleAction(item)"
+            :disabled="item.disabled"
+            :class="['hf-menu-item rk-menu-item', { 'hf-menu-item--disabled': item.disabled }]"
+            @click="!item.disabled && handleAction(item)"
           >
-            <span v-if="item.icon" class="hf-menu-item__icon"
+            <span v-if="item.icon" class="hf-menu-item__icon rk-menu-item__icon"
               ><HfIcon :name="item.icon as IconName" size="1rem"
             /></span>
-            <span>{{ item.label }}</span>
+            <span class="hf-menu__label rk-menu__label">{{ item.label }}</span>
           </button>
         </div>
       </div>
     </Transition>
   </div>
 
-  <ul v-else class="hf-menu" role="menu" @keydown="handleKeyDown">
-    <li
-      v-for="(item, index) in menuItems"
-      :key="`${item.label ?? 'item'}-${index}`"
-      role="menuitem"
-      tabindex="0"
-      @click="item.command?.()"
-      @keydown.enter="item.command?.()"
-      @keydown.space.prevent="item.command?.()"
-    >
-      <span v-if="item.icon" class="hf-menu-item__icon"
-        ><HfIcon :name="item.icon as IconName" size="1rem"
-      /></span>
-      {{ item.label }}
-    </li>
+  <ul v-else class="hf-menu rk-menu" role="menu" @keydown="handleKeyDown">
+    <template v-for="(item, index) in menuItems" :key="`${item.label ?? 'item'}-${index}`">
+      <li v-if="item.separator" role="separator">
+        <hr class="hf-menu-separator rk-menu-separator" />
+      </li>
+      <li
+        v-else
+        role="menuitem"
+        :tabindex="item.disabled ? -1 : 0"
+        :aria-disabled="item.disabled || undefined"
+        :class="['hf-menu-item rk-menu-item', { 'hf-menu-item--disabled': item.disabled }]"
+        @click="!item.disabled && item.command?.()"
+        @keydown.enter="!item.disabled && item.command?.()"
+        @keydown.space.prevent="!item.disabled && item.command?.()"
+      >
+        <a v-if="item.url" :href="item.url" class="hf-menu__link rk-menu__link">
+          <span v-if="item.icon" class="hf-menu-item__icon rk-menu-item__icon"
+            ><HfIcon :name="item.icon as IconName" size="1rem"
+          /></span>
+          <span class="hf-menu__label rk-menu__label">{{ item.label }}</span>
+        </a>
+        <template v-else>
+          <span v-if="item.icon" class="hf-menu-item__icon rk-menu-item__icon"
+            ><HfIcon :name="item.icon as IconName" size="1rem"
+          /></span>
+          <span class="hf-menu__label rk-menu__label">{{ item.label }}</span>
+        </template>
+      </li>
+    </template>
   </ul>
 </template>
-
-<style scoped>
-/* @layer components + :where() — see Button.vue's own comment for why this
-   is required (Tailwind v4 layer ordering + Vue scoped-style specificity),
-   the same reasoning applies verbatim here. */
-@layer properties, theme, base, components, utilities;
-
-@layer components {
-  :where(.hf-menu-portal) {
-    position: relative;
-    z-index: 100;
-  }
-
-  :where(.hf-menu-popup) {
-    position: fixed;
-    min-width: 220px;
-    background: var(--color-surface-raised, rgba(255, 255, 255, 0.96));
-    border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
-    box-shadow: var(--shadow-card, 0 12px 28px rgba(0, 0, 0, 0.18));
-    border-radius: 0.9rem;
-    padding: 0.5rem;
-    z-index: 200;
-    color: var(--color-text-base, #173124);
-  }
-
-  :where(.hf-menu-item) {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.7rem 0.8rem;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    border-radius: 0.7rem;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  :where(.hf-menu-item):hover {
-    background: var(--color-surface-overlay, rgba(23, 49, 36, 0.04));
-  }
-
-  :where(.hf-menu-item__icon) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1rem;
-    height: 1rem;
-  }
-
-  :where(.hf-menu-separator) {
-    border: 0;
-    border-top: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
-    margin: 0.25rem 0;
-  }
-
-  :where(.hf-menu-fade-enter-active),
-  :where(.hf-menu-fade-leave-active) {
-    transition:
-      opacity 0.15s ease,
-      transform 0.15s ease;
-  }
-
-  :where(.hf-menu-fade-enter-from),
-  :where(.hf-menu-fade-leave-to) {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-</style>

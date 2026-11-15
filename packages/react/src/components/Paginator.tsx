@@ -22,23 +22,23 @@ export const Paginator: React.FC<PaginatorProps> = ({
   };
 
   return (
-    <div className={`hf-paginator flex items-center justify-center gap-1 my-3 ${className}`.trim()}>
+    <div className={`hf-paginator rk-paginator ${className}`.trim()}>
       <button
         type="button"
         disabled={currentPage === 0}
         onClick={() => changePage(currentPage - 1)}
-        className="hf-paginator__step px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs disabled:opacity-40 cursor-pointer"
+        className="hf-paginator__btn hf-paginator__prev"
       >
         ‹ Prev
       </button>
-      <span className="text-xs text-gray-500 px-3">
+      <span className="hf-paginator__current">
         Page {currentPage + 1} of {pageCount}
       </span>
       <button
         type="button"
         disabled={currentPage >= pageCount - 1}
         onClick={() => changePage(currentPage + 1)}
-        className="hf-paginator__step px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs disabled:opacity-40 cursor-pointer"
+        className="hf-paginator__btn hf-paginator__next"
       >
         Next ›
       </button>

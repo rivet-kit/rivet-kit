@@ -1,0 +1,62 @@
+---
+import type { BaseMultiSelectProps } from "@rivet-kit/core";
+
+export interface Props extends BaseMultiSelectProps<unknown> {
+  value?: (string | number)[];
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = [],
+  options = [],
+  optionLabel = "label",
+  optionValue = "value",
+  placeholder = "Select items",
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+function getOptionLabel(opt: unknown): string {
+  if (typeof opt === "object" && opt !== null) {
+    const rec = opt as Record<string, unknown>;
+    return String(rec[optionLabel] ?? rec.label ?? rec.value ?? "");
+  }
+  return String(opt ?? "");
+}
+
+function getOptionValue(opt: unknown): string | number {
+  if (typeof opt === "object" && opt !== null) {
+    const rec = opt as Record<string, unknown>;
+    return (rec[optionValue] ?? rec.value ?? rec.label ?? "") as string | number;
+  }
+  return (opt ?? "") as string | number;
+}
+
+const summaryLabel =
+  Array.isArray(value) && value.length > 0
+    ? value
+        .map((v) => {
+          const matched = options.find((o) => getOptionValue(o) === v);
+          return matched ? getOptionLabel(matched) : String(v);
+        })
+        .join(", ")
+    : placeholder;
+---
+
+<div id={id} class={`hf-multiselect rk-multiselect ${className}`.trim()} {...rest}>
+  <div
+    role="combobox"
+    tabindex={disabled ? -1 : 0}
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    aria-disabled={disabled ? "true" : undefined}
+    class="hf-multiselect__trigger"
+  >
+    <span class="hf-multiselect__label">{summaryLabel}</span>
+    <span class="hf-multiselect__icon">▼</span>
+  </div>
+</div>

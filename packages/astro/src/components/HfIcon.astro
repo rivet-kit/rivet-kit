@@ -2,6 +2,8 @@
 import {
   getRegisteredIcon,
   isSvgPath,
+  getGlyph,
+  tokenToName,
   type IconDefinition,
   type BaseHfIconProps,
 } from "@rivet-kit/core";
@@ -12,12 +14,15 @@ export interface Props extends BaseHfIconProps {
 
 const {
   name,
+  token,
   path,
   paths,
   viewBox: customViewBox,
   size = 20,
   decorative = true,
   ariaLabel,
+  stroke,
+  strokeWidth,
   class: className = "",
   ...rest
 } = Astro.props;
@@ -25,9 +30,14 @@ const {
 const customDef: IconDefinition | undefined =
   typeof name === "string" ? getRegisteredIcon(name) : undefined;
 const isDirectPath = typeof name === "string" && isSvgPath(name);
+const resolvedName = name || (token ? tokenToName[token] : undefined);
+const glyph =
+  !path && (!paths || paths.length === 0) && !isDirectPath && !customDef
+    ? getGlyph(resolvedName)
+    : undefined;
 const pixelSize = typeof size === "number" ? `${size}px` : size;
 const ariaLabelValue = decorative ? undefined : ariaLabel || "icon";
-const effectiveViewBox = customViewBox || customDef?.viewBox || "0 0 24 24";
+const effectiveViewBox = customViewBox || customDef?.viewBox || glyph?.viewBox || "0 0 24 24";
 ---
 
 <svg
@@ -55,10 +65,19 @@ const effectiveViewBox = customViewBox || customDef?.viewBox || "0 0 24 24";
   {customDef && customDef.paths && customDef.paths.map((p: string) => (
     <path d={p} fill={customDef.fill || "currentColor"} />
   ))}
-  {!path && !paths && !isDirectPath && !customDef && (
-    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <circle cx="12" cy="12" r="8" />
-      <path d="M8.5 12h7" />
+  {!path && (!paths || paths.length === 0) && !isDirectPath && !customDef && glyph && (
+    <g
+      stroke={stroke || glyph.stroke || "currentColor"}
+      stroke-width={strokeWidth ?? glyph.strokeWidth ?? 1.8}
+      stroke-linecap={glyph.strokeLinecap}
+      stroke-linejoin={glyph.strokeLinejoin}
+      fill={glyph.fill || "none"}
+    >
+      {glyph.elements.map((el) => {
+        if (el.tag === "circle") return <circle {...el.attrs} />;
+        if (el.tag === "rect") return <rect {...el.attrs} />;
+        return <path {...el.attrs} />;
+      })}
     </g>
   )}
 </svg>

@@ -81,3 +81,10 @@
 :where(.rk-stats-card__change--negative) {
   color: var(--color-danger, #dc2626);
 }
+
+:where(.hf-stats-card__help),
+:where(.rk-stats-card__help) {
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #5d7868);
+  margin-top: 0.25rem;
+}

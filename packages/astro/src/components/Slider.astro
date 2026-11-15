@@ -1,0 +1,40 @@
+---
+import type { BaseSliderProps } from "@rivet-kit/core";
+
+export interface Props extends BaseSliderProps {
+  value?: number;
+  name?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = 0,
+  name,
+  min = 0,
+  max = 100,
+  step = 1,
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<input
+  id={id}
+  name={name}
+  type="range"
+  role="slider"
+  aria-valuenow={value}
+  aria-valuemin={min}
+  aria-valuemax={max}
+  value={value}
+  min={min}
+  max={max}
+  step={step}
+  disabled={disabled}
+  class={`hf-slider rk-slider ${className}`.trim()}
+  {...rest}
+/>

@@ -3,6 +3,18 @@
   import type { Snippet } from "svelte";
   import HfIcon from "./HfIcon.svelte";
 
+  const SEVERITIES = new Set([
+    "primary",
+    "secondary",
+    "success",
+    "info",
+    "warn",
+    "warning",
+    "danger",
+    "contrast",
+  ]);
+  const VARIANTS = new Set(["solid", "outlined", "ghost", "link"]);
+
   interface Props extends Partial<BaseButtonProps> {
     label?: string;
     icon?: string;
@@ -21,6 +33,8 @@
     size = "md",
     loading = false,
     disabled = false,
+    rounded = false,
+    text = false,
     type = "button",
     onclick,
     children,
@@ -28,19 +42,45 @@
     ...restProps
   }: Props = $props();
 
-  const visualStyle = $derived(variant || severity || "primary");
+  const resolvedSeverity = $derived.by(() => {
+    if (variant && SEVERITIES.has(variant)) {
+      return variant === "warning" ? "warn" : variant;
+    }
+    if (severity) {
+      return severity === "warning" ? "warn" : severity;
+    }
+    return "primary";
+  });
+
+  const resolvedVariant = $derived(
+    variant && VARIANTS.has(variant) ? variant : "solid"
+  );
+
+  const resolvedSize = $derived.by(() => {
+    const normalized = (size || "md").toLowerCase();
+    if (normalized === "small") return "sm";
+    if (normalized === "large") return "lg";
+    return normalized;
+  });
+
+  const isIconOnly = $derived(Boolean(icon && !label && !children));
 
   const classes = $derived(
     [
       "hf-btn",
-      visualStyle !== "primary" ? `hf-btn--${visualStyle}` : "",
-      size ? `hf-btn--${size}` : "",
+      `hf-btn--${resolvedVariant}`,
+      `hf-btn--${resolvedSeverity}`,
+      `hf-btn--${resolvedSize}`,
+      rounded ? "hf-btn--rounded" : "",
+      text ? "hf-btn--text" : "",
+      isIconOnly ? "hf-btn--icon-only" : "",
       loading ? "hf-btn--loading" : "",
       className,
     ]
       .filter(Boolean)
       .join(" ")
   );
+
   function handleClick(e: MouseEvent) {
     if (disabled || loading) {
       e.preventDefault();
@@ -61,11 +101,11 @@
 >
   {#if loading}
     <span class="hf-btn__spinner" aria-hidden="true">
-      <HfIcon name="progressSpinner" size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+      <HfIcon name="progressSpinner" size={resolvedSize === "sm" ? 14 : resolvedSize === "lg" ? 20 : 16} />
     </span>
   {:else if icon}
     <span class="hf-btn__icon" aria-hidden="true">
-      <HfIcon name={icon} size={size === "sm" ? 14 : size === "lg" ? 20 : 16} />
+      <HfIcon name={icon} size={resolvedSize === "sm" ? 14 : resolvedSize === "lg" ? 20 : 16} />
     </span>
   {/if}
   {#if label}

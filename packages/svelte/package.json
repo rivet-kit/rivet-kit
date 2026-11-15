@@ -20,7 +20,6 @@
   },
   "files": [
     "dist",
-    "src",
     "README.md"
   ],
   "type": "module",
@@ -48,7 +47,7 @@
     "typecheck": "node ./scripts/svelte-check.cjs --tsconfig ./tsconfig.json",
     "lint": "oxlint src --max-warnings 0",
     "test": "vitest run",
-    "build": "svelte-package -i src -o dist"
+    "build": "svelte-package -i src -o dist && rm -rf dist/__tests__ && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css')\""
   },
   "dependencies": {
     "@rivet-kit/core": "*"

@@ -5,6 +5,8 @@
  * and server-driven SSG render engines without third-party vendor dependencies.
  */
 
+import "./style.css";
+
 export { installRivetKit, useToast, toastStore } from "./compat";
 
 export {

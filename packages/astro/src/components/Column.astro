@@ -1,0 +1,15 @@
+---
+import type { BaseColumnProps } from "@rivet-kit/core";
+
+export interface Props extends BaseColumnProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { header, field, class: className = "", id, ...rest } = Astro.props;
+---
+
+<th id={id} class={`hf-column rk-column ${className}`.trim()} {...rest}>
+  <slot>{header ?? field ?? ""}</slot>
+</th>

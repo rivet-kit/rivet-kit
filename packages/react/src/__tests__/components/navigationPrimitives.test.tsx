@@ -1,7 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Breadcrumb, Steps, Timeline, Menu, Paginator } from "../../index";
+import { Breadcrumb } from "../../components/Breadcrumb";
+import { Steps } from "../../components/Steps";
+import { Timeline } from "../../components/Timeline";
+import { Menu } from "../../components/Menu";
+import { Paginator } from "../../components/Paginator";
 
 describe("React Navigation Primitives", () => {
   describe("Breadcrumb", () => {

@@ -43,7 +43,7 @@ export const Rating: React.FC<RatingProps> = ({
       aria-disabled={disabled || readonly}
       tabIndex={disabled || readonly ? -1 : 0}
       onKeyDown={handleKeyDown}
-      className={`hf-rating rk-rating outline-none focus:ring-2 focus:ring-emerald-500 rounded-lg ${className}`.trim()}
+      className={`hf-rating rk-rating ${className}`.trim()}
     >
       {Array.from({ length: stars }).map((_, i) => {
         const starIndex = i + 1;

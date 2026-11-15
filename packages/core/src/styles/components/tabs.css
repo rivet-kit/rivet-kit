@@ -55,3 +55,58 @@
   padding-top: 1rem;
   color: var(--color-text-base, #173124);
 }
+
+:where(.hf-tabs__tab),
+:where(.rk-tabs__tab),
+:where(.rk-tab) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #5d7868);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast, 0.15s);
+  position: relative;
+  bottom: -1px;
+}
+
+:where(.hf-tabs__tab:hover),
+:where(.rk-tabs__tab:hover),
+:where(.rk-tab:hover) {
+  color: var(--color-text-base, #173124);
+}
+
+:where(.hf-tabs__tab--active),
+:where(.rk-tabs__tab--active),
+:where(.rk-tab--active) {
+  color: var(--color-primary, #2a6b3c);
+  border-bottom-color: var(--color-primary, #2a6b3c);
+}
+
+:where(.hf-tabs__tab--disabled),
+:where(.rk-tabs__tab--disabled),
+:where(.rk-tab--disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+:where(.hf-tabs__panels),
+:where(.rk-tabs__panels) {
+  padding-top: 1rem;
+  color: var(--color-text-base, #173124);
+}
+
+:where(.hf-tabs__panel),
+:where(.rk-tabs__panel) {
+  font-size: 0.875rem;
+  color: var(--color-text-soft, #355645);
+}
+

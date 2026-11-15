@@ -1,0 +1,31 @@
+---
+import type { BaseRadioButtonProps } from "@rivet-kit/core";
+
+export interface Props extends BaseRadioButtonProps<string | number> {
+  checked?: boolean;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  checked = false,
+  value,
+  name,
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<input
+  id={id}
+  type="radio"
+  checked={checked}
+  value={value}
+  name={name}
+  disabled={disabled}
+  class={`hf-radio rk-radio ${className}`.trim()}
+  {...rest}
+/>

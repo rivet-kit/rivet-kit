@@ -1,5 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, it, expect, beforeAll } from "vitest";
+import { getGlyph } from "@rivet-kit/core";
 import Button from "../components/Button.astro";
 import Badge from "../components/Badge.astro";
 import Card from "../components/Card.astro";
@@ -15,7 +16,7 @@ import Avatar from "../components/Avatar.astro";
 import Dialog from "../components/Dialog.astro";
 
 describe("Astro SSR Components Suite", () => {
-  let container: any;
+  let container: AstroContainer;
 
   beforeAll(async () => {
     container = await AstroContainer.create();
@@ -93,7 +94,7 @@ describe("Astro SSR Components Suite", () => {
   });
 
   describe("HfIcon.astro", () => {
-    it("renders SVG with calculated width, height, and role", async () => {
+    it("renders SVG with calculated width, height, role, and built-in glyph paths", async () => {
       const result = await container.renderToString(HfIcon, {
         props: { name: "check", size: 24 },
       });
@@ -101,6 +102,12 @@ describe("Astro SSR Components Suite", () => {
       expect(result).toContain('width="24px"');
       expect(result).toContain('height="24px"');
       expect(result).toContain('aria-hidden="true"');
+      expect(result).toContain(String(getGlyph("check").elements[0].attrs.d));
+
+      const closeResult = await container.renderToString(HfIcon, {
+        props: { name: "close", size: 16 },
+      });
+      expect(closeResult).toContain(String(getGlyph("close").elements[0].attrs.d));
     });
   });
 

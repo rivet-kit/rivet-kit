@@ -7,7 +7,7 @@ defineProps<FloatLabelProps>();
 </script>
 
 <template>
-  <div class="rk-floatlabel p-floatlabel relative block">
+  <div class="hf-floatlabel rk-floatlabel">
     <slot />
   </div>
 </template>

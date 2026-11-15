@@ -12,7 +12,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         ref={ref}
         rows={rows}
-        className={`hf-input resize-y ${className}`.trim()}
+        className={`hf-input hf-textarea ${className}`.trim()}
         {...rest}
       />
     );

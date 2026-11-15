@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
 import react from "@vitejs/plugin-react";

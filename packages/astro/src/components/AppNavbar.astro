@@ -1,9 +1,10 @@
 ---
-import type { BaseAppNavbarProps } from "@rivet-kit/core";
+import type { AppNavbarLink, BaseAppNavbarProps } from "@rivet-kit/core";
 
-export interface Props extends BaseAppNavbarProps {
+export interface Props extends Partial<BaseAppNavbarProps> {
   brandName?: string;
   logoSrc?: string;
+  links?: AppNavbarLink[];
   class?: string;
   id?: string;
   [key: string]: unknown;
@@ -12,6 +13,7 @@ export interface Props extends BaseAppNavbarProps {
 const {
   brandName = "Rivet Kit",
   logoSrc,
+  links = [],
   activePath = "/",
   class: className = "",
   id,
@@ -19,19 +21,42 @@ const {
 } = Astro.props;
 ---
 
-<header id={id} class={`hf-navbar ${className}`.trim()} {...rest}>
-  <div class="hf-navbar__inner">
-    <div class="hf-navbar__brand">
+<header id={id} class={`hf-navbar rk-navbar ${className}`.trim()} {...rest}>
+  <div class="hf-navbar__inner rk-navbar__inner">
+    <div class="hf-navbar__brand rk-navbar__brand">
       <slot name="brand">
-        {logoSrc && <img src={logoSrc} alt="" class="hf-navbar__logo" />}
-        <span class="hf-navbar__title">{brandName}</span>
+        {
+          logoSrc && (
+            <img
+              src={logoSrc}
+              alt=""
+              class="hf-navbar__logo hf-navbar__brand-img rk-navbar__brand-img"
+            />
+          )
+        }
+        <span class="hf-navbar__title hf-navbar__brand-text rk-navbar__brand-text">{brandName}</span>
       </slot>
     </div>
-    <nav class="hf-navbar__nav">
+    <nav class="hf-navbar__nav hf-navbar__links rk-navbar__links">
+      {
+        Array.isArray(links) &&
+          links.map((link) => {
+            const href = link.href ?? link.to ?? "#";
+            const isActive = link.active ?? href === activePath;
+            return (
+              <a
+                href={href}
+                class={`hf-navbar__link rk-navbar__link ${isActive ? "hf-navbar__link--active" : ""}`.trim()}
+              >
+                {link.label}
+              </a>
+            );
+          })
+      }
       <slot name="links" />
       <slot />
     </nav>
-    <div class="hf-navbar__actions">
+    <div class="hf-navbar__actions rk-navbar__actions">
       <slot name="actions" />
     </div>
   </div>

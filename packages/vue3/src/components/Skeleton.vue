@@ -1,21 +1,23 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { BaseSkeletonProps } from "@rivet-kit/core";
 
 export type SkeletonProps = BaseSkeletonProps;
 
-withDefaults(defineProps<SkeletonProps>(), {
+const props = withDefaults(defineProps<SkeletonProps>(), {
   shape: "rectangle",
   size: undefined,
   width: "100%",
   height: "1rem",
   borderRadius: undefined,
 });
+
+const isCircle = computed(() => props.shape === "circle");
 </script>
 
 <template>
   <div
-    class="rk-skeleton p-skeleton bg-gray-200 dark:bg-gray-700 animate-pulse"
-    :class="shape === 'circle' ? 'rounded-full' : 'rounded'"
+    :class="['hf-skeleton rk-skeleton', { 'hf-skeleton--circle': isCircle }]"
     :style="{
       width: size ?? width,
       height: size ?? height,

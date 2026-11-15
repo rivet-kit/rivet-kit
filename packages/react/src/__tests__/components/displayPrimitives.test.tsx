@@ -1,24 +1,21 @@
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import {
-  Badge,
-  PremiumBadge,
-  Card,
-  Chip,
-  Avatar,
-  Tag,
-  Divider,
-  ProgressBar,
-  ProgressSpinner,
-  Spinner,
-  Skeleton,
-  Image,
-  Carousel,
-  StatsCard,
-  Message,
-  InlineMessage,
-} from "../../index";
+import { Badge } from "../../components/Badge";
+import { PremiumBadge } from "../../components/PremiumBadge";
+import { Card } from "../../components/Card";
+import { Chip } from "../../components/Chip";
+import { Avatar } from "../../components/Avatar";
+import { Tag } from "../../components/Tag";
+import { Divider } from "../../components/Divider";
+import { ProgressBar } from "../../components/ProgressBar";
+import { ProgressSpinner, Spinner } from "../../components/ProgressSpinner";
+import { Skeleton } from "../../components/Skeleton";
+import { Image } from "../../components/Image";
+import { Carousel } from "../../components/Carousel";
+import { StatsCard } from "../../components/StatsCard";
+import { Message } from "../../components/Message";
+import { InlineMessage } from "../../components/InlineMessage";
 
 describe("React Display Primitives", () => {
   describe("Badge & PremiumBadge", () => {
@@ -177,21 +174,21 @@ describe("React Display Primitives", () => {
       fireEvent.click(img);
 
       // Modal open
-      const previewBackdrop = document.querySelector(".fixed.inset-0.z-50");
+      const previewBackdrop = document.querySelector(".hf-image__preview-mask");
       expect(previewBackdrop).toBeDefined();
 
       // Click to close
       if (previewBackdrop) {
         fireEvent.click(previewBackdrop);
       }
-      expect(document.querySelector(".fixed.inset-0.z-50")).toBeNull();
+      expect(document.querySelector(".hf-image__preview-mask")).toBeNull();
     });
 
     it("does not open preview when preview prop is false", () => {
       render(<Image src="/pic.jpg" alt="No Preview" preview={false} />);
       const img = screen.getByAltText("No Preview");
       fireEvent.click(img);
-      expect(document.querySelector(".fixed.inset-0.z-50")).toBeNull();
+      expect(document.querySelector(".hf-image__preview-mask")).toBeNull();
     });
 
     it("navigates Carousel items with next and prev buttons", () => {

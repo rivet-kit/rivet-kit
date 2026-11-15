@@ -1,0 +1,44 @@
+---
+import type { BaseBreadcrumbProps } from "@rivet-kit/core";
+
+export interface Props extends BaseBreadcrumbProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { model = [], home, class: className = "", id, ...rest } = Astro.props;
+---
+
+<nav id={id} class={`hf-breadcrumb rk-breadcrumb ${className}`.trim()} aria-label="Breadcrumb" {...rest}>
+  {
+    home && (
+      <span class="hf-breadcrumb__item">
+        {home.url ? (
+          <a href={home.url} class="hf-breadcrumb__link">
+            {home.label || "Home"}
+          </a>
+        ) : (
+          <span class="hf-breadcrumb__home">{home.label || "Home"}</span>
+        )}
+        <span class="hf-breadcrumb__separator">/</span>
+      </span>
+    )
+  }
+  {
+    model.map((item, index) => (
+      <>
+        <span class="hf-breadcrumb__item">
+          {item.url ? (
+            <a href={item.url} class="hf-breadcrumb__link">
+              {item.label}
+            </a>
+          ) : (
+            <span class="hf-breadcrumb__label">{item.label}</span>
+          )}
+        </span>
+        {index < model.length - 1 && <span class="hf-breadcrumb__separator">/</span>}
+      </>
+    ))
+  }
+</nav>

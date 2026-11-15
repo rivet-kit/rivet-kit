@@ -19,7 +19,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
   return (
     <div
-      className={`rk-skeleton p-skeleton bg-gray-200 dark:bg-gray-800 animate-pulse ${isCircle ? "rounded-full" : "rounded-md"} ${className}`.trim()}
+      className={`hf-skeleton rk-skeleton ${isCircle ? "hf-skeleton--circle" : ""} ${className}`.trim()}
       style={{
         width: w,
         height: h,

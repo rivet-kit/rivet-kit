@@ -7,7 +7,7 @@ defineProps<TabPanelsProps>();
 </script>
 
 <template>
-  <div class="rk-tabpanels p-tabpanels pt-4">
+  <div class="hf-tabs__panels rk-tabpanels">
     <slot />
   </div>
 </template>

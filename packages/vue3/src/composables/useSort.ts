@@ -9,6 +9,26 @@ export interface UseSortReturn<T = Record<string, unknown>> {
   sortData: (data: T[]) => T[];
 }
 
+/**
+ * Resolves a flat or dotted path property from an object.
+ */
+function getField(obj: unknown, field: string): unknown {
+  if (!obj || typeof obj !== "object") return undefined;
+  if (field in (obj as Record<string, unknown>)) {
+    return (obj as Record<string, unknown>)[field];
+  }
+  const parts = field.split(".");
+  let cur: unknown = obj;
+  for (const p of parts) {
+    if (cur && typeof cur === "object" && p in (cur as Record<string, unknown>)) {
+      cur = (cur as Record<string, unknown>)[p];
+    } else {
+      return undefined;
+    }
+  }
+  return cur;
+}
+
 export function useSort<T = Record<string, unknown>>(
   initialField: string | null = null,
   initialOrder: SortOrder = 0,
@@ -41,8 +61,8 @@ export function useSort<T = Record<string, unknown>>(
     const order = sortOrder.value;
 
     return [...data].sort((a, b) => {
-      const valA = (a as Record<string, unknown>)[field];
-      const valB = (b as Record<string, unknown>)[field];
+      const valA = getField(a, field);
+      const valB = getField(b, field);
 
       if (valA == null && valB == null) return 0;
       if (valA == null) return 1 * order;

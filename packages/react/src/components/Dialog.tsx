@@ -1,8 +1,11 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { BaseDialogProps } from "@rivet-kit/core";
+import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
+import HfIcon from "./HfIcon";
 
 export interface DialogProps extends BaseDialogProps<React.ReactNode, React.ReactNode> {
+  id?: string;
   onHide?: () => void;
   header?: React.ReactNode;
   footer?: React.ReactNode;
@@ -11,10 +14,12 @@ export interface DialogProps extends BaseDialogProps<React.ReactNode, React.Reac
 }
 
 export const Dialog: React.FC<DialogProps> = ({
+  id,
   visible = false,
   onHide,
   header,
   footer,
+  closable = true,
   className = "",
   dismissableMask = true,
   closeOnEscape = true,
@@ -24,6 +29,8 @@ export const Dialog: React.FC<DialogProps> = ({
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const prevActiveElementRef = useRef<HTMLElement | null>(null);
+  const autoId = useId();
+  const headerId = id ? `${id}-header` : `dialog-header-${autoId}`;
 
   // Focus trap initiation & focus restoration
   useEffect(() => {
@@ -32,21 +39,13 @@ export const Dialog: React.FC<DialogProps> = ({
         prevActiveElementRef.current = document.activeElement as HTMLElement | null;
       }
       const timer = setTimeout(() => {
-        const panel = panelRef.current;
-        if (panel) {
-          const focusables = panel.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-          );
-          if (focusables.length > 0) {
-            focusables[0].focus();
-          } else {
-            panel.focus();
-          }
+        if (panelRef.current) {
+          initFocus(panelRef.current);
         }
       }, 0);
       return () => clearTimeout(timer);
     } else if (prevActiveElementRef.current) {
-      prevActiveElementRef.current.focus?.();
+      restoreFocus(prevActiveElementRef.current);
       prevActiveElementRef.current = null;
     }
   }, [visible]);
@@ -55,18 +54,17 @@ export const Dialog: React.FC<DialogProps> = ({
   useEffect(() => {
     return () => {
       if (prevActiveElementRef.current) {
-        prevActiveElementRef.current.focus?.();
+        restoreFocus(prevActiveElementRef.current);
       }
     };
   }, []);
 
-  // Body scroll lock
+  // Ref-counted body scroll lock
   useEffect(() => {
-    if (!visible || !blockScroll || typeof document === "undefined") return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!visible || !blockScroll) return;
+    lockBodyScroll();
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockBodyScroll();
     };
   }, [visible, blockScroll]);
 
@@ -82,37 +80,7 @@ export const Dialog: React.FC<DialogProps> = ({
       }
 
       if (e.key === "Tab" && panelRef.current) {
-        const focusables = Array.from(
-          panelRef.current.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-          ),
-        );
-
-        if (focusables.length === 0) {
-          e.preventDefault();
-          return;
-        }
-
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (e.shiftKey) {
-          if (
-            document.activeElement === first ||
-            !panelRef.current.contains(document.activeElement)
-          ) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (
-            document.activeElement === last ||
-            !panelRef.current.contains(document.activeElement)
-          ) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
+        trapFocus(panelRef.current, e);
       }
     };
 
@@ -131,13 +99,45 @@ export const Dialog: React.FC<DialogProps> = ({
     }
   };
 
+  const hasHeader = Boolean(header);
+
   const dialogContent = (
-    <div className={`hf-dialog rk-dialog ${className}`.trim()} role="dialog" aria-modal="true">
-      <div className="hf-dialog__backdrop" onClick={handleBackdropClick} />
-      <div className="hf-dialog__panel" ref={panelRef} tabIndex={-1}>
-        {header && <div className="hf-dialog__header">{header}</div>}
-        <div className="hf-dialog__content">{children}</div>
-        {footer && <div className="hf-dialog__footer">{footer}</div>}
+    <div
+      id={id}
+      className={`hf-dialog rk-dialog ${className}`.trim()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={header ? headerId : undefined}
+    >
+      <div className="hf-dialog__backdrop rk-dialog__backdrop" onClick={handleBackdropClick} />
+      <div className="hf-dialog__panel rk-dialog__panel" ref={panelRef} tabIndex={-1}>
+        {hasHeader && (
+          <div className="hf-dialog__header rk-dialog__header">
+            {typeof header === "string" ? (
+              <h3 id={headerId} className="hf-dialog__title rk-dialog__title">
+                {header}
+              </h3>
+            ) : header ? (
+              <div id={headerId} className="hf-dialog__title rk-dialog__title">
+                {header}
+              </div>
+            ) : (
+              <span id={headerId} />
+            )}
+            {closable && (
+              <button
+                type="button"
+                className="hf-dialog__close rk-dialog__close"
+                aria-label="Close"
+                onClick={onHide}
+              >
+                <HfIcon name="close" size={16} />
+              </button>
+            )}
+          </div>
+        )}
+        <div className="hf-dialog__content rk-dialog__content">{children}</div>
+        {footer && <div className="hf-dialog__footer rk-dialog__footer">{footer}</div>}
       </div>
     </div>
   );

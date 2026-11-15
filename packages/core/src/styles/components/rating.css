@@ -50,3 +50,10 @@
 :where(.hf-rating__item--active) {
   color: #f59e0b;
 }
+
+:where(.hf-rating:focus-visible),
+:where(.rk-rating:focus-visible) {
+  outline: 2px solid var(--color-primary, #2a6b3c);
+  outline-offset: 2px;
+  border-radius: var(--radius-md, 0.5rem);
+}

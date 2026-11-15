@@ -1,0 +1,38 @@
+---
+import type { BaseInputNumberProps } from "@rivet-kit/core";
+
+export interface Props extends BaseInputNumberProps {
+  value?: number;
+  name?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value,
+  name,
+  min,
+  max,
+  step = 1,
+  disabled = false,
+  placeholder,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<input
+  id={id}
+  name={name}
+  type="number"
+  value={value ?? ""}
+  min={min}
+  max={max}
+  step={step}
+  disabled={disabled}
+  placeholder={placeholder}
+  class={`hf-input hf-input--number ${className}`.trim()}
+  {...rest}
+/>

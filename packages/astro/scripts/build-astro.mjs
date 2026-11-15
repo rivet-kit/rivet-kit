@@ -22,3 +22,10 @@ function copyAssets(src, dest) {
 }
 
 copyAssets("src", "dist");
+
+// 3. Copy compiled core CSS to dist/style.css so @rivet-kit/astro/style.css contains the full stylesheet
+const coreCssPath = path.resolve("../core/dist/style.css");
+if (fs.existsSync(coreCssPath)) {
+  fs.copyFileSync(coreCssPath, path.resolve("dist/style.css"));
+}
+

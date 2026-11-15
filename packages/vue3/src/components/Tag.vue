@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { BaseTagProps } from "@rivet-kit/core";
 
-defineProps<BaseTagProps>();
+const props = defineProps<BaseTagProps>();
+
+const severityClass = computed(() => `hf-tag--${props.severity ?? "info"}`);
 </script>
 
 <template>
-  <span :class="['hf-tag', `hf-tag--${severity ?? 'info'}`]">
+  <span :class="['hf-tag', severityClass]">
     {{ value ?? "" }}
   </span>
 </template>

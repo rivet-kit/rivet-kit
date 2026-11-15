@@ -60,7 +60,7 @@ function onRangeMaxInput(event: Event) {
 </script>
 
 <template>
-  <div v-if="!range" class="relative h-5 flex items-center">
+  <div v-if="!range" class="hf-slider-container">
     <input
       type="range"
       role="slider"
@@ -71,13 +71,13 @@ function onRangeMaxInput(event: Event) {
       :max="max"
       :step="step"
       :value="singleValue()"
-      class="hf-slider w-full"
+      class="hf-slider"
       @input="onSingleInput"
       @keydown.home.prevent="emit('update:modelValue', min)"
       @keydown.end.prevent="emit('update:modelValue', max)"
     />
   </div>
-  <div v-else class="relative h-5 flex items-center">
+  <div v-else class="hf-slider-container">
     <input
       type="range"
       role="slider"
@@ -88,7 +88,7 @@ function onRangeMaxInput(event: Event) {
       :max="max"
       :step="step"
       :value="rangeValue()[0]"
-      class="hf-slider hf-slider--range-lo absolute w-full"
+      class="hf-slider hf-slider--range-lo"
       @input="onRangeMinInput"
     />
     <input
@@ -101,76 +101,9 @@ function onRangeMaxInput(event: Event) {
       :max="max"
       :step="step"
       :value="rangeValue()[1]"
-      class="hf-slider hf-slider--range-hi absolute w-full"
+      class="hf-slider hf-slider--range-hi"
       @input="onRangeMaxInput"
     />
   </div>
 </template>
 
-<style scoped>
-/* @layer components + :where() — see Button.vue's own comment for why this
-   is required (Tailwind v4 layer ordering + Vue scoped-style specificity),
-   the same reasoning applies verbatim here. Pseudo-elements (::-webkit-*,
-   ::-moz-*) can't appear inside a :where() argument, so only the class part
-   of each selector is wrapped; the pseudo-element trails outside it. */
-@layer properties, theme, base, components, utilities;
-
-@layer components {
-  :where(.hf-slider) {
-    appearance: none;
-    height: 4px;
-    border-radius: 999px;
-    background: var(--color-border-default, rgba(23, 49, 36, 0.14));
-    outline: none;
-    pointer-events: auto;
-  }
-
-  :where(.hf-slider)::-webkit-slider-thumb {
-    appearance: none;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--hf-brand, #2a6b3c);
-    cursor: pointer;
-    border: 2px solid var(--color-surface, #fff);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  }
-
-  :where(.hf-slider)::-moz-range-thumb {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--hf-brand, #2a6b3c);
-    cursor: pointer;
-    border: 2px solid var(--color-surface, #fff);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  }
-
-  /* Dual-thumb range mode: two overlapping transparent-track inputs. The
-   input itself ignores pointer events (so a click on the shared track
-   doesn't get stolen by whichever input happens to be on top of the DOM
-   stack) while each thumb re-enables pointer events on itself — the
-   standard technique for an independently-draggable dual-range slider
-   built from two native <input type="range"> elements. */
-  :where(.hf-slider--range-lo),
-  :where(.hf-slider--range-hi) {
-    background: transparent;
-    pointer-events: none;
-  }
-
-  :where(.hf-slider--range-lo)::-webkit-slider-runnable-track,
-  :where(.hf-slider--range-hi)::-webkit-slider-runnable-track {
-    background: transparent;
-  }
-
-  :where(.hf-slider--range-lo)::-webkit-slider-thumb,
-  :where(.hf-slider--range-hi)::-webkit-slider-thumb {
-    pointer-events: auto;
-  }
-
-  :where(.hf-slider--range-lo)::-moz-range-thumb,
-  :where(.hf-slider--range-hi)::-moz-range-thumb {
-    pointer-events: auto;
-  }
-}
-</style>

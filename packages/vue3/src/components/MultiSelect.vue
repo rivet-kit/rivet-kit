@@ -62,52 +62,52 @@ const displaySummary = computed(() => {
 </script>
 
 <template>
-  <div class="rk-multiselect p-multiselect relative inline-block w-full">
+  <div class="hf-multiselect rk-multiselect">
     <div
       role="combobox"
       tabindex="0"
       :aria-expanded="isOpen"
       aria-haspopup="listbox"
-      class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 flex items-center justify-between cursor-pointer outline-none focus:ring-2 focus:ring-emerald-500"
+      class="hf-multiselect__trigger"
       @click="isOpen = !isOpen"
       @keydown.enter.prevent="isOpen = !isOpen"
       @keydown.space.prevent="isOpen = !isOpen"
       @keydown.down.prevent="isOpen = true"
       @keydown.esc="isOpen = false"
     >
-      <span class="truncate text-gray-700 dark:text-gray-300">{{ displaySummary }}</span>
-      <span class="text-xs text-gray-400">▼</span>
+      <span class="hf-multiselect__label">{{ displaySummary }}</span>
+      <span class="hf-multiselect__icon">▼</span>
     </div>
     <div
       v-if="isOpen && options.length > 0"
       role="listbox"
       aria-multiselectable="true"
-      class="absolute z-50 left-0 right-0 mt-1 max-h-60 overflow-y-auto bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg py-1"
+      class="hf-multiselect__panel"
     >
-      <div
-        v-for="(option, idx) in options"
-        :key="idx"
-        role="option"
-        tabindex="0"
-        :aria-selected="isSelected(getOptionValue(option))"
-        :class="[
-          'px-3 py-1.5 text-sm flex items-center gap-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 outline-none focus:bg-gray-100 dark:focus:bg-gray-700',
-          isSelected(getOptionValue(option))
-            ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400'
-            : '',
-        ]"
-        @click="toggleItem(getOptionValue(option))"
-        @keydown.enter.prevent="toggleItem(getOptionValue(option))"
-        @keydown.space.prevent="toggleItem(getOptionValue(option))"
-      >
-        <input
-          type="checkbox"
-          :checked="isSelected(getOptionValue(option))"
-          tabindex="-1"
-          class="rounded text-emerald-600 cursor-pointer pointer-events-none"
-        />
-        <span>{{ getOptionLabel(option) }}</span>
-      </div>
+      <ul class="hf-multiselect__items">
+        <li
+          v-for="(option, idx) in options"
+          :key="idx"
+          role="option"
+          tabindex="0"
+          :aria-selected="isSelected(getOptionValue(option))"
+          :class="[
+            'hf-multiselect__item',
+            { 'hf-multiselect__item--selected': isSelected(getOptionValue(option)) },
+          ]"
+          @click="toggleItem(getOptionValue(option))"
+          @keydown.enter.prevent="toggleItem(getOptionValue(option))"
+          @keydown.space.prevent="toggleItem(getOptionValue(option))"
+        >
+          <input
+            type="checkbox"
+            :checked="isSelected(getOptionValue(option))"
+            tabindex="-1"
+            class="hf-multiselect__checkbox"
+          />
+          <span>{{ getOptionLabel(option) }}</span>
+        </li>
+      </ul>
     </div>
   </div>
 </template>

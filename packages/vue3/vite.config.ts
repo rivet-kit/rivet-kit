@@ -16,7 +16,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [
     vue({
-      compiler: compiler as any,
+      compiler: compiler as typeof import("vue/compiler-sfc"),
       script: {
         fs: ts6.sys,
       },
@@ -24,9 +24,12 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, "src/index.ts"),
+      entry: {
+        index: resolve(__dirname, "src/index.ts"),
+        theme: resolve(__dirname, "src/theme/index.ts"),
+      },
       name: "RivetKitVue3",
-      fileName: (format) => `index.${format === "es" ? "js" : "cjs"}`,
+      fileName: (format, entryName) => `${entryName}.${format === "es" ? "js" : "cjs"}`,
       formats: ["es", "cjs"],
     },
     rollupOptions: {

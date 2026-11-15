@@ -60,3 +60,14 @@
 :where(.hf-slider--range-hi)::-moz-range-thumb {
   pointer-events: auto;
 }
+
+:where(.hf-slider-container),
+:where(.rk-slider-container),
+:where(.hf-slider__container),
+:where(.rk-slider__container) {
+  position: relative;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}

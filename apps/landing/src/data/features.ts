@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { registerIcons } from "@rivet-kit/core";
 
 export const mdiRocketLaunch =

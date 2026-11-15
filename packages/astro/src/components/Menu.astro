@@ -1,0 +1,51 @@
+---
+import type { BaseMenuProps } from "@rivet-kit/core";
+import HfIcon from "./HfIcon.astro";
+
+export interface Props extends BaseMenuProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { model = [], class: className = "", id, ...rest } = Astro.props;
+---
+
+<ul id={id} role="menu" class={`hf-menu rk-menu ${className}`.trim()} {...rest}>
+  {
+    model.map((item) =>
+      item.separator ? (
+        <li role="separator">
+          <hr class="hf-menu-separator rk-menu-separator" />
+        </li>
+      ) : (
+        <li
+          role="menuitem"
+          tabindex={item.disabled ? -1 : 0}
+          aria-disabled={item.disabled ? "true" : undefined}
+          class={`hf-menu-item rk-menu-item ${item.disabled ? "hf-menu-item--disabled" : ""}`.trim()}
+        >
+          {item.url ? (
+            <a href={item.url} class="hf-menu__link rk-menu__link">
+              {item.icon && (
+                <span class="hf-menu-item__icon rk-menu-item__icon">
+                  <HfIcon name={item.icon} size="1rem" />
+                </span>
+              )}
+              <span class="hf-menu__label rk-menu__label">{item.label}</span>
+            </a>
+          ) : (
+            <>
+              {item.icon && (
+                <span class="hf-menu-item__icon rk-menu-item__icon">
+                  <HfIcon name={item.icon} size="1rem" />
+                </span>
+              )}
+              <span class="hf-menu__label rk-menu__label">{item.label}</span>
+            </>
+          )}
+        </li>
+      ),
+    )
+  }
+</ul>

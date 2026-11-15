@@ -15,19 +15,18 @@ export interface TimelineProps {
 
 export const Timeline: React.FC<TimelineProps> = ({ value = [], className = "" }) => {
   return (
-    <div
-      className={`rk-timeline p-timeline flex flex-col gap-6 relative pl-6 border-l-2 border-gray-200 dark:border-gray-800 ${className}`.trim()}
-    >
+    <div className={`hf-timeline rk-timeline ${className}`.trim()}>
       {value.map((item, index) => (
-        <div key={index} className="relative">
-          <span className="absolute -left-[31px] top-0 w-3 h-3 rounded-full bg-emerald-600 ring-4 ring-white dark:ring-gray-900" />
-          {item.status && (
-            <div className="font-bold text-sm text-gray-800 dark:text-gray-200">{item.status}</div>
-          )}
-          {item.date && <div className="text-xs text-gray-500 mb-1">{item.date}</div>}
-          {item.content && (
-            <div className="text-sm text-gray-600 dark:text-gray-400">{item.content}</div>
-          )}
+        <div key={index} className="hf-timeline__event">
+          <div className="hf-timeline__marker">
+            <span className="hf-timeline__marker-dot" />
+            {index < value.length - 1 && <span className="hf-timeline__connector" />}
+          </div>
+          <div className="hf-timeline__content">
+            {item.status && <p className="hf-timeline__status">{item.status}</p>}
+            {item.date && <p className="hf-timeline__date">{item.date}</p>}
+            {item.content && <p className="hf-timeline__desc">{item.content}</p>}
+          </div>
         </div>
       ))}
     </div>

@@ -30,19 +30,19 @@ export const Panel: React.FC<PanelProps> = ({
 
   return (
     <div
-      className={`rk-panel p-panel border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden ${className}`.trim()}
+      className={`hf-panel rk-panel ${toggleable ? "hf-panel--toggleable" : ""} ${className}`.trim()}
       {...rest}
     >
       {header && (
         <div
-          className={`p-panel-header flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-800 font-semibold text-sm ${toggleable ? "cursor-pointer select-none" : ""}`}
+          className="hf-panel__header"
           onClick={handleToggle}
         >
           <div>{header}</div>
-          {toggleable && <span className="text-xs text-gray-500">{isCollapsed ? "▼" : "▲"}</span>}
+          {toggleable && <span className="hf-panel__toggle">{isCollapsed ? "▼" : "▲"}</span>}
         </div>
       )}
-      {!isCollapsed && <div className="p-panel-content p-4 text-sm">{children}</div>}
+      {!isCollapsed && <div className="hf-panel__content">{children}</div>}
     </div>
   );
 };

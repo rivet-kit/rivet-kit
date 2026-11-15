@@ -95,3 +95,19 @@
   font-size: 0.9rem;
   line-height: 1.6;
 }
+
+:where(.hf-accordion-panel),
+:where(.rk-accordion-panel) {
+  border-bottom: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  transition: background-color var(--transition-fast, 0.15s);
+}
+
+:where(.hf-accordion-panel:last-child),
+:where(.rk-accordion-panel:last-child) {
+  border-bottom: none;
+}
+
+:where(.hf-accordion-panel--open),
+:where(.rk-accordion-panel--open) {
+  background: var(--color-surface-overlay, rgba(255, 255, 255, 0.02));
+}

@@ -21,7 +21,15 @@ provide(accordionPanelKey, {
 </script>
 
 <template>
-  <div :class="['hf-accordion-panel', { 'hf-accordion-panel--open': open }]">
+  <div
+    :class="[
+      'hf-accordion-panel rk-accordion-panel hf-accordion-item',
+      {
+        'hf-accordion-panel--open': open,
+        'hf-accordion-item--expanded': open,
+      },
+    ]"
+  >
     <slot />
   </div>
 </template>

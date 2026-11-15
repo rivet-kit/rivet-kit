@@ -78,7 +78,7 @@ describe("AppNavbar", () => {
 
   it("marks the active link", () => {
     const wrapper = mount(AppNavbar, mountOptions);
-    const active = wrapper.find(".text-\\[var\\(--hf-navbar-link-active\\)\\]");
+    const active = wrapper.find(".hf-navbar__link--active");
     expect(active.exists()).toBe(true);
     expect(active.text()).toContain("World");
   });
@@ -133,7 +133,7 @@ describe("AppNavbar", () => {
     const wrapper = mount(AppNavbar, mountOptions);
     expect(wrapper.find("select").classes()).not.toContain("hidden");
     const themeButton = wrapper.find('button[aria-label="Dark"]');
-    expect(themeButton.classes()).not.toContain("hidden");
+    expect(themeButton.classes()).not.toContain("hf-navbar__theme-btn--compact");
   });
 
   it("hides the locale select and theme button below md when compactMobile is set", () => {
@@ -141,9 +141,11 @@ describe("AppNavbar", () => {
       ...mountOptions,
       props: { ...mountOptions.props, compactMobile: true },
     });
-    expect(wrapper.find("select").classes()).toContain("hidden");
+    expect(wrapper.find(".hf-navbar__locale-select").classes()).toContain(
+      "hf-navbar__locale-select--compact",
+    );
     const themeButton = wrapper.find('button[aria-label="Dark"]');
-    expect(themeButton.classes()).toContain("hidden");
+    expect(themeButton.classes()).toContain("hf-navbar__theme-btn--compact");
   });
 
   it("closes the mobile drawer when a nav link inside it is clicked", async () => {
@@ -153,13 +155,13 @@ describe("AppNavbar", () => {
     await wrapper.vm.$nextTick();
 
     const drawerLink = document.body.querySelector<HTMLAnchorElement>(
-      '.fixed.inset-0.z-\\[100\\] a[to="/en/world"]',
+      '.hf-navbar__drawer a[to="/en/world"]',
     );
     expect(drawerLink).toBeTruthy();
     await drawerLink?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     await wrapper.vm.$nextTick();
 
-    expect(document.body.querySelector(".fixed.inset-0.z-\\[100\\]")).toBeNull();
+    expect(document.body.querySelector(".hf-navbar__drawer")).toBeNull();
     wrapper.unmount();
   });
 
@@ -170,7 +172,7 @@ describe("AppNavbar", () => {
       await wrapper.vm.$nextTick();
       return wrapper;
     };
-    const drawer = () => document.body.querySelector(".fixed.inset-0.z-\\[100\\]");
+    const drawer = () => document.body.querySelector(".hf-navbar__drawer");
 
     it("closes on Escape but ignores other keys", async () => {
       const wrapper = await openDrawer();

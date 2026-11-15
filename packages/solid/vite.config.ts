@@ -14,6 +14,7 @@ export default defineConfig({
       external: ["solid-js", "solid-js/web", "@rivet-kit/core"],
       output: {
         exports: "named",
+        assetFileNames: "style.css",
       },
     },
   },

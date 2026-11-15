@@ -35,7 +35,7 @@ describe("extendedPrimitives", () => {
     const wrapper = mount(Badge, { props: { value: "42", severity: "success" } });
     expect(wrapper.text()).toContain("42");
     expect(wrapper.classes()).toContain("rk-badge");
-    expect(wrapper.classes()).toContain("bg-emerald-600");
+    expect(wrapper.classes()).toContain("hf-badge--success");
   });
 
   it("renders Chip with label and removable click", async () => {
@@ -54,7 +54,7 @@ describe("extendedPrimitives", () => {
       slots: { default: "OR" },
     });
     expect(wrapper.classes()).toContain("rk-divider");
-    expect(wrapper.classes()).toContain("border-dashed");
+    expect(wrapper.classes()).toContain("hf-divider--dashed");
     expect(wrapper.text()).toContain("OR");
   });
 
@@ -63,7 +63,7 @@ describe("extendedPrimitives", () => {
       props: { legend: "Details", toggleable: true },
       slots: { default: "Content" },
     });
-    expect(wrapper.find("legend").text()).toBe("Details");
+    expect(wrapper.find("legend").text()).toContain("Details");
     expect(wrapper.find(".rk-fieldset__content").exists()).toBe(true);
     await wrapper.find("legend").trigger("click");
     expect(wrapper.find(".rk-fieldset__content").exists()).toBe(false);
@@ -191,10 +191,10 @@ describe("extendedPrimitives", () => {
     expect(wrapper.text()).toContain("Error prop text");
 
     const sec = mount(InlineMessage, { props: { severity: "secondary", text: "Secondary" } });
-    expect(sec.classes()).toContain("bg-gray-100");
+    expect(sec.classes()).toContain("hf-inline-message--secondary");
 
     const con = mount(InlineMessage, { props: { severity: "contrast", text: "Contrast" } });
-    expect(con.classes()).toContain("bg-gray-900");
+    expect(con.classes()).toContain("hf-inline-message--contrast");
   });
 
   it("renders Password with mask toggling and emits update:modelValue", async () => {

@@ -1,0 +1,40 @@
+---
+import type { BasePanelProps } from "@rivet-kit/core";
+
+export interface Props extends BasePanelProps<string> {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  header,
+  toggleable = false,
+  collapsed = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  id={id}
+  class={`hf-panel rk-panel ${toggleable ? "hf-panel--toggleable" : ""} ${className}`.trim()}
+  {...rest}
+>
+  {
+    header && (
+      <div class="hf-panel__header">
+        <div>{header}</div>
+        {toggleable && <span class="hf-panel__toggle">{collapsed ? "▼" : "▲"}</span>}
+      </div>
+    )
+  }
+  {
+    !collapsed && (
+      <div class="hf-panel__content">
+        <slot />
+      </div>
+    )
+  }
+</div>

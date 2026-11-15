@@ -18,7 +18,9 @@ describe("StatsCard", () => {
   it("defaults to the chartBar icon and default color swatch", () => {
     const wrapper = mount(StatsCard, { props: { label: "Total", value: 1 } });
     expect(wrapper.findComponent(HfIcon).props("name")).toBe("chartBar");
-    expect(wrapper.find(".w-9.h-9").classes()).toContain("bg-slate-800");
+    expect(wrapper.find(".hf-stats-card__icon").attributes("style")).toContain(
+      "rgba(23, 49, 36, 0.06)",
+    );
   });
 
   it("passes a custom icon name through when provided", () => {
@@ -27,12 +29,12 @@ describe("StatsCard", () => {
   });
 
   it.each([
-    ["green", "bg-green-900/50"],
-    ["amber", "bg-amber-900/50"],
-    ["red", "bg-red-900/50"],
-  ] as const)("applies the %s color swatch class", (color, swatchClass) => {
+    ["green", "rgba(34, 197, 94, 0.12)"],
+    ["amber", "rgba(245, 158, 11, 0.12)"],
+    ["red", "rgba(239, 68, 68, 0.12)"],
+  ] as const)("applies the %s color swatch class", (color, swatchBg) => {
     const wrapper = mount(StatsCard, { props: { label: "Total", value: 1, color } });
-    expect(wrapper.find(".w-9.h-9").classes()).toContain(swatchClass);
+    expect(wrapper.find(".hf-stats-card__icon").attributes("style")).toContain(swatchBg);
   });
 
   it("adds a highlight ring when highlight is true", () => {
@@ -40,8 +42,8 @@ describe("StatsCard", () => {
       props: { label: "Total", value: 1, highlight: true },
     });
     const withoutHighlight = mount(StatsCard, { props: { label: "Total", value: 1 } });
-    expect(withHighlight.classes().join(" ")).toContain("ring-amber-500/50");
-    expect(withoutHighlight.classes().join(" ")).not.toContain("ring-amber-500/50");
+    expect(withHighlight.classes()).toContain("hf-stats-card--highlight");
+    expect(withoutHighlight.classes()).not.toContain("hf-stats-card--highlight");
   });
 
   it("falls back to chartBar for a blank icon and keeps the last token of a class list", () => {

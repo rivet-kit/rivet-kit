@@ -38,7 +38,7 @@ provide(tabKey, {
 </script>
 
 <template>
-  <div class="rk-tabs p-tabs hf-tabs">
+  <div class="hf-tabs rk-tabs">
     <slot />
   </div>
 </template>

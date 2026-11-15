@@ -1,0 +1,27 @@
+---
+import type { BaseImageProps } from "@rivet-kit/core";
+
+export interface Props extends BaseImageProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  src,
+  alt = "",
+  width,
+  height,
+  preview = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<span
+  id={id}
+  class={`hf-image rk-image ${preview ? "hf-image--previewable" : ""} ${className}`.trim()}
+>
+  <img src={src} alt={alt} width={width} height={height} class="hf-image__img" {...rest} />
+</span>

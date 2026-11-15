@@ -18,7 +18,7 @@ const isActive = computed(() => tabsContext?.activeTab.value === props.value);
     role="tabpanel"
     :aria-labelledby="`tab-${value}`"
     tabindex="0"
-    class="rk-tabpanel p-tabpanel"
+    class="hf-tabs__panel rk-tabpanel"
   >
     <slot />
   </div>

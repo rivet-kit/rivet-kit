@@ -1,0 +1,57 @@
+---
+import type { BaseDrawerProps } from "@rivet-kit/core";
+import HfIcon from "./HfIcon.astro";
+
+export interface Props extends BaseDrawerProps<string> {
+  closable?: boolean;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  visible = false,
+  position = "bottom",
+  header,
+  closable = true,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const headerId = id ? `${id}-header` : "drawer-header";
+---
+
+{
+  visible && (
+    <div
+      id={id}
+      class={`hf-drawer rk-drawer hf-drawer--${position} ${className}`.trim()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={header ? headerId : undefined}
+      {...rest}
+    >
+      <div class="hf-drawer__backdrop rk-drawer__backdrop" role="presentation" />
+      <div class="hf-drawer__panel rk-drawer__panel" tabindex="-1">
+        {(header || closable) && (
+          <div class="hf-drawer__header rk-drawer__header">
+            {header && (
+              <span id={headerId} class="hf-drawer__title rk-drawer__title">
+                {header}
+              </span>
+            )}
+            {closable && (
+              <button type="button" class="hf-drawer__close rk-drawer__close" aria-label="Close">
+                <HfIcon name="close" size={16} />
+              </button>
+            )}
+          </div>
+        )}
+        <div class="hf-drawer__content rk-drawer__content">
+          <slot />
+        </div>
+      </div>
+    </div>
+  )
+}

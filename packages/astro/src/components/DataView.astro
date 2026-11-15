@@ -1,0 +1,27 @@
+---
+import type { BaseDataViewProps } from "@rivet-kit/core";
+
+export interface Props extends BaseDataViewProps<unknown> {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { value = [], layout = "list", class: className = "", id, ...rest } = Astro.props;
+const layoutClass = layout === "grid" ? "hf-dataview--grid" : "hf-dataview--list";
+---
+
+<div
+  id={id}
+  class={`hf-dataview rk-dataview ${layoutClass} ${className}`.trim()}
+  {...rest}
+>
+  {
+    value.map((item) => (
+      <div class="hf-dataview__item">
+        {typeof item === "object" ? JSON.stringify(item) : String(item)}
+      </div>
+    ))
+  }
+  <slot />
+</div>

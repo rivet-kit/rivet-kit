@@ -19,20 +19,21 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   mode = "determinate",
   className = "",
 }) => {
+  const modeClass = mode === "indeterminate" ? "hf-progressbar--indeterminate" : "";
   return (
     <div
-      className={`rk-progress-bar p-progressbar w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden relative ${className}`.trim()}
+      className={`hf-progressbar rk-progressbar ${modeClass} ${className}`.trim()}
       role="progressbar"
       aria-valuenow={mode === "determinate" ? value : undefined}
     >
       <div
-        className={`h-full bg-emerald-600 rounded-full transition-all duration-300 ${mode === "indeterminate" ? "w-1/3 animate-pulse" : ""}`}
+        className="hf-progressbar__value"
         style={
           mode === "determinate" ? { width: `${Math.min(Math.max(value, 0), 100)}%` } : undefined
         }
       />
       {showValue && mode === "determinate" && (
-        <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-gray-700 dark:text-gray-200">
+        <span className="hf-progressbar__label">
           {value}%
         </span>
       )}

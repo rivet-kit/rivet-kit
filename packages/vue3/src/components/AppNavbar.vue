@@ -65,61 +65,34 @@ defineExpose({ closeDrawer });
 </script>
 
 <template>
-  <nav
-    class="fixed top-0 inset-x-0 z-50 h-16 flex items-center px-4 md:px-8 transition-all duration-300 ease-out will-change-[background-color,transform]"
-    :class="{
-      'bg-transparent border-b border-transparent': !isScrolled,
-      'bg-[rgba(var(--hf-navbar-bg-rgb),0.75)] backdrop-blur-[16px] border-b border-[rgba(var(--hf-navbar-border-rgb),var(--hf-navbar-border-alpha))]':
-        isScrolled,
-    }"
-  >
-    <div class="flex items-center justify-between w-full">
-      <div class="flex items-center gap-1">
-        <!-- Host-supplied leading control (e.g. a back button) — empty by default -->
+  <header class="hf-navbar rk-navbar" :class="{ 'hf-navbar--scrolled': isScrolled }">
+    <div class="hf-navbar__inner rk-navbar__inner">
+      <div class="hf-navbar__start rk-navbar__start">
         <slot name="leading" />
-
-        <!-- Logo -->
-        <router-link
-          :to="homeTo"
-          class="flex items-center gap-2 hover:opacity-90 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500/50 rounded-md p-1"
-        >
+        <a :href="homeTo" :to="homeTo" class="hf-navbar__brand rk-navbar__brand">
           <slot name="logo">
-            <img :src="logoSrc" :alt="brandName" class="w-7 h-7 flex-shrink-0" />
-            <span class="text-base font-bold tracking-tight text-[var(--hf-navbar-text)]">{{
-              brandName
-            }}</span>
+            <img :src="logoSrc" :alt="brandName" class="hf-navbar__brand-img rk-navbar__brand-img" />
+            <span class="hf-navbar__brand-text rk-navbar__brand-text">{{ brandName }}</span>
           </slot>
-        </router-link>
+        </a>
       </div>
 
-      <!-- Center nav links (desktop only) -->
-      <div class="hidden md:flex items-center gap-8">
+      <!-- Center nav links -->
+      <nav class="hf-navbar__links rk-navbar__links">
         <template v-for="link in props.links" :key="link.to ?? link.href ?? link.label">
           <a
-            v-if="link.href"
-            :href="link.href"
-            class="relative text-sm font-medium text-[var(--hf-navbar-text-muted)] py-1 transition-colors duration-200 hover:text-[var(--hf-navbar-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500/50 rounded"
+            :href="link.href ?? link.to ?? '#'"
+            :to="link.to"
+            class="hf-navbar__link rk-navbar__link"
+            :class="{ 'hf-navbar__link--active': link.active }"
           >
             {{ link.label }}
           </a>
-          <router-link
-            v-else-if="link.to"
-            :to="link.to"
-            class="relative text-sm font-medium text-[var(--hf-navbar-text-muted)] py-1 transition-colors duration-200 hover:text-[var(--hf-navbar-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500/50 rounded"
-            :class="{ 'text-[var(--hf-navbar-link-active)]': link.active }"
-          >
-            {{ link.label }}
-            <span
-              v-if="link.active"
-              class="absolute bottom-0 inset-x-0 h-0.5 rounded-full bg-forest-500 dark:bg-forest-400"
-            />
-          </router-link>
         </template>
-      </div>
+      </nav>
 
       <!-- Right controls -->
-      <div class="flex items-center gap-2 md:gap-4">
-        <!-- Locale switcher (hidden below md when compactMobile) -->
+      <div class="hf-navbar__actions rk-navbar__actions">
         <LocaleSelect
           :locale="locale"
           :locale-options="localeOptions"
@@ -128,30 +101,25 @@ defineExpose({ closeDrawer });
           @update:locale="handleLocaleChange"
         />
 
-        <!-- Theme toggle (hidden below md when compactMobile, same reason) -->
         <Button
           :icon="themeIcon"
-          text
-          rounded
-          severity="secondary"
+          variant="ghost"
+          size="sm"
           :title="themeLabel"
           :aria-label="themeLabel"
-          class="min-w-[44px] min-h-[44px]"
-          :class="{ 'hidden md:inline-flex': compactMobile }"
+          :class="['hf-navbar__theme-btn rk-navbar__theme-btn', { 'hf-navbar__theme-btn--compact': compactMobile }]"
           @click="emit('toggle-theme')"
         />
 
-        <!-- Desktop-only actions (auth CTA / user menu, host-supplied) -->
-        <div class="hidden md:flex items-center gap-2">
+        <div v-if="$slots.actions" class="hf-navbar__custom-actions rk-navbar__custom-actions">
           <slot name="actions" />
         </div>
 
-        <!-- Mobile hamburger (mobile only) -->
         <Button
           icon="menu"
-          text
-          rounded
-          class="md:hidden min-w-[44px] min-h-[44px]"
+          variant="ghost"
+          size="sm"
+          class="hf-navbar__toggle rk-navbar__toggle"
           :aria-expanded="showMobileDrawer"
           :aria-label="showMobileDrawer ? menuCloseLabel : menuOpenLabel"
           @click="toggleDrawer"
@@ -159,7 +127,7 @@ defineExpose({ closeDrawer });
       </div>
     </div>
 
-    <!-- Mobile drawer (full-screen overlay from right) -->
+    <!-- Mobile drawer overlay -->
     <NavbarMobileMenu
       :visible="showMobileDrawer"
       :brand-name="brandName"
@@ -178,5 +146,5 @@ defineExpose({ closeDrawer });
         <slot name="drawer-actions" :close="slotProps.close" />
       </template>
     </NavbarMobileMenu>
-  </nav>
+  </header>
 </template>

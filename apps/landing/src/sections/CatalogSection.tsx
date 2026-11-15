@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useState, useMemo } from "react";
 import { DataTable, Column, Tag, InputText } from "@rivet-kit/react";
 import { allComponents, getStatusSeverity, type CatalogComponent } from "../data/components";

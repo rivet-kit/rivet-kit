@@ -1,27 +1,21 @@
 <script lang="ts">
-// This component inspects its default slot's raw child VNodes (via
-// `slots.default()`) to read each `<Column>`'s declared props and #body
-// slot without mounting them — `<script setup>` has no equivalent for that,
-// so it stays on the Options API `setup()` render-function form.
-import { defineComponent, Fragment, h, ref, type VNode } from "vue";
+import { defineComponent, Fragment, h, ref, watch, type VNode } from "vue";
 import type { BaseDataTableProps } from "@rivet-kit/core";
 import { useFilter } from "../composables/useFilter";
+import { useSort } from "../composables/useSort";
 import HfIcon from "./HfIcon.vue";
+import Paginator from "./Paginator.vue";
 
 export interface DataTableProps<TData = Record<string, unknown>> extends BaseDataTableProps<TData> {
   loading?: boolean;
   rowClass?: (data: Record<string, unknown>, index: number) => string | undefined;
 }
 
-// HfDataTable reads column definitions off each child VNode's dynamic
-// slot/prop shape (`<Column field="..." header="...">` with optional
-// `#body`/`#filter` scoped slots) — Vue's built-in VNode type doesn't model
-// this component-specific shape, so a narrow local interface stands in for
-// `any`.
 interface ColumnVNode {
   props?: {
     field?: string;
     header?: string;
+    sortable?: boolean | string;
     style?: unknown;
     showFilterMenu?: boolean | string;
   } | null;
@@ -38,14 +32,16 @@ export default defineComponent({
     loading: { type: Boolean, default: false },
     stripedRows: { type: Boolean, default: false },
     rowClass: { type: Function, default: undefined },
+    paginator: { type: Boolean, default: false },
+    rows: { type: Number, default: 10 },
+    first: { type: Number, default: 0 },
+    totalRecords: { type: Number, default: undefined },
+    tableStyle: { type: [Object, String], default: undefined },
   },
-  emits: ["row-click"],
+  emits: ["row-click", "page", "update:first", "sort"],
   setup(props, { emit, slots }) {
-    const rows = (): Record<string, unknown>[] => (props.value ?? []) as Record<string, unknown>[];
+    const rawRows = (): Record<string, unknown>[] => (props.value ?? []) as Record<string, unknown>[];
 
-    // `<Column v-for>` (and `<template v-if>` groups) compile to a Fragment
-    // vnode whose children are the real columns — unwrap those rather than
-    // dropping them with the other symbol-typed nodes (comments, text).
     const flatten = (nodes: unknown[]): VNode[] =>
       nodes.flatMap((node) => {
         if (Array.isArray(node)) return flatten(node);
@@ -57,8 +53,24 @@ export default defineComponent({
     const columns = (): VNode[] => flatten(slots.default?.() ?? []);
 
     const { openFilterIndex, toggleFilter, bindDocumentListeners } = useFilter();
+    const { sortField, sortOrder, toggleSort, sortData } = useSort();
+
+    const internalFirst = ref(props.first);
+    watch(
+      () => props.first,
+      (val) => {
+        internalFirst.value = val;
+      },
+    );
+
     const wrapRef = ref<HTMLElement | null>(null);
     bindDocumentListeners(wrapRef);
+
+    const handleSort = (field?: string) => {
+      if (!field) return;
+      toggleSort(field);
+      emit("sort", { sortField: sortField.value, sortOrder: sortOrder.value });
+    };
 
     const cellText = (column: VNode, row: Record<string, unknown>, index: number) => {
       const col = column as ColumnVNode;
@@ -96,7 +108,38 @@ export default defineComponent({
           col.props?.showFilterMenu !== false &&
           col.props?.showFilterMenu !== "false";
 
+        const isSortable =
+          col.props?.sortable === true ||
+          col.props?.sortable === "" ||
+          col.props?.sortable === "true";
+        const isCurrentSorted = col.props?.field && sortField.value === col.props.field;
+
+        const sortIcon = isCurrentSorted
+          ? h(HfIcon, {
+              name: sortOrder.value === 1 ? "chevronUp" : "chevronDown",
+              size: 14,
+              class: "hf-data-table__sort-icon",
+            })
+          : null;
+
         if (!filterEnabled) {
+          if (isSortable) {
+            return h(
+              "th",
+              {
+                key: `header-${index}`,
+                style: col.props?.style,
+                class: "hf-data-table__th--sortable",
+                onClick: () => handleSort(col.props?.field),
+              },
+              [
+                h("div", { class: "hf-data-table__th-inner" }, [
+                  h("span", title),
+                  sortIcon,
+                ]),
+              ],
+            );
+          }
           return h("th", { key: `header-${index}`, style: col.props?.style }, title);
         }
 
@@ -106,11 +149,21 @@ export default defineComponent({
           {
             key: `header-${index}`,
             style: col.props?.style,
-            class: "hf-data-table__th--filterable",
+            class: [
+              "hf-data-table__th--filterable",
+              { "hf-data-table__th--sortable": isSortable },
+            ],
           },
           [
             h("div", { class: "hf-data-table__th-inner" }, [
-              h("span", title),
+              h(
+                "span",
+                {
+                  style: isSortable ? { cursor: "pointer" } : undefined,
+                  onClick: isSortable ? () => handleSort(col.props?.field) : undefined,
+                },
+                [h("span", title), sortIcon],
+              ),
               h(
                 "button",
                 {
@@ -143,8 +196,14 @@ export default defineComponent({
         );
       });
 
+    const displayRows = () => {
+      const sorted = sortData(rawRows());
+      if (!props.paginator) return sorted;
+      return sorted.slice(internalFirst.value, internalFirst.value + props.rows);
+    };
+
     const bodyRows = () =>
-      rows().map((row, rowIndex) => {
+      displayRows().map((row, rowIndex) => {
         const typedRow = row as Record<string, unknown>;
         const rowClass = props.rowClass ? props.rowClass(typedRow, rowIndex) : undefined;
         return h(
@@ -180,19 +239,18 @@ export default defineComponent({
         [
           h(
             "table",
-            { class: ["hf-data-table", { "hf-data-table--striped": props.stripedRows }] },
+            {
+              class: ["hf-data-table", { "hf-data-table--striped": props.stripedRows }],
+              style: props.tableStyle,
+            },
             [
               columns().length ? h("thead", [h("tr", headerCells())]) : null,
               h(
                 "tbody",
-                rows().length > 0
+                rawRows().length > 0
                   ? bodyRows()
                   : [
                       h("tr", { class: "hf-data-table__empty-row" }, [
-                        // While loading, an empty table means "not fetched
-                        // yet", not "no results" — show nothing. Otherwise
-                        // prefer the caller's (translated) #empty slot, which
-                        // was accepted but never rendered before #257.
                         h(
                           "td",
                           { colspan: "100%" },
@@ -203,116 +261,23 @@ export default defineComponent({
               ),
             ],
           ),
+          props.paginator
+            ? h(Paginator, {
+                first: internalFirst.value,
+                rows: props.rows,
+                totalRecords: props.totalRecords ?? rawRows().length,
+                prevLabel: "‹",
+                nextLabel: "›",
+                label: "Pagination",
+                onPage: (state: { page: number; first: number; rows: number; pageCount: number }) => {
+                  internalFirst.value = state.first;
+                  emit("page", state);
+                  emit("update:first", state.first);
+                },
+              })
+            : null,
         ],
       );
   },
 });
 </script>
-
-<style scoped>
-/* @layer components + :where() — see Button.vue's own comment for why this
-   is required (Tailwind v4 layer ordering + Vue scoped-style specificity),
-   the same reasoning applies verbatim here. */
-@layer properties, theme, base, components, utilities;
-
-@layer components {
-  :where(.hf-data-table-wrap) {
-    width: 100%;
-    overflow-x: auto;
-    border-radius: 1rem;
-  }
-
-  :where(.hf-data-table) {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: var(--color-surface, rgba(255, 255, 255, 0.02));
-    border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.12));
-    border-radius: var(--radius-xl, 1rem);
-    overflow: hidden;
-    color: var(--color-text-base, #173124);
-  }
-
-  :where(.hf-data-table) th,
-  :where(.hf-data-table) td {
-    padding: 0.8rem 0.9rem;
-    text-align: left;
-    border-bottom: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
-    vertical-align: middle;
-  }
-
-  :where(.hf-data-table) th {
-    background: var(--color-tint-subtle, rgba(23, 49, 36, 0.03));
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--color-text-soft, #355645);
-  }
-
-  :where(.hf-data-table--striped) tr:nth-child(even) {
-    background: var(--color-tint-subtle, rgba(23, 49, 36, 0.02));
-  }
-
-  :where(.hf-data-table) tr:last-child td {
-    border-bottom: none;
-  }
-
-  :where(.hf-data-table__empty-row) td {
-    padding: 1rem;
-    text-align: center;
-    color: var(--color-text-muted, #5d7868);
-  }
-
-  :where(.hf-data-table__th--filterable) {
-    position: relative;
-  }
-
-  :where(.hf-data-table__th-inner) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  :where(.hf-data-table__filter-trigger) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    padding: 0;
-    border: none;
-    border-radius: var(--radius-sm, 0.4rem);
-    background: transparent;
-    color: var(--color-text-soft, #355645);
-    cursor: pointer;
-    text-transform: none;
-    letter-spacing: normal;
-    font-weight: 400;
-  }
-
-  :where(.hf-data-table__filter-trigger):hover,
-  :where(.hf-data-table__filter-trigger--active) {
-    background: var(--color-tint-medium, rgba(23, 49, 36, 0.1));
-    color: var(--color-text-base, #173124);
-  }
-
-  :where(.hf-data-table__filter-popover) {
-    position: absolute;
-    z-index: 20;
-    top: calc(100% + 0.3rem);
-    right: 0;
-    min-width: 14rem;
-    max-width: 20rem;
-    padding: 0.75rem;
-    border-radius: var(--radius-md, 0.6rem);
-    border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.15));
-    background: var(--color-surface-overlay, #ffffff);
-    box-shadow: var(--shadow-overlay, 0 0.5rem 1.5rem rgba(23, 49, 36, 0.18));
-    text-transform: none;
-    letter-spacing: normal;
-    font-weight: 400;
-  }
-}
-</style>

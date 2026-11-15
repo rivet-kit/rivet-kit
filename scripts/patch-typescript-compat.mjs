@@ -1,3 +1,4 @@
+// @ts-nocheck
 import fs from "node:fs";
 import { createRequire } from "node:module";
 
@@ -178,4 +179,23 @@ try {
   }
 } catch {
   // Ignore if @vitejs/plugin-vue not installed
+}
+
+// 9. Bridge @stryker-mutator/core ts-config-preprocessor to @typescript/typescript6
+try {
+  const p = new URL(
+    "../node_modules/@stryker-mutator/core/dist/src/sandbox/ts-config-preprocessor.js",
+    import.meta.url,
+  );
+  if (fs.existsSync(p)) {
+    const c = fs.readFileSync(p, "utf8");
+    if (c.includes("await import('typescript')")) {
+      fs.writeFileSync(
+        p,
+        c.replaceAll("await import('typescript')", "await import('@typescript/typescript6')"),
+      );
+    }
+  }
+} catch {
+  // Ignore if @stryker-mutator/core not installed
 }

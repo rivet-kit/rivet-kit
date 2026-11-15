@@ -1,0 +1,42 @@
+---
+export interface TimelineEvent {
+  status?: string;
+  date?: string;
+  icon?: string;
+  color?: string;
+  content?: string;
+}
+
+export interface Props {
+  value?: TimelineEvent[];
+  layout?: "vertical" | "horizontal";
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { value = [], layout = "vertical", class: className = "", id, ...rest } = Astro.props;
+const layoutClass = layout === "horizontal" ? "hf-timeline--horizontal" : "";
+---
+
+<div
+  id={id}
+  class={`hf-timeline rk-timeline ${layoutClass} ${className}`.trim()}
+  {...rest}
+>
+  {
+    value.map((item, index) => (
+      <div class="hf-timeline__event">
+        <div class="hf-timeline__marker">
+          <span class="hf-timeline__marker-dot" />
+          {index < value.length - 1 && <span class="hf-timeline__connector" />}
+        </div>
+        <div class="hf-timeline__content">
+          {item.status && <p class="hf-timeline__status">{item.status}</p>}
+          {item.date && <p class="hf-timeline__date">{item.date}</p>}
+          {item.content && <p class="hf-timeline__desc">{item.content}</p>}
+        </div>
+      </div>
+    ))
+  }
+</div>

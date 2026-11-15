@@ -1,0 +1,97 @@
+---
+import type { BaseColumnProps, BaseDataTableProps } from "@rivet-kit/core";
+import Paginator from "./Paginator.astro";
+
+export interface Props extends BaseDataTableProps<Record<string, unknown>> {
+  columns?: BaseColumnProps[];
+  loading?: boolean;
+  emptyMessage?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = [],
+  columns = [],
+  paginator = false,
+  rows = 10,
+  totalRecords,
+  first = 0,
+  stripedRows = false,
+  loading = false,
+  emptyMessage = "No records found",
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+function getNestedValue(obj: unknown, path?: string): unknown {
+  if (!path || obj == null) return undefined;
+  const parts = path.split(".");
+  let current: unknown = obj;
+  for (const part of parts) {
+    if (current && typeof current === "object" && part in (current as Record<string, unknown>)) {
+      current = (current as Record<string, unknown>)[part];
+    } else {
+      return undefined;
+    }
+  }
+  return current;
+}
+
+const resolvedColumns: BaseColumnProps[] =
+  columns.length > 0
+    ? columns
+    : value.length > 0 && typeof value[0] === "object" && value[0] !== null
+      ? Object.keys(value[0]).map((k) => ({ field: k, header: k }))
+      : [];
+
+const displayData = paginator ? value.slice(first, first + rows) : value;
+---
+
+<div
+  id={id}
+  class={`hf-data-table-wrap rk-data-table-wrap ${loading ? "hf-data-table-wrap--loading" : ""} ${className}`.trim()}
+  aria-busy={loading ? "true" : undefined}
+  {...rest}
+>
+  <table class={`hf-data-table rk-data-table ${stripedRows ? "hf-data-table--striped" : ""}`.trim()}>
+    {
+      resolvedColumns.length > 0 && (
+        <thead>
+          <tr>
+            {resolvedColumns.map((col, idx) => (
+              <th class={col.sortable ? "hf-data-table__th--sortable" : undefined}>
+                {col.header ?? col.field ?? `Column ${idx + 1}`}
+              </th>
+            ))}
+          </tr>
+        </thead>
+      )
+    }
+    <tbody>
+      {
+        displayData.length === 0 ? (
+          <tr class="hf-data-table__empty-row">
+            <td colspan={resolvedColumns.length || 1}>{emptyMessage}</td>
+          </tr>
+        ) : (
+          displayData.map((row) => (
+            <tr>
+              {resolvedColumns.map((col) => (
+                <td>{col.field ? String(getNestedValue(row, col.field) ?? "") : ""}</td>
+              ))}
+            </tr>
+          ))
+        )
+      }
+    </tbody>
+  </table>
+  <slot />
+  {
+    paginator && (
+      <Paginator first={first} rows={rows} totalRecords={totalRecords ?? value.length} />
+    )
+  }
+</div>

@@ -1,0 +1,45 @@
+---
+import type { BaseCarouselProps } from "@rivet-kit/core";
+
+export interface Props extends BaseCarouselProps {
+  value?: unknown[];
+  numVisible?: number;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = [],
+  numVisible = 1,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<div id={id} class={`hf-carousel rk-carousel ${className}`.trim()} {...rest}>
+  <button type="button" disabled class="hf-carousel__prev" aria-label="Previous">
+    ‹
+  </button>
+  <div class="hf-carousel__content">
+    <div class="hf-carousel__items">
+      {
+        value.map((item) => (
+          <div class="hf-carousel__item" style={`min-width: calc(${100 / numVisible}% - 1rem)`}>
+            {String(item)}
+          </div>
+        ))
+      }
+      <slot />
+    </div>
+  </div>
+  <button
+    type="button"
+    disabled={value.length <= numVisible}
+    class="hf-carousel__next"
+    aria-label="Next"
+  >
+    ›
+  </button>
+</div>

@@ -3,7 +3,7 @@ import { mount } from "@vue/test-utils";
 import HfIcon from "../../components/HfIcon.vue";
 import { tokenToName } from "../../icons/iconRegistry";
 import type { IconName } from "../../icons/icon.types";
-import iconTypesSource from "../../icons/icon.types.ts?raw";
+import iconTypesSource from "../../../../core/src/icons/icon.types.ts?raw";
 
 // IconName is a type-only union, so read its members from the source to
 // guarantee every declared name is checked, including ones added later.

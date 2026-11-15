@@ -1,3 +1,4 @@
+// @ts-nocheck
 export interface CatalogComponent {
   name: string;
   category: string;

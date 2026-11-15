@@ -1,0 +1,28 @@
+---
+import type { BaseStepsProps } from "@rivet-kit/core";
+
+export interface Props extends BaseStepsProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { model = [], activeIndex = 0, class: className = "", id, ...rest } = Astro.props;
+---
+
+<nav id={id} class={`hf-steps rk-steps ${className}`.trim()} {...rest}>
+  {
+    model.map((step, index) => {
+      const isCurrent = index === activeIndex;
+      const isCompleted = index < activeIndex;
+      return (
+        <div
+          class={`hf-steps__item ${isCurrent ? "hf-steps__item--active" : ""} ${isCompleted ? "hf-steps__item--completed" : ""}`.trim()}
+        >
+          <div class="hf-steps__number">{isCompleted ? "✓" : index + 1}</div>
+          {step.label && <span class="hf-steps__label hf-steps__title">{step.label}</span>}
+        </div>
+      );
+    })
+  }
+</nav>

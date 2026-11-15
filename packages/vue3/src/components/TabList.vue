@@ -38,7 +38,7 @@ function handleKeyDown(e: KeyboardEvent) {
 
 <template>
   <div
-    class="rk-tablist p-tablist flex border-b border-gray-200 dark:border-gray-700"
+    class="hf-tabs__list rk-tablist"
     role="tablist"
     @keydown="handleKeyDown"
   >

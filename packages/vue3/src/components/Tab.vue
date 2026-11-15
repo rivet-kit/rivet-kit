@@ -27,11 +27,11 @@ function handleClick() {
     :tabindex="isActive ? 0 : -1"
     :disabled="disabled"
     :class="[
-      'rk-tab p-tab px-4 py-2 font-medium text-sm border-b-2 transition-colors cursor-pointer',
-      isActive
-        ? 'border-emerald-600 text-emerald-600 dark:border-emerald-400 dark:text-emerald-400 font-semibold'
-        : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200',
-      disabled ? 'opacity-50 cursor-not-allowed' : '',
+      'hf-tabs__tab rk-tab',
+      {
+        'hf-tabs__tab--active': isActive,
+        'hf-tabs__tab--disabled': disabled,
+      },
     ]"
     @click="handleClick"
   >

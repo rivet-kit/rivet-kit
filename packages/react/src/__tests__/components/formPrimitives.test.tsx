@@ -1,22 +1,20 @@
 import { describe, it, expect, vi } from "vitest";
 import React, { createRef } from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import {
-  Button,
-  InputText,
-  InputNumber,
-  Textarea,
-  Password,
-  Checkbox,
-  RadioButton,
-  ToggleSwitch,
-  Select,
-  MultiSelect,
-  FloatLabel,
-  Slider,
-  Rating,
-  Knob,
-} from "../../index";
+import { Button } from "../../components/Button";
+import { InputText } from "../../components/InputText";
+import { InputNumber } from "../../components/InputNumber";
+import { Textarea } from "../../components/Textarea";
+import { Password } from "../../components/Password";
+import { Checkbox } from "../../components/Checkbox";
+import { RadioButton } from "../../components/RadioButton";
+import { ToggleSwitch } from "../../components/ToggleSwitch";
+import { Select } from "../../components/Select";
+import { MultiSelect } from "../../components/MultiSelect";
+import { FloatLabel } from "../../components/FloatLabel";
+import { Slider } from "../../components/Slider";
+import { Rating } from "../../components/Rating";
+import { Knob } from "../../components/Knob";
 
 describe("React Form Primitives", () => {
   describe("Button", () => {
@@ -254,15 +252,20 @@ describe("React Form Primitives", () => {
           aria-label="Fruit Selector"
         />,
       );
-      const select = screen.getByLabelText("Fruit Selector") as HTMLSelectElement;
-      expect(select.multiple).toBe(true);
+      const combobox = screen.getByRole("combobox", { name: "Fruit Selector" });
+      expect(combobox).toBeDefined();
+      expect(screen.getByText("Apple")).toBeDefined();
 
-      const optApple = select.querySelector('option[value="apple"]') as HTMLOptionElement;
-      const optBanana = select.querySelector('option[value="banana"]') as HTMLOptionElement;
-      optApple.selected = true;
-      optBanana.selected = true;
-      fireEvent.change(select);
+      fireEvent.click(combobox);
+      const listbox = screen.getByRole("listbox");
+      expect(listbox).toBeDefined();
 
+      const options = screen.getAllByRole("option");
+      expect(options).toHaveLength(4);
+      expect(options[0].getAttribute("aria-selected")).toBe("true");
+      expect(options[1].getAttribute("aria-selected")).toBe("false");
+
+      fireEvent.click(options[1]);
       expect(handleChange).toHaveBeenCalledWith(["apple", "banana"]);
     });
 
@@ -278,6 +281,7 @@ describe("React Form Primitives", () => {
           aria-label="Animals"
         />,
       );
+      fireEvent.click(screen.getByRole("combobox", { name: "Animals" }));
       expect(screen.getByText("Dog")).toBeDefined();
     });
   });

@@ -109,3 +109,15 @@
   cursor: not-allowed;
   opacity: 0.6;
 }
+
+:where(.hf-select--multiple),
+:where(.rk-select--multiple),
+:where(.hf-select[multiple]),
+:where(.rk-select[multiple]) {
+  min-height: 5rem;
+}
+
+:where(.hf-textarea),
+:where(.rk-textarea) {
+  resize: vertical;
+}

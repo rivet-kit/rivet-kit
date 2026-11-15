@@ -22,7 +22,7 @@ export const Card: Component<CardProps> = (props) => {
           </Show>
         </div>
       </Show>
-      <div class="hf-card__body">{props.children}</div>
+      <div class="hf-card__content">{props.children}</div>
     </div>
   );
 };

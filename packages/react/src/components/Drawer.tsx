@@ -1,8 +1,12 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { BaseDrawerProps } from "@rivet-kit/core";
+import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
+import HfIcon from "./HfIcon";
 
 export interface DrawerProps extends BaseDrawerProps<React.ReactNode> {
+  id?: string;
+  closable?: boolean;
   onHide?: () => void;
   header?: React.ReactNode;
   className?: string;
@@ -10,10 +14,12 @@ export interface DrawerProps extends BaseDrawerProps<React.ReactNode> {
 }
 
 export const Drawer: React.FC<DrawerProps> = ({
+  id,
   visible = false,
   onHide,
   position = "bottom",
   header,
+  closable = true,
   className = "",
   dismissableMask = true,
   closeOnEscape = true,
@@ -23,6 +29,8 @@ export const Drawer: React.FC<DrawerProps> = ({
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
   const prevActiveElementRef = useRef<HTMLElement | null>(null);
+  const autoId = useId();
+  const headerId = id ? `${id}-header` : `drawer-header-${autoId}`;
 
   // Focus trap initiation & focus restoration
   useEffect(() => {
@@ -31,21 +39,13 @@ export const Drawer: React.FC<DrawerProps> = ({
         prevActiveElementRef.current = document.activeElement as HTMLElement | null;
       }
       const timer = setTimeout(() => {
-        const panel = panelRef.current;
-        if (panel) {
-          const focusables = panel.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-          );
-          if (focusables.length > 0) {
-            focusables[0].focus();
-          } else {
-            panel.focus();
-          }
+        if (panelRef.current) {
+          initFocus(panelRef.current);
         }
       }, 0);
       return () => clearTimeout(timer);
     } else if (prevActiveElementRef.current) {
-      prevActiveElementRef.current.focus?.();
+      restoreFocus(prevActiveElementRef.current);
       prevActiveElementRef.current = null;
     }
   }, [visible]);
@@ -54,18 +54,17 @@ export const Drawer: React.FC<DrawerProps> = ({
   useEffect(() => {
     return () => {
       if (prevActiveElementRef.current) {
-        prevActiveElementRef.current.focus?.();
+        restoreFocus(prevActiveElementRef.current);
       }
     };
   }, []);
 
-  // Body scroll lock
+  // Ref-counted body scroll lock
   useEffect(() => {
-    if (!visible || !blockScroll || typeof document === "undefined") return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!visible || !blockScroll) return;
+    lockBodyScroll();
     return () => {
-      document.body.style.overflow = prevOverflow;
+      unlockBodyScroll();
     };
   }, [visible, blockScroll]);
 
@@ -81,37 +80,7 @@ export const Drawer: React.FC<DrawerProps> = ({
       }
 
       if (e.key === "Tab" && panelRef.current) {
-        const focusables = Array.from(
-          panelRef.current.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-          ),
-        );
-
-        if (focusables.length === 0) {
-          e.preventDefault();
-          return;
-        }
-
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (e.shiftKey) {
-          if (
-            document.activeElement === first ||
-            !panelRef.current.contains(document.activeElement)
-          ) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else {
-          if (
-            document.activeElement === last ||
-            !panelRef.current.contains(document.activeElement)
-          ) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
+        trapFocus(panelRef.current, e);
       }
     };
 
@@ -130,16 +99,44 @@ export const Drawer: React.FC<DrawerProps> = ({
     }
   };
 
+  const hasHeader = Boolean(header);
+
   const drawerContent = (
     <div
-      className={`hf-drawer hf-drawer--${position} ${className}`.trim()}
+      id={id}
+      className={`hf-drawer rk-drawer hf-drawer--${position} ${className}`.trim()}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={header ? headerId : undefined}
     >
-      <div className="hf-drawer__backdrop" onClick={handleBackdropClick} />
-      <div className="hf-drawer__panel" ref={panelRef} tabIndex={-1}>
-        {header && <div className="hf-drawer__header">{header}</div>}
-        <div className="hf-drawer__content">{children}</div>
+      <div className="hf-drawer__backdrop rk-drawer__backdrop" onClick={handleBackdropClick} />
+      <div className="hf-drawer__panel rk-drawer__panel" ref={panelRef} tabIndex={-1}>
+        {hasHeader && (
+          <div className="hf-drawer__header rk-drawer__header">
+            {typeof header === "string" ? (
+              <span id={headerId} className="hf-drawer__title rk-drawer__title">
+                {header}
+              </span>
+            ) : header ? (
+              <div id={headerId} className="hf-drawer__title rk-drawer__title">
+                {header}
+              </div>
+            ) : (
+              <span id={headerId} />
+            )}
+            {closable && (
+              <button
+                type="button"
+                className="hf-drawer__close rk-drawer__close"
+                aria-label="Close"
+                onClick={onHide}
+              >
+                <HfIcon name="close" size={16} />
+              </button>
+            )}
+          </div>
+        )}
+        <div className="hf-drawer__content rk-drawer__content">{children}</div>
       </div>
     </div>
   );

@@ -1,27 +1,28 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { BaseDataViewProps } from "@rivet-kit/core";
 
-withDefaults(defineProps<BaseDataViewProps>(), {
+const props = withDefaults(defineProps<BaseDataViewProps>(), {
   value: () => [],
   layout: "list",
 });
+
+const layoutClass = computed(() =>
+  props.layout === "grid" ? "hf-dataview--grid" : "hf-dataview--list"
+);
 </script>
 
 <template>
-  <div class="rk-dataview p-dataview">
-    <div v-if="layout === 'grid'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <slot name="grid" :items="value">
-        <div v-for="(item, i) in value" :key="i">
-          <slot name="item" :data="item">{{ item }}</slot>
-        </div>
-      </slot>
-    </div>
-    <div v-else class="flex flex-col gap-4">
-      <slot name="list" :items="value">
-        <div v-for="(item, i) in value" :key="i">
-          <slot name="item" :data="item">{{ item }}</slot>
-        </div>
-      </slot>
-    </div>
+  <div :class="['hf-dataview rk-dataview', layoutClass]">
+    <slot v-if="layout === 'grid'" name="grid" :items="value">
+      <div v-for="(item, i) in value" :key="i" class="hf-dataview__item">
+        <slot name="item" :data="item">{{ item }}</slot>
+      </div>
+    </slot>
+    <slot v-else name="list" :items="value">
+      <div v-for="(item, i) in value" :key="i" class="hf-dataview__item">
+        <slot name="item" :data="item">{{ item }}</slot>
+      </div>
+    </slot>
   </div>
 </template>

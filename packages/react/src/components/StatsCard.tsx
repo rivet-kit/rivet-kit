@@ -9,10 +9,14 @@ export interface StatsCardProps extends BaseStatsCardProps {
 
 export const StatsCard: React.FC<StatsCardProps> = ({
   label,
+  title,
   value,
   icon = "chartBar",
   color = "default",
   highlight = false,
+  change,
+  changeDirection = "neutral",
+  help,
   className = "",
 }) => {
   const getNormalizedIcon = (): IconName => {
@@ -44,18 +48,32 @@ export const StatsCard: React.FC<StatsCardProps> = ({
 
   return (
     <div
-      className={`hf-stats-card rk-stats-card ${highlight ? "hf-stats-card--highlight" : ""} ${className}`.trim()}
+      className={`hf-stats-card rk-stats-card ${highlight ? "hf-stats-card--highlight rk-stats-card--highlight" : ""} ${className}`.trim()}
     >
-      <div className="hf-stats-card__header">
+      <div className="hf-stats-card__header rk-stats-card__header">
         <div
-          className="hf-stats-card__icon"
+          className="hf-stats-card__icon rk-stats-card__icon"
           style={{ backgroundColor: swatchBg, color: iconColor }}
         >
           <HfIcon name={normalizedIcon} size={22} />
         </div>
+        {change !== undefined && (
+          <span
+            className={`hf-stats-card__change rk-stats-card__change ${
+              changeDirection === "positive"
+                ? "hf-stats-card__change--positive rk-stats-card__change--positive"
+                : changeDirection === "negative"
+                  ? "hf-stats-card__change--negative rk-stats-card__change--negative"
+                  : ""
+            }`.trim()}
+          >
+            {change}
+          </span>
+        )}
       </div>
-      <div className="hf-stats-card__value">{value}</div>
-      <div className="hf-stats-card__label">{label}</div>
+      <div className="hf-stats-card__value rk-stats-card__value">{value}</div>
+      <div className="hf-stats-card__label rk-stats-card__label">{label ?? title}</div>
+      {help && <div className="hf-stats-card__help rk-stats-card__help">{help}</div>}
     </div>
   );
 };

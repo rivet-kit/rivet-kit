@@ -34,7 +34,7 @@ export const Tabs: React.FC<TabsProps> = ({
 
   return (
     <TabContext.Provider value={{ activeTab, selectTab }}>
-      <div className={`rk-tabs p-tabs ${className}`.trim()}>{children}</div>
+      <div className={`hf-tabs rk-tabs ${className}`.trim()}>{children}</div>
     </TabContext.Provider>
   );
 };
@@ -75,7 +75,7 @@ export const TabList: React.FC<{ className?: string; children?: React.ReactNode 
     <div
       role="tablist"
       onKeyDown={handleKeyDown}
-      className={`p-tablist flex border-b border-gray-200 dark:border-gray-800 gap-2 ${className}`.trim()}
+      className={`hf-tabs__list rk-tablist ${className}`.trim()}
     >
       {children}
     </div>
@@ -87,7 +87,7 @@ export interface TabProps extends BaseTabProps {
   children?: React.ReactNode;
 }
 
-export const Tab: React.FC<TabProps> = ({ value, className = "", children }) => {
+export const Tab: React.FC<TabProps> = ({ value, disabled = false, className = "", children }) => {
   const ctx = useTab();
   const isActive = ctx ? ctx.activeTab === value : false;
 
@@ -99,12 +99,9 @@ export const Tab: React.FC<TabProps> = ({ value, className = "", children }) => 
       aria-controls={`tabpanel-${value}`}
       aria-selected={isActive}
       tabIndex={isActive ? 0 : -1}
-      className={`p-tab px-4 py-2 font-semibold text-sm border-b-2 transition-colors cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
-        isActive
-          ? "border-emerald-600 text-emerald-600 dark:text-emerald-400"
-          : "border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
-      } ${className}`.trim()}
-      onClick={() => ctx?.selectTab(value)}
+      disabled={disabled}
+      className={`hf-tabs__tab rk-tab ${isActive ? "hf-tabs__tab--active" : ""} ${disabled ? "hf-tabs__tab--disabled" : ""} ${className}`.trim()}
+      onClick={() => !disabled && ctx?.selectTab(value)}
     >
       {children}
     </button>
@@ -115,7 +112,7 @@ export const TabPanels: React.FC<{ className?: string; children?: React.ReactNod
   className = "",
   children,
 }) => {
-  return <div className={`p-tabpanels pt-3 ${className}`.trim()}>{children}</div>;
+  return <div className={`hf-tabs__panels rk-tabpanels ${className}`.trim()}>{children}</div>;
 };
 
 export interface TabPanelProps extends BaseTabPanelProps {
@@ -133,7 +130,7 @@ export const TabPanel: React.FC<TabPanelProps> = ({ value, className = "", child
       id={`tabpanel-${value}`}
       aria-labelledby={`tab-${value}`}
       tabIndex={0}
-      className={`p-tabpanel text-sm ${className}`.trim()}
+      className={`hf-tabs__panel rk-tabpanel ${className}`.trim()}
     >
       {children}
     </div>

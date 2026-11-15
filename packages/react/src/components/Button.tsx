@@ -6,6 +6,18 @@ import type { IconName } from "../icons/icon.types";
 export interface ButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "size">, BaseButtonProps {}
 
+const SEVERITIES = new Set([
+  "primary",
+  "secondary",
+  "success",
+  "info",
+  "warn",
+  "warning",
+  "danger",
+  "contrast",
+]);
+const VARIANTS = new Set(["solid", "outlined", "ghost", "link"]);
+
 export const Button: React.FC<ButtonProps> = ({
   label = "",
   type = "button",
@@ -22,8 +34,26 @@ export const Button: React.FC<ButtonProps> = ({
   children,
   ...rest
 }) => {
-  const resolvedVariant = variant ?? severity ?? "primary";
-  const normalizedSize = size.toLowerCase();
+  let resolvedVariant = "solid";
+  let resolvedSeverity = "primary";
+
+  // Backward compatibility: if variant is passed a severity name
+  if (variant && SEVERITIES.has(variant)) {
+    resolvedSeverity = variant === "warning" ? "warn" : variant;
+  } else if (variant && VARIANTS.has(variant)) {
+    resolvedVariant = variant;
+  }
+
+  if (severity) {
+    resolvedSeverity = severity === "warning" ? "warn" : severity;
+  }
+
+  // If both variant and severity passed, and variant was a severity, variant won in legacy contract
+  if (variant && SEVERITIES.has(variant)) {
+    resolvedSeverity = variant === "warning" ? "warn" : variant;
+  }
+
+  const normalizedSize = (size || "md").toLowerCase();
   const resolvedSize =
     normalizedSize === "small" ? "sm" : normalizedSize === "large" ? "lg" : normalizedSize;
 
@@ -47,6 +77,7 @@ export const Button: React.FC<ButtonProps> = ({
   const classNames = [
     "hf-btn",
     `hf-btn--${resolvedVariant}`,
+    `hf-btn--${resolvedSeverity}`,
     `hf-btn--${resolvedSize}`,
     rounded ? "hf-btn--rounded" : "",
     text ? "hf-btn--text" : "",

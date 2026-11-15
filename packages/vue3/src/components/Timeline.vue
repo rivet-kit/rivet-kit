@@ -1,43 +1,39 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { BaseTimelineProps } from "@rivet-kit/core";
 
-withDefaults(defineProps<BaseTimelineProps>(), {
+const props = withDefaults(defineProps<BaseTimelineProps>(), {
   value: () => [],
   align: "left",
   layout: "vertical",
 });
+
+const layoutClass = computed(() =>
+  props.layout === "horizontal" ? "hf-timeline--horizontal" : "hf-timeline--vertical"
+);
 </script>
 
 <template>
-  <div
-    :class="[
-      'rk-timeline p-timeline flex',
-      layout === 'horizontal' ? 'flex-row items-center gap-4' : 'flex-col gap-6',
-    ]"
-  >
+  <div :class="['hf-timeline rk-timeline', layoutClass]">
     <div
       v-for="(item, index) in value"
       :key="index"
-      class="rk-timeline__event p-timeline-event flex gap-4 relative"
+      class="hf-timeline__event rk-timeline__event"
     >
-      <div class="rk-timeline__marker p-timeline-event-marker flex flex-col items-center">
+      <div class="hf-timeline__marker rk-timeline__marker">
         <slot name="marker" :item="item" :index="index">
-          <div
-            class="w-3 h-3 rounded-full bg-emerald-600 ring-4 ring-emerald-100 dark:ring-emerald-950 mt-1"
-          />
+          <span class="hf-timeline__marker-dot rk-timeline__marker-dot" />
         </slot>
-        <div
+        <span
           v-if="index < value.length - 1 && layout === 'vertical'"
-          class="w-0.5 flex-1 bg-gray-200 dark:bg-gray-700 my-1"
+          class="hf-timeline__connector rk-timeline__connector"
         />
       </div>
-      <div class="rk-timeline__content p-timeline-event-content pb-4 flex-1">
+      <div class="hf-timeline__content rk-timeline__content">
         <slot name="content" :item="item" :index="index">
-          <p class="font-medium">{{ item.status ?? item.title }}</p>
-          <p v-if="item.date" class="text-xs text-gray-500">{{ item.date }}</p>
-          <p v-if="item.description" class="text-sm mt-1 text-gray-600 dark:text-gray-400">
-            {{ item.description }}
-          </p>
+          <p class="hf-timeline__status rk-timeline__status">{{ item.status ?? item.title }}</p>
+          <p v-if="item.date" class="hf-timeline__date rk-timeline__date">{{ item.date }}</p>
+          <p v-if="item.description" class="hf-timeline__desc rk-timeline__desc">{{ item.description }}</p>
         </slot>
       </div>
     </div>

@@ -26,16 +26,15 @@ const strokeDashoffset = circumference - percentage * circumference;
 
 <template>
   <div
-    class="rk-knob p-knob inline-flex items-center justify-center relative"
+    class="hf-knob rk-knob"
     :style="{ width: `${size}px`, height: `${size}px` }"
   >
-    <svg :width="size" :height="size" viewBox="0 0 100 100" class="transform -rotate-90">
+    <svg :width="size" :height="size" viewBox="0 0 100 100" class="hf-knob__svg">
       <circle
         cx="50"
         cy="50"
         :r="radius"
-        stroke="currentColor"
-        class="text-gray-200 dark:text-gray-700"
+        class="hf-knob__track"
         :stroke-width="strokeWidth"
         fill="transparent"
       />
@@ -43,8 +42,7 @@ const strokeDashoffset = circumference - percentage * circumference;
         cx="50"
         cy="50"
         :r="radius"
-        stroke="currentColor"
-        class="text-emerald-500 transition-all duration-300"
+        class="hf-knob__progress"
         :stroke-width="strokeWidth"
         :stroke-dasharray="circumference"
         :stroke-dashoffset="strokeDashoffset"
@@ -52,6 +50,6 @@ const strokeDashoffset = circumference - percentage * circumference;
         fill="transparent"
       />
     </svg>
-    <span class="absolute font-bold text-sm">{{ modelValue }}</span>
+    <span class="hf-knob__value">{{ modelValue }}</span>
   </div>
 </template>

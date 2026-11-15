@@ -62,3 +62,32 @@ jobs:
 
       - name: Run tests with coverage
         run: npm run test:ci
+
+      - name: Run cross-framework parity tests
+        run: npm run test:parity
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run accessibility tests (WCAG 2.1 AA)
+        run: npm run test:a11y
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+
+      - name: Run blackbox consumer & SSR tests
+        run: npm run test:blackbox
+
+      - name: Setup Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run cross-language ecosystem parity tests (Rust & Go)
+        run: npm run test:ecosystem
+
+      - name: Run mutation tests
+        run: npm run test:mutation

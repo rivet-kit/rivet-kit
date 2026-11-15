@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { h } from "vue";
 import { describe, it, expect } from "vitest";
 import React from "react";

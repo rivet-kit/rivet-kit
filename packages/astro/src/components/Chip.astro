@@ -1,0 +1,45 @@
+---
+import type { BaseChipProps } from "@rivet-kit/core";
+import HfIcon from "./HfIcon.astro";
+
+export interface Props extends BaseChipProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  label = "",
+  icon,
+  image,
+  removable = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  id={id}
+  class={`hf-chip rk-chip ${removable ? "hf-chip--removable" : ""} ${className}`.trim()}
+  {...rest}
+>
+  {image && <img src={image} class="hf-chip__image" alt="" />}
+  {
+    !image && icon && (
+      <span class="hf-chip__icon" aria-hidden="true">
+        <HfIcon name={icon} size={14} />
+      </span>
+    )
+  }
+  <span class="hf-chip__label">
+    <slot>{label}</slot>
+  </span>
+  {
+    removable && (
+      <button type="button" aria-label="Remove" class="hf-chip__remove">
+        ×
+      </button>
+    )
+  }
+</div>

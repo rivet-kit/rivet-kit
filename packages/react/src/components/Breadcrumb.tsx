@@ -10,37 +10,37 @@ export interface BreadcrumbProps extends BaseBreadcrumbProps {
 export const Breadcrumb: React.FC<BreadcrumbProps> = ({ model = [], home, className = "" }) => {
   return (
     <nav
-      className={`rk-breadcrumb p-breadcrumb flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 ${className}`.trim()}
+      className={`hf-breadcrumb rk-breadcrumb ${className}`.trim()}
       aria-label="Breadcrumb"
     >
       {home && (
-        <span className="inline-flex items-center">
+        <span className="hf-breadcrumb__item">
           {home.url ? (
-            <a href={home.url} className="hover:text-emerald-600">
+            <a href={home.url} className="hf-breadcrumb__link">
               {home.icon ? <i className={home.icon} /> : "Home"}
             </a>
           ) : (
-            <span className="text-gray-400">
+            <span className="hf-breadcrumb__home">
               {home.icon ? <i className={home.icon} /> : "Home"}
             </span>
           )}
-          <span className="mx-2 text-gray-400">/</span>
+          <span className="hf-breadcrumb__separator">/</span>
         </span>
       )}
       {model.map((item, index) => (
         <React.Fragment key={index}>
           {item.url ? (
-            <a href={item.url} className="hover:text-emerald-600 font-medium">
-              {item.icon && <i className={`${item.icon} mr-1`} />}
+            <a href={item.url} className="hf-breadcrumb__link">
+              {item.icon && <i className={`${item.icon} hf-breadcrumb__icon`} />}
               {item.label}
             </a>
           ) : (
-            <span className="font-medium text-gray-800 dark:text-gray-200">
-              {item.icon && <i className={`${item.icon} mr-1`} />}
+            <span className="hf-breadcrumb__label">
+              {item.icon && <i className={`${item.icon} hf-breadcrumb__icon`} />}
               {item.label}
             </span>
           )}
-          {index < model.length - 1 && <span className="mx-2 text-gray-400">/</span>}
+          {index < model.length - 1 && <span className="hf-breadcrumb__separator">/</span>}
         </React.Fragment>
       ))}
     </nav>

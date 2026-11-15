@@ -1,0 +1,20 @@
+---
+import type { BaseProgressSpinnerProps } from "@rivet-kit/core";
+
+export interface Props extends BaseProgressSpinnerProps {
+  size?: number;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { size = 32, class: className = "", id, ...rest } = Astro.props;
+---
+
+<div
+  id={id}
+  class={`hf-progressspinner rk-progressspinner ${className}`.trim()}
+  style={`width: ${size}px; height: ${size}px`}
+  role="status"
+  {...rest}
+/>

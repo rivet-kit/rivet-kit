@@ -1,0 +1,42 @@
+---
+import type { BaseDividerProps } from "@rivet-kit/core";
+
+export interface Props extends BaseDividerProps {
+  label?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  layout = "horizontal",
+  type = "solid",
+  align = "left",
+  label,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const classes = [
+  "hf-divider rk-divider",
+  `hf-divider--${layout}`,
+  `hf-divider--${type}`,
+  `hf-divider--align-${align}`,
+  className,
+]
+  .filter(Boolean)
+  .join(" ");
+
+const hasDefaultSlot = Astro.slots.has("default");
+---
+
+<div id={id} class={classes} role="separator" {...rest}>
+  {
+    (label || hasDefaultSlot) && (
+      <div class="hf-divider__content">
+        <slot>{label}</slot>
+      </div>
+    )
+  }
+</div>

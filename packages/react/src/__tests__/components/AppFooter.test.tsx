@@ -99,9 +99,9 @@ describe("React AppFooter", () => {
     expect(screen.getByText("v1.2.0")).toBeDefined();
 
     const instaLink = screen.getByLabelText("Visit Instagram");
-    expect(instaLink.getAttribute("href")).toBe("https://instagram.com");
+    expect(instaLink.getAttribute("href")).toBe("https://instagram.com/rivet_kit");
 
     const ghLink = screen.getByLabelText("Visit GitHub");
-    expect(ghLink.getAttribute("href")).toBe("https://github.com");
+    expect(ghLink.getAttribute("href")).toBe("https://github.com/rivet-kit");
   });
 });

@@ -30,21 +30,21 @@ export const Fieldset: React.FC<FieldsetProps> = ({
 
   return (
     <fieldset
-      className={`rk-fieldset p-fieldset border border-gray-200 dark:border-gray-700 rounded-xl px-4 pb-4 pt-1 ${className}`.trim()}
+      className={`hf-fieldset rk-fieldset ${toggleable ? "hf-fieldset--toggleable" : ""} ${className}`.trim()}
       {...rest}
     >
       {legend && (
         <legend
-          className={`px-2 font-semibold text-sm ${toggleable ? "cursor-pointer select-none" : ""}`}
+          className="hf-fieldset__legend"
           onClick={handleToggle}
         >
           {legend}
           {toggleable && (
-            <span className="ml-2 text-xs text-gray-500">{isCollapsed ? "▼" : "▲"}</span>
+            <span className="hf-fieldset__toggle">{isCollapsed ? "▼" : "▲"}</span>
           )}
         </legend>
       )}
-      {!isCollapsed && <div className="p-fieldset-content pt-2 text-sm">{children}</div>}
+      {!isCollapsed && <div className="hf-fieldset__content">{children}</div>}
     </fieldset>
   );
 };

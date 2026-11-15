@@ -57,24 +57,3 @@ function onChange(event: Event) {
   />
 </template>
 
-<style scoped>
-/* @layer components + :where() — see Button.vue's own comment for why this
-   is required (Tailwind v4 layer ordering + Vue scoped-style specificity),
-   the same reasoning applies verbatim here. */
-@layer properties, theme, base, components, utilities;
-
-@layer components {
-  :where(.hf-checkbox) {
-    width: 1.15rem;
-    height: 1.15rem;
-    flex-shrink: 0;
-    accent-color: var(--color-forest-500, #3a9153);
-    cursor: pointer;
-  }
-
-  :where(.hf-checkbox):disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-}
-</style>

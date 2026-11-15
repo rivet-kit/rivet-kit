@@ -135,7 +135,7 @@ describe("React AppNavbar", () => {
 
     // Reopen and click mobile link to close
     fireEvent.click(screen.getByLabelText("Open mobile menu"));
-    const mobileDrawer = document.querySelector(".fixed.inset-0.top-16");
+    const mobileDrawer = document.querySelector(".hf-navbar__drawer");
     const mobileLinks = mobileDrawer?.querySelectorAll("a");
     const mobileSettingsLink = mobileLinks
       ? Array.from(mobileLinks).find((l) => l.textContent === "Settings")
@@ -153,7 +153,7 @@ describe("React AppNavbar", () => {
     expect(handleLocale).toHaveBeenCalledWith("de");
 
     fireEvent.click(screen.getByLabelText("Open mobile menu"));
-    const drawerContainer = document.querySelector(".fixed.inset-0.top-16");
+    const drawerContainer = document.querySelector(".hf-navbar__drawer");
     const mobileThemeBtn = drawerContainer?.querySelector(".hf-btn--ghost");
     if (mobileThemeBtn) {
       fireEvent.click(mobileThemeBtn);

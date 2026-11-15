@@ -29,10 +29,12 @@ const emit = defineEmits<{
     option-value="value"
     :show-clear="false"
     :class="[
-      fullWidth ? 'w-full h-10' : 'min-w-fit h-10',
-      { 'hidden md:inline-flex': compactMobile && !fullWidth },
+      'hf-navbar__locale-select',
+      {
+        'hf-navbar__locale-select--full': fullWidth,
+        'hf-navbar__locale-select--compact': compactMobile && !fullWidth,
+      },
     ]"
-    :style="fullWidth ? undefined : { width: '80px' }"
     :aria-label="props.localeAriaLabel"
     @update:model-value="(v) => emit('update:locale', String(v))"
   />

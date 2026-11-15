@@ -20,7 +20,6 @@
   },
   "files": [
     "dist",
-    "src/theme",
     "README.md",
     "CHANGELOG.md"
   ],
@@ -35,10 +34,11 @@
       "require": "./dist/index.cjs"
     },
     "./theme": {
-      "types": "./src/theme/index.ts",
-      "import": "./src/theme/index.ts"
+      "types": "./dist/types/theme/index.d.ts",
+      "import": "./dist/theme.js",
+      "require": "./dist/theme.cjs"
     },
-    "./theme.css": "./src/theme/theme.css",
+    "./theme.css": "./dist/theme.css",
     "./style.css": "./dist/style.css"
   },
   "publishConfig": {
@@ -50,7 +50,7 @@
     "lint:fix": "oxlint src --fix",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "build": "vite build && tsc -p tsconfig.build.json"
+    "build": "vite build && tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('src/theme/theme.css', 'dist/theme.css')\""
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

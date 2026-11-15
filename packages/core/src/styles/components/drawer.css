@@ -84,6 +84,14 @@
   gap: 1rem;
 }
 
+:where(.hf-drawer__title),
+:where(.rk-drawer__title) {
+  flex: 1;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 :where(.hf-drawer__content),
 :where(.rk-drawer__content) {
   flex: 1;

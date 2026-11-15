@@ -37,33 +37,25 @@ function next() {
 </script>
 
 <template>
-  <div class="rk-carousel p-carousel relative w-full overflow-hidden">
-    <div class="flex items-center justify-between mb-2">
-      <button
-        type="button"
-        class="px-2 py-1 bg-gray-100 rounded text-xs cursor-pointer"
-        @click="prev"
-      >
-        ‹
-      </button>
-      <button
-        type="button"
-        class="px-2 py-1 bg-gray-100 rounded text-xs cursor-pointer"
-        @click="next"
-      >
-        ›
-      </button>
-    </div>
-    <div class="flex gap-4">
-      <div
-        v-for="(item, index) in value.slice(currentIndex, currentIndex + numVisible)"
-        :key="index"
-        class="flex-1"
-      >
-        <slot name="item" :data="item">
-          {{ item }}
-        </slot>
+  <div class="hf-carousel rk-carousel">
+    <button type="button" class="hf-carousel__prev" @click="prev">
+      ‹
+    </button>
+    <div class="hf-carousel__content">
+      <div class="hf-carousel__items">
+        <div
+          v-for="(item, index) in value.slice(currentIndex, currentIndex + numVisible)"
+          :key="index"
+          class="hf-carousel__item"
+        >
+          <slot name="item" :data="item">
+            {{ item }}
+          </slot>
+        </div>
       </div>
     </div>
+    <button type="button" class="hf-carousel__next" @click="next">
+      ›
+    </button>
   </div>
 </template>

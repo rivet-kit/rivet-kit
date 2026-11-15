@@ -1,0 +1,70 @@
+---
+import type { AccordionValue, BaseAccordionProps } from "@rivet-kit/core";
+
+export interface AccordionItem {
+  value: AccordionValue;
+  header: string;
+  content?: string;
+  disabled?: boolean;
+}
+
+export interface Props extends BaseAccordionProps {
+  items?: AccordionItem[];
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value,
+  items = [],
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const activeValues: AccordionValue[] = Array.isArray(value)
+  ? value
+  : value !== undefined
+    ? [value]
+    : [];
+
+const isOpen = (val: AccordionValue) => activeValues.includes(val);
+---
+
+<div id={id} class={`hf-accordion rk-accordion ${className}`.trim()} {...rest}>
+  {
+    items.map((item) => {
+      const open = isOpen(item.value);
+      return (
+        <div
+          class={`hf-accordion-panel hf-accordion-item ${open ? "hf-accordion-panel--open hf-accordion-item--expanded" : ""}`.trim()}
+          data-state={open ? "open" : "closed"}
+        >
+          <button
+            type="button"
+            disabled={item.disabled}
+            id={`accordion-header-${item.value}`}
+            aria-expanded={open ? "true" : "false"}
+            aria-controls={`accordion-content-${item.value}`}
+            class="hf-accordion-header hf-accordion-trigger"
+          >
+            <span>{item.header}</span>
+            <span class="hf-accordion-chevron" aria-hidden="true">▼</span>
+          </button>
+          {open && (
+            <div
+              role="region"
+              id={`accordion-content-${item.value}`}
+              aria-labelledby={`accordion-header-${item.value}`}
+              class="hf-accordion-content"
+            >
+              {item.content ?? ""}
+            </div>
+          )}
+        </div>
+      );
+    })
+  }
+  <slot />
+</div>

@@ -1,0 +1,11 @@
+[package]
+name = "rivet-kit"
+version = "0.1.0"
+edition = "2021"
+authors = ["Rivet Kit Maintainers"]
+description = "Official Rust ecosystem crate for Rivet Kit: design tokens, compiled CSS, SVG icons, and HTML component renderers."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/rivet-kit/rivet-kit"
+
+[dependencies]

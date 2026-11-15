@@ -2,6 +2,8 @@
   import {
     getRegisteredIcon,
     isSvgPath,
+    getGlyph,
+    tokenToName,
     type IconName,
     type IconToken,
   } from "@rivet-kit/core";
@@ -15,6 +17,8 @@
     size?: number | string;
     decorative?: boolean;
     ariaLabel?: string;
+    stroke?: string;
+    strokeWidth?: number | string;
     class?: string;
     [key: string]: unknown;
   }
@@ -28,15 +32,23 @@
     size = 20,
     decorative = true,
     ariaLabel,
+    stroke,
+    strokeWidth,
     class: className = "",
     ...restProps
   }: Props = $props();
 
   const customDef = $derived(typeof name === "string" ? getRegisteredIcon(name) : undefined);
   const isDirectPath = $derived(typeof name === "string" && isSvgPath(name));
+  const resolvedName = $derived(name || (token ? tokenToName[token] : undefined));
+  const glyph = $derived(
+    !path && (!paths || paths.length === 0) && !isDirectPath && !customDef
+      ? getGlyph(resolvedName)
+      : undefined,
+  );
   const pixelSize = $derived(typeof size === "number" ? `${size}px` : size);
   const ariaLabelValue = $derived(decorative ? undefined : ariaLabel || "icon");
-  const effectiveViewBox = $derived(viewBox || customDef?.viewBox || "0 0 24 24");
+  const effectiveViewBox = $derived(viewBox || customDef?.viewBox || glyph?.viewBox || "0 0 24 24");
 </script>
 
 <svg
@@ -75,10 +87,23 @@
         fill-rule={customDef.fillRule}
       />
     {/if}
-  {:else}
-    <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <circle cx="12" cy="12" r="8" />
-      <path d="M8.5 12h7" />
+  {:else if glyph}
+    <g
+      stroke={stroke || glyph.stroke || "currentColor"}
+      stroke-width={strokeWidth ?? glyph.strokeWidth ?? 1.8}
+      stroke-linecap={glyph.strokeLinecap}
+      stroke-linejoin={glyph.strokeLinejoin}
+      fill={glyph.fill || "none"}
+    >
+      {#each glyph.elements as el}
+        {#if el.tag === "circle"}
+          <circle {...el.attrs} />
+        {:else if el.tag === "rect"}
+          <rect {...el.attrs} />
+        {:else}
+          <path {...el.attrs} />
+        {/if}
+      {/each}
     </g>
   {/if}
 </svg>

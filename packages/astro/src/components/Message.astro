@@ -1,0 +1,21 @@
+---
+import type { BaseMessageProps } from "@rivet-kit/core";
+
+export interface Props extends BaseMessageProps {
+  text?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { severity = "info", text, class: className = "", id, ...rest } = Astro.props;
+---
+
+<div
+  id={id}
+  class={`hf-message rk-message hf-message--${severity} ${className}`.trim()}
+  role="alert"
+  {...rest}
+>
+  <slot>{text}</slot>
+</div>

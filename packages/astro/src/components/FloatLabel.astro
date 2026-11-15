@@ -1,0 +1,15 @@
+---
+import type { BaseFloatLabelProps } from "@rivet-kit/core";
+
+export interface Props extends BaseFloatLabelProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { class: className = "", id, ...rest } = Astro.props;
+---
+
+<div id={id} class={`hf-floatlabel rk-floatlabel ${className}`.trim()} {...rest}>
+  <slot />
+</div>

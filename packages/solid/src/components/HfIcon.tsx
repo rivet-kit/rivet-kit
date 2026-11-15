@@ -1,6 +1,8 @@
 import {
   getRegisteredIcon,
   isSvgPath,
+  getGlyph,
+  tokenToName,
   type IconDefinition,
   type BaseHfIconProps,
 } from "@rivet-kit/core";
@@ -20,11 +22,23 @@ export const HfIcon: Component<HfIconProps> = (props) => {
 
   const isDirectPath = createMemo(() => typeof props.name === "string" && isSvgPath(props.name));
 
+  const resolvedName = createMemo(
+    () => props.name || (props.token ? tokenToName[props.token] : undefined),
+  );
+
+  const glyph = createMemo(() =>
+    !props.path && (!props.paths || props.paths.length === 0) && !isDirectPath() && !customDef()
+      ? getGlyph(resolvedName())
+      : undefined,
+  );
+
   const pixelSize = createMemo(() =>
     typeof props.size === "number" ? `${props.size}px` : props.size || "20px",
   );
 
-  const effectiveViewBox = createMemo(() => props.viewBox || customDef()?.viewBox || "0 0 24 24");
+  const effectiveViewBox = createMemo(
+    () => props.viewBox || customDef()?.viewBox || glyph()?.viewBox || "0 0 24 24",
+  );
 
   return (
     <svg
@@ -86,13 +100,27 @@ export const HfIcon: Component<HfIconProps> = (props) => {
           !props.path &&
           (!props.paths || props.paths.length === 0) &&
           !isDirectPath() &&
-          !customDef()
+          !customDef() &&
+          glyph()
         }
       >
-        <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <circle cx="12" cy="12" r="8" />
-          <path d="M8.5 12h7" />
-        </g>
+        {(g) => (
+          <g
+            stroke={props.stroke || g().stroke || "currentColor"}
+            stroke-width={props.strokeWidth ?? g().strokeWidth ?? 1.8}
+            stroke-linecap={g().strokeLinecap}
+            stroke-linejoin={g().strokeLinejoin}
+            fill={g().fill || "none"}
+          >
+            <For each={g().elements}>
+              {(el) => {
+                if (el.tag === "circle") return <circle {...el.attrs} />;
+                if (el.tag === "rect") return <rect {...el.attrs} />;
+                return <path {...el.attrs} />;
+              }}
+            </For>
+          </g>
+        )}
       </Show>
     </svg>
   );

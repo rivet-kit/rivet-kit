@@ -1,0 +1,77 @@
+---
+import type { BaseSelectProps } from "@rivet-kit/core";
+
+export interface Props extends BaseSelectProps {
+  value?: string | number;
+  name?: string;
+  invalid?: boolean;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = "",
+  name,
+  options = [],
+  optionLabel,
+  optionValue,
+  placeholder,
+  disabled = false,
+  size,
+  invalid = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+function resolveValue(opt: unknown): string {
+  if (typeof opt === "object" && opt !== null) {
+    const rec = opt as Record<string, unknown>;
+    return optionValue ? String(rec[optionValue] ?? "") : String(rec.value ?? rec.label ?? "");
+  }
+  return String(opt ?? "");
+}
+
+function resolveLabel(opt: unknown): string {
+  if (typeof opt === "object" && opt !== null) {
+    const rec = opt as Record<string, unknown>;
+    return optionLabel ? String(rec[optionLabel] ?? "") : String(rec.label ?? rec.value ?? "");
+  }
+  return String(opt ?? "");
+}
+
+const sizeClass =
+  size === "sm" || size === "small"
+    ? "hf-input--sm"
+    : size === "lg" || size === "large"
+      ? "hf-input--lg"
+      : "";
+---
+
+<select
+  id={id}
+  name={name}
+  disabled={disabled}
+  class={`hf-select rk-select hf-input ${sizeClass} ${invalid ? "hf-input--invalid" : ""} ${className}`.trim()}
+  {...rest}
+>
+  {
+    placeholder && (
+      <option value="" disabled selected={value === ""}>
+        {placeholder}
+      </option>
+    )
+  }
+  {
+    options.map((opt) => {
+      const val = resolveValue(opt);
+      const label = resolveLabel(opt);
+      return (
+        <option value={val} selected={String(value) === val}>
+          {label}
+        </option>
+      );
+    })
+  }
+</select>

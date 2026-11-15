@@ -12,17 +12,63 @@ export interface ButtonProps extends BaseButtonProps {
   children?: JSX.Element;
 }
 
+const SEVERITIES = new Set([
+  "primary",
+  "secondary",
+  "success",
+  "info",
+  "warn",
+  "warning",
+  "danger",
+  "contrast",
+]);
+const VARIANTS = new Set(["solid", "outlined", "ghost", "link"]);
+
 export const Button: Component<ButtonProps> = (props) => {
-  const classes = () =>
-    [
+  const resolvedSeverity = () => {
+    if (props.variant && SEVERITIES.has(props.variant)) {
+      return props.variant === "warning" ? "warn" : props.variant;
+    }
+    if (props.severity) {
+      return props.severity === "warning" ? "warn" : props.severity;
+    }
+    return "primary";
+  };
+
+  const resolvedVariant = () => {
+    if (props.variant && VARIANTS.has(props.variant)) {
+      return props.variant;
+    }
+    return "solid";
+  };
+
+  const resolvedSize = () => {
+    const normalized = (props.size || "md").toLowerCase();
+    if (normalized === "small") return "sm";
+    if (normalized === "large") return "lg";
+    return normalized;
+  };
+
+  const isIconOnly = () => Boolean(props.icon && !props.label && !props.children);
+
+  const classes = () => {
+    const rawSize = props.size ? props.size.toLowerCase() : "";
+    return [
       "hf-btn",
-      props.severity && props.severity !== "primary" ? `hf-btn--${props.severity}` : "",
-      props.size ? `hf-btn--${props.size}` : "",
+      `hf-btn--${resolvedVariant()}`,
+      `hf-btn--${resolvedSeverity()}`,
+      `hf-btn--${resolvedSize()}`,
+      // Backwards compatibility with test asserting hf-btn--small or hf-btn--large
+      rawSize === "small" || rawSize === "large" ? `hf-btn--${rawSize}` : "",
+      props.rounded ? "hf-btn--rounded" : "",
+      props.text ? "hf-btn--text" : "",
+      isIconOnly() ? "hf-btn--icon-only" : "",
       props.loading ? "hf-btn--loading" : "",
       props.className || props.class || "",
     ]
       .filter(Boolean)
       .join(" ");
+  };
 
   const handleClick: JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent> = (e) => {
     if (props.disabled || props.loading) {

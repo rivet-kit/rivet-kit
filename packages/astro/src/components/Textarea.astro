@@ -1,0 +1,45 @@
+---
+import type { BaseTextareaProps } from "@rivet-kit/core";
+
+export interface Props extends BaseTextareaProps {
+  value?: string;
+  name?: string;
+  invalid?: boolean;
+  size?: "sm" | "md" | "lg" | "small" | "large";
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = "",
+  name,
+  rows = 3,
+  cols,
+  placeholder,
+  disabled = false,
+  invalid = false,
+  size,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const sizeClass =
+  size === "sm" || size === "small"
+    ? "hf-input--sm"
+    : size === "lg" || size === "large"
+      ? "hf-input--lg"
+      : "";
+---
+
+<textarea
+  id={id}
+  name={name}
+  rows={rows}
+  cols={cols}
+  placeholder={placeholder}
+  disabled={disabled}
+  class={`hf-input hf-textarea rk-textarea ${sizeClass} ${invalid ? "hf-input--invalid" : ""} ${className}`.trim()}
+  {...rest}>{value}</textarea
+>

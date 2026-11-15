@@ -1,0 +1,21 @@
+---
+import type { BaseInlineMessageProps } from "@rivet-kit/core";
+
+export interface Props extends BaseInlineMessageProps {
+  text?: string;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { severity = "info", text, class: className = "", id, ...rest } = Astro.props;
+---
+
+<span
+  id={id}
+  class={`hf-inline-message rk-inline-message hf-inline-message--${severity} ${className}`.trim()}
+  role="alert"
+  {...rest}
+>
+  <slot>{text}</slot>
+</span>

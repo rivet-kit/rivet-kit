@@ -19,24 +19,22 @@ export const Carousel = <T = unknown,>({
   const next = () => setIndex((i) => Math.min(i + 1, Math.max(value.length - numVisible, 0)));
 
   return (
-    <div
-      className={`rk-carousel relative flex items-center gap-2 overflow-hidden ${className}`.trim()}
-    >
+    <div className={`hf-carousel rk-carousel ${className}`.trim()}>
       <button
         type="button"
         disabled={index === 0}
         onClick={prev}
-        className="px-2 py-4 bg-gray-100 dark:bg-gray-800 disabled:opacity-40 rounded-lg cursor-pointer border-none z-10"
+        className="hf-carousel__prev"
       >
         ‹
       </button>
-      <div className="flex-1 overflow-hidden">
+      <div className="hf-carousel__content">
         <div
-          className="flex transition-transform duration-300 gap-4"
+          className="hf-carousel__items"
           style={{ transform: `translateX(-${index * (100 / numVisible)}%)` }}
         >
           {value.map((item, idx) => (
-            <div key={idx} style={{ minWidth: `calc(${100 / numVisible}% - 1rem)` }}>
+            <div key={idx} className="hf-carousel__item" style={{ minWidth: `calc(${100 / numVisible}% - 1rem)` }}>
               {itemTemplate ? itemTemplate(item) : null}
             </div>
           ))}
@@ -46,7 +44,7 @@ export const Carousel = <T = unknown,>({
         type="button"
         disabled={index >= value.length - numVisible}
         onClick={next}
-        className="px-2 py-4 bg-gray-100 dark:bg-gray-800 disabled:opacity-40 rounded-lg cursor-pointer border-none z-10"
+        className="hf-carousel__next"
       >
         ›
       </button>

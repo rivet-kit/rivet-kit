@@ -1,55 +1,50 @@
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { Button } from "../components/Button";
+import { Badge } from "../components/Badge";
+import { PremiumBadge } from "../components/PremiumBadge";
+import { Card } from "../components/Card";
+import { InputText } from "../components/InputText";
+import { Checkbox } from "../components/Checkbox";
+import { ToggleSwitch } from "../components/ToggleSwitch";
+import { Select } from "../components/Select";
+import { Tag } from "../components/Tag";
+import { Chip } from "../components/Chip";
+import { Avatar } from "../components/Avatar";
+import { Divider } from "../components/Divider";
+import { Dialog } from "../components/Dialog";
+import { Drawer } from "../components/Drawer";
+import { Panel } from "../components/Panel";
+import { Fieldset } from "../components/Fieldset";
+import { Toolbar } from "../components/Toolbar";
+import { Rating } from "../components/Rating";
+import { Knob } from "../components/Knob";
+import { ProgressBar } from "../components/ProgressBar";
+import { Skeleton } from "../components/Skeleton";
+import { StatsCard } from "../components/StatsCard";
+import { HfIcon } from "../components/HfIcon";
+import { Breadcrumb } from "../components/Breadcrumb";
+import { Steps } from "../components/Steps";
+import { Timeline } from "../components/Timeline";
+import { Menu } from "../components/Menu";
+import { Paginator } from "../components/Paginator";
+import { Message } from "../components/Message";
+import { InlineMessage } from "../components/InlineMessage";
 import {
-  Button,
-  Badge,
-  PremiumBadge,
-  Card,
-  InputText,
-  Checkbox,
-  ToggleSwitch,
-  Select,
-  Tag,
-  Chip,
-  Avatar,
-  Divider,
-  Dialog,
-  Drawer,
-  Panel,
-  Fieldset,
-  Toolbar,
-  Rating,
-  Knob,
-  ProgressBar,
-  Skeleton,
-  StatsCard,
-  HfIcon,
-  Breadcrumb,
-  Steps,
-  Timeline,
-  Menu,
-  Paginator,
-  Message,
-  InlineMessage,
   Accordion,
   AccordionPanel,
   AccordionHeader,
   AccordionContent,
-  Tabs,
-  TabList,
-  Tab,
-  TabPanels,
-  TabPanel,
-  DataTable,
-  Column,
-  DataView,
-  Carousel,
-  MultiSelect,
-  RadioButton,
-  useToast,
-  toastStore,
-} from "../index";
+} from "../components/Accordion";
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from "../components/Tabs";
+import { DataTable } from "../components/DataTable";
+import { Column } from "../components/Column";
+import { DataView } from "../components/DataView";
+import { Carousel } from "../components/Carousel";
+import { MultiSelect } from "../components/MultiSelect";
+import { RadioButton } from "../components/RadioButton";
+import { useToast, toastStore } from "../components/Toast";
 
 describe("@rivet-kit/react UI components", () => {
   it("renders Button with label and handles click", () => {
@@ -348,6 +343,7 @@ describe("@rivet-kit/react UI components", () => {
         />
       </>,
     );
+    fireEvent.click(screen.getByRole("combobox"));
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(2);
     const radio = screen.getByRole("radio");

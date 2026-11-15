@@ -21,19 +21,12 @@ function toggle() {
 </script>
 
 <template>
-  <fieldset
-    class="rk-fieldset p-fieldset border border-gray-200 dark:border-gray-700 rounded-lg p-4"
-  >
-    <legend
-      :class="[
-        'px-2 font-semibold text-sm text-gray-800 dark:text-gray-200',
-        toggleable ? 'cursor-pointer select-none' : '',
-      ]"
-      @click="toggle"
-    >
+  <fieldset :class="['hf-fieldset rk-fieldset', { 'hf-fieldset--toggleable': toggleable }]">
+    <legend class="hf-fieldset__legend" @click="toggle">
       <slot name="legend">{{ legend }}</slot>
+      <span v-if="toggleable" class="hf-fieldset__toggle">{{ isCollapsed ? "▼" : "▲" }}</span>
     </legend>
-    <div v-if="!isCollapsed" class="rk-fieldset__content p-fieldset-content pt-2">
+    <div v-if="!isCollapsed" class="hf-fieldset__content rk-fieldset__content">
       <slot />
     </div>
   </fieldset>

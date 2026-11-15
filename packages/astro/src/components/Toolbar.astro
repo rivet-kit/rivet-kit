@@ -1,0 +1,30 @@
+---
+import type { BaseToolbarProps } from "@rivet-kit/core";
+
+export interface Props extends BaseToolbarProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const { class: className = "", id, ...rest } = Astro.props;
+const hasCenterSlot = Astro.slots.has("center");
+---
+
+<div id={id} class={`hf-toolbar rk-toolbar ${className}`.trim()} role="toolbar" {...rest}>
+  <div class="hf-toolbar__start rk-toolbar__start">
+    <slot name="start" />
+  </div>
+  {
+    hasCenterSlot && (
+      <div class="hf-toolbar__center rk-toolbar__center">
+        <slot name="center" />
+      </div>
+    )
+  }
+  <div class="hf-toolbar__end rk-toolbar__end">
+    <slot name="end">
+      <slot />
+    </slot>
+  </div>
+</div>

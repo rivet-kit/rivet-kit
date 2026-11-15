@@ -49,7 +49,7 @@ describe("NavbarMobileMenu", () => {
       },
     });
 
-    const root = wrapper.find(".fixed");
+    const root = wrapper.find(".hf-navbar__drawer");
     await root.trigger("keydown.escape");
     expect(wrapper.emitted("close")).toHaveLength(1);
   });
@@ -65,8 +65,8 @@ describe("NavbarMobileMenu", () => {
       },
     });
 
-    // Scrim is the first overlay child with bg-black/40
-    const scrim = wrapper.find(".bg-black\\/40");
+    // Scrim is the first overlay child with backdrop
+    const scrim = wrapper.find(".hf-navbar__drawer-backdrop");
     await scrim.trigger("click");
     expect(wrapper.emitted("close")).toHaveLength(1);
 
@@ -146,6 +146,6 @@ describe("NavbarMobileMenu", () => {
       },
     });
 
-    expect(wrapper.find(".fixed").exists()).toBe(false);
+    expect(wrapper.find(".hf-navbar__drawer").exists()).toBe(false);
   });
 });

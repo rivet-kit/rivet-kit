@@ -13,6 +13,8 @@ import ToggleSwitch from "../components/ToggleSwitch.svelte";
 import Tag from "../components/Tag.svelte";
 import Avatar from "../components/Avatar.svelte";
 import Dialog from "../components/Dialog.svelte";
+import Drawer from "../components/Drawer.svelte";
+import { getGlyph } from "@rivet-kit/core";
 
 describe("Svelte 5 Components Suite", () => {
   describe("Button.svelte", () => {
@@ -117,6 +119,22 @@ describe("Svelte 5 Components Suite", () => {
       expect(svg?.getAttribute("width")).toBe("28px");
       expect(svg?.getAttribute("height")).toBe("28px");
       expect(svg?.getAttribute("aria-hidden")).toBe("true");
+      const path = svg?.querySelector("path");
+      expect(path?.getAttribute("d")).toBe(getGlyph("check").elements[0].attrs.d);
+    });
+
+    it("resolves semantic tokens and built-in glyphs from @rivet-kit/core", () => {
+      for (const iconName of ["close", "search", "chevronDown", "sun", "moon"] as const) {
+        const { container } = render(HfIcon, { props: { name: iconName } });
+        const paths = container.querySelectorAll("path, circle, rect");
+        expect(paths.length).toBeGreaterThan(0);
+      }
+      const { container: tokenContainer } = render(HfIcon, {
+        props: { token: "nav.theme.dark" },
+      });
+      expect(tokenContainer.querySelector("path")?.getAttribute("d")).toBe(
+        getGlyph("moon").elements[0].attrs.d,
+      );
     });
   });
 
@@ -188,20 +206,38 @@ describe("Svelte 5 Components Suite", () => {
     });
   });
 
-  describe("Dialog.svelte", () => {
-    it("renders dialog when visible and handles close", async () => {
+  describe("Dialog.svelte & Drawer.svelte", () => {
+    it("renders dialog when visible, locks scroll, wires aria-labelledby, and handles close", async () => {
       const handleHide = vi.fn();
-      const { container } = render(Dialog, {
+      const { container, unmount } = render(Dialog, {
         props: { visible: true, header: "Confirmation", onhide: handleHide },
       });
       const dialog = container.querySelector(".hf-dialog");
       expect(dialog).not.toBeNull();
-      expect(container.querySelector(".hf-dialog__title")?.textContent).toBe("Confirmation");
+      expect(document.body.style.overflow).toBe("hidden");
+      const titleEl = container.querySelector(".hf-dialog__title");
+      expect(titleEl?.textContent).toBe("Confirmation");
+      expect(dialog?.getAttribute("aria-labelledby")).toBe(titleEl?.getAttribute("id"));
       const closeBtn = container.querySelector(".hf-dialog__close");
       if (closeBtn) {
         await fireEvent.click(closeBtn);
         expect(handleHide).toHaveBeenCalledTimes(1);
       }
+      unmount();
+    });
+
+    it("renders Drawer when visible, locks scroll, and closes on Escape", async () => {
+      const handleHide = vi.fn();
+      const { container, unmount } = render(Drawer, {
+        props: { visible: true, header: "Nav Drawer", position: "left", onhide: handleHide },
+      });
+      const drawer = container.querySelector(".hf-drawer");
+      expect(drawer).not.toBeNull();
+      expect(drawer?.className).toContain("hf-drawer--left");
+      expect(document.body.style.overflow).toBe("hidden");
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      expect(handleHide).toHaveBeenCalledTimes(1);
+      unmount();
     });
   });
 

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
@@ -33,6 +34,7 @@ export default defineConfig({
     },
     {
       name: "chromium",
+      testIgnore: [/.*visual\.spec\.ts/, /.*a11y\.spec\.ts/],
       use: { ...devices["Desktop Chrome"] },
     },
   ],

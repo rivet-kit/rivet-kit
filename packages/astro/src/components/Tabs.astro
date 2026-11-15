@@ -1,0 +1,73 @@
+---
+import type { BaseTabsProps, TabValue } from "@rivet-kit/core";
+
+export interface TabItem {
+  value: TabValue;
+  label: string;
+  content?: string;
+  disabled?: boolean;
+}
+
+export interface Props extends BaseTabsProps {
+  items?: TabItem[];
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value,
+  defaultValue = "0",
+  items = [],
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const activeTab = value ?? (items.length > 0 ? items[0].value : defaultValue);
+---
+
+<div id={id} class={`hf-tabs rk-tabs ${className}`.trim()} {...rest}>
+  {
+    items.length > 0 && (
+      <>
+        <div role="tablist" class="hf-tabs__list rk-tablist">
+          {items.map((item) => {
+            const isActive = activeTab === item.value;
+            return (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${item.value}`}
+                aria-controls={`tabpanel-${item.value}`}
+                aria-selected={isActive ? "true" : "false"}
+                tabindex={isActive ? 0 : -1}
+                disabled={item.disabled}
+                class={`hf-tabs__tab rk-tab ${isActive ? "hf-tabs__tab--active" : ""} ${item.disabled ? "hf-tabs__tab--disabled" : ""}`.trim()}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <div class="hf-tabs__panels rk-tabpanels">
+          {items.map(
+            (item) =>
+              activeTab === item.value && (
+                <div
+                  role="tabpanel"
+                  id={`tabpanel-${item.value}`}
+                  aria-labelledby={`tab-${item.value}`}
+                  tabindex="0"
+                  class="hf-tabs__panel rk-tabpanel"
+                >
+                  {item.content ?? ""}
+                </div>
+              ),
+          )}
+        </div>
+      </>
+    )
+  }
+  <slot />
+</div>

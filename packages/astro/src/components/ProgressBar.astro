@@ -1,0 +1,39 @@
+---
+import type { BaseProgressBarProps } from "@rivet-kit/core";
+
+export interface Props extends BaseProgressBarProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = 0,
+  showValue = false,
+  mode = "determinate",
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const clamped = Math.min(Math.max(value, 0), 100);
+const modeClass = mode === "indeterminate" ? "hf-progressbar--indeterminate" : "";
+---
+
+<div
+  id={id}
+  class={`hf-progressbar rk-progressbar ${modeClass} ${className}`.trim()}
+  role="progressbar"
+  aria-valuenow={mode === "determinate" ? value : undefined}
+  {...rest}
+>
+  <div
+    class="hf-progressbar__value"
+    style={mode === "determinate" ? `width: ${clamped}%` : undefined}
+  />
+  {
+    showValue && mode === "determinate" && (
+      <span class="hf-progressbar__label">{value}%</span>
+    )
+  }
+</div>

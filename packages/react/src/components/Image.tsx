@@ -15,26 +15,26 @@ export const Image: React.FC<ImageProps> = ({
   const [showPreview, setShowPreview] = useState(false);
 
   return (
-    <>
+    <span className={`hf-image rk-image ${preview ? "hf-image--previewable" : ""} ${className}`.trim()}>
       <img
         alt={alt}
-        className={`rk-image rounded-lg max-w-full h-auto ${preview ? "cursor-pointer hover:opacity-90 transition-opacity" : ""} ${className}`.trim()}
+        className="hf-image__img"
         onClick={() => preview && setShowPreview(true)}
         {...rest}
       />
       {preview && showPreview && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 cursor-zoom-out"
+          className="hf-image__preview-mask"
           onClick={() => setShowPreview(false)}
         >
           <img
             alt={alt}
-            className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"
+            className="hf-image__preview-img"
             {...rest}
           />
         </div>
       )}
-    </>
+    </span>
   );
 };
 

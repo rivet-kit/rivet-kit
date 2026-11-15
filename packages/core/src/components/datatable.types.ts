@@ -3,7 +3,7 @@
  *
  * @template TData The shape of individual row records.
  */
-export interface BaseDataTableProps<TData = any> {
+export interface BaseDataTableProps<TData = Record<string, unknown>> {
   /**
    * Array of data records displayed across rows in the table.
    */
@@ -41,4 +41,4 @@ export interface BaseDataTableProps<TData = any> {
 /**
  * Convenience alias for BaseDataTableProps.
  */
-export type DataTableProps = BaseDataTableProps;
+export type DataTableProps<TData = Record<string, unknown>> = BaseDataTableProps<TData>;

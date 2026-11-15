@@ -46,3 +46,9 @@
   align-items: center;
   gap: 0.5rem;
 }
+
+:where(.hf-card__body),
+:where(.rk-card__body) {
+  color: var(--color-text-soft, #355645);
+  padding: 0.8rem 1.1rem 1.1rem;
+}

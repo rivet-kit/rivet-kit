@@ -23,14 +23,15 @@ export const Knob: React.FC<KnobProps> = ({
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center ${className}`.trim()}
+      className={`hf-knob rk-knob ${className}`.trim()}
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} className="transform -rotate-90">
+      <svg width={size} height={size} className="hf-knob__svg">
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
+          className="hf-knob__track"
           stroke={rangeColor}
           strokeWidth={strokeWidth}
           fill="none"
@@ -39,6 +40,7 @@ export const Knob: React.FC<KnobProps> = ({
           cx={size / 2}
           cy={size / 2}
           r={radius}
+          className="hf-knob__progress"
           stroke={valueColor}
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
@@ -47,7 +49,7 @@ export const Knob: React.FC<KnobProps> = ({
           fill="none"
         />
       </svg>
-      <span className="absolute font-bold text-sm text-gray-800 dark:text-gray-100">{value}</span>
+      <span className="hf-knob__value">{value}</span>
     </div>
   );
 };

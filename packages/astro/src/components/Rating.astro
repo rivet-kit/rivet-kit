@@ -1,0 +1,50 @@
+---
+import type { BaseRatingProps } from "@rivet-kit/core";
+
+export interface Props extends BaseRatingProps {
+  value?: number;
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  value = 0,
+  stars = 5,
+  readonly = false,
+  disabled = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  id={id}
+  role="slider"
+  aria-label="Rating"
+  aria-valuenow={value}
+  aria-valuemin={0}
+  aria-valuemax={stars}
+  aria-disabled={disabled || readonly ? "true" : undefined}
+  tabindex={disabled || readonly ? -1 : 0}
+  class={`hf-rating rk-rating ${className}`.trim()}
+  {...rest}
+>
+  {
+    Array.from({ length: stars }, (_, i) => i + 1).map((starIndex) => {
+      const active = starIndex <= value;
+      return (
+        <button
+          type="button"
+          tabindex="-1"
+          disabled={disabled || readonly}
+          aria-label={`${starIndex} of ${stars} stars`}
+          class={`hf-rating-item hf-rating__item ${active ? "hf-rating-item--active hf-rating__item--active" : ""} ${readonly ? "hf-rating-item--readonly hf-rating__item--readonly" : ""}`.trim()}
+        >
+          ★
+        </button>
+      );
+    })
+  }
+</div>

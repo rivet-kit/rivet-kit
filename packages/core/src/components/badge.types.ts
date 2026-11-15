@@ -22,5 +22,15 @@ export interface BaseBadgeProps {
    * Sizing scale of the badge.
    * @default 'md'
    */
-  size?: ComponentSize | "small" | "large" | "xlarge";
+  size?: ComponentSize | "small" | "normal" | "large" | "xlarge";
+  /**
+   * Render as a compact status dot without text.
+   * @default false
+   */
+  dot?: boolean;
+  /**
+   * Render with fully rounded pill border radius.
+   * @default false
+   */
+  pill?: boolean;
 }

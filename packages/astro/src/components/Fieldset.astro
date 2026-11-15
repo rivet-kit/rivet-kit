@@ -1,0 +1,40 @@
+---
+import type { BaseFieldsetProps } from "@rivet-kit/core";
+
+export interface Props extends BaseFieldsetProps<string> {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  legend,
+  toggleable = false,
+  collapsed = false,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+<fieldset
+  id={id}
+  class={`hf-fieldset rk-fieldset ${toggleable ? "hf-fieldset--toggleable" : ""} ${className}`.trim()}
+  {...rest}
+>
+  {
+    legend && (
+      <legend class="hf-fieldset__legend">
+        {legend}
+        {toggleable && <span class="hf-fieldset__toggle">{collapsed ? "▼" : "▲"}</span>}
+      </legend>
+    )
+  }
+  {
+    !collapsed && (
+      <div class="hf-fieldset__content">
+        <slot />
+      </div>
+    )
+  }
+</fieldset>

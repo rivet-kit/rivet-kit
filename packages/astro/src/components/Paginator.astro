@@ -1,0 +1,41 @@
+---
+import type { BasePaginatorProps } from "@rivet-kit/core";
+
+export interface Props extends BasePaginatorProps {
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  first = 0,
+  rows = 10,
+  totalRecords = 0,
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+
+const pageCount = Math.ceil(totalRecords / (rows || 1)) || 1;
+const currentPage = Math.floor(first / (rows || 1));
+---
+
+<div id={id} class={`hf-paginator rk-paginator ${className}`.trim()} {...rest}>
+  <button
+    type="button"
+    disabled={currentPage === 0}
+    class="hf-paginator__btn hf-paginator__prev"
+  >
+    ‹ Prev
+  </button>
+  <span class="hf-paginator__current">
+    Page {currentPage + 1} of {pageCount}
+  </span>
+  <button
+    type="button"
+    disabled={currentPage >= pageCount - 1}
+    class="hf-paginator__btn hf-paginator__next"
+  >
+    Next ›
+  </button>
+</div>

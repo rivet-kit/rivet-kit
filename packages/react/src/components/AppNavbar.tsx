@@ -51,27 +51,27 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
   const closeDrawer = () => setDrawerOpen(false);
 
   return (
-    <header className={`hf-navbar ${scrolled ? "hf-navbar--scrolled" : ""} ${className}`.trim()}>
-      <div className="hf-navbar__inner">
-        <div className="hf-navbar__start">
+    <header className={`hf-navbar rk-navbar ${scrolled ? "hf-navbar--scrolled" : ""} ${className}`.trim()}>
+      <div className="hf-navbar__inner rk-navbar__inner">
+        <div className="hf-navbar__start rk-navbar__start">
           {leading}
           {logo ? (
             logo
           ) : (
-            <a href={homeTo} className="hf-navbar__brand">
-              <img src={logoSrc} alt="" className="hf-navbar__brand-img" />
-              <span className="hf-navbar__brand-text">{brandName}</span>
+            <a href={homeTo} className="hf-navbar__brand rk-navbar__brand">
+              <img src={logoSrc} alt="" className="hf-navbar__brand-img rk-navbar__brand-img" />
+              <span className="hf-navbar__brand-text rk-navbar__brand-text">{brandName}</span>
             </a>
           )}
         </div>
 
         {/* Desktop Links */}
-        <nav className="hf-navbar__links">
+        <nav className="hf-navbar__links rk-navbar__links">
           {links.map((link, idx) => (
             <a
               key={idx}
               href={link.href ?? link.to ?? "#"}
-              className={`hf-navbar__link ${link.active ? "hf-navbar__link--active" : ""}`}
+              className={`hf-navbar__link rk-navbar__link ${link.active ? "hf-navbar__link--active" : ""}`.trim()}
             >
               {link.label}
             </a>
@@ -79,15 +79,15 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
         </nav>
 
         {/* Right actions */}
-        <div className="hf-navbar__actions">
+        <div className="hf-navbar__actions rk-navbar__actions">
           {!compactMobile && (
-            <div className="hf-navbar__actions-group">
+            <div className="hf-navbar__actions-group rk-navbar__actions-group">
               <Select
                 value={locale}
                 options={localeOptions}
                 onChange={onUpdateLocale}
                 aria-label={localeAriaLabel}
-                className="w-24 text-xs py-1"
+                className="hf-navbar__locale-select rk-navbar__locale-select"
               />
               <Button
                 variant="ghost"
@@ -95,18 +95,18 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
                 icon={themeIcon}
                 label={themeIcon === "moon" ? "Dark" : "Light"}
                 aria-label={themeLabel}
-                className="hf-navbar__theme-btn"
+                className="hf-navbar__theme-btn rk-navbar__theme-btn"
                 onClick={onToggleTheme}
               />
             </div>
           )}
 
-          {actions && <div className="hf-navbar__custom-actions">{actions}</div>}
+          {actions && <div className="hf-navbar__custom-actions rk-navbar__custom-actions">{actions}</div>}
 
           {/* Mobile hamburger */}
           <button
             type="button"
-            className="hf-navbar__toggle"
+            className="hf-navbar__toggle rk-navbar__toggle"
             aria-label={drawerOpen ? menuCloseLabel : menuOpenLabel}
             onClick={() => setDrawerOpen((prev) => !prev)}
           >
@@ -117,50 +117,66 @@ export const AppNavbar: React.FC<AppNavbarProps> = ({
 
       {/* Mobile Drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 top-16 z-50 bg-black/50 md:hidden flex flex-col justify-end">
-          <div className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 p-6 flex flex-col gap-4">
-            <nav className="flex flex-col gap-3">
-              {links.map((link, idx) => (
-                <a
-                  key={idx}
-                  href={link.href ?? link.to ?? "#"}
-                  onClick={closeDrawer}
-                  className={`text-base font-semibold py-1 ${
-                    link.active
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-gray-700 dark:text-gray-300"
-                  }`}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-800">
-              <Select
-                value={locale}
-                options={localeOptions}
-                onChange={(val) => {
-                  onUpdateLocale?.(val);
-                  closeDrawer();
-                }}
-                aria-label={localeAriaLabel}
-                className="w-32 text-xs"
-              />
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={themeIcon}
-                label={themeLabel}
-                className="hf-navbar__theme-btn"
-                onClick={() => {
-                  onToggleTheme?.();
-                  closeDrawer();
-                }}
-              />
+        <div className="hf-navbar__drawer rk-navbar__drawer">
+          <div className="hf-navbar__drawer-backdrop rk-navbar__drawer-backdrop" onClick={closeDrawer} />
+          <div className="hf-navbar__drawer-panel rk-navbar__drawer-panel">
+            <div className="hf-navbar__drawer-header rk-navbar__drawer-header">
+              <span className="hf-navbar__drawer-title rk-navbar__drawer-title">{brandName}</span>
+              <button
+                type="button"
+                className="hf-navbar__drawer-close rk-navbar__drawer-close"
+                aria-label="Close"
+                onClick={closeDrawer}
+              >
+                <HfIcon name="close" size={16} />
+              </button>
             </div>
+            <div className="hf-navbar__drawer-content rk-navbar__drawer-content">
+              <nav className="hf-navbar__drawer-nav rk-navbar__drawer-nav">
+                {links.map((link, idx) => (
+                  <a
+                    key={idx}
+                    href={link.href ?? link.to ?? "#"}
+                    onClick={closeDrawer}
+                    className={`hf-navbar__drawer-link rk-navbar__drawer-link ${link.active ? "hf-navbar__drawer-link--active" : ""}`.trim()}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
 
-            {drawerActions && <div className="pt-2">{drawerActions({ close: closeDrawer })}</div>}
+              <div className="hf-navbar__drawer-divider rk-navbar__drawer-divider" />
+
+              <div className="hf-navbar__drawer-footer rk-navbar__drawer-footer">
+                <Select
+                  value={locale}
+                  options={localeOptions}
+                  onChange={(val) => {
+                    onUpdateLocale?.(val);
+                    closeDrawer();
+                  }}
+                  aria-label={localeAriaLabel}
+                  className="hf-navbar__locale-select rk-navbar__locale-select"
+                />
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon={themeIcon}
+                  label={themeLabel}
+                  className="hf-navbar__theme-btn rk-navbar__theme-btn"
+                  onClick={() => {
+                    onToggleTheme?.();
+                    closeDrawer();
+                  }}
+                />
+              </div>
+
+              {drawerActions && (
+                <div className="hf-navbar__drawer-actions rk-navbar__drawer-actions">
+                  {drawerActions({ close: closeDrawer })}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

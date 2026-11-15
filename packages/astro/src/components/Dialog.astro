@@ -15,16 +15,29 @@ const {
   id,
   ...rest
 } = Astro.props;
+
+const headerId = id ? `${id}-title` : "dialog-title";
 ---
 
 {
   visible && (
-    <div id={id} class={`hf-dialog ${className}`.trim()} role="dialog" aria-modal="true" {...rest}>
+    <div
+      id={id}
+      class={`hf-dialog ${className}`.trim()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={header ? headerId : undefined}
+      {...rest}
+    >
       <div class="hf-dialog__backdrop" role="button" tabindex="-1" />
       <div class="hf-dialog__panel">
         {(header || closable) && (
           <div class="hf-dialog__header">
-            {header && <h3 class="hf-dialog__title">{header}</h3>}
+            {header && (
+              <h3 id={headerId} class="hf-dialog__title">
+                {header}
+              </h3>
+            )}
             {closable && (
               <button type="button" class="hf-dialog__close" aria-label="Close">
                 <span aria-hidden="true">&times;</span>

@@ -6,18 +6,14 @@ import {
   AccordionPanel,
   AccordionHeader,
   AccordionContent,
-  Tabs,
-  TabList,
-  Tab,
-  TabPanels,
-  TabPanel,
-  Panel,
-  Fieldset,
-  Toolbar,
-  DataTable,
-  Column,
-  DataView,
-} from "../../index";
+} from "../../components/Accordion";
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from "../../components/Tabs";
+import { Panel } from "../../components/Panel";
+import { Fieldset } from "../../components/Fieldset";
+import { Toolbar } from "../../components/Toolbar";
+import { DataTable } from "../../components/DataTable";
+import { Column } from "../../components/Column";
+import { DataView } from "../../components/DataView";
 
 describe("React Complex Panels & Layouts", () => {
   describe("Accordion", () => {

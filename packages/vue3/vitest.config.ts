@@ -12,7 +12,7 @@ if (compiler.registerTS) {
 export default defineConfig({
   plugins: [
     vue({
-      compiler: compiler as any,
+      compiler: compiler as typeof import("vue/compiler-sfc"),
       script: {
         fs: ts6.sys,
       },

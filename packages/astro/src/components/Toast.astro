@@ -1,0 +1,45 @@
+---
+import type { BaseToastProps, ToastMessage } from "@rivet-kit/core";
+
+export interface Props extends BaseToastProps {
+  messages?: ToastMessage[];
+  class?: string;
+  id?: string;
+  [key: string]: unknown;
+}
+
+const {
+  position = "top-right",
+  messages = [],
+  class: className = "",
+  id,
+  ...rest
+} = Astro.props;
+---
+
+{
+  messages.length > 0 && (
+    <div
+      id={id}
+      class={`hf-toast-container hf-toast-container--${position} ${className}`.trim()}
+      aria-live="polite"
+      aria-atomic="true"
+      {...rest}
+    >
+      {messages.map((msg) => (
+        <div
+          class={`hf-toast-item hf-toast hf-toast-item--${msg.severity}`}
+          role="alert"
+        >
+          <div class="hf-toast-content">
+            {msg.summary && <div class="hf-toast-title">{msg.summary}</div>}
+            {msg.detail && <div class="hf-toast-detail">{msg.detail}</div>}
+          </div>
+          <button type="button" aria-label="Close" class="hf-toast-close">
+            ×
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}

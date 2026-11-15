@@ -6,7 +6,7 @@ export interface FloatLabelProps
 
 export const FloatLabel: React.FC<FloatLabelProps> = ({ className = "", children, ...rest }) => {
   return (
-    <div className={`p-float-label relative block ${className}`.trim()} {...rest}>
+    <div className={`hf-floatlabel rk-floatlabel ${className}`.trim()} {...rest}>
       {children}
     </div>
   );

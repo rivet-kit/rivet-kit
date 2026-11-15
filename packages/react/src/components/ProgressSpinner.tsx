@@ -9,7 +9,7 @@ export interface ProgressSpinnerProps extends BaseProgressSpinnerProps {
 export const ProgressSpinner: React.FC<ProgressSpinnerProps> = ({ size = 32, className = "" }) => {
   return (
     <div
-      className={`inline-block animate-spin rounded-full border-2 border-emerald-600 border-t-transparent ${className}`.trim()}
+      className={`hf-progressspinner rk-progressspinner ${className}`.trim()}
       style={{ width: size, height: size }}
       role="status"
     />

@@ -51,7 +51,7 @@ function handleKeyDown(e: KeyboardEvent) {
     :aria-valuemax="stars"
     :aria-disabled="readonly"
     :tabindex="readonly ? -1 : 0"
-    class="rk-rating p-rating inline-flex items-center gap-1 outline-none focus:ring-2 focus:ring-emerald-500 rounded-lg"
+    class="hf-rating rk-rating"
     @keydown="handleKeyDown"
   >
     <button
@@ -62,9 +62,11 @@ function handleKeyDown(e: KeyboardEvent) {
       :disabled="readonly"
       :aria-label="`${star} of ${stars} stars`"
       :class="[
-        'text-lg cursor-pointer transition-colors border-none bg-transparent',
-        star <= (modelValue ?? 0) ? 'text-amber-400' : 'text-gray-300 dark:text-gray-600',
-        readonly ? 'cursor-default' : 'hover:scale-110',
+        'hf-rating-item',
+        {
+          'hf-rating-item--active': star <= (modelValue ?? 0),
+          'hf-rating-item--readonly': readonly,
+        },
       ]"
       @click="setRating(star)"
     >

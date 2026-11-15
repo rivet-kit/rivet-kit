@@ -5,7 +5,11 @@ export interface BaseStatsCardProps {
   /**
    * Explanatory metric label or title displayed above or below the value.
    */
-  label: string;
+  label?: string;
+  /**
+   * Alternative metric title alias.
+   */
+  title?: string;
   /**
    * Main statistical metric number or formatted string value.
    */
@@ -24,4 +28,17 @@ export interface BaseStatsCardProps {
    * @default false
    */
   highlight?: boolean;
+  /**
+   * Optional trend or delta indicator text/number (e.g. "+12%").
+   */
+  change?: string | number;
+  /**
+   * Direction of the trend indicator.
+   * @default 'neutral'
+   */
+  changeDirection?: "positive" | "negative" | "neutral";
+  /**
+   * Optional secondary help or description text below the label.
+   */
+  help?: string;
 }

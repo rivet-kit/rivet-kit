@@ -31,6 +31,7 @@ const props = withDefaults(defineProps<BaseStatsCardProps>(), {
   icon: "chartBar",
   color: "default",
   highlight: false,
+  changeDirection: "neutral",
 });
 
 const normalizedIcon = computed<IconName>(() => {
@@ -49,27 +50,36 @@ const iconColor = computed(() => {
   if (props.color === "red") return "#f87171";
   return "#94a3b8";
 });
+
+const swatchBg = computed(() => {
+  if (props.color === "green") return "rgba(34, 197, 94, 0.12)";
+  if (props.color === "amber") return "rgba(245, 158, 11, 0.12)";
+  if (props.color === "red") return "rgba(239, 68, 68, 0.12)";
+  return "rgba(23, 49, 36, 0.06)";
+});
 </script>
 
 <template>
-  <div
-    class="bg-slate-900 rounded-xl p-4 flex items-start gap-3"
-    :class="{ 'ring-1 ring-amber-500/50': highlight }"
-  >
-    <div
-      class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-      :class="{
-        'bg-slate-800': color === 'default',
-        'bg-green-900/50': color === 'green',
-        'bg-amber-900/50': color === 'amber',
-        'bg-red-900/50': color === 'red',
-      }"
-    >
-      <HfIcon :name="normalizedIcon" size="0.875rem" :style="{ color: iconColor }" />
+  <div :class="['hf-stats-card rk-stats-card', { 'hf-stats-card--highlight rk-stats-card--highlight': highlight }]">
+    <div class="hf-stats-card__header rk-stats-card__header">
+      <div class="hf-stats-card__icon rk-stats-card__icon" :style="{ backgroundColor: swatchBg, color: iconColor }">
+        <HfIcon :name="normalizedIcon" :size="22" />
+      </div>
+      <span
+        v-if="change !== undefined"
+        :class="[
+          'hf-stats-card__change rk-stats-card__change',
+          {
+            'hf-stats-card__change--positive rk-stats-card__change--positive': changeDirection === 'positive',
+            'hf-stats-card__change--negative rk-stats-card__change--negative': changeDirection === 'negative',
+          },
+        ]"
+      >
+        {{ change }}
+      </span>
     </div>
-    <div>
-      <div class="text-xl font-semibold text-white leading-none mb-0.5">{{ value }}</div>
-      <div class="text-xs text-slate-500">{{ label }}</div>
-    </div>
+    <div class="hf-stats-card__value rk-stats-card__value">{{ value }}</div>
+    <div class="hf-stats-card__label rk-stats-card__label">{{ label ?? title }}</div>
+    <div v-if="help" class="hf-stats-card__help rk-stats-card__help">{{ help }}</div>
   </div>
 </template>

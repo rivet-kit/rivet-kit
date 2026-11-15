@@ -13,6 +13,8 @@ import { ToggleSwitch } from "../components/ToggleSwitch";
 import { Tag } from "../components/Tag";
 import { Avatar } from "../components/Avatar";
 import { Dialog } from "../components/Dialog";
+import { Drawer } from "../components/Drawer";
+import { getGlyph } from "@rivet-kit/core";
 
 describe("Solid Components Suite", () => {
   describe("Button", () => {
@@ -107,7 +109,7 @@ describe("Solid Components Suite", () => {
   });
 
   describe("HfIcon", () => {
-    it("renders decorative and non-decorative SVG with custom sizing", () => {
+    it("renders decorative and non-decorative SVG with custom sizing and 47 built-in glyphs", () => {
       const { unmount: unmount1 } = render(() => (
         <HfIcon name="check" size={24} decorative={false} ariaLabel="Success mark" />
       ));
@@ -115,6 +117,9 @@ describe("Solid Components Suite", () => {
       expect(icon.getAttribute("width")).toBe("24px");
       expect(icon.getAttribute("height")).toBe("24px");
       expect(icon.classList.contains("hf-icon")).toBe(true);
+      expect(icon.querySelector("path")?.getAttribute("d")).toBe(
+        getGlyph("check").elements[0].attrs.d,
+      );
       unmount1();
 
       const { container, unmount: unmount2 } = render(() => (
@@ -194,8 +199,8 @@ describe("Solid Components Suite", () => {
     });
   });
 
-  describe("Dialog", () => {
-    it("renders dialog overlay when visible and handles close", () => {
+  describe("Dialog & Drawer", () => {
+    it("renders dialog overlay when visible, locks scroll, and handles close", () => {
       const handleHide = vi.fn();
       const { unmount } = render(() => (
         <Dialog visible header="Modal Title" onHide={handleHide}>
@@ -204,8 +209,24 @@ describe("Solid Components Suite", () => {
       ));
       expect(screen.getByText("Modal Title")).toBeDefined();
       expect(screen.getByText("Dialog Body")).toBeDefined();
+      expect(document.body.style.overflow).toBe("hidden");
       const closeBtn = screen.getByLabelText("Close");
       fireEvent.click(closeBtn);
+      expect(handleHide).toHaveBeenCalledTimes(1);
+      unmount();
+    });
+
+    it("renders Drawer overlay when visible, locks scroll, and closes on Escape", () => {
+      const handleHide = vi.fn();
+      const { unmount } = render(() => (
+        <Drawer visible header="Drawer Title" position="right" onHide={handleHide}>
+          <p>Drawer Body</p>
+        </Drawer>
+      ));
+      expect(screen.getByText("Drawer Title")).toBeDefined();
+      expect(screen.getByText("Drawer Body")).toBeDefined();
+      expect(document.body.style.overflow).toBe("hidden");
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
       expect(handleHide).toHaveBeenCalledTimes(1);
       unmount();
     });

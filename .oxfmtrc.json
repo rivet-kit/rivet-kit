@@ -12,6 +12,8 @@
     "playwright-report/**",
     ".stryker-tmp/**",
     "reports/**",
-    "stryker-setup-*.js"
+    "stryker-setup-*.js",
+    "rivet-kit-manifest.json",
+    ".release-please-manifest.json"
   ]
 }

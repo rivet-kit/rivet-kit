@@ -104,7 +104,7 @@ const manifest = {
   components: COMPONENTS,
 };
 
-const jsonStr = JSON.stringify(manifest, null, 2);
+const jsonStr = JSON.stringify(manifest, null, 2) + "\n";
 
 fs.mkdirSync(path.join(coreRoot, "dist"), { recursive: true });
 fs.writeFileSync(path.join(coreRoot, "dist/rivet-kit-manifest.json"), jsonStr, "utf8");

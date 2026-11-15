@@ -6,6 +6,10 @@ node_modules/
 .github/
 .github/**
 
+# Machine-generated manifests
+rivet-kit-manifest.json
+.release-please-manifest.json
+
 # Build artifacts & caches
 dist/
 .svelte-kit/

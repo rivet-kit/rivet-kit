@@ -12,8 +12,8 @@ Modern, production-grade UI components and enterprise layouts for **Vue 3** powe
 
 ## Features
 
-- **45+ Turn-key Components**: Full suite of UI primitives (`Button`, `Card`, `Badge`, `Modal`) and layout components (`AppNavbar`, `AppFooter`, `DataTable`, `StatsCard`).
-- **Universal Design Tokens**: Powered by `@rivet-kit/core` CSS custom properties with automatic light and dark mode support.
+- **48 Turn-key Components**: Full suite of UI primitives (`Button`, `Card`, `Badge`, `Dialog`) and layout components (`AppNavbar`, `AppFooter`, `DataTable`, `StatsCard`), exported with both canonical and `Rk*` aliases.
+- **Self-Contained Design Tokens & Styles**: Importing `@rivet-kit/vue3/style.css` bundles light/dark CSS custom properties and component styles automatically with zero Tailwind dependency.
 - **Strict Accessibility (WCAG 2.1 AA)**: Built-in ARIA attributes, semantic markup, keyboard interaction patterns, and zero Axe-core violations.
 - **Interchangeable Prop Contracts**: 100% API parity with `@rivet-kit/react`.
 - **First-Class Vue 3 DX**: Native `<script setup>` support, typed `v-model` bindings, scoped slots, and TypeScript 7 `vue-tsc` compatibility.
@@ -83,17 +83,18 @@ function handleSubmit() {
   <Card title="Account Settings" subtitle="Personal Profile">
     <div style="display: flex; gap: 0.5rem; align-items: center">
       <span>Plan:</span>
-      <Badge label="Enterprise" variant="info" size="sm" />
+      <Badge value="Enterprise" severity="info" size="small" />
     </div>
 
-    <p style="margin-top: 0.75rem; color: var(--hf-text-muted)">
+    <p style="margin-top: 0.75rem; color: var(--color-text-muted)">
       Update your contact information and manage security credentials.
     </p>
 
     <template #footer>
       <Button
         label="Save Changes"
-        variant="primary"
+        variant="solid"
+        severity="primary"
         size="md"
         icon="check"
         :loading="isSubmitting"
@@ -109,7 +110,7 @@ function handleSubmit() {
 ```vue
 <script setup lang="ts">
 import { ref } from "vue";
-import { Input, Checkbox, Switch, Button } from "@rivet-kit/vue3";
+import { InputText, Checkbox, ToggleSwitch, Button } from "@rivet-kit/vue3";
 
 const email = ref("");
 const rememberMe = ref(false);
@@ -118,20 +119,14 @@ const notifications = ref(true);
 
 <template>
   <form @submit.prevent>
-    <Input
-      v-model="email"
-      label="Email Address"
-      placeholder="you@domain.com"
-      type="email"
-      required
-    />
+    <InputText v-model="email" placeholder="you@domain.com" type="email" required />
 
     <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem">
-      <Checkbox v-model="rememberMe" label="Remember this device" />
-      <Switch v-model="notifications" label="Enable push alerts" />
+      <label><Checkbox v-model="rememberMe" /> Remember this device</label>
+      <ToggleSwitch v-model="notifications" aria-label="Enable push alerts" />
     </div>
 
-    <Button label="Sign In" variant="primary" style="margin-top: 1.5rem" />
+    <Button label="Sign In" variant="solid" severity="primary" style="margin-top: 1.5rem" />
   </form>
 </template>
 ```
@@ -151,7 +146,7 @@ const services = ref([
 </script>
 
 <template>
-  <div style="min-height: 100vh; background: var(--hf-bg-body)">
+  <div style="min-height: 100vh; background: var(--color-surface-ground)">
     <AppNavbar
       brand-name="CloudOps"
       home-to="/"

@@ -6,8 +6,8 @@ test.describe("Zero-Tailwind Blackbox Consumer Verification", () => {
   let htmlContent: string;
 
   test.beforeAll(() => {
+    // Load ONLY dist/style.css to verify self-contained design tokens + component styles
     const coreCss = fs.readFileSync(path.resolve("packages/core/dist/style.css"), "utf-8");
-    const themeCss = fs.readFileSync(path.resolve("packages/core/dist/theme.css"), "utf-8");
 
     htmlContent = `<!DOCTYPE html>
 <html lang="en">
@@ -15,7 +15,6 @@ test.describe("Zero-Tailwind Blackbox Consumer Verification", () => {
   <meta charset="UTF-8">
   <title>Rivet Kit Zero-Tailwind Blackbox Consumer</title>
   <style>
-    ${themeCss}
     ${coreCss}
   </style>
 </head>
@@ -96,15 +95,25 @@ test.describe("Zero-Tailwind Blackbox Consumer Verification", () => {
   test("adapts computed styles cleanly in dark mode", async ({ page }) => {
     await page.setContent(htmlContent);
 
+    const card = page.locator("#card-sample");
+    const lightBg = await card.evaluate((el) => window.getComputedStyle(el).backgroundColor);
+    expect(lightBg).toBe("rgb(255, 255, 255)");
+
     // Toggle dark mode class on html
     await page.evaluate(() => document.documentElement.classList.add("dark"));
+    const darkClassBg = await card.evaluate((el) => window.getComputedStyle(el).backgroundColor);
+    expect(darkClassBg).toBe("rgb(17, 32, 22)");
 
-    const card = page.locator("#card-sample");
-    const darkBg = await card.evaluate((el) => window.getComputedStyle(el).backgroundColor);
-    expect(darkBg).toBeDefined();
+    // Revert class and test data-theme="dark" attribute
+    await page.evaluate(() => {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.setAttribute("data-theme", "dark");
+    });
+    const darkAttrBg = await card.evaluate((el) => window.getComputedStyle(el).backgroundColor);
+    expect(darkAttrBg).toBe("rgb(17, 32, 22)");
 
     // Revert dark mode
-    await page.evaluate(() => document.documentElement.classList.remove("dark"));
+    await page.evaluate(() => document.documentElement.removeAttribute("data-theme"));
   });
 
   test("supports keyboard focus navigation and focus ring", async ({ page }) => {

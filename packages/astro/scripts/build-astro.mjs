@@ -23,8 +23,26 @@ function copyAssets(src, dest) {
 
 copyAssets("src", "dist");
 
-// 3. Copy compiled core CSS to dist/style.css so @rivet-kit/astro/style.css contains the full stylesheet
+// Preserve Astro ambient module declarations for downstream TS consumers
+const envDtsSrc = path.resolve("src/env.d.ts");
+const envDtsDist = path.resolve("dist/env.d.ts");
+if (fs.existsSync(envDtsSrc)) {
+  fs.copyFileSync(envDtsSrc, envDtsDist);
+  const indexDtsPath = path.resolve("dist/index.d.ts");
+  if (fs.existsSync(indexDtsPath)) {
+    const existing = fs.readFileSync(indexDtsPath, "utf8");
+    if (!existing.includes("./env.d.ts")) {
+      fs.writeFileSync(indexDtsPath, `/// <reference path="./env.d.ts" />\n${existing}`, "utf8");
+    }
+  }
+}
+
+// 3. Copy compiled core CSS to dist/style.css and dist/theme.css
 const coreCssPath = path.resolve("../core/dist/style.css");
 if (fs.existsSync(coreCssPath)) {
   fs.copyFileSync(coreCssPath, path.resolve("dist/style.css"));
+}
+const coreThemePath = path.resolve("../core/dist/theme.css");
+if (fs.existsSync(coreThemePath)) {
+  fs.copyFileSync(coreThemePath, path.resolve("dist/theme.css"));
 }

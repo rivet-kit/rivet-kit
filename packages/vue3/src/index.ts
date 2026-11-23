@@ -11,69 +11,141 @@ export { installRivetKit, useToast, toastStore } from "./compat";
 
 export {
   Accordion,
+  Accordion as RkAccordion,
   AccordionContent,
   AccordionHeader,
   AccordionPanel,
   Avatar,
+  Avatar as RkAvatar,
   Badge,
+  Badge as RkBadge,
   Breadcrumb,
+  Breadcrumb as RkBreadcrumb,
   Button,
+  Button as RkButton,
   Card,
+  Card as RkCard,
   Carousel,
+  Carousel as RkCarousel,
   Checkbox,
+  Checkbox as RkCheckbox,
   Chip,
+  Chip as RkChip,
   Column,
+  Column as RkColumn,
   DataTable,
+  DataTable as RkDataTable,
   DataView,
+  DataView as RkDataView,
   Dialog,
+  Dialog as RkDialog,
   Divider,
+  Divider as RkDivider,
   Drawer,
+  Drawer as RkDrawer,
   Fieldset,
+  Fieldset as RkFieldset,
   FloatLabel,
+  FloatLabel as RkFloatLabel,
   Image,
+  Image as RkImage,
   InlineMessage,
+  InlineMessage as RkInlineMessage,
   InputNumber,
+  InputNumber as RkInputNumber,
   InputText,
+  InputText as RkInputText,
   Knob,
+  Knob as RkKnob,
   Menu,
+  Menu as RkMenu,
   Message,
+  Message as RkMessage,
   MultiSelect,
+  MultiSelect as RkMultiSelect,
   Paginator,
+  Paginator as RkPaginator,
   Panel,
+  Panel as RkPanel,
   Password,
+  Password as RkPassword,
   ProgressBar,
+  ProgressBar as RkProgressBar,
   ProgressSpinner,
+  ProgressSpinner as RkProgressSpinner,
+  ProgressSpinner as Spinner,
+  ProgressSpinner as RkSpinner,
   RadioButton,
+  RadioButton as RkRadioButton,
   Rating,
+  Rating as RkRating,
   Select,
+  Select as RkSelect,
   Skeleton,
+  Skeleton as RkSkeleton,
   Slider,
+  Slider as RkSlider,
   Steps,
+  Steps as RkSteps,
   Tab,
   TabList,
   TabPanel,
   TabPanels,
   Tabs,
+  Tabs as RkTabs,
   Tag,
+  Tag as RkTag,
   Textarea,
+  Textarea as RkTextarea,
   Timeline,
+  Timeline as RkTimeline,
   Toast,
+  Toast as RkToast,
   ToggleSwitch,
+  ToggleSwitch as RkToggleSwitch,
   Toolbar,
+  Toolbar as RkToolbar,
 } from "./compat";
 
 // ─── Extended display & layout components ────────────────────────────────────
-export { default as PremiumBadge } from "./components/PremiumBadge.vue";
-export { default as StatsCard } from "./components/StatsCard.vue";
-export { default as AppNavbar } from "./components/AppNavbar.vue";
+export { default as PremiumBadge, default as RkPremiumBadge } from "./components/PremiumBadge.vue";
+export { default as StatsCard, default as RkStatsCard } from "./components/StatsCard.vue";
+export {
+  default as AppNavbar,
+  default as RkNavbar,
+  default as RkAppNavbar,
+} from "./components/AppNavbar.vue";
 export type { AppNavbarLink, AppNavbarLocaleOption } from "./components/AppNavbar.vue";
-export { default as AppFooter } from "./components/AppFooter.vue";
+export {
+  default as AppFooter,
+  default as RkFooter,
+  default as RkAppFooter,
+} from "./components/AppFooter.vue";
 export type { AppFooterLink, AppFooterColumn } from "./components/AppFooter.vue";
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
-export { default as HfIcon } from "./components/HfIcon.vue";
-export { default as RkIcon } from "./components/HfIcon.vue";
+export { default as HfIcon, default as RkIcon } from "./components/HfIcon.vue";
 export type { IconName, IconToken } from "./icons/icon.types";
+export {
+  tokenToName,
+  registerIcon,
+  registerIcons,
+  unregisterIcon,
+  clearCustomIcons,
+  getRegisteredIcon,
+  isSvgPath,
+} from "./icons/iconRegistry";
+export {
+  BUILTIN_GLYPHS,
+  getGlyph,
+  lockBodyScroll,
+  unlockBodyScroll,
+  resetBodyScrollLock,
+  getScrollLockCount,
+  trapFocus,
+  initFocus,
+  restoreFocus,
+} from "@rivet-kit/core";
 
 // ─── Composables ────────────────────────────────────────────────────────────
 export { useAppBreakpoints, APP_BREAKPOINTS } from "./composables/useAppBreakpoints";

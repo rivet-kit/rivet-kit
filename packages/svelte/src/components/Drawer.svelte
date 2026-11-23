@@ -29,7 +29,8 @@
 
   let panelEl: HTMLElement | null = $state(null);
   let prevActiveElement: HTMLElement | null = null;
-  const headerId = id ? `${id}-header` : `drawer-header-${Math.random().toString(36).substring(2, 9)}`;
+  const fallbackHeaderId = `drawer-header-${Math.random().toString(36).substring(2, 9)}`;
+  const headerId = $derived(id ? `${id}-header` : fallbackHeaderId);
 
   function close() {
     visible = false;

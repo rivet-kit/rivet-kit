@@ -1,8 +1,8 @@
 {
   "name": "@rivet-kit/solid",
   "version": "0.2.0",
-  "private": true,
-  "description": "Universal SolidJS components powered by Rivet Kit (Experimental — under active development)",
+  "private": false,
+  "description": "Rivet Kit UI components and primitives for SolidJS",
   "keywords": [
     "design-tokens",
     "rivet-kit",
@@ -20,7 +20,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -30,22 +31,25 @@
     ".": {
       "node": {
         "types": "./dist/index.d.ts",
-        "import": "./dist/server.js"
+        "import": "./dist/server.js",
+        "require": "./dist/server.cjs"
       },
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
     "./components/*": "./dist/components/*",
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./theme.css": "./dist/theme.css"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "vite build && node scripts/build-solid-server.mjs && tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css')\"",
+    "build": "vite build && node scripts/build-solid-server.mjs && tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css'); fs.copyFileSync('../core/dist/theme.css', 'dist/theme.css')\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run",
     "lint": "oxlint src --max-warnings 0"
   },
   "dependencies": {

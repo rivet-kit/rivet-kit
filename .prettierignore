@@ -6,9 +6,11 @@ node_modules/
 .github/
 .github/**
 
-# Machine-generated manifests
+# Machine-generated manifests & changelogs
 rivet-kit-manifest.json
 .release-please-manifest.json
+CHANGELOG.md
+**/CHANGELOG.md
 
 # Build artifacts & caches
 dist/

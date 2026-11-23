@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const coreRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(coreRoot, "../..");
 const srcDir = path.join(coreRoot, "src");
 const distDir = path.join(coreRoot, "dist");
 
@@ -11,11 +12,30 @@ if (!fs.existsSync(distDir)) {
   fs.mkdirSync(distDir, { recursive: true });
 }
 
-// 1. Copy theme.css and theme-dark.css
-fs.copyFileSync(path.join(srcDir, "theme.css"), path.join(distDir, "theme.css"));
-if (fs.existsSync(path.join(srcDir, "theme-dark.css"))) {
-  fs.copyFileSync(path.join(srcDir, "theme-dark.css"), path.join(distDir, "theme-dark.css"));
-}
+// 1. Read theme sources and build clean standard CSS light + dark token blocks
+const rawThemeCss = fs.readFileSync(path.join(srcDir, "theme.css"), "utf-8");
+const rawDarkCss = fs.readFileSync(path.join(srcDir, "theme-dark.css"), "utf-8");
+
+const lightTokens = rawThemeCss
+  .replace(/@import\s+["'][^"']+["'];\s*/g, "")
+  .replace(/@theme\s*\{[\s\S]*?\}\s*/g, "")
+  .trim();
+
+const darkTokens = rawDarkCss.trim();
+const combinedTokens = `${lightTokens}\n\n${darkTokens}\n`;
+const strippedTokens = combinedTokens
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\n{3,}/g, "\n\n")
+  .trim();
+
+// Standard theme.css (with Inter font import + light/dark tokens, no Tailwind @theme at-rule)
+fs.writeFileSync(
+  path.join(distDir, "theme.css"),
+  `@import "@fontsource-variable/inter/index.css";\n\n${combinedTokens}`,
+  "utf-8",
+);
+fs.writeFileSync(path.join(distDir, "theme-dark.css"), `${darkTokens}\n`, "utf-8");
+fs.writeFileSync(path.join(distDir, "tailwind-theme.css"), rawThemeCss, "utf-8");
 
 // 2. Copy modular styles directory
 const srcStyles = path.join(srcDir, "styles");
@@ -24,7 +44,7 @@ if (fs.existsSync(srcStyles)) {
   fs.cpSync(srcStyles, distStyles, { recursive: true });
 }
 
-// 3. Assemble bundled dist/style.css
+// 3. Assemble self-contained dist/style.css (tokens + all component CSS)
 const componentFiles = [
   "accordion.css",
   "avatar.css",
@@ -52,8 +72,23 @@ const componentFiles = [
   "extended.css",
 ];
 
-let bundled = `/* @rivet-kit/core — Bundled Component Styles */
+let componentsCss = "";
+for (const file of componentFiles) {
+  const filePath = path.join(srcStyles, "components", file);
+  if (fs.existsSync(filePath)) {
+    const raw = fs
+      .readFileSync(filePath, "utf-8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    componentsCss += `\n/* ${file} */\n${raw}\n`;
+  }
+}
+
+const bundled = `/* @rivet-kit/core — Self-Contained Design Tokens & Component Styles */
 @layer properties, theme, base, components, utilities;
+
+${strippedTokens}
 
 :where(.hf-icon),
 :where(.rk-icon) {
@@ -61,14 +96,22 @@ let bundled = `/* @rivet-kit/core — Bundled Component Styles */
   flex-shrink: 0;
   display: inline-block;
 }
-`;
+${componentsCss}`;
 
-for (const file of componentFiles) {
-  const filePath = path.join(srcStyles, "components", file);
-  if (fs.existsSync(filePath)) {
-    bundled += `\n/* --- ${file} --- */\n` + fs.readFileSync(filePath, "utf-8") + "\n";
+fs.writeFileSync(path.join(distDir, "style.css"), bundled, "utf-8");
+
+// 4. Synchronize self-contained CSS assets to Rust & Go packages
+const nativeAssetDirs = [
+  path.join(repoRoot, "crates/rivet-kit/assets"),
+  path.join(repoRoot, "pkg/rivetkit/assets"),
+];
+for (const assetDir of nativeAssetDirs) {
+  if (fs.existsSync(assetDir)) {
+    fs.writeFileSync(path.join(assetDir, "style.css"), bundled, "utf-8");
+    fs.writeFileSync(path.join(assetDir, "theme.css"), combinedTokens, "utf-8");
   }
 }
 
-fs.writeFileSync(path.join(distDir, "style.css"), bundled, "utf-8");
-console.log("Successfully built dist/style.css and dist/theme.css");
+console.log(
+  `Successfully built self-contained dist/style.css (${(Buffer.byteLength(bundled) / 1024).toFixed(1)} KB) and dist/theme.css`,
+);

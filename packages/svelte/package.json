@@ -1,8 +1,8 @@
 {
   "name": "@rivet-kit/svelte",
   "version": "0.2.0",
-  "private": true,
-  "description": "Universal Svelte components powered by Rivet Kit (Experimental — under active development)",
+  "private": false,
+  "description": "Rivet Kit UI components and primitives for Svelte 5",
   "keywords": [
     "design-tokens",
     "rivet-kit",
@@ -20,7 +20,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -38,7 +39,8 @@
       "svelte": "./dist/components/*.svelte",
       "default": "./dist/components/*.svelte"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./theme.css": "./dist/theme.css"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -47,7 +49,8 @@
     "typecheck": "node ./scripts/svelte-check.cjs --tsconfig ./tsconfig.json",
     "lint": "oxlint src --max-warnings 0",
     "test": "vitest run",
-    "build": "svelte-package -i src -o dist && rm -rf dist/__tests__ && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css')\""
+    "test:coverage": "vitest run",
+    "build": "svelte-package -i src -o dist && rm -rf dist/__tests__ && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css'); fs.copyFileSync('../core/dist/theme.css', 'dist/theme.css')\""
   },
   "dependencies": {
     "@rivet-kit/core": "*"

@@ -35,6 +35,7 @@ export default defineConfig({
     rollupOptions: {
       external: ["vue", "vue-router"],
       output: {
+        exports: "named",
         assetFileNames: "style.css",
         globals: {
           vue: "Vue",

@@ -1,8 +1,8 @@
 {
   "name": "@rivet-kit/astro",
   "version": "0.2.0",
-  "private": true,
-  "description": "Universal Astro components powered by Rivet Kit (Experimental — under active development)",
+  "private": false,
+  "description": "Rivet Kit UI components and primitives for Astro",
   "keywords": [
     "astro",
     "astro-components",
@@ -20,7 +20,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -33,7 +34,8 @@
       "default": "./dist/index.js"
     },
     "./components/*": "./dist/components/*",
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./theme.css": "./dist/theme.css"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
@@ -42,6 +44,7 @@
     "typecheck": "node ./scripts/astro-check.cjs",
     "lint": "oxlint src --max-warnings 0",
     "test": "vitest run",
+    "test:coverage": "vitest run",
     "build": "node ./scripts/build-astro.mjs"
   },
   "dependencies": {
@@ -56,7 +59,7 @@
     "vitest": "^5.0.4"
   },
   "peerDependencies": {
-    "astro": "^4.0.0 || ^5.0.0"
+    "astro": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "peerDependenciesMeta": {
     "astro": {

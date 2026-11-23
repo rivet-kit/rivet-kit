@@ -28,7 +28,8 @@
 
   let panelEl: HTMLElement | null = $state(null);
   let prevActiveElement: HTMLElement | null = null;
-  const headerId = id ? `${id}-header` : `dialog-header-${Math.random().toString(36).substring(2, 9)}`;
+  const fallbackHeaderId = `dialog-header-${Math.random().toString(36).substring(2, 9)}`;
+  const headerId = $derived(id ? `${id}-header` : fallbackHeaderId);
 
   function close() {
     visible = false;

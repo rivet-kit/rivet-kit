@@ -10,155 +10,181 @@ import "./style.css";
 // ─── Core UI Primitives ───────────────────────────────────────────────────────
 export {
   Accordion,
+  Accordion as RkAccordion,
   AccordionPanel,
   AccordionHeader,
   AccordionContent,
 } from "./components/Accordion";
 export type { AccordionProps, AccordionPanelProps, AccordionValue } from "./components/Accordion";
 
-export { Avatar } from "./components/Avatar";
+export { Avatar, Avatar as RkAvatar } from "./components/Avatar";
 export type { AvatarProps } from "./components/Avatar";
 
-export { Badge } from "./components/Badge";
+export { Badge, Badge as RkBadge } from "./components/Badge";
 export type { BadgeProps } from "./components/Badge";
 
-export { PremiumBadge } from "./components/PremiumBadge";
+export { PremiumBadge, PremiumBadge as RkPremiumBadge } from "./components/PremiumBadge";
 export type { PremiumBadgeProps } from "./components/PremiumBadge";
 
-export { Breadcrumb } from "./components/Breadcrumb";
+export { Breadcrumb, Breadcrumb as RkBreadcrumb } from "./components/Breadcrumb";
 export type { BreadcrumbProps, BreadcrumbItem } from "./components/Breadcrumb";
 
-export { Button } from "./components/Button";
+export { Button, Button as RkButton } from "./components/Button";
 export type { ButtonProps } from "./components/Button";
 
-export { Card } from "./components/Card";
+export { Card, Card as RkCard } from "./components/Card";
 export type { CardProps } from "./components/Card";
 
-export { Carousel } from "./components/Carousel";
+export { Carousel, Carousel as RkCarousel } from "./components/Carousel";
 export type { CarouselProps } from "./components/Carousel";
 
-export { Image } from "./components/Image";
+export { Image, Image as RkImage } from "./components/Image";
 export type { ImageProps } from "./components/Image";
 
-export { Checkbox } from "./components/Checkbox";
+export { Checkbox, Checkbox as RkCheckbox } from "./components/Checkbox";
 export type { CheckboxProps } from "./components/Checkbox";
 
-export { Chip } from "./components/Chip";
+export { Chip, Chip as RkChip } from "./components/Chip";
 export type { ChipProps } from "./components/Chip";
 
-export { Column } from "./components/Column";
+export { Column, Column as RkColumn } from "./components/Column";
 export type { ColumnProps } from "./components/Column";
 
-export { DataTable } from "./components/DataTable";
+export { DataTable, DataTable as RkDataTable } from "./components/DataTable";
 export type { DataTableProps } from "./components/DataTable";
 
-export { DataView } from "./components/DataView";
+export { DataView, DataView as RkDataView } from "./components/DataView";
 export type { DataViewProps } from "./components/DataView";
 
-export { Dialog } from "./components/Dialog";
+export { Dialog, Dialog as RkDialog } from "./components/Dialog";
 export type { DialogProps } from "./components/Dialog";
 
-export { Divider } from "./components/Divider";
+export { Divider, Divider as RkDivider } from "./components/Divider";
 export type { DividerProps } from "./components/Divider";
 
-export { Drawer } from "./components/Drawer";
+export { Drawer, Drawer as RkDrawer } from "./components/Drawer";
 export type { DrawerProps } from "./components/Drawer";
 
-export { Fieldset } from "./components/Fieldset";
+export { Fieldset, Fieldset as RkFieldset } from "./components/Fieldset";
 export type { FieldsetProps } from "./components/Fieldset";
 
-export { FloatLabel } from "./components/FloatLabel";
+export { FloatLabel, FloatLabel as RkFloatLabel } from "./components/FloatLabel";
 export type { FloatLabelProps } from "./components/FloatLabel";
 
-export { InputNumber } from "./components/InputNumber";
+export { InputNumber, InputNumber as RkInputNumber } from "./components/InputNumber";
 export type { InputNumberProps } from "./components/InputNumber";
 
-export { InputText } from "./components/InputText";
+export { InputText, InputText as RkInputText } from "./components/InputText";
 export type { InputTextProps } from "./components/InputText";
 
-export { Knob } from "./components/Knob";
+export { Knob, Knob as RkKnob } from "./components/Knob";
 export type { KnobProps } from "./components/Knob";
 
-export { Menu } from "./components/Menu";
+export { Menu, Menu as RkMenu } from "./components/Menu";
 export type { MenuProps, MenuItem } from "./components/Menu";
 
-export { InlineMessage } from "./components/InlineMessage";
+export { InlineMessage, InlineMessage as RkInlineMessage } from "./components/InlineMessage";
 export type { InlineMessageProps } from "./components/InlineMessage";
 
-export { Message } from "./components/Message";
+export { Message, Message as RkMessage } from "./components/Message";
 export type { MessageProps } from "./components/Message";
 
-export { MultiSelect } from "./components/MultiSelect";
+export { MultiSelect, MultiSelect as RkMultiSelect } from "./components/MultiSelect";
 export type { MultiSelectProps } from "./components/MultiSelect";
 
-export { Paginator } from "./components/Paginator";
+export { Paginator, Paginator as RkPaginator } from "./components/Paginator";
 export type { PaginatorProps } from "./components/Paginator";
 
-export { Panel } from "./components/Panel";
+export { Panel, Panel as RkPanel } from "./components/Panel";
 export type { PanelProps } from "./components/Panel";
 
-export { Password } from "./components/Password";
+export { Password, Password as RkPassword } from "./components/Password";
 export type { PasswordProps } from "./components/Password";
 
-export { ProgressBar } from "./components/ProgressBar";
+export { ProgressBar, ProgressBar as RkProgressBar } from "./components/ProgressBar";
 export type { ProgressBarProps } from "./components/ProgressBar";
 
-export { ProgressSpinner, Spinner } from "./components/ProgressSpinner";
+export {
+  ProgressSpinner,
+  ProgressSpinner as RkProgressSpinner,
+  Spinner,
+  Spinner as RkSpinner,
+} from "./components/ProgressSpinner";
 export type { ProgressSpinnerProps, SpinnerProps } from "./components/ProgressSpinner";
 
-export { Skeleton } from "./components/Skeleton";
+export { Skeleton, Skeleton as RkSkeleton } from "./components/Skeleton";
 export type { SkeletonProps } from "./components/Skeleton";
 
-export { RadioButton } from "./components/RadioButton";
+export { RadioButton, RadioButton as RkRadioButton } from "./components/RadioButton";
 export type { RadioButtonProps } from "./components/RadioButton";
 
-export { Rating } from "./components/Rating";
+export { Rating, Rating as RkRating } from "./components/Rating";
 export type { RatingProps } from "./components/Rating";
 
-export { Select } from "./components/Select";
+export { Select, Select as RkSelect } from "./components/Select";
 export type { SelectProps } from "./components/Select";
 
-export { Slider } from "./components/Slider";
+export { Slider, Slider as RkSlider } from "./components/Slider";
 export type { SliderProps } from "./components/Slider";
 
-export { Steps } from "./components/Steps";
+export { Steps, Steps as RkSteps } from "./components/Steps";
 export type { StepsProps, StepItem } from "./components/Steps";
 
-export { Timeline } from "./components/Timeline";
+export { Timeline, Timeline as RkTimeline } from "./components/Timeline";
 export type { TimelineProps, TimelineEvent } from "./components/Timeline";
 
-export { Tabs, TabList, Tab, TabPanels, TabPanel } from "./components/Tabs";
+export { Tabs, Tabs as RkTabs, TabList, Tab, TabPanels, TabPanel } from "./components/Tabs";
 export type { TabsProps, TabProps, TabPanelProps, TabValue } from "./components/Tabs";
 
-export { Tag } from "./components/Tag";
+export { Tag, Tag as RkTag } from "./components/Tag";
 export type { TagProps } from "./components/Tag";
 
-export { Textarea } from "./components/Textarea";
+export { Textarea, Textarea as RkTextarea } from "./components/Textarea";
 export type { TextareaProps } from "./components/Textarea";
 
-export { Toast, useToast, toastStore } from "./components/Toast";
+export { Toast, Toast as RkToast, useToast, toastStore } from "./components/Toast";
 export type { ToastProps, ToastMessage, ToastSeverity } from "./components/Toast";
 
-export { ToggleSwitch } from "./components/ToggleSwitch";
+export { ToggleSwitch, ToggleSwitch as RkToggleSwitch } from "./components/ToggleSwitch";
 export type { ToggleSwitchProps } from "./components/ToggleSwitch";
 
-export { Toolbar } from "./components/Toolbar";
+export { Toolbar, Toolbar as RkToolbar } from "./components/Toolbar";
 export type { ToolbarProps } from "./components/Toolbar";
 
 // ─── Extended display & layout components ────────────────────────────────────
-export { StatsCard } from "./components/StatsCard";
+export { StatsCard, StatsCard as RkStatsCard } from "./components/StatsCard";
 export type { StatsCardProps } from "./components/StatsCard";
 
-export { AppNavbar } from "./components/AppNavbar";
+export { AppNavbar, AppNavbar as RkNavbar, AppNavbar as RkAppNavbar } from "./components/AppNavbar";
 export type { AppNavbarProps, AppNavbarLink, AppNavbarLocaleOption } from "./components/AppNavbar";
 
-export { AppFooter } from "./components/AppFooter";
+export { AppFooter, AppFooter as RkFooter, AppFooter as RkAppFooter } from "./components/AppFooter";
 export type { AppFooterProps, AppFooterLink, AppFooterColumn } from "./components/AppFooter";
 
 // ─── Utility & Icons ─────────────────────────────────────────────────────────
 export { HfIcon, RkIcon, default as defaultIcon } from "./components/HfIcon";
 export type { HfIconProps } from "./components/HfIcon";
 export type { IconName, IconToken } from "./icons/icon.types";
+export {
+  tokenToName,
+  registerIcon,
+  registerIcons,
+  unregisterIcon,
+  clearCustomIcons,
+  getRegisteredIcon,
+  isSvgPath,
+} from "./icons/iconRegistry";
+export {
+  BUILTIN_GLYPHS,
+  getGlyph,
+  lockBodyScroll,
+  unlockBodyScroll,
+  resetBodyScrollLock,
+  getScrollLockCount,
+  trapFocus,
+  initFocus,
+  restoreFocus,
+} from "@rivet-kit/core";
 
 // ─── Composables / Hooks ─────────────────────────────────────────────────────
 export { useAppBreakpoints, APP_BREAKPOINTS } from "./composables/useAppBreakpoints";

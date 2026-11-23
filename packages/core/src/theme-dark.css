@@ -3,6 +3,7 @@
    ========================================================================== */
 :root.dark,
 .dark,
+:root[data-theme="dark"],
 [data-theme="dark"] {
   --color-surface: #0c1a10;
   --color-surface-ground: #07120a;
@@ -131,7 +132,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not(.light) {
     --color-surface: #0c1a10;
     --color-surface-ground: #07120a;
     --color-surface-card: #112016;

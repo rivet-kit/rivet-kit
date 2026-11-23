@@ -6,8 +6,10 @@ export interface PasswordProps
   extends React.InputHTMLAttributes<HTMLInputElement>, BasePasswordProps {}
 
 export const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
-  ({ toggleMask = true, className = "", disabled, ...rest }, ref) => {
+  ({ toggleMask = true, className = "", disabled, readOnly, ...rest }, ref) => {
     const [visible, setVisible] = useState(false);
+    const resolvedReadOnly =
+      readOnly ?? (rest.value !== undefined && rest.onChange === undefined ? true : undefined);
 
     return (
       <div className={`hf-password ${className}`.trim()}>
@@ -15,6 +17,7 @@ export const Password = React.forwardRef<HTMLInputElement, PasswordProps>(
           ref={ref}
           type={visible ? "text" : "password"}
           disabled={disabled}
+          readOnly={resolvedReadOnly}
           className="hf-input hf-password__input"
           {...rest}
         />

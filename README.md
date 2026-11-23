@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Packages](https://img.shields.io/badge/GitHub-Packages-orange?logo=github)](https://github.com/orgs/rivet-kit/packages)
 
-A universal, multi-framework UI component ecosystem built for high-performance TypeScript web applications. Rivet Kit delivers 45+ turn-key primitives, enterprise layout components, and design tokens with **identical, interchangeable APIs** across **Vue 3**, **React**, and future frameworks like **Astro** and **Svelte**.
+A universal, multi-framework UI component ecosystem built for high-performance TypeScript, Rust, and Go web applications. Rivet Kit delivers 48 turn-key primitives, enterprise layout components, 48 SVG glyphs, and self-contained design tokens with **identical, interchangeable APIs** across **React**, **Vue 3**, **Svelte 5**, **Astro**, **SolidJS**, **Rust**, and **Go**.
 
 ---
 
@@ -17,10 +17,10 @@ Frontend engineering teams often struggle with a painful choice between **bare-b
 
 | Dimension                   | **Rivet Kit**                                                    | **Ark UI / Zag.js**               | **Radix Themes**               | **Tailwind Catalyst**    | **Headless UI**                   |
 | :-------------------------- | :--------------------------------------------------------------- | :-------------------------------- | :----------------------------- | :----------------------- | :-------------------------------- |
-| **Framework Support**       | **Vue 3 + React + Astro** (via `@rivet-kit/core`)                | React, Vue, Solid                 | **React ONLY**                 | **React ONLY**           | React & Vue (divergent APIs)      |
-| **Visual Aesthetics**       | **Pre-styled, modern dark/light system** with HSL tokens         | **None** (100% unstyled headless) | Styled (Radix theme)           | Tailwind classes         | **None** (100% unstyled)          |
+| **Framework Support**       | **React + Vue 3 + Svelte 5 + Astro + SolidJS + Rust + Go**       | React, Vue, Solid                 | **React ONLY**                 | **React ONLY**           | React & Vue (divergent APIs)      |
+| **Visual Aesthetics**       | **Pre-styled, modern dark/light system** with self-contained CSS | **None** (100% unstyled headless) | Styled (Radix theme)           | Tailwind classes         | **None** (100% unstyled)          |
 | **Enterprise Layouts**      | **Yes** (`AppNavbar`, `AppFooter`, `DataTable`, `StatsCard`)     | **No** (atomic controls only)     | **No** (basic containers only) | Basic templates          | **No** (only ~10 small controls)  |
-| **Component Catalog**       | **45+ components** (Forms, Data, Menus, Navbars, Toasts)         | ~25 atomic primitives             | ~30 components                 | ~15 components           | **~10 components** (tiny catalog) |
+| **Component Catalog**       | **48 components** (Forms, Data, Menus, Navbars, Toasts)          | ~25 atomic primitives             | ~30 components                 | ~15 components           | **~10 components** (tiny catalog) |
 | **API Uniformity**          | **100% interchangeable** via `@rivet-kit/core`                   | Diverges per adapter              | N/A (React only)               | N/A (React only)         | Inconsistent prop conventions     |
 | **Icon Catalog & Registry** | **Built-in semantic tokens** (`IconName`, `IconToken`)           | **None**                          | Fixed palette                  | Unbundled Heroicons      | **None**                          |
 | **Distribution Model**      | **SemVer npm package ecosystem**                                 | npm package                       | npm package                    | **Copy-paste code dump** | npm package                       |
@@ -48,27 +48,29 @@ Frontend engineering teams often struggle with a painful choice between **bare-b
 
 ---
 
-## 📦 Packages in This Monorepo
+## 📦 Packages & Ecosystem Targets
 
-| Package                                  | Status                                   | Version | Description                                                      |
-| :--------------------------------------- | :--------------------------------------- | :------ | :--------------------------------------------------------------- |
-| [`@rivet-kit/core`](./packages/core)     | **Foundation / Active**                  | `0.1.0` | Canonical type specifications, design tokens, and icon contracts |
-| [`@rivet-kit/vue3`](./packages/vue3)     | **Production Candidate** (DoD hardening) | `0.2.0` | UI primitives, components, and layout templates for Vue 3        |
-| [`@rivet-kit/react`](./packages/react)   | **Production Candidate** (DoD hardening) | `0.2.0` | UI primitives, components, and layout templates for React        |
-| [`@rivet-kit/astro`](./packages/astro)   | **Experimental** (Quarantined)           | `0.1.0` | Zero-JS SSR UI primitives and layout templates for Astro         |
-| [`@rivet-kit/svelte`](./packages/svelte) | **Experimental** (Quarantined)           | `0.1.0` | Reactive UI primitives and layout templates for Svelte 5         |
-| [`@rivet-kit/solid`](./packages/solid)   | **Experimental** (Quarantined)           | `0.1.0` | High-performance reactive UI primitives for SolidJS              |
+| Package / Crate / Module                 | Status     | Version | Description                                                                     |
+| :--------------------------------------- | :--------- | :------ | :------------------------------------------------------------------------------ |
+| [`@rivet-kit/core`](./packages/core)     | **Stable** | `0.2.0` | Canonical type specifications, design tokens, CSS, and 48 icon glyphs           |
+| [`@rivet-kit/react`](./packages/react)   | **Stable** | `0.3.0` | UI primitives, components, and layout templates for React 18 & 19               |
+| [`@rivet-kit/vue3`](./packages/vue3)     | **Stable** | `0.3.0` | UI primitives, components, and layout templates for Vue 3                       |
+| [`@rivet-kit/svelte`](./packages/svelte) | **Stable** | `0.2.0` | Native Svelte 5 runes UI primitives and layout templates                        |
+| [`@rivet-kit/astro`](./packages/astro)   | **Stable** | `0.2.0` | Zero-JS SSR UI primitives and layout templates for Astro                        |
+| [`@rivet-kit/solid`](./packages/solid)   | **Stable** | `0.2.0` | Fine-grained reactive UI primitives (client & SSR) for SolidJS                  |
+| [`crates/rivet-kit`](./crates/rivet-kit) | **Stable** | `0.1.0` | Official Rust crate with typed tokens, embedded CSS, and SVG/HTML helpers       |
+| [`pkg/rivetkit`](./pkg/rivetkit)         | **Stable** | `0.1.0` | Official Go module with typed tokens, embedded CSS, and `html/template` helpers |
 
 ---
 
 ## 🚀 Quickstart & Interchangeable API
 
-Rivet Kit components share identical prop signatures across frameworks:
+Rivet Kit components share identical prop signatures across frameworks (and support both `<Button />` and `<RkButton />` aliases in every JS/TS adapter):
 
 ### React
 
 ```tsx
-import { Button, AppNavbar, StatsCard, DataTable, Column } from "@rivet-kit/react";
+import { Button, AppNavbar, StatsCard } from "@rivet-kit/react";
 import "@rivet-kit/react/style.css";
 
 export function Dashboard() {
@@ -86,7 +88,7 @@ export function Dashboard() {
         menuCloseLabel="Close Menu"
       />
       <StatsCard label="Active Nodes" value={142} icon="chartBar" color="green" highlight />
-      <Button label="Deploy Cluster" variant="primary" size="md" icon="check" />
+      <Button label="Deploy Cluster" variant="solid" severity="primary" size="md" icon="check" />
     </>
   );
 }
@@ -96,7 +98,7 @@ export function Dashboard() {
 
 ```vue
 <script setup lang="ts">
-import { Button, AppNavbar, StatsCard, DataTable, Column } from "@rivet-kit/vue3";
+import { Button, AppNavbar, StatsCard } from "@rivet-kit/vue3";
 import "@rivet-kit/vue3/style.css";
 </script>
 
@@ -113,7 +115,7 @@ import "@rivet-kit/vue3/style.css";
     menu-close-label="Close Menu"
   />
   <StatsCard label="Active Nodes" :value="142" icon="chartBar" color="green" highlight />
-  <Button label="Deploy Cluster" variant="primary" size="md" icon="check" />
+  <Button label="Deploy Cluster" variant="solid" severity="primary" size="md" icon="check" />
 </template>
 ```
 
@@ -213,11 +215,13 @@ Rivet Kit is built with high-velocity, modern tooling and strict quality gates:
 - **Vite 8** bundle engine
 - **OxLint** linting with 0 warnings policy
 - **OxFmt** high-speed code formatting
-- **Vitest** with 410+ comprehensive unit, contract, and parity tests (>95% coverage)
-- **Playwright + Axe** automated WCAG 2.1 AA accessibility validation
+- **Vitest** unit, contract, and cross-framework parity tests
+- **Playwright + Axe** automated WCAG 2.1 AA accessibility & functional E2E validation
 - **Playwright Visual Regression** multi-viewport golden snapshot suites
-- **Stryker Mutator** mutation testing (>90% mutation kill rate)
-- **CSS Architecture Validator** ensuring 100% tokenized `--hf-*` styles
+- **Blackbox Consumer & SSR Suites** verifying `npm pack` tarballs and 144 pure-Node SSR component renders
+- **Rust & Go Ecosystem Parity** verified via `cargo test`, `go test ./...`, and cross-language BEM assertions
+- **Stryker Mutator** mutation testing across core and adapters
+- **CSS Architecture Validator** ensuring self-contained tokenized styles with zero Tailwind runtime dependency
 - **Release Please** for automated SemVer tags and changelogs
 
 ```bash
@@ -230,17 +234,21 @@ npm run format:check
 # Run TypeScript typechecks across all packages
 npm run typecheck
 
-# Run all unit and contract tests with coverage
-npm run test:coverage
+# Run all workspace tests with coverage
+npm run test:ci
 
 # Run cross-framework parity tests
 npm run test:parity
 
-# Run automated WCAG 2.1 AA accessibility tests
+# Run automated WCAG 2.1 AA accessibility & E2E tests
 npm run test:a11y
+npm run test:e2e
 
-# Run multi-viewport visual regression tests
-npm run test:visual
+# Run blackbox consumer, bundle budget & SSR tests
+npm run test:blackbox
+
+# Run Rust & Go ecosystem parity tests
+npm run test:ecosystem
 
 # Run mutation testing
 npm run test:mutation

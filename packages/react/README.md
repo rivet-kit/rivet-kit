@@ -12,8 +12,8 @@ Modern, production-grade UI components and enterprise layouts for **React 18 & 1
 
 ## Features
 
-- **45+ Turn-key Components**: From atomic controls (`Button`, `Badge`, `Input`) to enterprise dashboard layouts (`AppNavbar`, `AppFooter`, `DataTable`, `StatsCard`).
-- **Universal Design Tokens**: Powered by `@rivet-kit/core` CSS custom properties with instant dark/light mode switching.
+- **48 Turn-key Components**: From atomic controls (`Button`, `Badge`, `InputText`) to enterprise dashboard layouts (`AppNavbar`, `AppFooter`, `DataTable`, `StatsCard`), exported with both canonical and `Rk*` aliases.
+- **Self-Contained Design Tokens & Styles**: Importing `@rivet-kit/react/style.css` includes all light/dark CSS custom properties and component styles automatically with zero Tailwind dependency.
 - **Strict Accessibility (WCAG 2.1 AA)**: Built-in ARIA attributes, keyboard navigation, high contrast focus rings, and automated Axe testing.
 - **Interchangeable Prop Contracts**: Identical API signatures to `@rivet-kit/vue3` for seamless cross-framework knowledge transfer.
 - **Zero-Any TypeScript 7**: Full type-safety across all props, slots, and callbacks.
@@ -73,7 +73,8 @@ export function UserProfile() {
       footer={
         <Button
           label="Save Profile"
-          variant="primary"
+          variant="solid"
+          severity="primary"
           size="md"
           icon="check"
           loading={loading}
@@ -86,9 +87,9 @@ export function UserProfile() {
     >
       <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
         <span>Status:</span>
-        <Badge label="Active" variant="success" size="sm" />
+        <Badge value="Active" severity="success" size="small" />
       </div>
-      <p style={{ marginTop: "0.75rem", color: "var(--hf-text-muted)" }}>
+      <p style={{ marginTop: "0.75rem", color: "var(--color-text-muted)" }}>
         Manage access controls, notifications, and integration settings.
       </p>
     </Card>
@@ -110,7 +111,7 @@ const metrics = [
 
 export function Dashboard() {
   return (
-    <div style={{ minHeight: "100vh", background: "var(--hf-bg-body)" }}>
+    <div style={{ minHeight: "100vh", background: "var(--color-surface-ground)" }}>
       <AppNavbar
         brandName="CloudOps"
         homeTo="/"

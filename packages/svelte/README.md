@@ -1,9 +1,6 @@
 # @rivet-kit/svelte
 
-Universal Svelte components powered by Rivet Kit.
-
-> [!WARNING]
-> **Experimental Adapter**: `@rivet-kit/svelte` is currently under active modernization for Svelte 5 runes (`$state`, `$props`) and is quarantined from production releases. For production applications, please use [`@rivet-kit/react`](../react) or [`@rivet-kit/vue3`](../vue3).
+Production-ready Svelte 5 runes UI components and enterprise primitives powered by Rivet Kit.
 
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-orange?logo=svelte)](https://svelte.dev/)
 [![TypeScript 7](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -13,52 +10,50 @@ Universal Svelte components powered by Rivet Kit.
 
 ## Overview
 
-`@rivet-kit/svelte` provides Svelte component implementations of canonical Rivet Kit primitives, consuming design tokens and contracts from `@rivet-kit/core`.
+`@rivet-kit/svelte` provides 48 native Svelte 5 rune-powered components implementing canonical Rivet Kit primitives, consuming self-contained design tokens, component CSS, and icon contracts from `@rivet-kit/core`.
 
 ### Features
 
-- Native Svelte 5 component architecture
-- Consistent design tokens via `@rivet-kit/core/theme.css`
-- Universal prop conventions matching React and Vue 3 adapters
-- Clean zero-dependency build setup
+- All 48 Rivet Kit components (`Accordion` through `Toolbar`) plus `Rk*` aliases
+- Native Svelte 5 `$props()`, `$bindable()`, `$state()`, and `$derived()` architecture
+- Self-contained stylesheet via `@rivet-kit/svelte/style.css` (includes light & dark tokens)
+- Universal prop conventions matching React, Vue 3, Astro, and SolidJS adapters
 
 ---
 
-## Preview Usage (Development)
+## Installation
+
+```bash
+npm install @rivet-kit/svelte @rivet-kit/core
+```
+
+---
+
+## Usage
 
 ```svelte
 <script lang="ts">
   import { Button, Card, Badge } from "@rivet-kit/svelte";
-  import "@rivet-kit/core/theme.css";
-  import "@rivet-kit/core/style.css";
+  import "@rivet-kit/svelte/style.css";
 
   let count = $state(0);
 </script>
 
-<Card title="Svelte Counter" subtitle="Experimental Component">
+<Card title="Svelte Counter" subtitle="Native Svelte 5 Runes">
   <p>Current count: {count}</p>
-  <Badge label={count > 0 ? "Positive" : "Zero"} variant="info" />
+  <Badge value={count > 0 ? "Positive" : "Zero"} severity="info" />
 
   {#snippet footer()}
     <Button
       label="Increment"
-      variant="primary"
+      variant="solid"
+      severity="primary"
       size="md"
       onclick={() => count++}
     />
   {/snippet}
 </Card>
 ```
-
----
-
-## Roadmap & Parity
-
-Tracking and modernization work is active under **PLAN-007** of the Rivet Kit roadmap:
-
-- Upgrade all legacy Svelte 4 slot patterns to Svelte 5 snippets
-- Adopt `$props()` and `$state()` runes across all 45+ components
-- Establish 100% test parity with Vue and React suites
 
 ---
 

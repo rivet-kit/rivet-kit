@@ -7,11 +7,15 @@ export interface TextareaProps
     BaseTextareaProps {}
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className = "", rows = 3, ...rest }, ref) => {
+  ({ className = "", rows = 3, readOnly, ...rest }, ref) => {
+    const resolvedReadOnly =
+      readOnly ?? (rest.value !== undefined && rest.onChange === undefined ? true : undefined);
+
     return (
       <textarea
         ref={ref}
         rows={rows}
+        readOnly={resolvedReadOnly}
         className={`hf-input hf-textarea ${className}`.trim()}
         {...rest}
       />

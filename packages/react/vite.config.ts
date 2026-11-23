@@ -20,6 +20,7 @@ export default defineConfig({
     rollupOptions: {
       external: ["react", "react-dom", "react/jsx-runtime"],
       output: {
+        exports: "named",
         assetFileNames: "style.css",
         globals: {
           react: "React",

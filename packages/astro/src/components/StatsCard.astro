@@ -2,47 +2,69 @@
 import type { BaseStatsCardProps } from "@rivet-kit/core";
 import HfIcon from "./HfIcon.astro";
 
-export interface Props extends BaseStatsCardProps {
+export interface Props extends Partial<BaseStatsCardProps> {
+  value: string | number;
+  helpText?: string;
   class?: string;
+  className?: string;
   id?: string;
   [key: string]: unknown;
 }
 
 const {
   label,
+  title,
   value,
   icon,
+  help,
   helpText,
   color = "green",
   highlight = false,
-  class: className = "",
+  change,
+  changeDirection = "neutral",
+  class: classProp = "",
+  className = "",
   id,
   ...rest
 } = Astro.props;
+
+const resolvedLabel = label ?? title ?? "";
+const resolvedHelp = help ?? helpText;
+const changeClass =
+  changeDirection === "positive"
+    ? "hf-stats-card__change--positive rk-stats-card__change--positive"
+    : changeDirection === "negative"
+      ? "hf-stats-card__change--negative rk-stats-card__change--negative"
+      : "";
 ---
 
 <div
   id={id}
-  class={`hf-stats-card ${highlight ? "hf-stats-card--highlight" : ""} ${className}`.trim()}
+  class={`hf-stats-card rk-stats-card ${highlight ? "hf-stats-card--highlight rk-stats-card--highlight" : ""} ${classProp} ${className}`.trim()}
   data-color={color}
   {...rest}
 >
-  <div class="hf-stats-card__header">
-    <span class="hf-stats-card__label">
-      {label}
+  <div class="hf-stats-card__header rk-stats-card__header">
+    <span class="hf-stats-card__label rk-stats-card__label">
+      {resolvedLabel}
     </span>
+    {change !== undefined && (
+      <span class={`hf-stats-card__change rk-stats-card__change ${changeClass}`.trim()}>
+        {change}
+      </span>
+    )}
     {icon && (
-      <span class="hf-stats-card__icon" aria-hidden="true">
+      <span class="hf-stats-card__icon rk-stats-card__icon" aria-hidden="true">
         <HfIcon name={icon} size={20} />
       </span>
     )}
   </div>
-  <div class="hf-stats-card__value">
+  <div class="hf-stats-card__value rk-stats-card__value">
     {value}
   </div>
-  {helpText && (
-    <div class="hf-stats-card__help">
-      {helpText}
+  {resolvedHelp && (
+    <div class="hf-stats-card__help rk-stats-card__help">
+      {resolvedHelp}
     </div>
   )}
   <slot />

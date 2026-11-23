@@ -1,5 +1,6 @@
 import type { BaseBadgeProps } from "@rivet-kit/core";
 import type { Component, JSX } from "solid-js";
+import { Show } from "solid-js";
 
 export interface BadgeProps extends BaseBadgeProps {
   id?: string;
@@ -12,8 +13,11 @@ export const Badge: Component<BadgeProps> = (props) => {
   const classes = () =>
     [
       "hf-badge",
-      props.severity && props.severity !== "primary" ? `hf-badge--${props.severity}` : "",
+      "rk-badge",
+      `hf-badge--${props.severity || "primary"}`,
       props.size ? `hf-badge--${props.size}` : "",
+      props.dot ? "hf-badge--dot" : "",
+      props.pill ? "hf-badge--pill" : "",
       props.className || props.class || "",
     ]
       .filter(Boolean)
@@ -21,8 +25,10 @@ export const Badge: Component<BadgeProps> = (props) => {
 
   return (
     <span id={props.id} class={classes()}>
-      {props.value}
-      {props.children}
+      <Show when={!props.dot}>
+        {props.value}
+        {props.children}
+      </Show>
     </span>
   );
 };

@@ -62,6 +62,7 @@ export { default as Tag, default as RkTag } from "./components/Tag.svelte";
 export { default as Textarea, default as RkTextarea } from "./components/Textarea.svelte";
 export { default as Timeline, default as RkTimeline } from "./components/Timeline.svelte";
 export { default as Toast, default as RkToast } from "./components/Toast.svelte";
+export { useToast, toastStore } from "./toastStore";
 export {
   default as ToggleSwitch,
   default as RkToggleSwitch,

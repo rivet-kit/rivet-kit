@@ -1,11 +1,15 @@
 ---
 import type { AppNavbarLink, BaseAppNavbarProps } from "@rivet-kit/core";
+import HfIcon from "./HfIcon.astro";
 
 export interface Props extends Partial<BaseAppNavbarProps> {
   brandName?: string;
   logoSrc?: string;
+  homeTo?: string;
   links?: AppNavbarLink[];
+  activePath?: string;
   class?: string;
+  className?: string;
   id?: string;
   [key: string]: unknown;
 }
@@ -13,28 +17,41 @@ export interface Props extends Partial<BaseAppNavbarProps> {
 const {
   brandName = "Rivet Kit",
   logoSrc,
+  homeTo = "/",
   links = [],
+  locale = "",
+  localeOptions = [],
+  localeAriaLabel = "Select Language",
+  themeIcon,
+  themeLabel = "Toggle theme",
+  menuOpenLabel = "Open navigation menu",
+  compactMobile = false,
   activePath = "/",
-  class: className = "",
+  class: classProp = "",
+  className = "",
   id,
   ...rest
 } = Astro.props;
 ---
 
-<header id={id} class={`hf-navbar rk-navbar ${className}`.trim()} {...rest}>
+<header id={id} class={`hf-navbar rk-navbar ${classProp} ${className}`.trim()} {...rest}>
   <div class="hf-navbar__inner rk-navbar__inner">
-    <div class="hf-navbar__brand rk-navbar__brand">
+    <div class="hf-navbar__start rk-navbar__start">
       <slot name="brand">
-        {
-          logoSrc && (
-            <img
-              src={logoSrc}
-              alt=""
-              class="hf-navbar__logo hf-navbar__brand-img rk-navbar__brand-img"
-            />
-          )
-        }
-        <span class="hf-navbar__title hf-navbar__brand-text rk-navbar__brand-text">{brandName}</span>
+        <a href={homeTo || "/"} class="hf-navbar__brand rk-navbar__brand">
+          {
+            logoSrc && (
+              <img
+                src={logoSrc}
+                alt=""
+                class="hf-navbar__logo hf-navbar__brand-img rk-navbar__brand-img"
+              />
+            )
+          }
+          <span class="hf-navbar__title hf-navbar__brand-text rk-navbar__brand-text">
+            {brandName}
+          </span>
+        </a>
       </slot>
     </div>
     <nav class="hf-navbar__nav hf-navbar__links rk-navbar__links">
@@ -46,7 +63,7 @@ const {
             return (
               <a
                 href={href}
-                class={`hf-navbar__link rk-navbar__link ${isActive ? "hf-navbar__link--active" : ""}`.trim()}
+                class={`hf-navbar__link rk-navbar__link ${isActive ? "hf-navbar__link--active rk-navbar__link--active" : ""}`.trim()}
               >
                 {link.label}
               </a>
@@ -57,7 +74,42 @@ const {
       <slot />
     </nav>
     <div class="hf-navbar__actions rk-navbar__actions">
+      {(localeOptions.length > 0 || themeIcon) && (
+        <div class="hf-navbar__actions-group rk-navbar__actions-group">
+          {localeOptions.length > 0 && (
+            <select
+              aria-label={localeAriaLabel}
+              class={`hf-select hf-input hf-navbar__locale-select rk-navbar__locale-select ${compactMobile ? "hf-navbar__locale-select--compact rk-navbar__locale-select--compact" : ""}`.trim()}
+            >
+              {localeOptions.map((opt) => (
+                <option value={opt.value} selected={opt.value === locale}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          )}
+          {themeIcon && (
+            <button
+              type="button"
+              aria-label={themeLabel}
+              class={`hf-navbar__theme-btn rk-navbar__theme-btn ${compactMobile ? "hf-navbar__theme-btn--compact rk-navbar__theme-btn--compact" : ""}`.trim()}
+            >
+              <HfIcon name={themeIcon} size={16} />
+              <span>{themeIcon === "moon" ? "Dark" : "Light"}</span>
+            </button>
+          )}
+        </div>
+      )}
       <slot name="actions" />
+      {compactMobile && (
+        <button
+          type="button"
+          class="hf-navbar__toggle rk-navbar__toggle"
+          aria-label={menuOpenLabel}
+        >
+          <HfIcon name="menu" size={20} />
+        </button>
+      )}
     </div>
   </div>
 </header>

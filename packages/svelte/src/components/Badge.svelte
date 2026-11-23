@@ -2,11 +2,9 @@
   import type { BaseBadgeProps } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
 
-  interface Props {
-    value?: string | number;
-    severity?: BaseBadgeProps["severity"];
-    size?: BaseBadgeProps["size"];
+  interface Props extends BaseBadgeProps {
     class?: string;
+    className?: string;
     children?: Snippet;
     [key: string]: unknown;
   }
@@ -15,7 +13,10 @@
     value,
     severity = "primary",
     size,
-    class: className = "",
+    dot = false,
+    pill = false,
+    class: classProp = "",
+    className = "",
     children,
     ...restProps
   }: Props = $props();
@@ -23,8 +24,12 @@
   const classes = $derived(
     [
       "hf-badge",
-      severity !== "primary" ? `hf-badge--${severity}` : "",
+      "rk-badge",
+      severity ? `hf-badge--${severity}` : "",
       size ? `hf-badge--${size}` : "",
+      dot ? "hf-badge--dot" : "",
+      pill ? "hf-badge--pill" : "",
+      classProp,
       className,
     ]
       .filter(Boolean)
@@ -33,10 +38,10 @@
 </script>
 
 <span class={classes} {...restProps}>
-  {#if value !== undefined}
+  {#if !dot && value !== undefined}
     {value}
   {/if}
-  {#if children}
+  {#if !dot && children}
     {@render children()}
   {/if}
 </span>

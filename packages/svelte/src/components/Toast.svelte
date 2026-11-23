@@ -1,37 +1,60 @@
 <script lang="ts">
   import type { BaseToastProps, ToastMessage } from "@rivet-kit/core";
+  import { toastStore } from "../toastStore";
 
   interface Props extends BaseToastProps {
     messages?: ToastMessage[];
     onclose?: (id: number) => void;
     class?: string;
+    className?: string;
     [key: string]: unknown;
   }
 
   let {
     position = "top-right",
-    messages = $bindable([]),
+    messages = $bindable(),
     onclose,
-    class: className = "",
+    class: classProp = "",
+    className = "",
     ...restProps
   }: Props = $props();
 
+  let storeMessages = $state<ToastMessage[]>(toastStore.getMessages());
+
+  $effect(() => {
+    const unsubscribe = toastStore.subscribe((next) => {
+      storeMessages = next;
+    });
+    return unsubscribe;
+  });
+
+  const activeMessages = $derived(messages ?? storeMessages);
+
   function remove(id: number) {
-    messages = messages.filter((m) => m.id !== id);
+    if (messages !== undefined) {
+      messages = messages.filter((m) => m.id !== id);
+    } else {
+      toastStore.remove(id);
+    }
     onclose?.(id);
   }
 </script>
 
-{#if messages.length > 0}
+{#if activeMessages.length > 0}
   <div
-    class={`hf-toast-container hf-toast-container--${position} ${className}`.trim()}
+    class={`hf-toast-container rk-toast-container hf-toast-container--${position} ${classProp} ${className}`.trim()}
     aria-live="polite"
     aria-atomic="true"
     {...restProps}
   >
-    {#each messages as msg (msg.id)}
-      <div class={`hf-toast-item hf-toast hf-toast-item--${msg.severity}`} role="alert">
-        <div class="hf-toast-content">
+    {#each activeMessages as msg (msg.id)}
+      <div
+        class={`hf-toast-item hf-toast rk-toast-item hf-toast-item--${msg.severity}`}
+        role="alert"
+        onmouseenter={() => toastStore.pause(msg.id)}
+        onmouseleave={() => toastStore.resume(msg.id)}
+      >
+        <div class="hf-toast-content rk-toast-content">
           {#if msg.summary}
             <div class="hf-toast-title">{msg.summary}</div>
           {/if}

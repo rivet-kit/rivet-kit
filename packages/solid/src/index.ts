@@ -101,6 +101,7 @@ export {
   type ToastMessage,
   type ToastSeverity,
 } from "./components/Toast";
+export { useToast, toastStore } from "./toastStore";
 export { ToggleSwitch, RkToggleSwitch, type ToggleSwitchProps } from "./components/ToggleSwitch";
 export { Toolbar, RkToolbar, type ToolbarProps } from "./components/Toolbar";
 

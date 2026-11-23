@@ -97,3 +97,48 @@ func TestEmbeddedCSS(t *testing.T) {
 		t.Fatal("expected embedded CSS to contain theme variables")
 	}
 }
+
+func TestAll48Components(t *testing.T) {
+	if len(rivetkit.Components) != 48 {
+		t.Fatalf("expected 48 components, got %d", len(rivetkit.Components))
+	}
+	for _, spec := range rivetkit.Components {
+		resolved, ok := rivetkit.GetComponentSpec(spec.Name)
+		if !ok {
+			t.Fatalf("expected component %s to resolve", spec.Name)
+		}
+		if resolved != spec {
+			t.Fatalf("spec mismatch for %s", spec.Name)
+		}
+		html := string(rivetkit.RenderComponent(spec.Name, "div", "", "ok"))
+		if !strings.Contains(html, spec.Bem) || !strings.Contains(html, spec.Rk) {
+			t.Fatalf("expected %s to render dual classes (%s, %s), got %s", spec.Name, spec.Bem, spec.Rk, html)
+		}
+	}
+}
+
+func TestExtendedRenderers(t *testing.T) {
+	checks := []struct {
+		name string
+		html string
+		want string
+	}{
+		{"Tag", string(rivetkit.RenderTag(rivetkit.TagProps{Value: "v1", Severity: rivetkit.SeverityInfo, Rounded: true})), "hf-tag rk-tag"},
+		{"Chip", string(rivetkit.RenderChip(rivetkit.ChipProps{Label: "Filter", Icon: "check"})), "hf-chip rk-chip"},
+		{"Avatar", string(rivetkit.RenderAvatar(rivetkit.AvatarProps{Label: "RK", Circle: true})), "hf-avatar rk-avatar"},
+		{"Divider", string(rivetkit.RenderDivider(false, "")), "hf-divider rk-divider"},
+		{"Skeleton", string(rivetkit.RenderSkeleton("", "", true)), "hf-skeleton rk-skeleton"},
+		{"ProgressBar", string(rivetkit.RenderProgressBar(75, true)), "hf-progressbar rk-progressbar"},
+		{"ProgressSpinner", string(rivetkit.RenderProgressSpinner(32, "Wait")), "rk-progress-spinner"},
+		{"Message", string(rivetkit.RenderMessage("Done", rivetkit.SeveritySuccess)), "hf-message rk-message"},
+		{"InlineMessage", string(rivetkit.RenderInlineMessage("Hint", rivetkit.SeverityWarn)), "hf-inline-message rk-inline-message"},
+		{"InputText", string(rivetkit.RenderInputText("abc", "Enter", false, false)), "hf-inputtext rk-inputtext"},
+		{"StatsCard", string(rivetkit.RenderStatsCard("Nodes", "48", "+2", true)), "hf-stats-card rk-stats-card"},
+		{"Panel", string(rivetkit.RenderPanel("Summary", "Body")), "hf-panel rk-panel"},
+	}
+	for _, tc := range checks {
+		if !strings.Contains(tc.html, tc.want) {
+			t.Fatalf("%s expected substring %q in %s", tc.name, tc.want, tc.html)
+		}
+	}
+}

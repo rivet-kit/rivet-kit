@@ -1,10 +1,10 @@
 <script lang="ts">
+  import type { BaseCardProps } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
 
-  interface Props {
-    title?: string;
-    subtitle?: string;
+  interface Props extends BaseCardProps<Snippet | string> {
     class?: string;
+    className?: string;
     children?: Snippet;
     footer?: Snippet;
     [key: string]: unknown;
@@ -13,21 +13,33 @@
   let {
     title,
     subtitle,
-    class: className = "",
+    subTitle,
+    class: classProp = "",
+    className = "",
     children,
     footer,
     ...restProps
   }: Props = $props();
+
+  const resolvedSubtitle = $derived(subtitle ?? subTitle);
 </script>
 
-<div class={`hf-card ${className}`.trim()} {...restProps}>
-  {#if title || subtitle}
+<div class={`hf-card rk-card ${classProp} ${className}`.trim()} {...restProps}>
+  {#if title || resolvedSubtitle}
     <div class="hf-card__header">
       {#if title}
-        <h3 class="hf-card__title">{title}</h3>
+        {#if typeof title === "function"}
+          <div class="hf-card__title">{@render title()}</div>
+        {:else}
+          <h3 class="hf-card__title">{title}</h3>
+        {/if}
       {/if}
-      {#if subtitle}
-        <p class="hf-card__subtitle">{subtitle}</p>
+      {#if resolvedSubtitle}
+        {#if typeof resolvedSubtitle === "function"}
+          <div class="hf-card__subtitle">{@render resolvedSubtitle()}</div>
+        {:else}
+          <p class="hf-card__subtitle">{resolvedSubtitle}</p>
+        {/if}
       {/if}
     </div>
   {/if}
@@ -38,7 +50,11 @@
   {/if}
   {#if footer}
     <div class="hf-card__footer">
-      {@render footer()}
+      {#if typeof footer === "function"}
+        {@render footer()}
+      {:else}
+        {footer}
+      {/if}
     </div>
   {/if}
 </div>

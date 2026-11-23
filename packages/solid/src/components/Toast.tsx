@@ -1,6 +1,7 @@
 import type { BaseToastProps, ToastMessage, ToastSeverity } from "@rivet-kit/core";
 import type { Component } from "solid-js";
-import { For, Show } from "solid-js";
+import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { toastStore } from "../toastStore";
 
 export type { ToastMessage, ToastSeverity };
 
@@ -14,20 +15,41 @@ export interface ToastProps extends BaseToastProps {
 
 export const Toast: Component<ToastProps> = (props) => {
   const position = () => props.position || "top-right";
-  const items = () => props.messages || [];
+  const [storeMessages, setStoreMessages] = createSignal<ToastMessage[]>(toastStore.getMessages());
+
+  onMount(() => {
+    const unsubscribe = toastStore.subscribe((next) => {
+      setStoreMessages(next);
+    });
+    onCleanup(unsubscribe);
+  });
+
+  const items = () => props.messages ?? storeMessages();
+
+  const handleRemove = (id: number) => {
+    if (props.messages === undefined) {
+      toastStore.remove(id);
+    }
+    props.onClose?.(id);
+  };
 
   return (
     <Show when={items().length > 0}>
       <div
         id={props.id}
-        class={`hf-toast-container hf-toast-container--${position()} ${props.className || props.class || ""}`.trim()}
+        class={`hf-toast-container rk-toast-container hf-toast-container--${position()} ${props.className || props.class || ""}`.trim()}
         aria-live="polite"
         aria-atomic="true"
       >
         <For each={items()}>
           {(msg) => (
-            <div class={`hf-toast-item hf-toast hf-toast-item--${msg.severity}`} role="alert">
-              <div class="hf-toast-content">
+            <div
+              class={`hf-toast-item hf-toast rk-toast-item hf-toast-item--${msg.severity}`}
+              role="alert"
+              onMouseEnter={() => toastStore.pause(msg.id)}
+              onMouseLeave={() => toastStore.resume(msg.id)}
+            >
+              <div class="hf-toast-content rk-toast-content">
                 <Show when={msg.summary}>
                   <div class="hf-toast-title">{msg.summary}</div>
                 </Show>
@@ -39,7 +61,7 @@ export const Toast: Component<ToastProps> = (props) => {
                 type="button"
                 aria-label="Close"
                 class="hf-toast-close"
-                onClick={() => props.onClose?.(msg.id)}
+                onClick={() => handleRemove(msg.id)}
               >
                 ×
               </button>

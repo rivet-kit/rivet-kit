@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/rivet-kit/rivet-kit/compare/react-v0.3.0...react-v0.4.0) (2026-11-23)
+
+
+### Features
+
+* add component CSS styling modules and core theme architecture to packages/core ([f1aa6d0](https://github.com/rivet-kit/rivet-kit/commit/f1aa6d055e680e0ee5f804a05b89c2b1e715bed1))
+* add component implementations, visual regression tests, and parity tests across packages ([1c87137](https://github.com/rivet-kit/rivet-kit/commit/1c87137e1ffd82180fe6a806bf596afcafe9756a))
+* add new components, composables, and tests for React and Vue3 packages along with landing page sections ([ac61d2d](https://github.com/rivet-kit/rivet-kit/commit/ac61d2dea37f447038d0f50841b8d15b96aed299))
+* complete v1.0.0 release readiness across adapters, blackbox e2e, mutation testing, rust and go ecosystem (M1-M6) ([e343834](https://github.com/rivet-kit/rivet-kit/commit/e343834d04b11910d5613faa340b6c9988432d70))
+
+
+### Bug Fixes
+
+* **ci:** exclude .github workflows from oxfmt and guard release changelog formatting ([13d00d1](https://github.com/rivet-kit/rivet-kit/commit/13d00d133ebb1e341fd32425da29fa0bff55b526))
+* **release:** self-contained CSS tokens, 6-package release config, SSR/CJS parity & CI stabilization ([eb977ab](https://github.com/rivet-kit/rivet-kit/commit/eb977abe0abb159f18c34066edc87f332b3ce13e))
+
 ## [0.3.0](https://github.com/rivet-kit/rivet-kit/compare/react-v0.2.0...react-v0.3.0) (2026-10-14)
 
 ### Features

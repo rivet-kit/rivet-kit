@@ -1,6 +1,6 @@
 {
   "name": "@rivet-kit/solid",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": false,
   "description": "Rivet Kit UI components and primitives for SolidJS",
   "keywords": [

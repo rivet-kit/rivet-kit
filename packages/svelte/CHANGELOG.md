@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.1](https://github.com/rivet-kit/rivet-kit/compare/svelte-v0.3.0...svelte-v0.3.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **kit:** resolve DataTable, MultiSelect, Slider, and packaging blockers ([cadc6a8](https://github.com/rivet-kit/rivet-kit/commit/cadc6a8a0a477982dbcfd01094807105ef9064f4))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @rivet-kit/core bumped from ^0.3.0 to ^0.3.1
+
 ## [0.3.0](https://github.com/rivet-kit/rivet-kit/compare/svelte-v0.2.0...svelte-v0.3.0) (2026-11-23)
 
 

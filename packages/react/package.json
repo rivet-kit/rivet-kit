@@ -1,6 +1,6 @@
 {
   "name": "@rivet-kit/react",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Rivet Kit UI components and primitives for React",
   "keywords": [
     "accessibility",
@@ -54,7 +54,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
-    "@rivet-kit/core": "^0.3.0"
+    "@rivet-kit/core": "^0.3.1"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",

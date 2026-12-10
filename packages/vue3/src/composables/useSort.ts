@@ -1,32 +1,20 @@
 import { ref, type Ref } from "vue";
+import { sortTableRows } from "@rivet-kit/core";
 
 export type SortOrder = 1 | -1 | 0;
+
+export interface SortDataOptions<T = Record<string, unknown>> {
+  sortKey?: string;
+  sortFunction?: (a: T, b: T) => number;
+  sortValue?: (row: T) => unknown;
+  locale?: string;
+}
 
 export interface UseSortReturn<T = Record<string, unknown>> {
   sortField: Ref<string | null>;
   sortOrder: Ref<SortOrder>;
   toggleSort: (field: string) => void;
-  sortData: (data: T[]) => T[];
-}
-
-/**
- * Resolves a flat or dotted path property from an object.
- */
-function getField(obj: unknown, field: string): unknown {
-  if (!obj || typeof obj !== "object") return undefined;
-  if (field in (obj as Record<string, unknown>)) {
-    return (obj as Record<string, unknown>)[field];
-  }
-  const parts = field.split(".");
-  let cur: unknown = obj;
-  for (const p of parts) {
-    if (cur && typeof cur === "object" && p in (cur as Record<string, unknown>)) {
-      cur = (cur as Record<string, unknown>)[p];
-    } else {
-      return undefined;
-    }
-  }
-  return cur;
+  sortData: (data: T[], options?: SortDataOptions<T>) => T[];
 }
 
 export function useSort<T = Record<string, unknown>>(
@@ -52,29 +40,17 @@ export function useSort<T = Record<string, unknown>>(
     }
   };
 
-  const sortData = (data: T[]): T[] => {
+  const sortData = (data: T[], options?: SortDataOptions<T>): T[] => {
     if (!sortField.value || sortOrder.value === 0) {
       return data;
     }
 
-    const field = sortField.value;
-    const order = sortOrder.value;
-
-    return [...data].sort((a, b) => {
-      const valA = getField(a, field);
-      const valB = getField(b, field);
-
-      if (valA == null && valB == null) return 0;
-      if (valA == null) return 1 * order;
-      if (valB == null) return -1 * order;
-
-      if (typeof valA === "string" && typeof valB === "string") {
-        return valA.localeCompare(valB) * order;
-      }
-
-      if (valA < valB) return -1 * order;
-      if (valA > valB) return 1 * order;
-      return 0;
+    return sortTableRows(data, {
+      sortField: options?.sortKey ?? sortField.value,
+      sortOrder: sortOrder.value,
+      sortFunction: options?.sortFunction,
+      sortValue: options?.sortValue,
+      locale: options?.locale,
     });
   };
 

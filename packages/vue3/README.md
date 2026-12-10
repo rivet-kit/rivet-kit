@@ -6,7 +6,7 @@ Modern, production-grade UI components and enterprise layouts for **Vue 3** powe
 [![TypeScript 7](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/A11y-WCAG%202.1%20AA-emerald)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![GitHub Packages](https://img.shields.io/badge/GitHub-Packages-orange?logo=github)](https://github.com/orgs/rivet-kit/packages)
+[![npm](https://img.shields.io/badge/npm-%40rivet--kit%2Fvue3-cb3837?logo=npm)](https://www.npmjs.com/package/@rivet-kit/vue3)
 
 ---
 
@@ -198,6 +198,60 @@ import { mdiDatabase } from "@mdi/js";
   <HfIcon :path="mdiDatabase" size="24" class="text-primary" />
 </template>
 ```
+
+> **Multi-select tip:** Use `<MultiSelect>` (with `display="chip"`, `show-clear`, and `filter`) for styled multi-selection controls instead of a native `<Select multiple>`.
+
+---
+
+## Testing Teleported Overlays & Toast
+
+### Teleported Components
+
+The following overlay components render into `document.body` via `<Teleport to="body">` by default so they are never clipped by `overflow: hidden` or scrollable ancestors:
+
+- `Dialog`
+- `Drawer`
+- `MultiSelect` (dropdown listbox panel)
+- `DataTable` (column `#filter` popover)
+
+All four accept `:teleport="false"` to opt out of teleporting in unit tests or constrained sandboxes.
+
+### Recommended Unit-Testing Patterns
+
+1. **Mount with `attachTo: document.body` and query `document.body`** (closest to real browser behavior):
+
+   ```ts
+   import { mount } from "@vue/test-utils";
+   import { Dialog } from "@rivet-kit/vue3";
+
+   const wrapper = mount(Dialog, {
+     props: { visible: true, header: "Confirm" },
+     attachTo: document.body,
+   });
+
+   expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
+   wrapper.unmount();
+   ```
+
+2. **Pass `:teleport="false"`** when you want to assert inside `wrapper.find(...)`:
+
+   ```ts
+   const wrapper = mount(MultiSelect, {
+     props: { options, modelValue: [], teleport: false },
+   });
+   await wrapper.find('[role="combobox"]').trigger("click");
+   expect(wrapper.find('[role="listbox"]').exists()).toBe(true);
+   ```
+
+3. **Use `@testing-library/vue` `screen` queries**, which query `document.body` automatically.
+
+### Avoid Vue Test Utils `global.stubs: { teleport: true }`
+
+Do **not** stub `<Teleport>` with `global: { stubs: { teleport: true } }`. VTU's teleport stub re-creates its slot subtree on parent re-renders, which detaches DOM element references mid-test (e.g., typing into an input grabbed before a reactive update silently writes to a detached node). Use `attachTo: document.body` or `:teleport="false"` instead.
+
+### Testing `Toast` & `useToast()`
+
+Import `useToast` / `toastStore` directly from `@rivet-kit/vue3` rather than mocking a separate store instance, and call `toastStore.clear()` in `afterEach` so notifications do not leak across test cases.
 
 ---
 

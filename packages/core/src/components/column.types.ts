@@ -24,6 +24,18 @@ export interface BaseColumnProps<
    */
   sortable?: boolean;
   /**
+   * Alternate record property path used exclusively when sorting this column.
+   */
+  sortField?: string;
+  /**
+   * Custom comparator returning negative/zero/positive ordering for ascending sort.
+   */
+  sortFunction?: (a: TData, b: TData) => number;
+  /**
+   * Custom accessor returning the sortable value for each row.
+   */
+  sortValue?: (row: TData) => unknown;
+  /**
    * Custom cell body template renderer function receiving the current row data record.
    */
   body?: ((data: TData) => TBody) | TBody;

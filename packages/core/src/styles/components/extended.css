@@ -446,6 +446,40 @@
   padding: 0.25rem 0;
 }
 
+:where(.hf-multiselect__panel--portal),
+:where(.rk-multiselect__panel--portal) {
+  position: fixed;
+  left: auto;
+  right: auto;
+  margin-top: 0;
+  z-index: var(--z-popover, 1100);
+}
+
+:where(.hf-multiselect__actions),
+:where(.rk-multiselect__actions) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+:where(.hf-multiselect__clear),
+:where(.rk-multiselect__clear) {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted, #719581);
+  cursor: pointer;
+  padding: 0 0.2rem;
+  line-height: 1;
+  font-size: 1rem;
+  border-radius: var(--radius-sm, 0.25rem);
+}
+
+:where(.hf-multiselect__clear:hover),
+:where(.rk-multiselect__clear:hover) {
+  color: var(--color-text-primary, inherit);
+}
+
 :where(.hf-multiselect__items),
 :where(.rk-multiselect__items) {
   list-style: none;
@@ -470,6 +504,13 @@
   background: var(--color-surface-overlay, rgba(23, 49, 36, 0.05));
 }
 
+:where(.hf-multiselect__item--focused),
+:where(.rk-multiselect__item--focused) {
+  background: var(--color-surface-overlay, rgba(23, 49, 36, 0.08));
+  outline: 2px solid var(--color-primary, #2a6b3c);
+  outline-offset: -2px;
+}
+
 :where(.hf-multiselect__item--selected),
 :where(.rk-multiselect__item--selected) {
   background: var(--color-primary-subtle, rgba(42, 107, 60, 0.1));
@@ -478,9 +519,24 @@
 
 :where(.hf-multiselect__checkbox),
 :where(.rk-multiselect__checkbox) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-strong, rgba(23, 49, 36, 0.35));
   border-radius: var(--radius-sm, 0.25rem);
-  accent-color: var(--color-primary, #2a6b3c);
+  font-size: 0.7rem;
+  line-height: 1;
   pointer-events: none;
+}
+
+:where(.hf-multiselect__item--selected) :where(.hf-multiselect__checkbox),
+:where(.rk-multiselect__item--selected) :where(.rk-multiselect__checkbox) {
+  background: var(--color-primary, #2a6b3c);
+  border-color: var(--color-primary, #2a6b3c);
+  color: var(--color-on-primary, #ffffff);
 }
 
 :where(.hf-multiselect__filter-container),

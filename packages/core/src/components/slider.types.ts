@@ -32,4 +32,30 @@ export interface BaseSliderProps {
    * @default 'horizontal'
    */
   orientation?: "horizontal" | "vertical";
+  /**
+   * Accessible label applied to a single-thumb slider.
+   */
+  ariaLabel?: string;
+  /**
+   * Human-readable value text for single-thumb sliders.
+   */
+  ariaValueText?: string;
+  /**
+   * Accessible label applied to the lower thumb when `range` is true.
+   * @default 'Minimum'
+   */
+  minAriaLabel?: string;
+  /**
+   * Accessible label applied to the upper thumb when `range` is true.
+   * @default 'Maximum'
+   */
+  maxAriaLabel?: string;
+  /**
+   * Human-readable value text for the lower thumb when `range` is true.
+   */
+  minAriaValueText?: string;
+  /**
+   * Human-readable value text for the upper thumb when `range` is true.
+   */
+  maxAriaValueText?: string;
 }

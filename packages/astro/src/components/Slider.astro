@@ -2,7 +2,7 @@
 import type { BaseSliderProps } from "@rivet-kit/core";
 
 export interface Props extends BaseSliderProps {
-  value?: number;
+  value?: number | [number, number];
   name?: string;
   class?: string;
   id?: string;
@@ -15,26 +15,75 @@ const {
   min = 0,
   max = 100,
   step = 1,
+  range = false,
   disabled = false,
+  ariaLabel,
+  ariaValueText,
+  minAriaLabel = "Minimum",
+  maxAriaLabel = "Maximum",
+  minAriaValueText,
+  maxAriaValueText,
   class: className = "",
   id,
   ...rest
 } = Astro.props;
+
+const rangeTuple: [number, number] = Array.isArray(value) ? value : [min, max];
+const span = max - min;
+const loPct = span > 0 ? Math.max(0, Math.min(100, ((rangeTuple[0] - min) / span) * 100)) : 0;
+const hiPct = span > 0 ? Math.max(0, Math.min(100, ((rangeTuple[1] - min) / span) * 100)) : 100;
 ---
 
-<input
-  id={id}
-  name={name}
-  type="range"
-  role="slider"
-  aria-valuenow={value}
-  aria-valuemin={min}
-  aria-valuemax={max}
-  value={value}
-  min={min}
-  max={max}
-  step={step}
-  disabled={disabled}
-  class={`hf-slider rk-slider ${className}`.trim()}
-  {...rest}
-/>
+{
+  range ? (
+    <div
+      id={id}
+      class={`hf-slider-container rk-slider-container ${className}`.trim()}
+      style={`--hf-slider-lo: ${loPct}%; --hf-slider-hi: ${hiPct}%;`}
+      {...rest}
+    >
+      <div class="hf-slider__track rk-slider__track" aria-hidden="true">
+        <div class="hf-slider__range rk-slider__range" />
+      </div>
+      <input
+        name={name ? `${name}-min` : undefined}
+        type="range"
+        aria-label={minAriaLabel}
+        aria-valuetext={minAriaValueText}
+        value={rangeTuple[0]}
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        class="hf-slider rk-slider hf-slider--range-lo rk-slider--range-lo"
+      />
+      <input
+        name={name ? `${name}-max` : undefined}
+        type="range"
+        aria-label={maxAriaLabel}
+        aria-valuetext={maxAriaValueText}
+        value={rangeTuple[1]}
+        min={min}
+        max={max}
+        step={step}
+        disabled={disabled}
+        class="hf-slider rk-slider hf-slider--range-hi rk-slider--range-hi"
+      />
+    </div>
+  ) : (
+    <input
+      id={id}
+      name={name}
+      type="range"
+      aria-label={ariaLabel}
+      aria-valuetext={ariaValueText}
+      value={typeof value === "number" ? value : min}
+      min={min}
+      max={max}
+      step={step}
+      disabled={disabled}
+      class={`hf-slider rk-slider ${className}`.trim()}
+      {...rest}
+    />
+  )
+}

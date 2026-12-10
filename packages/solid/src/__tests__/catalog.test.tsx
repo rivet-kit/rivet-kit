@@ -96,8 +96,8 @@ describe("SolidJS Full Component Catalog", () => {
         <DataView value={["Card 1", "Card 2"]} layout="grid" />
       </div>
     ));
-    const th = container.querySelector(".hf-data-table__th--sortable") as HTMLElement;
-    fireEvent.click(th);
+    const sortBtn = container.querySelector(".hf-data-table__sort-btn") as HTMLElement;
+    fireEvent.click(sortBtn);
     expect(container.querySelector("tbody tr td")?.textContent).toBe("Alpha");
     expect(container.querySelector(".hf-dataview--grid")).not.toBeNull();
     unmount();
@@ -163,7 +163,7 @@ describe("SolidJS Full Component Catalog", () => {
     fireEvent.click(container.querySelector(".hf-menu-item") as HTMLElement);
     expect(cmd).toHaveBeenCalledTimes(1);
     fireEvent.click(container.querySelector(".hf-multiselect__trigger") as HTMLElement);
-    expect(container.querySelector(".hf-multiselect__panel")).not.toBeNull();
+    expect(document.body.querySelector(".hf-multiselect__panel")).not.toBeNull();
     expect(container.querySelector(".hf-paginator__current")?.textContent).toContain("Page 1 of 2");
     unmount();
   });

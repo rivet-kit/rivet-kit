@@ -25,7 +25,8 @@ const darkTokens = rawDarkCss.trim();
 const combinedTokens = `${lightTokens}\n\n${darkTokens}\n`;
 const strippedTokens = combinedTokens
   .replace(/\/\*[\s\S]*?\*\//g, "")
-  .replace(/\n{3,}/g, "\n\n")
+  .replace(/^\s+/gm, "")
+  .replace(/\n{2,}/g, "\n")
   .trim();
 
 // Standard theme.css (with Inter font import + light/dark tokens, no Tailwind @theme at-rule)
@@ -79,7 +80,8 @@ for (const file of componentFiles) {
     const raw = fs
       .readFileSync(filePath, "utf-8")
       .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/\n{3,}/g, "\n\n")
+      .replace(/^\s+/gm, "")
+      .replace(/\n{2,}/g, "\n")
       .trim();
     componentsCss += `\n/* ${file} */\n${raw}\n`;
   }

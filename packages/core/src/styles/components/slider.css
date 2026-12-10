@@ -42,22 +42,39 @@
 :where(.hf-slider--range-hi),
 :where(.rk-slider--range-lo),
 :where(.rk-slider--range-hi) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
   pointer-events: none;
   background: transparent;
 }
 
 :where(.hf-slider--range-lo)::-webkit-slider-runnable-track,
-:where(.hf-slider--range-hi)::-webkit-slider-runnable-track {
+:where(.hf-slider--range-hi)::-webkit-slider-runnable-track,
+:where(.rk-slider--range-lo)::-webkit-slider-runnable-track,
+:where(.rk-slider--range-hi)::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+:where(.hf-slider--range-lo)::-moz-range-track,
+:where(.hf-slider--range-hi)::-moz-range-track,
+:where(.rk-slider--range-lo)::-moz-range-track,
+:where(.rk-slider--range-hi)::-moz-range-track {
   background: transparent;
 }
 
 :where(.hf-slider--range-lo)::-webkit-slider-thumb,
-:where(.hf-slider--range-hi)::-webkit-slider-thumb {
+:where(.hf-slider--range-hi)::-webkit-slider-thumb,
+:where(.rk-slider--range-lo)::-webkit-slider-thumb,
+:where(.rk-slider--range-hi)::-webkit-slider-thumb {
   pointer-events: auto;
 }
 
 :where(.hf-slider--range-lo)::-moz-range-thumb,
-:where(.hf-slider--range-hi)::-moz-range-thumb {
+:where(.hf-slider--range-hi)::-moz-range-thumb,
+:where(.rk-slider--range-lo)::-moz-range-thumb,
+:where(.rk-slider--range-hi)::-moz-range-thumb {
   pointer-events: auto;
 }
 
@@ -70,4 +87,29 @@
   display: flex;
   align-items: center;
   width: 100%;
+}
+
+:where(.hf-slider__track),
+:where(.rk-slider__track) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 4px;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--color-border-default, rgba(23, 49, 36, 0.18));
+  pointer-events: none;
+  overflow: hidden;
+}
+
+:where(.hf-slider__range),
+:where(.rk-slider__range) {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--hf-slider-lo, 0%);
+  width: calc(var(--hf-slider-hi, 100%) - var(--hf-slider-lo, 0%));
+  background: var(--color-primary, #2a6b3c);
+  border-radius: inherit;
 }

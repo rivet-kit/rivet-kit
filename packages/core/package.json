@@ -52,7 +52,7 @@
     "./manifest.json": "./dist/rivet-kit-manifest.json"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

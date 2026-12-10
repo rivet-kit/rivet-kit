@@ -1,5 +1,11 @@
-import React, { useState, useRef, useEffect, useMemo } from "react";
-import type { BaseMultiSelectProps, BaseSelectOption } from "@rivet-kit/core";
+import React, { useState, useRef, useEffect, useMemo, useId, useCallback } from "react";
+import { createPortal } from "react-dom";
+import {
+  applyFloatingPosition,
+  restoreFocus,
+  type BaseMultiSelectProps,
+  type BaseSelectOption,
+} from "@rivet-kit/core";
 
 export interface MultiSelectProps<
   TValue = string | number,
@@ -13,6 +19,8 @@ export interface MultiSelectProps<
   name?: string;
   "aria-label"?: string;
   display?: "comma" | "chip";
+  showClear?: boolean;
+  teleport?: boolean;
   emptyFilterMessage?: string;
 }
 
@@ -32,6 +40,9 @@ export const MultiSelect = <
   maxSelectedLabels = 3,
   selectedItemsLabel,
   display = "comma",
+  showClear = false,
+  teleport = true,
+  invalid = false,
   emptyFilterMessage = "No results found",
   className = "",
   style,
@@ -41,58 +52,105 @@ export const MultiSelect = <
 }: MultiSelectProps<TValue, TOption>) => {
   const [isOpen, setIsOpen] = useState(false);
   const [filterText, setFilterText] = useState("");
+  const [activeIndex, setActiveIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const filterInputRef = useRef<HTMLInputElement>(null);
+  const listboxId = `rivet-ms-${useId()}`;
 
-  // Focus filter input on open
-  useEffect(() => {
-    if (isOpen && filter && filterInputRef.current) {
-      filterInputRef.current.focus();
-    }
-    if (!isOpen) {
-      setFilterText("");
-    }
-  }, [isOpen, filter]);
+  const getOptionLabel = useCallback(
+    (opt: TOption): string => {
+      if (typeof opt === "object" && opt !== null) {
+        const record = opt as Record<string, unknown>;
+        return String(record[optionLabel] ?? record.label ?? record.value ?? record.name ?? "");
+      }
+      return String(opt);
+    },
+    [optionLabel],
+  );
 
-  // Click outside & Escape dismissal
+  const getOptionValue = useCallback(
+    (opt: TOption): TValue => {
+      if (typeof opt === "object" && opt !== null) {
+        const record = opt as Record<string, unknown>;
+        return (record[optionValue] ??
+          record.value ??
+          record.label ??
+          record.code ??
+          opt) as TValue;
+      }
+      return opt as unknown as TValue;
+    },
+    [optionValue],
+  );
+
+  const filteredOptions = useMemo(() => {
+    if (!filter || !filterText.trim()) return options;
+    const q = filterText.toLowerCase();
+    return options.filter((opt) => getOptionLabel(opt).toLowerCase().includes(q));
+  }, [options, filter, filterText, getOptionLabel]);
+
+  const repositionPanel = useCallback(() => {
+    if (!teleport || !isOpen) return;
+    if (triggerRef.current && panelRef.current) {
+      applyFloatingPosition(triggerRef.current, panelRef.current, { matchWidth: true, offset: 4 });
+    }
+  }, [teleport, isOpen]);
+
+  const openPanel = (initialIdx = 0) => {
+    if (disabled) return;
+    setIsOpen(true);
+    setActiveIndex(
+      filteredOptions.length > 0 ? Math.min(initialIdx, filteredOptions.length - 1) : -1,
+    );
+  };
+
+  const closePanel = useCallback((returnFocus = false) => {
+    setIsOpen(false);
+    setActiveIndex(-1);
+    setFilterText("");
+    if (returnFocus && triggerRef.current) {
+      restoreFocus(triggerRef.current);
+    }
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
+    repositionPanel();
+    if (filter && filterInputRef.current) {
+      filterInputRef.current.focus();
+    }
 
     const handleClickOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-      }
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (containerRef.current?.contains(target)) return;
+      if (panelRef.current?.contains(target)) return;
+      closePanel(false);
     };
 
     document.addEventListener("click", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
+    if (teleport && typeof window !== "undefined") {
+      window.addEventListener("scroll", repositionPanel, true);
+      window.addEventListener("resize", repositionPanel);
+    }
     return () => {
       document.removeEventListener("click", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      if (teleport && typeof window !== "undefined") {
+        window.removeEventListener("scroll", repositionPanel, true);
+        window.removeEventListener("resize", repositionPanel);
+      }
     };
-  }, [isOpen]);
+  }, [isOpen, filter, teleport, repositionPanel, closePanel]);
 
-  const getOptionLabel = (opt: TOption): string => {
-    if (typeof opt === "object" && opt !== null) {
-      const record = opt as Record<string, unknown>;
-      return String(record[optionLabel] ?? record.label ?? record.value ?? record.name ?? "");
+  useEffect(() => {
+    if (filteredOptions.length === 0) {
+      setActiveIndex(-1);
+    } else if (activeIndex >= filteredOptions.length) {
+      setActiveIndex(0);
     }
-    return String(opt);
-  };
-
-  const getOptionValue = (opt: TOption): TValue => {
-    if (typeof opt === "object" && opt !== null) {
-      const record = opt as Record<string, unknown>;
-      return (record[optionValue] ?? record.value ?? record.label ?? record.code ?? opt) as TValue;
-    }
-    return opt as unknown as TValue;
-  };
+  }, [filteredOptions.length, activeIndex]);
 
   const isSelected = (val: TValue): boolean => {
     return Array.isArray(value) && value.includes(val);
@@ -117,13 +175,94 @@ export const MultiSelect = <
     onChange?.(current);
   };
 
-  const filteredOptions = useMemo(() => {
-    if (!filter || !filterText.trim()) return options;
-    const q = filterText.toLowerCase();
-    return options.filter((opt) => getOptionLabel(opt).toLowerCase().includes(q));
-  }, [options, filter, filterText, optionLabel]);
+  const clearSelection = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (disabled) return;
+    onChange?.([]);
+  };
 
-  // Compute summary display
+  const moveActive = (delta: number) => {
+    const len = filteredOptions.length;
+    if (len === 0) return;
+    setActiveIndex((prev) => {
+      if (prev < 0) return delta > 0 ? 0 : len - 1;
+      return (prev + delta + len) % len;
+    });
+  };
+
+  const handleTypeahead = (key: string) => {
+    const len = filteredOptions.length;
+    if (len === 0) return;
+    const lower = key.toLowerCase();
+    const start = activeIndex >= 0 ? (activeIndex + 1) % len : 0;
+    for (let offset = 0; offset < len; offset += 1) {
+      const idx = (start + offset) % len;
+      if (getOptionLabel(filteredOptions[idx]).toLowerCase().startsWith(lower)) {
+        setActiveIndex(idx);
+        return;
+      }
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent, inFilter = false) => {
+    if (disabled) return;
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        if (!isOpen) openPanel(0);
+        else moveActive(1);
+        return;
+      case "ArrowUp":
+        e.preventDefault();
+        if (!isOpen) openPanel(Math.max(0, filteredOptions.length - 1));
+        else moveActive(-1);
+        return;
+      case "Home":
+        if (isOpen && !inFilter && filteredOptions.length > 0) {
+          e.preventDefault();
+          setActiveIndex(0);
+        }
+        return;
+      case "End":
+        if (isOpen && !inFilter && filteredOptions.length > 0) {
+          e.preventDefault();
+          setActiveIndex(filteredOptions.length - 1);
+        }
+        return;
+      case "Enter":
+        e.preventDefault();
+        if (!isOpen) openPanel(0);
+        else if (activeIndex >= 0 && activeIndex < filteredOptions.length) {
+          toggleItem(getOptionValue(filteredOptions[activeIndex]));
+        }
+        return;
+      case " ":
+        if (inFilter) return;
+        e.preventDefault();
+        if (!isOpen) openPanel(0);
+        else if (activeIndex >= 0 && activeIndex < filteredOptions.length) {
+          toggleItem(getOptionValue(filteredOptions[activeIndex]));
+        }
+        return;
+      case "Escape":
+        if (isOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          closePanel(true);
+        }
+        return;
+      case "Tab":
+        if (isOpen) {
+          closePanel(false);
+        }
+        return;
+      default:
+        if (!inFilter && isOpen && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          handleTypeahead(e.key);
+        }
+    }
+  };
+
   const displayContent = useMemo(() => {
     if (!Array.isArray(value) || value.length === 0) {
       return <span className="hf-multiselect__label">{placeholder}</span>;
@@ -168,7 +307,89 @@ export const MultiSelect = <
       : `${value.length} items selected`;
 
     return <span className="hf-multiselect__label">{summaryText}</span>;
-  }, [value, display, placeholder, maxSelectedLabels, selectedItemsLabel, options, disabled]);
+  }, [
+    value,
+    display,
+    placeholder,
+    maxSelectedLabels,
+    selectedItemsLabel,
+    options,
+    disabled,
+    getOptionLabel,
+    getOptionValue,
+  ]);
+
+  const activeDescendant =
+    isOpen && activeIndex >= 0 && activeIndex < filteredOptions.length
+      ? `${listboxId}-opt-${activeIndex}`
+      : undefined;
+
+  const panelNode = isOpen ? (
+    <div
+      ref={panelRef}
+      tabIndex={0}
+      className={`hf-multiselect__panel rk-multiselect__panel ${teleport ? "hf-multiselect__panel--portal rk-multiselect__panel--portal" : ""}`.trim()}
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => handleKeyDown(e, false)}
+    >
+      {filter && (
+        <div className="hf-multiselect__filter-container">
+          <input
+            ref={filterInputRef}
+            type="text"
+            role="searchbox"
+            aria-label={filterPlaceholder}
+            className="hf-multiselect__filter"
+            placeholder={filterPlaceholder}
+            value={filterText}
+            onChange={(e) => setFilterText(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              e.stopPropagation();
+              handleKeyDown(e, true);
+            }}
+          />
+        </div>
+      )}
+      <ul
+        id={listboxId}
+        role="listbox"
+        aria-multiselectable="true"
+        className="hf-multiselect__items"
+      >
+        {filteredOptions.length === 0 ? (
+          <li role="presentation" className="hf-multiselect__empty">
+            {emptyFilterMessage}
+          </li>
+        ) : (
+          filteredOptions.map((option, idx) => {
+            const optVal = getOptionValue(option);
+            const optLabel = getOptionLabel(option);
+            const checked = isSelected(optVal);
+            const isFocused = activeIndex === idx;
+
+            return (
+              <li
+                key={idx}
+                id={`${listboxId}-opt-${idx}`}
+                role="option"
+                tabIndex={-1}
+                aria-selected={checked}
+                className={`hf-multiselect__item ${checked ? "hf-multiselect__item--selected" : ""} ${isFocused ? "hf-multiselect__item--focused rk-multiselect__item--focused" : ""}`.trim()}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => toggleItem(optVal)}
+              >
+                <span className="hf-multiselect__checkbox" aria-hidden="true">
+                  {checked ? "✓" : ""}
+                </span>
+                <span>{optLabel}</span>
+              </li>
+            );
+          })
+        )}
+      </ul>
+    </div>
+  ) : null;
 
   return (
     <div
@@ -178,93 +399,43 @@ export const MultiSelect = <
       className={`hf-multiselect rk-multiselect ${className}`.trim()}
     >
       <div
+        ref={triggerRef}
         role="combobox"
         tabIndex={disabled ? -1 : 0}
         aria-expanded={isOpen}
+        aria-controls={listboxId}
+        aria-activedescendant={activeDescendant}
         aria-haspopup="listbox"
         aria-disabled={disabled || undefined}
+        aria-invalid={invalid || undefined}
         aria-label={ariaLabel}
         className="hf-multiselect__trigger"
-        onClick={() => !disabled && setIsOpen(!isOpen)}
-        onKeyDown={(e) => {
-          if (disabled) return;
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setIsOpen(!isOpen);
-          } else if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setIsOpen(true);
-          } else if (e.key === "Escape") {
-            setIsOpen(false);
-          }
-        }}
+        onClick={() => !disabled && (isOpen ? closePanel(false) : openPanel(0))}
+        onKeyDown={(e) => handleKeyDown(e, false)}
       >
         {displayContent}
-        <span className="hf-multiselect__icon">▼</span>
+        <span className="hf-multiselect__actions rk-multiselect__actions">
+          {showClear && Array.isArray(value) && value.length > 0 && !disabled && (
+            <button
+              type="button"
+              className="hf-multiselect__clear rk-multiselect__clear"
+              aria-label="Clear selection"
+              onClick={clearSelection}
+            >
+              ×
+            </button>
+          )}
+          <span className="hf-multiselect__icon" aria-hidden="true">
+            ▼
+          </span>
+        </span>
       </div>
 
-      {isOpen && (
-        <div role="listbox" aria-multiselectable="true" className="hf-multiselect__panel">
-          {filter && (
-            <div className="hf-multiselect__filter-container">
-              <input
-                ref={filterInputRef}
-                type="text"
-                role="searchbox"
-                className="hf-multiselect__filter"
-                placeholder={filterPlaceholder}
-                value={filterText}
-                onChange={(e) => setFilterText(e.target.value)}
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") {
-                    setIsOpen(false);
-                  }
-                }}
-              />
-            </div>
-          )}
-          <ul className="hf-multiselect__items">
-            {filteredOptions.length === 0 ? (
-              <li className="hf-multiselect__empty">{emptyFilterMessage}</li>
-            ) : (
-              filteredOptions.map((option, idx) => {
-                const optVal = getOptionValue(option);
-                const optLabel = getOptionLabel(option);
-                const checked = isSelected(optVal);
+      {panelNode &&
+        (teleport && typeof document !== "undefined"
+          ? createPortal(panelNode, document.body)
+          : panelNode)}
 
-                return (
-                  <li
-                    key={idx}
-                    role="option"
-                    tabIndex={0}
-                    aria-selected={checked}
-                    className={`hf-multiselect__item ${checked ? "hf-multiselect__item--selected" : ""}`.trim()}
-                    onClick={() => toggleItem(optVal)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggleItem(optVal);
-                      }
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      readOnly
-                      tabIndex={-1}
-                      className="hf-multiselect__checkbox"
-                    />
-                    <span>{optLabel}</span>
-                  </li>
-                );
-              })
-            )}
-          </ul>
-        </div>
-      )}
-
-      {/* Hidden native select for form serialization interoperability */}
       <select
         multiple
         aria-hidden="true"

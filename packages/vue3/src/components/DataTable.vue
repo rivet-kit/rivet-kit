@@ -1,8 +1,25 @@
 <script lang="ts">
-import { defineComponent, Fragment, h, ref, watch, type VNode } from "vue";
-import type { BaseDataTableProps } from "@rivet-kit/core";
+import {
+  defineComponent,
+  Fragment,
+  h,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  Teleport,
+  watch,
+  type VNode,
+} from "vue";
+import {
+  applyFloatingPosition,
+  formatCellValue,
+  getNestedFieldValue,
+  initFocus,
+  restoreFocus,
+  type BaseDataTableProps,
+} from "@rivet-kit/core";
 import { useFilter } from "../composables/useFilter";
-import { useSort } from "../composables/useSort";
+import { useSort, type SortOrder } from "../composables/useSort";
 import HfIcon from "./HfIcon.vue";
 import Paginator from "./Paginator.vue";
 
@@ -11,18 +28,35 @@ export interface DataTableProps<TData = Record<string, unknown>> extends BaseDat
   rowClass?: (data: Record<string, unknown>, index: number) => string | undefined;
 }
 
+interface ColumnVNodeProps {
+  field?: string;
+  header?: string;
+  sortable?: boolean | string;
+  sortField?: string;
+  "sort-field"?: string;
+  sortFunction?: (a: Record<string, unknown>, b: Record<string, unknown>) => number;
+  "sort-function"?: (a: Record<string, unknown>, b: Record<string, unknown>) => number;
+  sortValue?: (row: Record<string, unknown>) => unknown;
+  "sort-value"?: (row: Record<string, unknown>) => unknown;
+  style?: unknown;
+  showFilterMenu?: boolean | string;
+  "show-filter-menu"?: boolean | string;
+}
+
 interface ColumnVNode {
-  props?: {
-    field?: string;
-    header?: string;
-    sortable?: boolean | string;
-    style?: unknown;
-    showFilterMenu?: boolean | string;
-  } | null;
+  props?: ColumnVNodeProps | null;
   children?: {
     body?: (scope: { data: unknown; index: number; column: unknown }) => unknown;
     filter?: () => unknown;
   } | null;
+}
+
+function getColumnSortField(col: ColumnVNode): string | undefined {
+  return col.props?.sortField ?? col.props?.["sort-field"] ?? col.props?.field;
+}
+
+function getColumnSortKey(col: ColumnVNode, index: number): string | undefined {
+  return col.props?.field ?? getColumnSortField(col) ?? `col-${index}`;
 }
 
 export default defineComponent({
@@ -37,8 +71,11 @@ export default defineComponent({
     first: { type: Number, default: 0 },
     totalRecords: { type: Number, default: undefined },
     tableStyle: { type: [Object, String], default: undefined },
+    sortField: { type: String as () => string | null, default: undefined },
+    sortOrder: { type: Number as () => SortOrder, default: undefined },
+    teleport: { type: Boolean, default: true },
   },
-  emits: ["row-click", "page", "update:first", "sort"],
+  emits: ["row-click", "page", "update:first", "sort", "update:sortField", "update:sortOrder"],
   setup(props, { emit, slots }) {
     const rawRows = (): Record<string, unknown>[] =>
       (props.value ?? []) as Record<string, unknown>[];
@@ -54,7 +91,27 @@ export default defineComponent({
     const columns = (): VNode[] => flatten(slots.default?.() ?? []);
 
     const { openFilterIndex, toggleFilter, bindDocumentListeners } = useFilter();
-    const { sortField, sortOrder, toggleSort, sortData } = useSort();
+    const { sortField, sortOrder, toggleSort, sortData } = useSort<Record<string, unknown>>(
+      props.sortField ?? null,
+      props.sortOrder ?? 0,
+    );
+
+    watch(
+      () => props.sortField,
+      (val) => {
+        if (val !== undefined) {
+          sortField.value = val;
+        }
+      },
+    );
+    watch(
+      () => props.sortOrder,
+      (val) => {
+        if (val !== undefined) {
+          sortOrder.value = val;
+        }
+      },
+    );
 
     const internalFirst = ref(props.first);
     watch(
@@ -65,38 +122,84 @@ export default defineComponent({
     );
 
     const wrapRef = ref<HTMLElement | null>(null);
-    bindDocumentListeners(wrapRef);
+    const popoverRef = ref<HTMLElement | null>(null);
+    const triggerRefs = new Map<number, HTMLElement>();
+    let lastTriggerEl: HTMLElement | null = null;
 
-    const handleSort = (field?: string) => {
-      if (!field) return;
-      toggleSort(field);
-      emit("sort", { sortField: sortField.value, sortOrder: sortOrder.value });
+    const repositionPopover = () => {
+      if (!props.teleport || openFilterIndex.value === null) return;
+      const triggerEl = triggerRefs.get(openFilterIndex.value);
+      if (triggerEl && popoverRef.value) {
+        applyFloatingPosition(triggerEl, popoverRef.value, { align: "end", offset: 6 });
+      }
     };
 
-    const cellText = (column: VNode, row: Record<string, unknown>, index: number) => {
+    const removeWindowListeners = () => {
+      if (typeof window !== "undefined") {
+        window.removeEventListener("scroll", repositionPopover, true);
+        window.removeEventListener("resize", repositionPopover);
+      }
+    };
+
+    const restoreTriggerFocus = () => {
+      if (lastTriggerEl) {
+        restoreFocus(lastTriggerEl);
+        lastTriggerEl = null;
+      }
+    };
+
+    bindDocumentListeners(wrapRef, popoverRef, restoreTriggerFocus);
+
+    watch(openFilterIndex, (idx) => {
+      removeWindowListeners();
+      if (idx !== null) {
+        lastTriggerEl = triggerRefs.get(idx) ?? null;
+        nextTick(() => {
+          repositionPopover();
+          if (popoverRef.value) {
+            initFocus(popoverRef.value);
+          }
+          if (props.teleport && typeof window !== "undefined") {
+            window.addEventListener("scroll", repositionPopover, true);
+            window.addEventListener("resize", repositionPopover);
+          }
+        });
+      }
+    });
+
+    onBeforeUnmount(() => {
+      removeWindowListeners();
+    });
+
+    const handleSort = (colKey?: string) => {
+      if (!colKey) return;
+      toggleSort(colKey);
+      emit("sort", { sortField: sortField.value, sortOrder: sortOrder.value });
+      emit("update:sortField", sortField.value);
+      emit("update:sortOrder", sortOrder.value);
+      if (props.paginator) {
+        internalFirst.value = 0;
+        const total = props.totalRecords ?? rawRows().length;
+        const pageCount = Math.max(1, Math.ceil(total / Math.max(1, props.rows)));
+        emit("update:first", 0);
+        emit("page", { page: 0, first: 0, rows: props.rows, pageCount });
+      }
+    };
+
+    const renderCellChildren = (column: VNode, row: Record<string, unknown>, index: number) => {
       const col = column as ColumnVNode;
       const bodySlot = col.children?.body;
       if (typeof bodySlot === "function") {
-        return bodySlot({ data: row, index, column: col.props ?? {} });
+        const slotOutput = bodySlot({ data: row, index, column: col.props ?? {} });
+        return Array.isArray(slotOutput) ? [...slotOutput] : [slotOutput];
       }
 
       const field = col.props?.field;
       if (!field) {
-        return "";
+        return [""];
       }
 
-      const path = String(field).split(".");
-      let value: unknown = row;
-      for (const part of path) {
-        if (value && typeof value === "object" && part in (value as Record<string, unknown>)) {
-          value = (value as Record<string, unknown>)[part];
-        } else {
-          value = undefined;
-          break;
-        }
-      }
-
-      return value ?? "";
+      return [formatCellValue(getNestedFieldValue(row, String(field)))];
     };
 
     const headerCells = () =>
@@ -104,24 +207,48 @@ export default defineComponent({
         const col = column as ColumnVNode;
         const title = col.props?.header ?? col.props?.field ?? `Column ${index + 1}`;
         const filterSlot = col.children?.filter;
+        const rawShowFilterMenu = col.props?.showFilterMenu ?? col.props?.["show-filter-menu"];
         const filterEnabled =
-          filterSlot &&
-          col.props?.showFilterMenu !== false &&
-          col.props?.showFilterMenu !== "false";
+          filterSlot && rawShowFilterMenu !== false && rawShowFilterMenu !== "false";
 
         const isSortable =
           col.props?.sortable === true ||
           col.props?.sortable === "" ||
           col.props?.sortable === "true";
-        const isCurrentSorted = col.props?.field && sortField.value === col.props.field;
+        const colSortKey = getColumnSortKey(col, index);
+        const colSortField = getColumnSortField(col);
+        const isCurrentSorted = Boolean(
+          sortField.value &&
+          sortOrder.value !== 0 &&
+          (sortField.value === colSortKey || sortField.value === colSortField),
+        );
+        const ariaSort = isSortable
+          ? isCurrentSorted
+            ? sortOrder.value === 1
+              ? "ascending"
+              : "descending"
+            : "none"
+          : undefined;
 
         const sortIcon = isCurrentSorted
           ? h(HfIcon, {
               name: sortOrder.value === 1 ? "chevronUp" : "chevronDown",
               size: 14,
-              class: "hf-data-table__sort-icon",
+              class: "hf-data-table__sort-icon hf-data-table__sort-icon--active",
             })
           : null;
+
+        const headerLabelNode = isSortable
+          ? h(
+              "button",
+              {
+                type: "button",
+                class: "hf-data-table__sort-btn rk-data-table__sort-btn",
+                onClick: () => handleSort(colSortKey),
+              },
+              [h("span", title), sortIcon],
+            )
+          : h("span", title);
 
         if (!filterEnabled) {
           if (isSortable) {
@@ -131,9 +258,9 @@ export default defineComponent({
                 key: `header-${index}`,
                 style: col.props?.style,
                 class: "hf-data-table__th--sortable",
-                onClick: () => handleSort(col.props?.field),
+                "aria-sort": ariaSort,
               },
-              [h("div", { class: "hf-data-table__th-inner" }, [h("span", title), sortIcon])],
+              [h("div", { class: "hf-data-table__th-inner" }, [headerLabelNode])],
             );
           }
           return h("th", { key: `header-${index}`, style: col.props?.style }, title);
@@ -146,21 +273,22 @@ export default defineComponent({
             key: `header-${index}`,
             style: col.props?.style,
             class: ["hf-data-table__th--filterable", { "hf-data-table__th--sortable": isSortable }],
+            "aria-sort": ariaSort,
           },
           [
             h("div", { class: "hf-data-table__th-inner" }, [
-              h(
-                "span",
-                {
-                  style: isSortable ? { cursor: "pointer" } : undefined,
-                  onClick: isSortable ? () => handleSort(col.props?.field) : undefined,
-                },
-                [h("span", title), sortIcon],
-              ),
+              headerLabelNode,
               h(
                 "button",
                 {
                   type: "button",
+                  ref: (el) => {
+                    if (el instanceof HTMLElement) {
+                      triggerRefs.set(index, el);
+                    } else {
+                      triggerRefs.delete(index);
+                    }
+                  },
                   class: [
                     "hf-data-table__filter-trigger",
                     { "hf-data-table__filter-trigger--active": isOpen },
@@ -169,28 +297,58 @@ export default defineComponent({
                   "aria-label": `Filter ${title}`,
                   onClick: (event: MouseEvent) => {
                     event.stopPropagation();
+                    const wasOpen = openFilterIndex.value === index;
                     toggleFilter(index);
+                    if (wasOpen) {
+                      restoreTriggerFocus();
+                    }
                   },
                 },
                 [h(HfIcon, { name: "slidersHorizontal", size: 14 })],
               ),
             ]),
             isOpen
-              ? h(
-                  "div",
-                  {
-                    class: "hf-data-table__filter-popover",
-                    onClick: (e: MouseEvent) => e.stopPropagation(),
-                  },
-                  [filterSlot?.() as VNode],
-                )
+              ? h(Teleport, { to: "body", disabled: !props.teleport }, [
+                  h(
+                    "div",
+                    {
+                      ref: popoverRef,
+                      class: [
+                        "hf-data-table__filter-popover",
+                        "rk-data-table__filter-popover",
+                        {
+                          "hf-data-table__filter-popover--portal rk-data-table__filter-popover--portal":
+                            props.teleport,
+                        },
+                      ],
+                      onClick: (e: MouseEvent) => e.stopPropagation(),
+                    },
+                    [filterSlot?.() as VNode],
+                  ),
+                ])
               : null,
           ],
         );
       });
 
     const displayRows = () => {
-      const sorted = sortData(rawRows());
+      const cols = columns();
+      const activeCol = cols.find((c, idx) => {
+        const col = c as ColumnVNode;
+        const key = getColumnSortKey(col, idx);
+        const sf = getColumnSortField(col);
+        return sortField.value && (sortField.value === key || sortField.value === sf);
+      }) as ColumnVNode | undefined;
+
+      const sortFn = activeCol?.props?.sortFunction ?? activeCol?.props?.["sort-function"];
+      const sortVal = activeCol?.props?.sortValue ?? activeCol?.props?.["sort-value"];
+      const sortKey = activeCol ? getColumnSortField(activeCol) : (sortField.value ?? undefined);
+
+      const sorted = sortData(rawRows(), {
+        sortKey,
+        sortFunction: sortFn,
+        sortValue: sortVal,
+      });
       if (!props.paginator) return sorted;
       return sorted.slice(internalFirst.value, internalFirst.value + props.rows);
     };
@@ -207,15 +365,13 @@ export default defineComponent({
             onClick: () => emit("row-click", typedRow),
           },
           columns().map((column, columnIndex) => {
-            const bodyValue = cellText(column, typedRow, rowIndex);
-            const cellChildren = Array.isArray(bodyValue) ? bodyValue : [bodyValue];
             return h(
               "td",
               {
                 key: `cell-${rowIndex}-${columnIndex}`,
                 style: (column as ColumnVNode).props?.style,
               },
-              cellChildren,
+              renderCellChildren(column, typedRow, rowIndex),
             );
           }),
         );

@@ -43,7 +43,7 @@
     "./theme.css": "./dist/theme.css"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "scripts": {
     "build": "vite build && node scripts/build-solid-server.mjs && tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css'); fs.copyFileSync('../core/dist/theme.css', 'dist/theme.css')\"",
@@ -53,7 +53,7 @@
     "lint": "oxlint src --max-warnings 0"
   },
   "dependencies": {
-    "@rivet-kit/core": "*"
+    "@rivet-kit/core": "^0.3.0"
   },
   "devDependencies": {
     "@solidjs/testing-library": "^0.8.10",

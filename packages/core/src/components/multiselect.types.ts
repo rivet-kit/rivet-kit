@@ -56,4 +56,19 @@ export interface BaseMultiSelectProps<TOption = BaseSelectOption> {
    * @default false
    */
   invalid?: boolean;
+  /**
+   * Whether to show a clear selection button when at least one option is selected.
+   * @default false
+   */
+  showClear?: boolean;
+  /**
+   * Presentation mode for selected values inside the trigger.
+   * @default 'comma'
+   */
+  display?: "comma" | "chip";
+  /**
+   * Whether the dropdown listbox portals into `document.body` to avoid clipping in overflow containers.
+   * @default true
+   */
+  teleport?: boolean;
 }

@@ -41,15 +41,31 @@ describe("DataTable composables (useSort, useFilter, usePagination)", () => {
         { id: 4, age: 30 },
         { id: 5, age: undefined },
       ];
-      inst.toggleSort("age"); // -1 descending
+      inst.toggleSort("age"); // -1 descending (nulls stay last)
       const descNumeric = inst.sortData(numericItems);
-      expect(descNumeric.map((i) => i.id)).toEqual([2, 5, 1, 4, 3]);
+      expect(descNumeric.map((i) => i.id)).toEqual([1, 4, 3, 2, 5]);
 
       inst.toggleSort("age"); // 0 none
       expect(inst.sortData(numericItems)).toBe(numericItems);
 
       const ascNumeric = useSort("age", 1).sortData(numericItems);
       expect(ascNumeric.map((i) => i.id)).toEqual([3, 1, 4, 2, 5]);
+
+      // Natural numeric string sort & custom sortFunction/sortValue
+      const labelItems = [
+        { label: "Item 10", tags: ["a", "b"] },
+        { label: "Item 2", tags: ["a"] },
+      ];
+      expect(
+        useSort("label", 1)
+          .sortData(labelItems)
+          .map((i) => i.label),
+      ).toEqual(["Item 2", "Item 10"]);
+      expect(
+        useSort("tags", 1)
+          .sortData(labelItems, { sortFunction: (a, b) => a.tags.length - b.tags.length })
+          .map((i) => i.label),
+      ).toEqual(["Item 2", "Item 10"]);
 
       // Both null
       const bothNull = [{ v: null }, { v: null }];

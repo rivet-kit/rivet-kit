@@ -1,5 +1,11 @@
 <script lang="ts">
-  import type { BaseColumnProps, BaseDataTableProps } from "@rivet-kit/core";
+  import {
+    formatCellValue,
+    getNestedFieldValue,
+    sortTableRows,
+    type BaseColumnProps,
+    type BaseDataTableProps,
+  } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
   import HfIcon from "./HfIcon.svelte";
   import Paginator from "./Paginator.svelte";
@@ -36,20 +42,6 @@
     ...restProps
   }: Props = $props();
 
-  function getNestedValue(obj: unknown, path?: string): unknown {
-    if (!path || obj == null) return undefined;
-    const parts = path.split(".");
-    let current: unknown = obj;
-    for (const part of parts) {
-      if (current && typeof current === "object" && part in (current as Record<string, unknown>)) {
-        current = (current as Record<string, unknown>)[part];
-      } else {
-        return undefined;
-      }
-    }
-    return current;
-  }
-
   const resolvedColumns = $derived.by((): BaseColumnProps[] => {
     if (columns && columns.length > 0) return columns;
     if (value.length > 0 && typeof value[0] === "object" && value[0] !== null) {
@@ -58,11 +50,11 @@
     return [];
   });
 
-  function handleSort(field?: string) {
-    if (!field) return;
+  function handleSort(colKey?: string) {
+    if (!colKey) return;
     let nextOrder: 1 | -1 | 0 = 1;
-    let nextField = field;
-    if (sortField === field) {
+    let nextField = colKey;
+    if (sortField === colKey) {
       if (sortOrder === 1) nextOrder = -1;
       else if (sortOrder === -1) {
         nextOrder = 0;
@@ -72,22 +64,22 @@
     sortField = nextField;
     sortOrder = nextOrder;
     onsort?.({ sortField: nextField, sortOrder: nextOrder });
+    if (paginator) {
+      first = 0;
+      onpagechange?.({ first: 0, rows, page: 0 });
+    }
   }
 
   const sortedData = $derived.by(() => {
     if (!sortField || sortOrder === 0) return value;
-    return [...value].sort((a, b) => {
-      const valA = getNestedValue(a, sortField);
-      const valB = getNestedValue(b, sortField);
-      if (valA == null && valB == null) return 0;
-      if (valA == null) return 1 * sortOrder;
-      if (valB == null) return -1 * sortOrder;
-      if (typeof valA === "string" && typeof valB === "string") {
-        return valA.localeCompare(valB) * sortOrder;
-      }
-      if (valA < valB) return -1 * sortOrder;
-      if (valA > valB) return 1 * sortOrder;
-      return 0;
+    const activeCol = resolvedColumns.find(
+      (c, idx) => (c.field ?? c.sortField ?? `col-${idx}`) === sortField || c.sortField === sortField,
+    );
+    return sortTableRows(value, {
+      sortField: activeCol?.sortField ?? activeCol?.field ?? sortField,
+      sortOrder,
+      sortFunction: activeCol?.sortFunction,
+      sortValue: activeCol?.sortValue,
     });
   });
 
@@ -106,21 +98,35 @@
           {#each resolvedColumns as col, idx (col.field ?? idx)}
             {@const title = col.header ?? col.field ?? `Column ${idx + 1}`}
             {@const isSortable = Boolean(col.sortable)}
-            {@const isCurrentSorted = Boolean(col.field && sortField === col.field)}
+            {@const colSortKey = col.field ?? col.sortField ?? `col-${idx}`}
+            {@const isCurrentSorted = Boolean(sortField && sortOrder !== 0 && (sortField === colSortKey || sortField === col.sortField))}
+            {@const ariaSort = isSortable
+              ? isCurrentSorted
+                ? sortOrder === 1
+                  ? "ascending"
+                  : "descending"
+                : "none"
+              : undefined}
             <th
               class={isSortable ? "hf-data-table__th--sortable" : undefined}
-              onclick={() => isSortable && handleSort(col.field)}
+              aria-sort={ariaSort}
             >
               {#if isSortable}
                 <div class="hf-data-table__th-inner">
-                  <span>{title}</span>
-                  {#if isCurrentSorted}
-                    <HfIcon
-                      name={sortOrder === 1 ? "chevronUp" : "chevronDown"}
-                      size={14}
-                      class="hf-data-table__sort-icon"
-                    />
-                  {/if}
+                  <button
+                    type="button"
+                    class="hf-data-table__sort-btn rk-data-table__sort-btn"
+                    onclick={() => handleSort(colSortKey)}
+                  >
+                    <span>{title}</span>
+                    {#if isCurrentSorted}
+                      <HfIcon
+                        name={sortOrder === 1 ? "chevronUp" : "chevronDown"}
+                        size={14}
+                        class="hf-data-table__sort-icon hf-data-table__sort-icon--active"
+                      />
+                    {/if}
+                  </button>
                 </div>
               {:else}
                 {title}
@@ -139,7 +145,7 @@
         {#each displayData as row, rIdx (rIdx)}
           <tr>
             {#each resolvedColumns as col, cIdx (col.field ?? cIdx)}
-              <td>{col.field ? String(getNestedValue(row, col.field) ?? "") : ""}</td>
+              <td>{col.field ? formatCellValue(getNestedFieldValue(row, col.field)) : ""}</td>
             {/each}
           </tr>
         {/each}

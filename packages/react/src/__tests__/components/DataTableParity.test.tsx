@@ -38,26 +38,53 @@ describe("React DataTable Extended Features", () => {
     expect(handleRowClick).toHaveBeenCalledWith(rows[0]);
   });
 
-  it("sorts data on column header click and toggles sort order", () => {
+  it("sorts data via keyboard-accessible header button, updates aria-sort, and resets page", () => {
+    const onPageChange = vi.fn();
     render(
-      <DataTable value={rows}>
+      <DataTable value={rows} paginator rows={1} onPageChange={onPageChange}>
         <Column field="name" header="Name" sortable />
       </DataTable>,
     );
-    const th = screen.getByText("Name").closest("th")!;
-    // Initial: Sage, Mint
+    const sortBtn = screen.getByRole("button", { name: "Name" });
+    const th = sortBtn.closest("th")!;
+    expect(th.getAttribute("aria-sort")).toBe("none");
+
+    // First click: asc (Mint)
+    fireEvent.click(sortBtn);
+    expect(th.getAttribute("aria-sort")).toBe("ascending");
+    expect(onPageChange).toHaveBeenCalledWith({ first: 0, rows: 1, page: 0 });
     let cells = Array.from(document.querySelectorAll("tbody td")).map((c) => c.textContent);
-    expect(cells).toEqual(["Sage", "Mint"]);
+    expect(cells).toEqual(["Mint"]);
 
-    // First click: asc (Mint, Sage)
-    fireEvent.click(th);
+    // Second click: desc (Sage)
+    fireEvent.click(sortBtn);
+    expect(th.getAttribute("aria-sort")).toBe("descending");
     cells = Array.from(document.querySelectorAll("tbody td")).map((c) => c.textContent);
-    expect(cells).toEqual(["Mint", "Sage"]);
+    expect(cells).toEqual(["Sage"]);
+  });
 
-    // Second click: desc (Sage, Mint)
-    fireEvent.click(th);
-    cells = Array.from(document.querySelectorAll("tbody td")).map((c) => c.textContent);
-    expect(cells).toEqual(["Sage", "Mint"]);
+  it("formats array-valued fields and supports custom sortField and sortFunction", () => {
+    const herbal = [
+      { id: 1, name: "Lavender", tempLabel: "130-160", minTemp: 130, moods: ["relaxing"] },
+      { id: 2, name: "Sage", tempLabel: "95-110", minTemp: 95, moods: ["focusing", "digestive"] },
+    ];
+    render(
+      <DataTable value={herbal}>
+        <Column field="tempLabel" sortField="minTemp" header="Temp" sortable />
+        <Column
+          field="moods"
+          header="Moods"
+          sortable
+          sortFunction={(a, b) => a.moods.length - b.moods.length}
+        />
+      </DataTable>,
+    );
+    expect(screen.getByText("focusing, digestive")).toBeDefined();
+    fireEvent.click(screen.getByRole("button", { name: "Temp" }));
+    const firstRowCells = Array.from(document.querySelectorAll("tbody tr:first-child td")).map(
+      (c) => c.textContent,
+    );
+    expect(firstRowCells).toEqual(["95-110", "focusing, digestive"]);
   });
 
   it("renders loading indicator and suppresses empty row text", () => {

@@ -150,8 +150,30 @@ describe("7-Ecosystem All-Frameworks API, Design Token & Contract Parity", () =>
       ".rk-navbar",
       ".hf-toast-container",
       ".rk-toast-container",
+      ".hf-slider__track",
+      ".rk-slider__track",
+      ".hf-slider__range",
+      ".rk-slider__range",
+      ".hf-data-table__sort-btn",
+      ".rk-data-table__sort-btn",
     ]) {
       expect(coreStyle, `Core style.css missing ${selector}`).toContain(selector);
+    }
+  });
+
+  it("pins @rivet-kit/core to a real semver range and configures public npm publishing (#37, #38)", () => {
+    for (const pkg of ["core", "react", "vue3", "svelte", "astro", "solid"]) {
+      const pkgJson = JSON.parse(
+        fs.readFileSync(path.join(repoRoot, `packages/${pkg}/package.json`), "utf8"),
+      );
+      expect(pkgJson.publishConfig?.access, `@rivet-kit/${pkg} publishConfig.access`).toBe(
+        "public",
+      );
+      if (pkg !== "core") {
+        const coreRange = pkgJson.dependencies?.["@rivet-kit/core"];
+        expect(coreRange, `@rivet-kit/${pkg} missing @rivet-kit/core dep`).toBeTruthy();
+        expect(coreRange, `@rivet-kit/${pkg} must not use "*" range`).not.toBe("*");
+      }
     }
   });
 });

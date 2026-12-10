@@ -141,3 +141,34 @@
 :where(.rk-data-table__sort-icon--active) {
   color: var(--color-primary, #2a6b3c);
 }
+
+:where(.hf-data-table__sort-btn),
+:where(.rk-data-table__sort-btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm, 0.35rem);
+}
+
+:where(.hf-data-table__sort-btn:focus-visible),
+:where(.rk-data-table__sort-btn:focus-visible) {
+  outline: 2px solid var(--color-primary, #2a6b3c);
+  outline-offset: 2px;
+}
+
+:where(.hf-data-table__filter-popover--portal),
+:where(.rk-data-table__filter-popover--portal) {
+  position: fixed;
+  top: auto;
+  right: auto;
+  z-index: var(--z-popover, 1100);
+}

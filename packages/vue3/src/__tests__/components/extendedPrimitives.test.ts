@@ -217,10 +217,11 @@ describe("extendedPrimitives", () => {
           { label: "Option A", value: "a" },
           { label: "Option B", value: "b" },
         ],
+        teleport: false,
       },
     });
     expect(wrapper.classes()).toContain("rk-multiselect");
-    expect(wrapper.text()).toContain("1 items selected");
+    expect(wrapper.text()).toContain("Option A");
 
     const combobox = wrapper.find('[role="combobox"]');
     await combobox.trigger("click");

@@ -1,5 +1,14 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
-import type { BaseDataTableProps } from "@rivet-kit/core";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { createPortal } from "react-dom";
+import {
+  applyFloatingPosition,
+  formatCellValue,
+  getNestedFieldValue,
+  initFocus,
+  restoreFocus,
+  sortTableRows,
+  type BaseDataTableProps,
+} from "@rivet-kit/core";
 import { Paginator } from "./Paginator";
 import { HfIcon } from "./HfIcon";
 import type { ColumnProps } from "./Column";
@@ -27,25 +36,9 @@ export interface DataTableProps<TData = Record<string, unknown>> extends BaseDat
   onSort?: (e: DataTableSortEvent) => void;
   onPageChange?: (e: DataTablePageEvent) => void;
   empty?: React.ReactNode | (() => React.ReactNode);
+  teleport?: boolean;
   className?: string;
   children?: React.ReactNode;
-}
-
-/**
- * Resolves a dotted path (e.g. "meta.region" or "user.address.city") from an object.
- */
-function getNestedValue(obj: unknown, path?: string): unknown {
-  if (!path || obj == null) return undefined;
-  const parts = path.split(".");
-  let current: unknown = obj;
-  for (const part of parts) {
-    if (current && typeof current === "object" && part in (current as Record<string, unknown>)) {
-      current = (current as Record<string, unknown>)[part];
-    } else {
-      return undefined;
-    }
-  }
-  return current;
 }
 
 export const DataTable = <TData = Record<string, unknown>,>({
@@ -64,6 +57,7 @@ export const DataTable = <TData = Record<string, unknown>,>({
   onSort,
   onPageChange,
   empty,
+  teleport = true,
   className = "",
   children,
 }: DataTableProps<TData>) => {
@@ -72,8 +66,10 @@ export const DataTable = <TData = Record<string, unknown>,>({
   const [internalSortOrder, setInternalSortOrder] = useState<1 | -1 | 0>(0);
   const [openFilterIndex, setOpenFilterIndex] = useState<number | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const triggerRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Sync controlled first
   useEffect(() => {
     if (controlledFirst !== undefined) {
       setInternalFirst(controlledFirst);
@@ -86,7 +82,6 @@ export const DataTable = <TData = Record<string, unknown>,>({
   const activeSortOrder =
     controlledSortOrder !== undefined ? controlledSortOrder : internalSortOrder;
 
-  // Extract Column children
   const columns: ColumnProps<TData>[] = [];
   React.Children.forEach(children, (child) => {
     if (React.isValidElement(child) && child.props) {
@@ -94,38 +89,74 @@ export const DataTable = <TData = Record<string, unknown>,>({
     }
   });
 
-  // Handle outside click & Escape dismissal for filter popover
+  const repositionPopover = useCallback(() => {
+    if (!teleport || openFilterIndex === null) return;
+    const triggerEl = triggerRefs.current.get(openFilterIndex);
+    if (triggerEl && popoverRef.current) {
+      applyFloatingPosition(triggerEl, popoverRef.current, { align: "end", offset: 6 });
+    }
+  }, [teleport, openFilterIndex]);
+
+  const closeFilter = useCallback((restoreTrigger = false) => {
+    setOpenFilterIndex(null);
+    if (restoreTrigger && lastTriggerRef.current) {
+      restoreFocus(lastTriggerRef.current);
+      lastTriggerRef.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     if (openFilterIndex === null) return;
 
+    lastTriggerRef.current = triggerRefs.current.get(openFilterIndex) ?? null;
+    repositionPopover();
+    if (popoverRef.current) {
+      initFocus(popoverRef.current);
+    }
+
     const handleClickOutside = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpenFilterIndex(null);
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (wrapRef.current?.contains(target)) return;
+      if (popoverRef.current?.contains(target)) return;
+      if (
+        target instanceof Element &&
+        target.closest(".hf-multiselect__panel, .rk-multiselect__panel")
+      ) {
+        return;
       }
+      closeFilter(true);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpenFilterIndex(null);
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        closeFilter(true);
       }
     };
 
     document.addEventListener("click", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
+    if (teleport && typeof window !== "undefined") {
+      window.addEventListener("scroll", repositionPopover, true);
+      window.addEventListener("resize", repositionPopover);
+    }
     return () => {
       document.removeEventListener("click", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
+      if (teleport && typeof window !== "undefined") {
+        window.removeEventListener("scroll", repositionPopover, true);
+        window.removeEventListener("resize", repositionPopover);
+      }
     };
-  }, [openFilterIndex]);
+  }, [openFilterIndex, teleport, repositionPopover, closeFilter]);
 
-  // Toggle sort order: 0 -> 1 -> -1 -> 0
-  const handleSort = (field?: string) => {
-    if (!field) return;
+  const handleSort = (colKey?: string) => {
+    if (!colKey) return;
 
     let nextOrder: 1 | -1 | 0 = 1;
-    let nextField: string | null = field;
+    let nextField: string | null = colKey;
 
-    if (activeSortField === field) {
+    if (activeSortField === colKey) {
       if (activeSortOrder === 1) {
         nextOrder = -1;
       } else if (activeSortOrder === -1) {
@@ -142,33 +173,32 @@ export const DataTable = <TData = Record<string, unknown>,>({
     }
 
     onSort?.({ sortField: nextField ?? "", sortOrder: nextOrder });
+
+    if (paginator) {
+      if (controlledFirst === undefined) {
+        setInternalFirst(0);
+      }
+      onPageChange?.({ first: 0, rows, page: 0 });
+    }
   };
 
-  // Sort data
   const sortedData = useMemo(() => {
     if (!activeSortField || activeSortOrder === 0) {
       return value;
     }
-
-    return [...value].sort((a, b) => {
-      const valA = getNestedValue(a, activeSortField);
-      const valB = getNestedValue(b, activeSortField);
-
-      if (valA == null && valB == null) return 0;
-      if (valA == null) return 1 * activeSortOrder;
-      if (valB == null) return -1 * activeSortOrder;
-
-      if (typeof valA === "string" && typeof valB === "string") {
-        return valA.localeCompare(valB) * activeSortOrder;
-      }
-
-      if (valA < valB) return -1 * activeSortOrder;
-      if (valA > valB) return 1 * activeSortOrder;
-      return 0;
+    const activeCol = columns.find(
+      (c, idx) =>
+        (c.field ?? c.sortField ?? `col-${idx}`) === activeSortField ||
+        c.sortField === activeSortField,
+    );
+    return sortTableRows(value, {
+      sortField: activeCol?.sortField ?? activeCol?.field ?? activeSortField,
+      sortOrder: activeSortOrder,
+      sortFunction: activeCol?.sortFunction,
+      sortValue: activeCol?.sortValue,
     });
-  }, [value, activeSortField, activeSortOrder]);
+  }, [value, activeSortField, activeSortOrder, columns]);
 
-  // Paginate data
   const displayData = paginator ? sortedData.slice(currentFirst, currentFirst + rows) : sortedData;
 
   const renderEmptyContent = () => {
@@ -178,6 +208,23 @@ export const DataTable = <TData = Record<string, unknown>,>({
     }
     return "No records found";
   };
+
+  const openFilterColumn = openFilterIndex !== null ? columns[openFilterIndex] : null;
+  const filterPopoverEl =
+    openFilterColumn && openFilterColumn.filter ? (
+      <div
+        ref={popoverRef}
+        className={`hf-data-table__filter-popover rk-data-table__filter-popover ${teleport ? "hf-data-table__filter-popover--portal rk-data-table__filter-popover--portal" : ""}`.trim()}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {typeof openFilterColumn.filter === "function"
+          ? openFilterColumn.filter({
+              filterCallback: () => {},
+              closeMenu: () => closeFilter(true),
+            })
+          : openFilterColumn.filter}
+      </div>
+    ) : null;
 
   return (
     <div
@@ -201,58 +248,74 @@ export const DataTable = <TData = Record<string, unknown>,>({
                   String(col.showFilterMenu) !== "false",
                 );
                 const isSortable = Boolean(col.sortable);
-                const isCurrentSorted = col.field && activeSortField === col.field;
+                const colSortKey = col.field ?? col.sortField ?? `col-${idx}`;
+                const isCurrentSorted = Boolean(
+                  activeSortField &&
+                  activeSortOrder !== 0 &&
+                  (activeSortField === colSortKey || activeSortField === col.sortField),
+                );
+                const ariaSort: "ascending" | "descending" | "none" | undefined = isSortable
+                  ? isCurrentSorted
+                    ? activeSortOrder === 1
+                      ? "ascending"
+                      : "descending"
+                    : "none"
+                  : undefined;
                 const isOpen = openFilterIndex === idx;
 
                 const sortIcon = isCurrentSorted ? (
                   <HfIcon
                     name={activeSortOrder === 1 ? "chevronUp" : "chevronDown"}
                     size={14}
-                    className="hf-data-table__sort-icon"
+                    className="hf-data-table__sort-icon hf-data-table__sort-icon--active"
                   />
                 ) : null;
+
+                const headerLabelNode = isSortable ? (
+                  <button
+                    type="button"
+                    className="hf-data-table__sort-btn rk-data-table__sort-btn"
+                    onClick={() => handleSort(colSortKey)}
+                  >
+                    <span>{title}</span>
+                    {sortIcon}
+                  </button>
+                ) : (
+                  <span>{title}</span>
+                );
 
                 if (filterEnabled) {
                   return (
                     <th
                       key={col.field ?? idx}
                       style={col.style}
+                      aria-sort={ariaSort}
                       className={`hf-data-table__th--filterable ${isSortable ? "hf-data-table__th--sortable" : ""}`.trim()}
                     >
                       <div className="hf-data-table__th-inner">
-                        <span
-                          style={isSortable ? { cursor: "pointer" } : undefined}
-                          onClick={isSortable ? () => handleSort(col.field) : undefined}
-                        >
-                          {title}
-                          {sortIcon}
-                        </span>
+                        {headerLabelNode}
                         <button
+                          ref={(el) => {
+                            if (el) triggerRefs.current.set(idx, el);
+                            else triggerRefs.current.delete(idx);
+                          }}
                           type="button"
                           className={`hf-data-table__filter-trigger ${isOpen ? "hf-data-table__filter-trigger--active" : ""}`}
                           aria-expanded={isOpen}
                           aria-label={`Filter ${typeof title === "string" ? title : (col.field ?? idx)}`}
                           onClick={(e) => {
                             e.stopPropagation();
-                            setOpenFilterIndex(isOpen ? null : idx);
+                            if (isOpen) {
+                              closeFilter(true);
+                            } else {
+                              setOpenFilterIndex(idx);
+                            }
                           }}
                         >
                           <HfIcon name="slidersHorizontal" size={14} />
                         </button>
                       </div>
-                      {isOpen && (
-                        <div
-                          className="hf-data-table__filter-popover"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {typeof filterSlot === "function"
-                            ? filterSlot({
-                                filterCallback: () => {},
-                                closeMenu: () => setOpenFilterIndex(null),
-                              })
-                            : filterSlot}
-                        </div>
-                      )}
+                      {!teleport && isOpen && filterPopoverEl}
                     </th>
                   );
                 }
@@ -261,14 +324,11 @@ export const DataTable = <TData = Record<string, unknown>,>({
                   <th
                     key={col.field ?? idx}
                     style={col.style}
+                    aria-sort={ariaSort}
                     className={isSortable ? "hf-data-table__th--sortable" : undefined}
-                    onClick={isSortable ? () => handleSort(col.field) : undefined}
                   >
                     {isSortable ? (
-                      <div className="hf-data-table__th-inner">
-                        <span>{title}</span>
-                        {sortIcon}
-                      </div>
+                      <div className="hf-data-table__th-inner">{headerLabelNode}</div>
                     ) : (
                       title
                     )}
@@ -306,8 +366,8 @@ export const DataTable = <TData = Record<string, unknown>,>({
                             })
                           : col.body;
                     } else if (col.field) {
-                      const val = getNestedValue(row, col.field);
-                      cellContent = val != null ? (val as React.ReactNode) : null;
+                      const val = getNestedFieldValue(row, col.field);
+                      cellContent = formatCellValue(val);
                     }
 
                     return (
@@ -322,6 +382,9 @@ export const DataTable = <TData = Record<string, unknown>,>({
           )}
         </tbody>
       </table>
+      {teleport && filterPopoverEl && typeof document !== "undefined"
+        ? createPortal(filterPopoverEl, document.body)
+        : null}
       {paginator && (
         <Paginator
           first={currentFirst}

@@ -3,13 +3,31 @@ import { ButtonsFixture } from "./fixtures/ButtonsFixture";
 import { FormsFixture } from "./fixtures/FormsFixture";
 import { OverlaysFixture } from "./fixtures/OverlaysFixture";
 import { ComplexFixture } from "./fixtures/ComplexFixture";
+import { DataControlsFixture } from "./fixtures/DataControlsFixture";
 import { DocsPlayground } from "./docs/DocsPlayground";
 import { Button } from "@rivet-kit/react";
 
-type FixtureRoute = "buttons" | "forms" | "overlays" | "complex" | "docs";
+type FixtureRoute = "buttons" | "forms" | "overlays" | "complex" | "docs" | "data-controls";
+
+function getInitialRoute(): FixtureRoute {
+  if (typeof window !== "undefined") {
+    const param = new URLSearchParams(window.location.search).get("fixture");
+    if (
+      param === "buttons" ||
+      param === "forms" ||
+      param === "overlays" ||
+      param === "complex" ||
+      param === "docs" ||
+      param === "data-controls"
+    ) {
+      return param;
+    }
+  }
+  return "buttons";
+}
 
 export const App: React.FC = () => {
-  const [route, setRoute] = useState<FixtureRoute>("buttons");
+  const [route, setRoute] = useState<FixtureRoute>(getInitialRoute);
   const [dark, setDark] = useState(true);
 
   useEffect(() => {
@@ -83,6 +101,7 @@ export const App: React.FC = () => {
         {route === "forms" && <FormsFixture />}
         {route === "overlays" && <OverlaysFixture />}
         {route === "complex" && <ComplexFixture />}
+        {route === "data-controls" && <DataControlsFixture />}
         {route === "docs" && <DocsPlayground />}
       </main>
     </div>

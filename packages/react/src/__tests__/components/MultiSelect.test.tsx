@@ -107,4 +107,29 @@ describe("MultiSelect Component", () => {
     );
     expect(screen.getByText("4 items chosen")).toBeDefined();
   });
+
+  it("supports showClear, outside-click close, and keyboard Arrow/Home/End/Escape focus return", () => {
+    const handleChange = vi.fn();
+    render(<MultiSelect options={options} value={["opt1"]} onChange={handleChange} showClear />);
+
+    fireEvent.click(screen.getByLabelText("Clear selection"));
+    expect(handleChange).toHaveBeenCalledWith([]);
+
+    const trigger = screen.getByRole("combobox");
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    expect(screen.getByRole("listbox")).toBeDefined();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    fireEvent.keyDown(trigger, { key: "End" });
+    fireEvent.keyDown(trigger, { key: "Home" });
+    fireEvent.keyDown(trigger, { key: "e" });
+    fireEvent.keyDown(trigger, { key: "Escape" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+
+    fireEvent.click(trigger);
+    expect(screen.getByRole("listbox")).toBeDefined();
+    fireEvent.click(document.body);
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
 });

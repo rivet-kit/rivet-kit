@@ -179,7 +179,7 @@ describe("WAI-ARIA APG Keyboard Navigation (Vue 3)", () => {
       ];
 
       const w = mount(MultiSelect, {
-        props: { options, modelValue: ["a"] },
+        props: { options, modelValue: ["a"], teleport: false },
       });
 
       const combobox = w.find('[role="combobox"]');

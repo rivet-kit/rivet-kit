@@ -4,11 +4,16 @@
   "reporters": ["clear-text", "progress"],
   "testRunner": "command",
   "commandRunner": {
-    "command": "npx vitest run packages/core/src/__tests__/overlays.test.ts"
+    "command": "npx vitest run packages/core/src/__tests__/overlays.test.ts packages/core/src/__tests__/floatingPosition.test.ts packages/core/src/__tests__/dataTableUtils.test.ts"
   },
   "coverageAnalysis": "off",
   "concurrency": 4,
-  "mutate": ["packages/core/src/utils/scrollLock.ts", "packages/core/src/utils/focusTrap.ts"],
+  "mutate": [
+    "packages/core/src/utils/scrollLock.ts",
+    "packages/core/src/utils/focusTrap.ts",
+    "packages/core/src/utils/floatingPosition.ts",
+    "packages/core/src/utils/dataTableUtils.ts"
+  ],
   "thresholds": {
     "high": 90,
     "low": 85,

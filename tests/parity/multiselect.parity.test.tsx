@@ -13,9 +13,11 @@ describe("MultiSelect Cross-Framework DOM Parity", () => {
   ];
 
   it("renders identical container, combobox role, listbox panel, and BEM classes", async () => {
-    const { container: rContainer } = render(<ReactMultiSelect options={options} value={["a"]} />);
+    const { container: rContainer } = render(
+      <ReactMultiSelect options={options} value={["a"]} teleport={false} />,
+    );
     const vWrapper = mount(VueMultiSelect, {
-      props: { options, modelValue: ["a"] },
+      props: { options, modelValue: ["a"], teleport: false },
     });
 
     const rEl = rContainer.firstElementChild as HTMLElement;

@@ -1,4 +1,9 @@
-import type { BaseDataTableProps } from "@rivet-kit/core";
+import {
+  formatCellValue,
+  getNestedFieldValue,
+  sortTableRows,
+  type BaseDataTableProps,
+} from "@rivet-kit/core";
 import type { JSX } from "solid-js";
 import { For, Show, createMemo, createSignal } from "solid-js";
 import type { ColumnProps } from "./Column";
@@ -33,20 +38,6 @@ export interface DataTableProps<TData = Record<string, unknown>> extends BaseDat
   children?: JSX.Element;
 }
 
-function getNestedValue(obj: unknown, path?: string): unknown {
-  if (!path || obj == null) return undefined;
-  const parts = path.split(".");
-  let current: unknown = obj;
-  for (const part of parts) {
-    if (current && typeof current === "object" && part in (current as Record<string, unknown>)) {
-      current = (current as Record<string, unknown>)[part];
-    } else {
-      return undefined;
-    }
-  }
-  return current;
-}
-
 export function DataTable<TData = Record<string, unknown>>(
   props: DataTableProps<TData>,
 ): JSX.Element {
@@ -72,12 +63,12 @@ export function DataTable<TData = Record<string, unknown>>(
     return [];
   };
 
-  const handleSort = (field?: string) => {
-    if (!field) return;
+  const handleSort = (colKey?: string) => {
+    if (!colKey) return;
     let nextOrder: 1 | -1 | 0 = 1;
-    let nextField: string | null = field;
+    let nextField: string | null = colKey;
 
-    if (activeSortField() === field) {
+    if (activeSortField() === colKey) {
       if (activeSortOrder() === 1) {
         nextOrder = -1;
       } else if (activeSortOrder() === -1) {
@@ -93,6 +84,13 @@ export function DataTable<TData = Record<string, unknown>>(
       setInternalSortOrder(nextOrder);
     }
     props.onSort?.({ sortField: nextField ?? "", sortOrder: nextOrder });
+
+    if (props.paginator) {
+      if (props.first === undefined) {
+        setInternalFirst(0);
+      }
+      props.onPageChange?.({ first: 0, rows: props.rows ?? 10, page: 0 });
+    }
   };
 
   const sortedData = createMemo(() => {
@@ -101,18 +99,14 @@ export function DataTable<TData = Record<string, unknown>>(
     const order = activeSortOrder();
     if (!field || order === 0) return data;
 
-    return [...data].sort((a, b) => {
-      const valA = getNestedValue(a, field);
-      const valB = getNestedValue(b, field);
-      if (valA == null && valB == null) return 0;
-      if (valA == null) return 1 * order;
-      if (valB == null) return -1 * order;
-      if (typeof valA === "string" && typeof valB === "string") {
-        return valA.localeCompare(valB) * order;
-      }
-      if (valA < valB) return -1 * order;
-      if (valA > valB) return 1 * order;
-      return 0;
+    const activeCol = columns().find(
+      (c, idx) => (c.field ?? c.sortField ?? `col-${idx}`) === field || c.sortField === field,
+    );
+    return sortTableRows(data, {
+      sortField: activeCol?.sortField ?? activeCol?.field ?? field,
+      sortOrder: order,
+      sortFunction: activeCol?.sortFunction,
+      sortValue: activeCol?.sortValue,
     });
   });
 
@@ -139,23 +133,42 @@ export function DataTable<TData = Record<string, unknown>>(
                 {(col, idx) => {
                   const title = () => col.header ?? col.field ?? `Column ${idx() + 1}`;
                   const isSortable = () => Boolean(col.sortable);
+                  const colSortKey = () => col.field ?? col.sortField ?? `col-${idx()}`;
                   const isCurrentSorted = () =>
-                    Boolean(col.field && activeSortField() === col.field);
+                    Boolean(
+                      activeSortField() &&
+                      activeSortOrder() !== 0 &&
+                      (activeSortField() === colSortKey() || activeSortField() === col.sortField),
+                    );
+                  const ariaSort = () =>
+                    isSortable()
+                      ? isCurrentSorted()
+                        ? activeSortOrder() === 1
+                          ? "ascending"
+                          : "descending"
+                        : "none"
+                      : undefined;
                   return (
                     <th
                       class={isSortable() ? "hf-data-table__th--sortable" : undefined}
-                      onClick={() => isSortable() && handleSort(col.field)}
+                      aria-sort={ariaSort()}
                     >
                       <Show when={isSortable()} fallback={title()}>
                         <div class="hf-data-table__th-inner">
-                          <span>{title()}</span>
-                          <Show when={isCurrentSorted()}>
-                            <HfIcon
-                              name={activeSortOrder() === 1 ? "chevronUp" : "chevronDown"}
-                              size={14}
-                              className="hf-data-table__sort-icon"
-                            />
-                          </Show>
+                          <button
+                            type="button"
+                            class="hf-data-table__sort-btn rk-data-table__sort-btn"
+                            onClick={() => handleSort(colSortKey())}
+                          >
+                            <span>{title()}</span>
+                            <Show when={isCurrentSorted()}>
+                              <HfIcon
+                                name={activeSortOrder() === 1 ? "chevronUp" : "chevronDown"}
+                                size={14}
+                                className="hf-data-table__sort-icon hf-data-table__sort-icon--active"
+                              />
+                            </Show>
+                          </button>
                         </div>
                       </Show>
                     </th>
@@ -195,8 +208,7 @@ export function DataTable<TData = Record<string, unknown>>(
                             : col.body;
                         }
                         if (col.field) {
-                          const val = getNestedValue(row, col.field);
-                          return val != null ? String(val) : "";
+                          return formatCellValue(getNestedFieldValue(row, col.field));
                         }
                         return null;
                       };

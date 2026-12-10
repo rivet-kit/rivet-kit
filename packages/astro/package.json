@@ -38,7 +38,7 @@
     "./theme.css": "./dist/theme.css"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public"
   },
   "scripts": {
     "typecheck": "node ./scripts/astro-check.cjs",
@@ -48,7 +48,7 @@
     "build": "node ./scripts/build-astro.mjs"
   },
   "dependencies": {
-    "@rivet-kit/core": "*"
+    "@rivet-kit/core": "^0.3.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

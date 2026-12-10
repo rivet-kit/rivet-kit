@@ -36,6 +36,19 @@ export interface BaseDataTableProps<TData = Record<string, unknown>> {
    * Inline CSS styles or style dictionary applied to the internal table element.
    */
   tableStyle?: Record<string, string | number> | string;
+  /**
+   * Active sort column field or sort key in controlled mode.
+   */
+  sortField?: string | null;
+  /**
+   * Active sort direction in controlled mode (1 = ascending, -1 = descending, 0 = none).
+   */
+  sortOrder?: 1 | -1 | 0;
+  /**
+   * Whether column filter popovers portal into `document.body` to avoid container clipping.
+   * @default true
+   */
+  teleport?: boolean;
 }
 
 /**

@@ -4,7 +4,11 @@ export interface UseFilterReturn {
   openFilterIndex: Ref<number | null>;
   toggleFilter: (index: number) => void;
   closeFilter: () => void;
-  bindDocumentListeners: (wrapElement: Ref<HTMLElement | null>) => void;
+  bindDocumentListeners: (
+    wrapElement: Ref<HTMLElement | null>,
+    popoverElement?: Ref<HTMLElement | null>,
+    onClose?: () => void,
+  ) => void;
 }
 
 export function useFilter(): UseFilterReturn {
@@ -18,17 +22,32 @@ export function useFilter(): UseFilterReturn {
     openFilterIndex.value = null;
   };
 
-  const bindDocumentListeners = (wrapElement: Ref<HTMLElement | null>) => {
+  const bindDocumentListeners = (
+    wrapElement: Ref<HTMLElement | null>,
+    popoverElement?: Ref<HTMLElement | null>,
+    onClose?: () => void,
+  ) => {
     const onDocumentClick = (event: MouseEvent) => {
       if (openFilterIndex.value === null) return;
-      if (wrapElement.value && !wrapElement.value.contains(event.target as Node)) {
-        closeFilter();
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (wrapElement.value?.contains(target)) return;
+      if (popoverElement?.value?.contains(target)) return;
+      if (
+        target instanceof Element &&
+        target.closest(".hf-multiselect__panel, .rk-multiselect__panel")
+      ) {
+        return;
       }
+      closeFilter();
+      onClose?.();
     };
 
     const onDocumentKeydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (openFilterIndex.value === null) return;
+      if (event.key === "Escape" && !event.defaultPrevented) {
         closeFilter();
+        onClose?.();
       }
     };
 

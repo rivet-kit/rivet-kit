@@ -18,6 +18,18 @@ export default defineComponent({
     field: { type: String, default: "" },
     header: { type: String, default: "" },
     sortable: { type: Boolean, default: false },
+    sortField: { type: String, default: undefined },
+    sortFunction: {
+      type: Function as unknown as () => (
+        a: Record<string, unknown>,
+        b: Record<string, unknown>,
+      ) => number,
+      default: undefined,
+    },
+    sortValue: {
+      type: Function as unknown as () => (row: Record<string, unknown>) => unknown,
+      default: undefined,
+    },
     style: { type: String, default: undefined },
     // Read directly off this component's raw VNode props by
     // HfDataTable — see its header-cell rendering. Column itself is never

@@ -108,8 +108,8 @@ describe("Svelte 5 Full Component Catalog", () => {
       },
     });
     expect(container.querySelector(".hf-data-table--striped")).not.toBeNull();
-    const th = container.querySelector(".hf-data-table__th--sortable") as HTMLElement;
-    await fireEvent.click(th);
+    const sortBtn = container.querySelector(".hf-data-table__sort-btn") as HTMLElement;
+    await fireEvent.click(sortBtn);
     const firstCell = container.querySelector("tbody tr td");
     expect(firstCell?.textContent).toBe("Alpha");
   });
@@ -196,7 +196,7 @@ describe("Svelte 5 Full Component Catalog", () => {
     const trigger = msContainer.querySelector(".hf-multiselect__trigger") as HTMLElement;
     expect(trigger.textContent).toContain("Svelte");
     await fireEvent.click(trigger);
-    expect(msContainer.querySelector(".hf-multiselect__panel")).not.toBeNull();
+    expect(document.body.querySelector(".hf-multiselect__panel")).not.toBeNull();
 
     const { container: pagContainer } = render(Paginator, {
       props: { first: 0, rows: 10, totalRecords: 30 },

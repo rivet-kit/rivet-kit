@@ -170,29 +170,44 @@ describe("DataTable", () => {
       expect(w.find(".hf-data-table__filter-trigger").attributes("aria-label")).toBe("Filter Name");
     });
 
-    it("toggles the popover from its trigger", async () => {
+    it("toggles the popover from its trigger (teleported to body by default)", async () => {
       const w = filterable();
       const trigger = w.find(".hf-data-table__filter-trigger");
       await trigger.trigger("click");
-      expect(w.find(".name-filter").exists()).toBe(true);
+      expect(document.body.querySelector(".name-filter")).not.toBeNull();
       expect(trigger.attributes("aria-expanded")).toBe("true");
       await trigger.trigger("click");
-      expect(w.find(".name-filter").exists()).toBe(false);
+      expect(document.body.querySelector(".name-filter")).toBeNull();
+    });
+
+    it("renders filter popover inline when teleport is false", async () => {
+      const w = table({ value: rows, teleport: false }, () => [
+        h(
+          Column,
+          { field: "name", header: "Name" },
+          { filter: () => h("input", { class: "inline-filter" }) },
+        ),
+      ]);
+      await w.find(".hf-data-table__filter-trigger").trigger("click");
+      expect(w.find(".inline-filter").exists()).toBe(true);
     });
 
     it("stays open on clicks inside it and closes on outside clicks", async () => {
       const w = filterable();
       await w.find(".hf-data-table__filter-trigger").trigger("click");
-      await w.find(".hf-data-table__filter-popover").trigger("click");
-      expect(w.find(".name-filter").exists()).toBe(true);
+      const popover = document.body.querySelector(".hf-data-table__filter-popover") as HTMLElement;
+      expect(popover).not.toBeNull();
+      popover.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await w.vm.$nextTick();
+      expect(document.body.querySelector(".name-filter")).not.toBeNull();
 
       w.find("tbody td").element.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       await w.vm.$nextTick();
-      expect(w.find(".name-filter").exists()).toBe(true);
+      expect(document.body.querySelector(".name-filter")).not.toBeNull();
 
       document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       await w.vm.$nextTick();
-      expect(w.find(".name-filter").exists()).toBe(false);
+      expect(document.body.querySelector(".name-filter")).toBeNull();
     });
 
     it("closes on Escape and ignores other keys and idle clicks", async () => {
@@ -201,10 +216,88 @@ describe("DataTable", () => {
       await w.find(".hf-data-table__filter-trigger").trigger("click");
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
       await w.vm.$nextTick();
-      expect(w.find(".name-filter").exists()).toBe(true);
+      expect(document.body.querySelector(".name-filter")).not.toBeNull();
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
       await w.vm.$nextTick();
-      expect(w.find(".name-filter").exists()).toBe(false);
+      expect(document.body.querySelector(".name-filter")).toBeNull();
+    });
+  });
+
+  describe("array fields, accessible sorting, custom sort keys, and page reset (#39, #43, #44)", () => {
+    it("renders array, nested array, and object fields safely without mutating source rows", () => {
+      const source = [
+        { name: "Lavender", moods: ["relaxing"], nested: { tags: ["a", "b"] }, extra: { k: 1 } },
+        { name: "Sage", moods: ["focusing", "digestive"], nested: { tags: ["c"] }, extra: null },
+      ];
+      const snapshot = JSON.parse(JSON.stringify(source));
+      const w = table({ value: source }, () => [
+        h(Column, { field: "moods", header: "Moods" }),
+        h(Column, { field: "nested.tags", header: "Tags" }),
+        h(Column, { field: "extra", header: "Extra" }),
+      ]);
+      expect(cells(w)).toEqual([
+        ["relaxing", "a, b", "[object Object]"],
+        ["focusing, digestive", "c", ""],
+      ]);
+      expect(source).toEqual(snapshot);
+    });
+
+    it("renders a keyboard-accessible sort button with aria-sort on sortable headers", async () => {
+      const w = table({ value: rows }, () => [
+        h(Column, { field: "name", header: "Name", sortable: true }),
+        h(Column, { field: "id", header: "ID" }),
+      ]);
+      const ths = w.findAll("th");
+      expect(ths[0].attributes("aria-sort")).toBe("none");
+      expect(ths[1].attributes("aria-sort")).toBeUndefined();
+
+      const btn = ths[0].find("button.hf-data-table__sort-btn");
+      expect(btn.exists()).toBe(true);
+
+      await btn.trigger("click");
+      expect(w.findAll("th")[0].attributes("aria-sort")).toBe("ascending");
+      expect(cells(w)).toEqual([
+        ["Mint", "2"],
+        ["Sage", "1"],
+      ]);
+
+      await btn.trigger("click");
+      expect(w.findAll("th")[0].attributes("aria-sort")).toBe("descending");
+      expect(cells(w)).toEqual([
+        ["Sage", "1"],
+        ["Mint", "2"],
+      ]);
+
+      await btn.trigger("click");
+      expect(w.findAll("th")[0].attributes("aria-sort")).toBe("none");
+    });
+
+    it("supports sortField, sortFunction, and resets pagination to page 1 on sort", async () => {
+      const items = [
+        { id: 1, tempLabel: "130-160", minTemp: 130, moods: ["a", "b"] },
+        { id: 2, tempLabel: "95-110", minTemp: 95, moods: ["a"] },
+        { id: 3, tempLabel: "180-200", minTemp: 180, moods: ["a", "b", "c"] },
+      ];
+      const w = table({ value: items, paginator: true, rows: 1, first: 2 }, () => [
+        h(Column, { field: "tempLabel", sortField: "minTemp", header: "Temp", sortable: true }),
+        h(Column, {
+          field: "moods",
+          header: "Moods",
+          sortable: true,
+          sortFunction: (a: { moods: string[] }, b: { moods: string[] }) =>
+            a.moods.length - b.moods.length,
+        }),
+      ]);
+
+      const buttons = w.findAll("button.hf-data-table__sort-btn");
+      await buttons[0].trigger("click");
+      expect(cells(w)).toEqual([["95-110", "a"]]);
+      expect(w.emitted("update:first")?.[0]).toEqual([0]);
+      expect(w.emitted("page")?.[0]?.[0]).toMatchObject({ page: 0, first: 0 });
+
+      await buttons[1].trigger("click");
+      await buttons[1].trigger("click"); // descending by moods.length
+      expect(cells(w)).toEqual([["180-200", "a, b, c"]]);
     });
   });
 });

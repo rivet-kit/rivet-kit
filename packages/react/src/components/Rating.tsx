@@ -49,17 +49,15 @@ export const Rating: React.FC<RatingProps> = ({
         const starIndex = i + 1;
         const active = starIndex <= value;
         return (
-          <button
+          <span
             key={starIndex}
-            type="button"
-            tabIndex={-1}
-            disabled={disabled || readonly}
-            aria-label={`${starIndex} of ${stars} stars`}
+            role="presentation"
+            aria-hidden="true"
             className={`hf-rating-item ${active ? "hf-rating-item--active" : ""} ${readonly ? "hf-rating-item--readonly" : ""}`}
             onClick={() => !readonly && !disabled && onChange?.(starIndex)}
           >
             ★
-          </button>
+          </span>
         );
       })}
     </div>

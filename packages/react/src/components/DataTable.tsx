@@ -10,38 +10,57 @@ import {
   type BaseDataTableProps,
 } from "@rivet-kit/core";
 import { Paginator } from "./Paginator";
-import { HfIcon } from "./HfIcon";
 import type { ColumnProps } from "./Column";
+import { DataTableHeader } from "./datatable/DataTableHeader";
 
 export { Column, type ColumnProps } from "./Column";
 export { DataView, type DataViewProps } from "./DataView";
 
+/** Payload emitted when a `DataTable` column sort state changes. */
 export interface DataTableSortEvent {
   sortField: string;
   sortOrder: 1 | -1 | 0;
 }
 
+/** Payload emitted when a `DataTable` paginator page changes. */
 export interface DataTablePageEvent {
   first: number;
   rows: number;
   page: number;
 }
 
+/** Props for the React `DataTable` component. */
 export interface DataTableProps<TData = Record<string, unknown>> extends BaseDataTableProps<TData> {
+  /** Displays busy state (`aria-busy="true"`) while rows are loading. */
   loading?: boolean;
+  /** Row class string or predicate function invoked per row. */
   rowClass?: ((data: TData, index: number) => string | undefined) | string;
+  /** Callback invoked when a table row is clicked. */
   onRowClick?: (data: TData) => void;
+  /** Controlled sort field key. */
   sortField?: string;
+  /** Controlled sort order (`1` ascending, `-1` descending, `0` unsorted). */
   sortOrder?: 1 | -1 | 0;
+  /** Callback emitted when a sortable column header is activated. */
   onSort?: (e: DataTableSortEvent) => void;
+  /** Callback emitted when pagination state changes (including page reset on sort). */
   onPageChange?: (e: DataTablePageEvent) => void;
+  /** Callback emitted when a column filter callback is invoked. */
   onFilter?: (e: { field: string; value: unknown }) => void;
+  /** Custom empty-state node or render function when zero rows are shown. */
   empty?: React.ReactNode | (() => React.ReactNode);
+  /** Portals column filter popovers into `document.body` to prevent clipping. @default true */
   teleport?: boolean;
+  /** Additional CSS class names applied to the outer table wrapper. */
   className?: string;
+  /** `<Column />` definitions passed as children. */
   children?: React.ReactNode;
 }
 
+/**
+ * Accessible enterprise `DataTable` supporting non-mutating sorting, custom sort
+ * comparators/keys, body-portalled column filter popovers, and pagination.
+ */
 export const DataTable = <TData = Record<string, unknown>,>({
   value = [],
   paginator = false,
@@ -243,106 +262,20 @@ export const DataTable = <TData = Record<string, unknown>,>({
         style={typeof tableStyle === "object" ? (tableStyle as React.CSSProperties) : undefined}
       >
         {columns.length > 0 && (
-          <thead>
-            <tr>
-              {columns.map((col, idx) => {
-                const title = col.header ?? col.field ?? `Column ${idx + 1}`;
-                const filterSlot = col.filter;
-                const filterEnabled = Boolean(
-                  filterSlot &&
-                  col.showFilterMenu !== false &&
-                  String(col.showFilterMenu) !== "false",
-                );
-                const isSortable = Boolean(col.sortable);
-                const colSortKey = col.field ?? col.sortField ?? `col-${idx}`;
-                const isCurrentSorted = Boolean(
-                  activeSortField &&
-                  activeSortOrder !== 0 &&
-                  (activeSortField === colSortKey || activeSortField === col.sortField),
-                );
-                const ariaSort: "ascending" | "descending" | "none" | undefined = isSortable
-                  ? isCurrentSorted
-                    ? activeSortOrder === 1
-                      ? "ascending"
-                      : "descending"
-                    : "none"
-                  : undefined;
-                const isOpen = openFilterIndex === idx;
-
-                const sortIcon = isCurrentSorted ? (
-                  <HfIcon
-                    name={activeSortOrder === 1 ? "chevronUp" : "chevronDown"}
-                    size={14}
-                    className="hf-data-table__sort-icon hf-data-table__sort-icon--active"
-                  />
-                ) : null;
-
-                const headerLabelNode = isSortable ? (
-                  <button
-                    type="button"
-                    className="hf-data-table__sort-btn rk-data-table__sort-btn"
-                    onClick={() => handleSort(colSortKey)}
-                  >
-                    <span>{title}</span>
-                    {sortIcon}
-                  </button>
-                ) : (
-                  <span>{title}</span>
-                );
-
-                if (filterEnabled) {
-                  return (
-                    <th
-                      key={col.field ?? idx}
-                      style={col.style}
-                      aria-sort={ariaSort}
-                      className={`hf-data-table__th--filterable ${isSortable ? "hf-data-table__th--sortable" : ""}`.trim()}
-                    >
-                      <div className="hf-data-table__th-inner">
-                        {headerLabelNode}
-                        <button
-                          ref={(el) => {
-                            if (el) triggerRefs.current.set(idx, el);
-                            else triggerRefs.current.delete(idx);
-                          }}
-                          type="button"
-                          className={`hf-data-table__filter-trigger ${isOpen ? "hf-data-table__filter-trigger--active" : ""}`}
-                          aria-expanded={isOpen}
-                          aria-label={`Filter ${typeof title === "string" ? title : (col.field ?? idx)}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (isOpen) {
-                              closeFilter(true);
-                            } else {
-                              setOpenFilterIndex(idx);
-                            }
-                          }}
-                        >
-                          <HfIcon name="slidersHorizontal" size={14} />
-                        </button>
-                      </div>
-                      {!teleport && isOpen && filterPopoverEl}
-                    </th>
-                  );
-                }
-
-                return (
-                  <th
-                    key={col.field ?? idx}
-                    style={col.style}
-                    aria-sort={ariaSort}
-                    className={isSortable ? "hf-data-table__th--sortable" : undefined}
-                  >
-                    {isSortable ? (
-                      <div className="hf-data-table__th-inner">{headerLabelNode}</div>
-                    ) : (
-                      title
-                    )}
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
+          <DataTableHeader
+            columns={columns}
+            activeSortField={activeSortField}
+            activeSortOrder={activeSortOrder}
+            openFilterIndex={openFilterIndex}
+            teleport={teleport}
+            filterPopoverEl={filterPopoverEl}
+            triggerRefs={triggerRefs}
+            onSort={handleSort}
+            onToggleFilter={(idx, isOpen) => {
+              if (isOpen) closeFilter(true);
+              else setOpenFilterIndex(idx);
+            }}
+          />
         )}
         <tbody>
           {displayData.length === 0 ? (

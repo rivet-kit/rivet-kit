@@ -1,8 +1,10 @@
 import React from "react";
 import { Button, PremiumBadge, Chip, StatsCard, HfIcon } from "@rivet-kit/react";
 
+/** Target framework or runtime ecosystem supported by Rivet Kit. */
 export type SupportedFramework = "react" | "vue3" | "astro" | "svelte" | "solid" | "rust" | "go";
 
+/** Props for {@link HeroSection}. */
 export interface HeroSectionProps {
   activeFramework: SupportedFramework;
   copiedCommand: boolean;
@@ -12,6 +14,9 @@ export interface HeroSectionProps {
   showDemoToast: () => void;
 }
 
+/**
+ * Above-the-fold hero section featuring ecosystem selector pills, CLI install box, and key metrics.
+ */
 export const HeroSection: React.FC<HeroSectionProps> = ({
   activeFramework,
   copiedCommand,

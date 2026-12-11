@@ -19,6 +19,7 @@ import {
   type BaseDataTableProps,
 } from "@rivet-kit/core";
 import { useFilter } from "../composables/useFilter";
+import { usePagination } from "../composables/usePagination";
 import { useSort, type SortOrder } from "../composables/useSort";
 import HfIcon from "./HfIcon.vue";
 import Paginator from "./Paginator.vue";
@@ -113,11 +114,21 @@ export default defineComponent({
       },
     );
 
-    const internalFirst = ref(props.first);
+    const {
+      first: internalFirst,
+      rows: pageRows,
+      paginateData,
+    } = usePagination<Record<string, unknown>>(props.first, props.rows);
     watch(
       () => props.first,
       (val) => {
         internalFirst.value = val;
+      },
+    );
+    watch(
+      () => props.rows,
+      (val) => {
+        pageRows.value = val;
       },
     );
 
@@ -349,7 +360,7 @@ export default defineComponent({
         sortValue: sortVal,
       });
       if (!props.paginator) return sorted;
-      return sorted.slice(internalFirst.value, internalFirst.value + props.rows);
+      return paginateData(sorted);
     };
 
     const bodyRows = (cols: VNode[]) =>

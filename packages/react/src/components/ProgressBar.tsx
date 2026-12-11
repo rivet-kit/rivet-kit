@@ -11,6 +11,7 @@ export { Skeleton, type SkeletonProps } from "./Skeleton";
 
 export interface ProgressBarProps extends BaseProgressBarProps {
   className?: string;
+  "aria-label"?: string;
 }
 
 export const ProgressBar: React.FC<ProgressBarProps> = ({
@@ -18,12 +19,16 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   showValue = false,
   mode = "determinate",
   className = "",
+  "aria-label": ariaLabel = "Progress",
 }) => {
   const modeClass = mode === "indeterminate" ? "hf-progressbar--indeterminate" : "";
   return (
     <div
       className={`hf-progressbar rk-progressbar ${modeClass} ${className}`.trim()}
       role="progressbar"
+      aria-label={ariaLabel}
+      aria-valuemin={0}
+      aria-valuemax={100}
       aria-valuenow={mode === "determinate" ? value : undefined}
     >
       <div

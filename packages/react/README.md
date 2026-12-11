@@ -3,7 +3,7 @@
 Modern, production-grade UI components and enterprise layouts for **React 18 & 19** powered by Rivet Kit.
 
 [![React 19](https://img.shields.io/badge/React-18%20%7C%2019-blue?logo=react)](https://react.dev/)
-[![TypeScript 7](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/A11y-WCAG%202.1%20AA-emerald)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![GitHub Packages](https://img.shields.io/badge/GitHub-Packages-orange?logo=github)](https://github.com/orgs/rivet-kit/packages)
@@ -16,7 +16,7 @@ Modern, production-grade UI components and enterprise layouts for **React 18 & 1
 - **Self-Contained Design Tokens & Styles**: Importing `@rivet-kit/react/style.css` includes all light/dark CSS custom properties and component styles automatically with zero Tailwind dependency.
 - **Strict Accessibility (WCAG 2.1 AA)**: Built-in ARIA attributes, keyboard navigation, high contrast focus rings, and automated Axe testing.
 - **Interchangeable Prop Contracts**: Identical API signatures to `@rivet-kit/vue3` for seamless cross-framework knowledge transfer.
-- **Zero-Any TypeScript 7**: Full type-safety across all props, slots, and callbacks.
+- **Strict TypeScript**: Full type-safety across all props, slots, and callbacks.
 - **Extensible Icons**: Integrated `<HfIcon />` supporting SVG paths, Pictogrammers (`@mdi/js`), and global registry keys.
 
 ---
@@ -168,14 +168,47 @@ import { mdiServer } from "@mdi/js";
 
 ---
 
-## Testing & Quality Assurance
+## Testing & Portalled Overlays
 
-All components are rigorously tested:
+`Dialog`, `Drawer`, `MultiSelect`, and `DataTable` filter popovers portal their overlay surfaces into `document.body` by default (`teleport={true}`) so they are never clipped by `overflow: hidden` ancestors.
 
-- **Unit & Integration**: Vitest + React Testing Library (96%+ statement coverage)
+In React Testing Library unit tests, either query `document.body` (e.g. `screen.getByRole("listbox")`) or pass `teleport={false}` to keep the panel inside the rendered container:
+
+```tsx
+<MultiSelect options={opts} value={selected} onChange={setSelected} teleport={false} />
+```
+
+For multi-value selection, always use `<MultiSelect>` (with `display="chip"`, `showClear`, and WAI-ARIA keyboard navigation) rather than `<Select multiple>`.
+
+### Range Slider & Custom DataTable Sorting
+
+```tsx
+import { Slider, DataTable, Column } from "@rivet-kit/react";
+
+<Slider
+  range
+  min={100}
+  max={250}
+  value={[140, 215]}
+  minAriaLabel="Minimum temperature"
+  maxAriaLabel="Maximum temperature"
+  onChange={setRange}
+/>;
+
+<DataTable value={rows} sortField="name" sortOrder={1} onSort={handleSort}>
+  <Column field="name" header="Name" sortable sortValue={(row) => row.name.toLowerCase()} />
+  <Column field="score" header="Score" sortable sortFunction={(a, b) => a.score - b.score} />
+</DataTable>;
+```
+
+---
+
+## Quality Assurance
+
+- **Unit & Integration**: Vitest + React Testing Library
 - **Visual Regression**: Playwright multi-viewport golden snapshot suites
 - **Accessibility**: Playwright + `@axe-core/playwright` WCAG 2.1 AA automated auditing
-- **Mutation Testing**: Stryker Mutator (>90% mutation kill rate)
+- **Mutation Testing**: Stryker Mutator on `@rivet-kit/core` utilities (`>= 85%` gate)
 
 ---
 

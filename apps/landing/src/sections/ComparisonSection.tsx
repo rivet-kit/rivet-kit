@@ -7,6 +7,9 @@ import {
   AccordionContent,
 } from "@rivet-kit/react";
 
+/**
+ * Feature comparison matrix and architectural FAQ accordion comparing Rivet Kit against alternative UI libraries.
+ */
 export const ComparisonSection: React.FC = () => {
   return (
     <section id="comparison" className="container py-16">

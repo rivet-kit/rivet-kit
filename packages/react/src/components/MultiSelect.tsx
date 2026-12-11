@@ -1,29 +1,44 @@
 import React, { useState, useRef, useEffect, useMemo, useId, useCallback } from "react";
 import { createPortal } from "react-dom";
-import {
-  applyFloatingPosition,
-  restoreFocus,
-  type BaseMultiSelectProps,
-  type BaseSelectOption,
-} from "@rivet-kit/core";
+import { restoreFocus, type BaseMultiSelectProps, type BaseSelectOption } from "@rivet-kit/core";
+import { useFloatingPortal } from "../hooks/useFloatingPortal";
+import { MultiSelectPanel } from "./multiselect/MultiSelectPanel";
 
+/**
+ * Props for the React `MultiSelect` combobox component.
+ */
 export interface MultiSelectProps<
   TValue = string | number,
   TOption = BaseSelectOption<TValue> | string | number | Record<string, unknown>,
 > extends BaseMultiSelectProps<TOption> {
+  /** Currently selected option values. */
   value?: TValue[];
+  /** Callback fired when the selected values array changes. */
   onChange?: (value: TValue[]) => void;
+  /** Additional CSS class names applied to the root element. */
   className?: string;
+  /** Inline styles applied to the root element. */
   style?: React.CSSProperties;
+  /** Optional DOM id applied to the root element. */
   id?: string;
+  /** Optional form field name used on the hidden native `<select multiple>` mirror. */
   name?: string;
+  /** Accessible label for the combobox trigger. */
   "aria-label"?: string;
+  /** Presentation mode for selected values (`"comma"` or `"chip"`). */
   display?: "comma" | "chip";
+  /** Renders a clear-all button when one or more items are selected. */
   showClear?: boolean;
+  /** Portals the dropdown panel into `document.body` to avoid overflow clipping. @default true */
   teleport?: boolean;
+  /** Empty-state message displayed when filtering matches zero options. */
   emptyFilterMessage?: string;
 }
 
+/**
+ * Accessible multi-value combobox with optional search filter, chip display,
+ * clear-all button, WAI-ARIA keyboard navigation, and body-portalled listbox.
+ */
 export const MultiSelect = <
   TValue = string | number,
   TOption = BaseSelectOption<TValue> | string | number | Record<string, unknown>,
@@ -91,13 +106,6 @@ export const MultiSelect = <
     return options.filter((opt) => getOptionLabel(opt).toLowerCase().includes(q));
   }, [options, filter, filterText, getOptionLabel]);
 
-  const repositionPanel = useCallback(() => {
-    if (!teleport || !isOpen) return;
-    if (triggerRef.current && panelRef.current) {
-      applyFloatingPosition(triggerRef.current, panelRef.current, { matchWidth: true, offset: 4 });
-    }
-  }, [teleport, isOpen]);
-
   const openPanel = (initialIdx = 0) => {
     if (disabled) return;
     setIsOpen(true);
@@ -115,34 +123,23 @@ export const MultiSelect = <
     }
   }, []);
 
+  const handleOutsideClick = useCallback(() => closePanel(false), [closePanel]);
+
+  useFloatingPortal({
+    isOpen,
+    teleport,
+    anchorRef: triggerRef,
+    panelRef,
+    containerRef,
+    onOutsideClick: handleOutsideClick,
+    positionOptions: { matchWidth: true, offset: 4 },
+  });
+
   useEffect(() => {
-    if (!isOpen) return;
-    repositionPanel();
-    if (filter && filterInputRef.current) {
+    if (isOpen && filter && filterInputRef.current) {
       filterInputRef.current.focus();
     }
-
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as Node | null;
-      if (!target) return;
-      if (containerRef.current?.contains(target)) return;
-      if (panelRef.current?.contains(target)) return;
-      closePanel(false);
-    };
-
-    document.addEventListener("click", handleClickOutside);
-    if (teleport && typeof window !== "undefined") {
-      window.addEventListener("scroll", repositionPanel, true);
-      window.addEventListener("resize", repositionPanel);
-    }
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-      if (teleport && typeof window !== "undefined") {
-        window.removeEventListener("scroll", repositionPanel, true);
-        window.removeEventListener("resize", repositionPanel);
-      }
-    };
-  }, [isOpen, filter, teleport, repositionPanel, closePanel]);
+  }, [isOpen, filter]);
 
   useEffect(() => {
     if (filteredOptions.length === 0) {
@@ -152,27 +149,21 @@ export const MultiSelect = <
     }
   }, [filteredOptions.length, activeIndex]);
 
-  const isSelected = (val: TValue): boolean => {
-    return Array.isArray(value) && value.includes(val);
-  };
+  const isSelected = (val: TValue): boolean => Array.isArray(value) && value.includes(val);
 
   const toggleItem = (val: TValue) => {
     if (disabled) return;
     const current = Array.isArray(value) ? [...value] : [];
     const idx = current.indexOf(val);
-    if (idx > -1) {
-      current.splice(idx, 1);
-    } else {
-      current.push(val);
-    }
+    if (idx > -1) current.splice(idx, 1);
+    else current.push(val);
     onChange?.(current);
   };
 
   const removeItem = (val: TValue, e: React.MouseEvent) => {
     e.stopPropagation();
     if (disabled) return;
-    const current = Array.isArray(value) ? value.filter((v) => v !== val) : [];
-    onChange?.(current);
+    onChange?.(Array.isArray(value) ? value.filter((v) => v !== val) : []);
   };
 
   const clearSelection = (e: React.MouseEvent) => {
@@ -184,10 +175,7 @@ export const MultiSelect = <
   const moveActive = (delta: number) => {
     const len = filteredOptions.length;
     if (len === 0) return;
-    setActiveIndex((prev) => {
-      if (prev < 0) return delta > 0 ? 0 : len - 1;
-      return (prev + delta + len) % len;
-    });
+    setActiveIndex((prev) => (prev < 0 ? (delta > 0 ? 0 : len - 1) : (prev + delta + len) % len));
   };
 
   const handleTypeahead = (key: string) => {
@@ -252,9 +240,7 @@ export const MultiSelect = <
         }
         return;
       case "Tab":
-        if (isOpen) {
-          closePanel(false);
-        }
+        if (isOpen) closePanel(false);
         return;
       default:
         if (!inFilter && isOpen && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -325,70 +311,25 @@ export const MultiSelect = <
       : undefined;
 
   const panelNode = isOpen ? (
-    <div
-      ref={panelRef}
-      tabIndex={0}
-      className={`hf-multiselect__panel rk-multiselect__panel ${teleport ? "hf-multiselect__panel--portal rk-multiselect__panel--portal" : ""}`.trim()}
-      onClick={(e) => e.stopPropagation()}
-      onKeyDown={(e) => handleKeyDown(e, false)}
-    >
-      {filter && (
-        <div className="hf-multiselect__filter-container">
-          <input
-            ref={filterInputRef}
-            type="text"
-            role="searchbox"
-            aria-label={filterPlaceholder}
-            className="hf-multiselect__filter"
-            placeholder={filterPlaceholder}
-            value={filterText}
-            onChange={(e) => setFilterText(e.target.value)}
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => {
-              e.stopPropagation();
-              handleKeyDown(e, true);
-            }}
-          />
-        </div>
-      )}
-      <ul
-        id={listboxId}
-        role="listbox"
-        aria-multiselectable="true"
-        className="hf-multiselect__items"
-      >
-        {filteredOptions.length === 0 ? (
-          <li role="presentation" className="hf-multiselect__empty">
-            {emptyFilterMessage}
-          </li>
-        ) : (
-          filteredOptions.map((option, idx) => {
-            const optVal = getOptionValue(option);
-            const optLabel = getOptionLabel(option);
-            const checked = isSelected(optVal);
-            const isFocused = activeIndex === idx;
-
-            return (
-              <li
-                key={idx}
-                id={`${listboxId}-opt-${idx}`}
-                role="option"
-                tabIndex={-1}
-                aria-selected={checked}
-                className={`hf-multiselect__item ${checked ? "hf-multiselect__item--selected" : ""} ${isFocused ? "hf-multiselect__item--focused rk-multiselect__item--focused" : ""}`.trim()}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onClick={() => toggleItem(optVal)}
-              >
-                <span className="hf-multiselect__checkbox" aria-hidden="true">
-                  {checked ? "✓" : ""}
-                </span>
-                <span>{optLabel}</span>
-              </li>
-            );
-          })
-        )}
-      </ul>
-    </div>
+    <MultiSelectPanel
+      panelRef={panelRef}
+      filterInputRef={filterInputRef}
+      listboxId={listboxId}
+      teleport={teleport}
+      filter={filter}
+      filterPlaceholder={filterPlaceholder}
+      filterText={filterText}
+      emptyFilterMessage={emptyFilterMessage}
+      filteredOptions={filteredOptions}
+      activeIndex={activeIndex}
+      getOptionLabel={getOptionLabel}
+      getOptionValue={getOptionValue}
+      isSelected={isSelected}
+      onFilterChange={setFilterText}
+      onActiveIndexChange={setActiveIndex}
+      onToggleItem={toggleItem}
+      onKeyDown={handleKeyDown}
+    />
   ) : null;
 
   return (

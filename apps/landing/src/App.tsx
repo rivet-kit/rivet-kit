@@ -10,6 +10,11 @@ import { CatalogSection } from "./sections/CatalogSection";
 
 registerExternalIcons();
 
+/**
+ * Root landing page application for Rivet Kit, composing the navbar, hero,
+ * architecture preview, comparison matrix, icon browser, interactive playground,
+ * component catalog, and global footer.
+ */
 export function App() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [locale, setLocale] = useState("en");

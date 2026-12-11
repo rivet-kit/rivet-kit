@@ -2,12 +2,16 @@ import React from "react";
 import { Tabs, Tab, TabPanels, TabPanel } from "@rivet-kit/react";
 import type { SupportedFramework } from "./HeroSection";
 
+/** Props for {@link ArchitectureSection}. */
 export interface ArchitectureSectionProps {
   activeCodeTab: string | number;
   setActiveCodeTab: (tab: string | number) => void;
   setActiveFramework: (fw: SupportedFramework) => void;
 }
 
+/**
+ * Multi-framework architecture section showing equivalent code snippets across all 7 target ecosystems.
+ */
 export const ArchitectureSection: React.FC<ArchitectureSectionProps> = ({
   activeCodeTab,
   setActiveCodeTab,

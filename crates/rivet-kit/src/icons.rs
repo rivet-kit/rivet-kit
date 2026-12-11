@@ -1,13 +1,21 @@
-/// Official SVG glyphs for Rivet Kit.
+//! Official SVG glyphs and renderer for Rivet Kit's 48 built-in icons.
 
+use crate::escape::escape_html;
+
+/// Metadata and SVG path definition for a Rivet Kit icon glyph.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct IconGlyph {
+    /// Canonical icon identifier (e.g. `"check"`, `"sun"`, `"shield"`).
     pub name: &'static str,
+    /// SVG `viewBox` attribute value.
     pub view_box: &'static str,
+    /// Inner SVG markup rendered inside the `<svg>` root element.
     pub inner_svg: &'static str,
+    /// Default pixel width and height when no explicit size is supplied.
     pub default_size: u32,
 }
 
+/// Complete catalog of all 48 embedded Rivet Kit SVG icon glyphs.
 pub const ICONS: &[IconGlyph] = &[
     IconGlyph { name: "sun", view_box: "0 0 24 24", inner_svg: "<g stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><circle cx=\"12\" cy=\"12\" r=\"4.2\" /><path d=\"M12 2.8v2.3M12 18.9v2.3M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.3M18.9 12h2.3M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7\" /></g>", default_size: 20 },
     IconGlyph { name: "moon", view_box: "0 0 24 24", inner_svg: "<g stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M15.5 2.8a9.2 9.2 0 1 0 5.7 15.9A8.5 8.5 0 0 1 15.5 2.8z\" /></g>", default_size: 20 },
@@ -64,12 +72,20 @@ pub fn get_glyph(name: &str) -> Option<&'static IconGlyph> {
     ICONS.iter().find(|i| i.name == name)
 }
 
-/// Renders an SVG icon markup string.
+/// Renders an SVG icon markup string for the given icon name.
+///
+/// Returns `None` if `name` is not found in [`ICONS`]. Any `class_name` is
+/// HTML-escaped before interpolation.
+///
+/// ```
+/// let svg = rivet_kit::render_svg("check", Some(16), Some("my-icon")).unwrap();
+/// assert!(svg.contains("hf-icon rk-icon my-icon"));
+/// ```
 pub fn render_svg(name: &str, size: Option<u32>, class_name: Option<&str>) -> Option<String> {
     let glyph = get_glyph(name)?;
     let sz = size.unwrap_or(glyph.default_size);
     let extra_class = match class_name {
-        Some(c) if !c.is_empty() => format!(" {}", c),
+        Some(c) if !c.is_empty() => format!(" {}", escape_html(c)),
         _ => String::new(),
     };
     Some(format!(

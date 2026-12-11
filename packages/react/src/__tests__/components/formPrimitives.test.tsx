@@ -317,8 +317,8 @@ describe("React Form Primitives", () => {
 
     it("handles Rating selection and keyboard navigation", () => {
       const handleChange = vi.fn();
-      render(<Rating value={3} stars={5} onChange={handleChange} />);
-      const stars = screen.getAllByRole("button");
+      const { container } = render(<Rating value={3} stars={5} onChange={handleChange} />);
+      const stars = container.querySelectorAll(".hf-rating-item");
       expect(stars.length).toBe(5);
 
       // Click star 5

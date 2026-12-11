@@ -17,6 +17,7 @@ const isIndeterminate = computed(() => props.mode === "indeterminate");
   <div
     :class="['hf-progressbar rk-progressbar', { 'hf-progressbar--indeterminate': isIndeterminate }]"
     role="progressbar"
+    aria-label="Progress"
     :aria-valuenow="value"
     aria-valuemin="0"
     aria-valuemax="100"

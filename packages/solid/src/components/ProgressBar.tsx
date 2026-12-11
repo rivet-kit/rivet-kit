@@ -6,6 +6,7 @@ export interface ProgressBarProps extends BaseProgressBarProps {
   id?: string;
   class?: string;
   className?: string;
+  "aria-label"?: string;
 }
 
 export const ProgressBar: Component<ProgressBarProps> = (props) => {
@@ -19,6 +20,9 @@ export const ProgressBar: Component<ProgressBarProps> = (props) => {
       id={props.id}
       class={`hf-progressbar rk-progressbar ${modeClass()} ${props.className || props.class || ""}`.trim()}
       role="progressbar"
+      aria-label={props["aria-label"] ?? "Progress"}
+      aria-valuemin={0}
+      aria-valuemax={100}
       aria-valuenow={mode() === "determinate" ? value() : undefined}
     >
       <div

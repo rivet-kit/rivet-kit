@@ -34,14 +34,14 @@
 :where(.hf-badge--success),
 :where(.rk-badge--success) {
   background: var(--color-success-subtle, rgba(22, 163, 74, 0.12));
-  color: var(--color-success, #16a34a);
+  color: var(--color-success-active, #166534);
   border-color: var(--color-success-border, rgba(22, 163, 74, 0.25));
 }
 
 :where(.hf-badge--warn),
 :where(.rk-badge--warn) {
   background: var(--color-warn-subtle, rgba(217, 119, 6, 0.12));
-  color: var(--color-warn, #d97706);
+  color: var(--color-warn-active, #92400e);
   border-color: var(--color-warn-border, rgba(217, 119, 6, 0.25));
 }
 
@@ -50,15 +50,32 @@
 :where(.rk-badge--danger),
 :where(.rk-badge--error) {
   background: var(--color-danger-subtle, rgba(220, 38, 38, 0.12));
-  color: var(--color-danger, #dc2626);
+  color: var(--color-danger-active, #991b1b);
   border-color: var(--color-danger-border, rgba(220, 38, 38, 0.25));
 }
 
 :where(.hf-badge--info),
 :where(.rk-badge--info) {
   background: var(--color-info-subtle, rgba(2, 132, 199, 0.12));
-  color: var(--color-info, #0284c7);
+  color: var(--color-info-active, #075985);
   border-color: var(--color-info-border, rgba(2, 132, 199, 0.25));
+}
+
+:where([data-theme="dark"], .dark) :where(.hf-badge--success, .rk-badge--success) {
+  color: #86efac;
+}
+
+:where([data-theme="dark"], .dark) :where(.hf-badge--warn, .rk-badge--warn) {
+  color: #fcd34d;
+}
+
+:where([data-theme="dark"], .dark)
+  :where(.hf-badge--danger, .hf-badge--error, .rk-badge--danger, .rk-badge--error) {
+  color: #fca5a5;
+}
+
+:where([data-theme="dark"], .dark) :where(.hf-badge--info, .rk-badge--info) {
+  color: #93c5fd;
 }
 
 :where(.hf-badge--contrast),

@@ -120,10 +120,10 @@ describe("7-Ecosystem All-Frameworks API, Design Token & Contract Parity", () =>
 
   it("ensures Rust and Go ecosystems map all 48 components to identical hf-*/rk-* BEM contracts", () => {
     const rustSrc = fs.readFileSync(
-      path.join(repoRoot, "crates/rivet-kit/src/components.rs"),
+      path.join(repoRoot, "crates/rivet-kit/src/components/spec.rs"),
       "utf8",
     );
-    const goSrc = fs.readFileSync(path.join(repoRoot, "pkg/rivetkit/components.go"), "utf8");
+    const goSrc = fs.readFileSync(path.join(repoRoot, "pkg/rivetkit/components_spec.go"), "utf8");
     const coreStyle = fs.readFileSync(path.join(repoRoot, "packages/core/dist/style.css"), "utf8");
 
     for (const { name, bem, rk } of manifest.components) {

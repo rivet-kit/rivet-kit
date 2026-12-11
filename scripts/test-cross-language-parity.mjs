@@ -27,10 +27,10 @@ console.log("  ✅ Go module tests passed\n");
 // 3. Verify all 48 components and all 48 icons from manifest exist in Rust & Go sources
 console.log("--- 3. Verifying 48 Components & 48 Icons Parity Across Rust & Go ---");
 const rustComponentsSrc = fs.readFileSync(
-  path.resolve("crates/rivet-kit/src/components.rs"),
+  path.resolve("crates/rivet-kit/src/components/spec.rs"),
   "utf8",
 );
-const goComponentsSrc = fs.readFileSync(path.resolve("pkg/rivetkit/components.go"), "utf8");
+const goComponentsSrc = fs.readFileSync(path.resolve("pkg/rivetkit/components_spec.go"), "utf8");
 const rustIconsSrc = fs.readFileSync(path.resolve("crates/rivet-kit/src/icons.rs"), "utf8");
 const goIconsSrc = fs.readFileSync(path.resolve("pkg/rivetkit/icons.go"), "utf8");
 

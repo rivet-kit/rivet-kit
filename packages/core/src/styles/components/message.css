@@ -71,3 +71,39 @@
   background: rgba(15, 23, 42, 0.1);
   border-color: rgba(15, 23, 42, 0.18);
 }
+
+:where([data-theme="dark"], .dark)
+  :where(.hf-message--secondary, .hf-inline-message--secondary, .rk-message--secondary) {
+  color: #cbd5e1;
+}
+
+:where([data-theme="dark"], .dark)
+  :where(.hf-message--success, .hf-inline-message--success, .rk-message--success) {
+  color: #86efac;
+}
+
+:where([data-theme="dark"], .dark)
+  :where(.hf-message--info, .hf-inline-message--info, .rk-message--info) {
+  color: #93c5fd;
+}
+
+:where([data-theme="dark"], .dark)
+  :where(.hf-message--warn, .hf-inline-message--warn, .rk-message--warn) {
+  color: #fcd34d;
+}
+
+:where([data-theme="dark"], .dark)
+  :where(
+    .hf-message--error,
+    .hf-message--danger,
+    .hf-inline-message--error,
+    .hf-inline-message--danger,
+    .rk-message--danger
+  ) {
+  color: #fca5a5;
+}
+
+:where([data-theme="dark"], .dark)
+  :where(.hf-message--contrast, .hf-inline-message--contrast, .rk-message--contrast) {
+  color: #f8fafc;
+}

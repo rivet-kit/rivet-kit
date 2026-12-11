@@ -4,10 +4,18 @@ import { FormsFixture } from "./fixtures/FormsFixture";
 import { OverlaysFixture } from "./fixtures/OverlaysFixture";
 import { ComplexFixture } from "./fixtures/ComplexFixture";
 import { DataControlsFixture } from "./fixtures/DataControlsFixture";
+import { ExtendedCatalogFixture } from "./fixtures/ExtendedCatalogFixture";
 import { DocsPlayground } from "./docs/DocsPlayground";
 import { Button } from "@rivet-kit/react";
 
-type FixtureRoute = "buttons" | "forms" | "overlays" | "complex" | "docs" | "data-controls";
+type FixtureRoute =
+  | "buttons"
+  | "forms"
+  | "overlays"
+  | "complex"
+  | "docs"
+  | "data-controls"
+  | "extended";
 
 function getInitialRoute(): FixtureRoute {
   if (typeof window !== "undefined") {
@@ -18,7 +26,8 @@ function getInitialRoute(): FixtureRoute {
       param === "overlays" ||
       param === "complex" ||
       param === "docs" ||
-      param === "data-controls"
+      param === "data-controls" ||
+      param === "extended"
     ) {
       return param;
     }
@@ -102,6 +111,7 @@ export const App: React.FC = () => {
         {route === "overlays" && <OverlaysFixture />}
         {route === "complex" && <ComplexFixture />}
         {route === "data-controls" && <DataControlsFixture />}
+        {route === "extended" && <ExtendedCatalogFixture />}
         {route === "docs" && <DocsPlayground />}
       </main>
     </div>

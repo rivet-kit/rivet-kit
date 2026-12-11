@@ -1,8 +1,28 @@
-import React from "react";
-import { Badge, HfIcon } from "@rivet-kit/react";
+import React, { useState, useMemo } from "react";
+import { Badge, HfIcon, InputText } from "@rivet-kit/react";
 import { mdiRocketLaunch, mdiDatabase } from "../data/features";
 
+const ICON_PALETTE = [
+  { name: "mdi:rocket", color: "text-emerald-400", desc: "Pictogrammers MDI" },
+  { name: "mdi:account", color: "text-sky-400", desc: "Pictogrammers MDI" },
+  { name: "mdi:lightning", color: "text-amber-400", desc: "Pictogrammers MDI" },
+  { name: "mdi:database", color: "text-purple-400", desc: "Pictogrammers MDI" },
+] as const;
+
+/**
+ * Interactive icon extensibility showcase with live Pictogrammers icon search and JSX copy actions.
+ */
 export const IconBrowserSection: React.FC = () => {
+  const [iconQuery, setIconQuery] = useState("");
+
+  const filteredIcons = useMemo(() => {
+    const q = iconQuery.trim().toLowerCase();
+    if (!q) return ICON_PALETTE;
+    return ICON_PALETTE.filter(
+      (item) => item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q),
+    );
+  }, [iconQuery]);
+
   return (
     <section id="icons" className="container py-16">
       <div className="text-center mb-12">
@@ -117,21 +137,25 @@ export const IconBrowserSection: React.FC = () => {
               Click an icon to preview direct rendering and registration across all 5 frameworks
             </p>
           </div>
-          <Badge value="5 Frameworks Ready" severity="success" />
+          <div className="flex items-center gap-3">
+            <InputText
+              value={iconQuery}
+              onChange={(e) => setIconQuery(e.target.value)}
+              placeholder="Search icons..."
+              aria-label="Search icons"
+              className="w-48 text-xs py-1.5"
+            />
+            <Badge value="5 Frameworks Ready" severity="success" />
+          </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {[
-            { name: "mdi:rocket", color: "text-emerald-400", desc: "Pictogrammers MDI" },
-            { name: "mdi:account", color: "text-sky-400", desc: "Pictogrammers MDI" },
-            { name: "mdi:lightning", color: "text-amber-400", desc: "Pictogrammers MDI" },
-            { name: "mdi:database", color: "text-purple-400", desc: "Pictogrammers MDI" },
-          ].map((item) => (
+          {filteredIcons.map((item) => (
             <button
               key={item.name}
               type="button"
               onClick={() => {
-                navigator.clipboard.writeText(`<HfIcon name="${item.name}" size={24} />`);
+                navigator.clipboard?.writeText(`<HfIcon name="${item.name}" size={24} />`);
               }}
               className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 hover:border-emerald-500/40 hover:bg-slate-800/60 transition text-left cursor-pointer group"
               title="Click to copy JSX code"

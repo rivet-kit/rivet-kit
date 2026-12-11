@@ -1,12 +1,8 @@
 <script setup lang="ts">
 /**
- * HfPaginator — PrimeVue-compatible page navigation (`first`/`rows`/
- * `totalRecords` in, `page` event out). Replaces a placeholder that rendered
- * the literal text "Paginator", which left growers' NotificationsView stuck on
- * page 1 (#257).
+ * Accessible page navigation (`first`/`rows`/`totalRecords` in, `page` event out).
  *
- * Button labels are props, like AppNavbar's, so the host app's own vue-i18n
- * owns the copy.
+ * Button labels are props so the host application's i18n layer owns the copy.
  */
 import { computed } from "vue";
 import type { BasePaginatorProps } from "@rivet-kit/core";

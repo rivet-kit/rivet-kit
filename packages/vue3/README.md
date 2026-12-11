@@ -3,7 +3,7 @@
 Modern, production-grade UI components and enterprise layouts for **Vue 3** powered by Rivet Kit.
 
 [![Vue 3](https://img.shields.io/badge/Vue-3.5%2B-emerald?logo=vuedotjs)](https://vuejs.org/)
-[![TypeScript 7](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/A11y-WCAG%202.1%20AA-emerald)](https://www.w3.org/WAI/WCAG21/quickref/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40rivet--kit%2Fvue3-cb3837?logo=npm)](https://www.npmjs.com/package/@rivet-kit/vue3)
@@ -16,7 +16,7 @@ Modern, production-grade UI components and enterprise layouts for **Vue 3** powe
 - **Self-Contained Design Tokens & Styles**: Importing `@rivet-kit/vue3/style.css` bundles light/dark CSS custom properties and component styles automatically with zero Tailwind dependency.
 - **Strict Accessibility (WCAG 2.1 AA)**: Built-in ARIA attributes, semantic markup, keyboard interaction patterns, and zero Axe-core violations.
 - **Interchangeable Prop Contracts**: 100% API parity with `@rivet-kit/react`.
-- **First-Class Vue 3 DX**: Native `<script setup>` support, typed `v-model` bindings, scoped slots, and TypeScript 7 `vue-tsc` compatibility.
+- **First-Class Vue 3 DX**: Native `<script setup>` support, typed `v-model` bindings, scoped slots, and `vue-tsc` compatibility.
 - **Extensible Icons**: `<HfIcon />` with built-in semantic names, Pictogrammers (`@mdi/js`), and global registry support.
 
 ---

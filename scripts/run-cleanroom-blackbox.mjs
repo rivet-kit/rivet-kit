@@ -2,9 +2,9 @@
 /**
  * External Cleanroom Blackbox Verification
  *
- * Installs packed `.tgz` tarballs into a fresh isolated temporary project
- * completely outside the monorepo to verify real consumer resolution for
- * ESM, CJS, CSS tokens, and clean TypeScript declarations.
+ * Installs packed `.tgz` tarballs (`@rivet-kit/core`, `@rivet-kit/react`, `@rivet-kit/vue3`)
+ * into a fresh isolated temporary project completely outside the monorepo to verify
+ * real consumer resolution for ESM, CJS, CSS tokens, and clean TypeScript declarations.
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -12,13 +12,17 @@ import os from "node:os";
 import path from "node:path";
 
 const stagingDir = path.resolve("tests/blackbox/.tarballs");
-const coreTgz = fs
-  .readdirSync(stagingDir)
-  .find((f) => f.startsWith("rivet-kit-core-") && f.endsWith(".tgz"));
+const findTarball = (prefix) => {
+  const match = fs.readdirSync(stagingDir).find((f) => f.startsWith(prefix) && f.endsWith(".tgz"));
+  if (!match) {
+    throw new Error(`Could not find packed tarball starting with "${prefix}" in ${stagingDir}`);
+  }
+  return path.join(stagingDir, match);
+};
 
-if (!coreTgz) {
-  throw new Error(`Could not find packed @rivet-kit/core tarball in ${stagingDir}`);
-}
+const coreTarballPath = findTarball("rivet-kit-core-");
+const reactTarballPath = findTarball("rivet-kit-react-");
+const vueTarballPath = findTarball("rivet-kit-vue3-");
 
 const cleanroomDir = fs.mkdtempSync(path.join(os.tmpdir(), "rivet-kit-cleanroom-"));
 console.log(`\n🧪 Cleanroom Blackbox Project: ${cleanroomDir}`);
@@ -38,11 +42,13 @@ try {
     ),
   );
 
-  const coreTarballPath = path.join(stagingDir, coreTgz);
-  execSync(`npm install --no-audit --no-fund "${coreTarballPath}"`, {
-    cwd: cleanroomDir,
-    stdio: "pipe",
-  });
+  execSync(
+    `npm install --no-audit --no-fund --legacy-peer-deps "${coreTarballPath}" "${reactTarballPath}" "${vueTarballPath}"`,
+    {
+      cwd: cleanroomDir,
+      stdio: "pipe",
+    },
+  );
 
   // 1. Verify ESM import in isolated cleanroom
   const esmScript = path.join(cleanroomDir, "verify-esm.mjs");
@@ -76,7 +82,7 @@ const id = store.add({ summary: "OK", life: 0 });
 if (store.getItems().length !== 1) throw new Error("createToastStore add failed");
 store.remove(id);
 if (typeof applyTheme !== "function") throw new Error("Missing applyTheme");
-console.log("  ✅ Cleanroom ESM import & runtime verification passed");
+console.log("  ✅ Cleanroom ESM import & runtime verification passed (@rivet-kit/core)");
 `,
   );
   execSync(`node "${esmScript}"`, { cwd: cleanroomDir, stdio: "inherit" });
@@ -90,34 +96,40 @@ const core = require("@rivet-kit/core");
 if (typeof core.formatCellValue !== "function" || typeof core.createToastStore !== "function") {
   throw new Error("CJS exports incomplete");
 }
-console.log("  ✅ Cleanroom CJS require() verification passed");
+console.log("  ✅ Cleanroom CJS require() verification passed (@rivet-kit/core)");
 `,
   );
   execSync(`node "${cjsScript}"`, { cwd: cleanroomDir, stdio: "inherit" });
 
-  // 3. Verify CSS assets & zero leaked test declarations
-  const installedCore = path.join(cleanroomDir, "node_modules", "@rivet-kit", "core");
-  const styleCss = fs.readFileSync(path.join(installedCore, "dist", "style.css"), "utf8");
-  if (!styleCss.includes(":root") || !styleCss.includes('[data-theme="dark"]')) {
-    throw new Error("Cleanroom style.css missing light/dark tokens");
-  }
-  if (styleCss.includes("@import ")) {
-    throw new Error("Cleanroom style.css must not contain @import");
-  }
-
+  // 3. Verify CSS assets, package.json exports & zero leaked test declarations across all 3 installed packages
   const walk = (dir) =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const full = path.join(dir, entry.name);
       return entry.isDirectory() ? walk(full) : [full];
     });
-  const leakedTests = walk(path.join(installedCore, "dist")).filter((f) =>
-    /\.(test|spec)\.d\.ts$/.test(f),
-  );
-  if (leakedTests.length > 0) {
-    throw new Error(`Leaked test declaration files in tarball: ${leakedTests.join(", ")}`);
+
+  for (const pkgName of ["core", "react", "vue3"]) {
+    const installedPkg = path.join(cleanroomDir, "node_modules", "@rivet-kit", pkgName);
+    const styleCss = fs.readFileSync(path.join(installedPkg, "dist", "style.css"), "utf8");
+    if (!styleCss.includes(":root") || !/\[data-theme=["']?dark["']?\]/.test(styleCss)) {
+      throw new Error(`Cleanroom @rivet-kit/${pkgName} style.css missing light/dark tokens`);
+    }
+    if (styleCss.includes("@import ")) {
+      throw new Error(`Cleanroom @rivet-kit/${pkgName} style.css must not contain @import`);
+    }
+    const leakedTests = walk(path.join(installedPkg, "dist")).filter((f) =>
+      /\.(test|spec)\.d\.ts$/.test(f),
+    );
+    if (leakedTests.length > 0) {
+      throw new Error(
+        `Leaked test declaration files in @rivet-kit/${pkgName}: ${leakedTests.join(", ")}`,
+      );
+    }
   }
 
-  console.log("  ✅ Cleanroom CSS & declaration integrity passed (0 leaked test .d.ts files)");
+  console.log(
+    "  ✅ Cleanroom CSS & declaration integrity passed across @rivet-kit/{core,react,vue3} (0 leaked test .d.ts files)",
+  );
 } finally {
   fs.rmSync(cleanroomDir, { recursive: true, force: true });
 }

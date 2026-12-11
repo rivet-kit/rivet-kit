@@ -14,6 +14,9 @@ const CATEGORIES = [
   "Media & Icons",
 ];
 
+/**
+ * Searchable and filterable catalog of all 48 Rivet Kit universal primitives with Matrix and Use Cases views.
+ */
 export const CatalogSection: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");

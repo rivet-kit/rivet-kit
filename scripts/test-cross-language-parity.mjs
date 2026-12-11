@@ -13,10 +13,14 @@ const manifest = JSON.parse(fs.readFileSync(path.resolve("rivet-kit-manifest.jso
 // 1. Rust test gate
 console.log("--- 1. Testing Official Rust Crate (crates/rivet-kit) ---");
 execSync("cargo test --manifest-path crates/rivet-kit/Cargo.toml", { stdio: "inherit" });
+execSync("cargo clippy --manifest-path crates/rivet-kit/Cargo.toml --all-targets -- -D warnings", {
+  stdio: "inherit",
+});
 console.log("  ✅ Rust crate tests passed\n");
 
 // 2. Go test gate
 console.log("--- 2. Testing Official Go Module (pkg/rivetkit) ---");
+execSync("go vet ./...", { cwd: "pkg/rivetkit", stdio: "inherit" });
 execSync("go test -v ./...", { cwd: "pkg/rivetkit", stdio: "inherit" });
 console.log("  ✅ Go module tests passed\n");
 

@@ -4,7 +4,7 @@
   "reporters": ["clear-text", "progress"],
   "testRunner": "command",
   "commandRunner": {
-    "command": "npx vitest run packages/core/src/__tests__/overlays.test.ts packages/core/src/__tests__/floatingPosition.test.ts packages/core/src/__tests__/dataTableUtils.test.ts"
+    "command": "npx vitest run packages/core/src/__tests__/overlays.test.ts packages/core/src/__tests__/floatingPosition.test.ts packages/core/src/__tests__/dataTableUtils.test.ts packages/core/src/__tests__/toastStore.test.ts packages/core/src/__tests__/themeManager.test.ts"
   },
   "coverageAnalysis": "off",
   "concurrency": 4,
@@ -12,7 +12,9 @@
     "packages/core/src/utils/scrollLock.ts",
     "packages/core/src/utils/focusTrap.ts",
     "packages/core/src/utils/floatingPosition.ts",
-    "packages/core/src/utils/dataTableUtils.ts"
+    "packages/core/src/utils/dataTableUtils.ts",
+    "packages/core/src/utils/toastStore.ts",
+    "packages/core/src/utils/themeManager.ts"
   ],
   "thresholds": {
     "high": 90,

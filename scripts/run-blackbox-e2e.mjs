@@ -45,6 +45,12 @@ for (const pkg of PACKAGES) {
   if (!hasStyle) {
     throw new Error(`Tarball for @rivet-kit/${pkg} is missing style.css!`);
   }
+  const leakedTestDts = files.filter((f) => /\.(test|spec)\.d\.ts$/.test(f));
+  if (leakedTestDts.length > 0) {
+    throw new Error(
+      `Tarball for @rivet-kit/${pkg} leaked test .d.ts files: ${leakedTestDts.join(", ")}`,
+    );
+  }
   if (!hasDts && pkg !== "svelte" && pkg !== "astro") {
     throw new Error(`Tarball for @rivet-kit/${pkg} is missing declaration files!`);
   }
@@ -57,8 +63,18 @@ for (const pkg of PACKAGES) {
   );
 }
 
-// 3. Multi-Framework SSR Tests
-console.log("\n--- Step 3: Multi-Framework SSR & Hydration Verification ---");
+// 3. External Cleanroom Tarball Install Verification
+console.log("\n--- Step 3: Isolated Cleanroom External Consumer Check ---");
+const cleanroomResult = spawnSync("node", ["scripts/run-cleanroom-blackbox.mjs"], {
+  stdio: "inherit",
+});
+if (cleanroomResult.status !== 0) {
+  console.error("❌ Cleanroom external consumer verification failed!");
+  process.exit(1);
+}
+
+// 4. Multi-Framework SSR Tests
+console.log("\n--- Step 4: Multi-Framework SSR & Hydration Verification ---");
 const ssrResult = spawnSync("node", ["tests/blackbox/ssr-runner.mjs"], { stdio: "inherit" });
 if (ssrResult.status !== 0) {
   console.error("❌ SSR verification failed!");

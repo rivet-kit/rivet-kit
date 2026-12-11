@@ -1,0 +1,67 @@
+/* Carousel */
+:where(.hf-carousel),
+:where(.rk-carousel) {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+:where(.hf-carousel__prev),
+:where(.hf-carousel__next),
+:where(.rk-carousel__prev),
+:where(.rk-carousel__next) {
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface-raised, rgba(23, 49, 36, 0.08));
+  border: none;
+  border-radius: var(--radius-md, 0.5rem);
+  color: var(--color-text-primary, #ecfdf5);
+  cursor: pointer;
+  z-index: 2;
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: all var(--transition-fast, 0.15s);
+}
+
+:where(.hf-carousel__prev:hover:not(:disabled)),
+:where(.hf-carousel__next:hover:not(:disabled)),
+:where(.rk-carousel__prev:hover:not(:disabled)),
+:where(.rk-carousel__next:hover:not(:disabled)) {
+  background: var(--color-surface-overlay, rgba(23, 49, 36, 0.16));
+}
+
+:where(.hf-carousel__prev:disabled),
+:where(.hf-carousel__next:disabled),
+:where(.rk-carousel__prev:disabled),
+:where(.rk-carousel__next:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+:where(.hf-carousel__content),
+:where(.rk-carousel__content) {
+  flex: 1;
+  overflow: hidden;
+}
+
+:where(.hf-carousel__items),
+:where(.rk-carousel__items) {
+  display: flex;
+  gap: 1rem;
+  transition: transform var(--transition-normal, 0.3s) ease;
+}
+
+:where(.hf-carousel__item),
+:where(.rk-carousel__item) {
+  flex-shrink: 0;
+}
+
+:where(.hf-carousel__header),
+:where(.rk-carousel__header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}

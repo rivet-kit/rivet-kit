@@ -1,0 +1,49 @@
+/* Image */
+:where(.hf-image),
+:where(.rk-image) {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg, 0.5rem);
+}
+
+:where(.hf-image--previewable),
+:where(.rk-image--previewable) {
+  cursor: pointer;
+  transition: opacity var(--transition-fast, 0.15s);
+}
+
+:where(.hf-image--previewable:hover),
+:where(.rk-image--previewable:hover) {
+  opacity: 0.9;
+}
+
+:where(.hf-image__img),
+:where(.rk-image__img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+:where(.hf-image__preview-mask),
+:where(.rk-image__preview-mask) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 100);
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  cursor: zoom-out;
+}
+
+:where(.hf-image__preview-img),
+:where(.rk-image__preview-img) {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: var(--radius-lg, 0.5rem);
+}

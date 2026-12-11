@@ -1,0 +1,68 @@
+/* Steps */
+:where(.hf-steps),
+:where(.rk-steps) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+:where(.hf-steps__item),
+:where(.rk-steps__item),
+:where(.rk-step) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+}
+
+:where(.hf-steps__number),
+:where(.rk-steps__number) {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full, 9999px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  z-index: 1;
+  background: var(--color-border-subtle, rgba(23, 49, 36, 0.12));
+  color: var(--color-text-muted, #719581);
+  transition: all var(--transition-fast, 0.15s);
+}
+
+:where(.hf-steps__item--active) :where(.hf-steps__number),
+:where(.rk-steps__item--active) :where(.rk-steps__number) {
+  background: var(--color-primary, #2a6b3c);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--color-primary-subtle, rgba(42, 107, 60, 0.2));
+}
+
+:where(.hf-steps__item--completed) :where(.hf-steps__number),
+:where(.rk-steps__item--completed) :where(.rk-steps__number) {
+  background: var(--color-primary, #2a6b3c);
+  color: #ffffff;
+}
+
+:where(.hf-steps__label),
+:where(.rk-steps__label),
+:where(.hf-steps__title),
+:where(.rk-steps__title) {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #719581);
+}
+
+:where(.hf-steps__item--active) :where(.hf-steps__label),
+:where(.rk-steps__item--active) :where(.rk-steps__label) {
+  color: var(--color-primary, #2a6b3c);
+  font-weight: 700;
+}

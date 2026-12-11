@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { useState, useEffect } from "react";
 import { AppNavbar, AppFooter, Toast, useToast } from "@rivet-kit/react";
 import { registerExternalIcons } from "./data/features";

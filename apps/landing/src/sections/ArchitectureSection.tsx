@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React from "react";
 import { Tabs, Tab, TabPanels, TabPanel } from "@rivet-kit/react";
 import type { SupportedFramework } from "./HeroSection";

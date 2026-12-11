@@ -23,6 +23,8 @@ class ToastStore {
   private listeners: Set<ToastListener> = new Set();
   private activeToasts: Map<number, ActiveToastEntry> = new Map();
 
+  private nextId = 1;
+
   getMessages() {
     return this.messages;
   }
@@ -39,7 +41,7 @@ class ToastStore {
   }
 
   add(message: Partial<ToastMessage> & { summary?: string; detail?: string }) {
-    const id = Date.now() + Math.random();
+    const id = this.nextId++;
     const life = message.life ?? 3000;
     const item: ToastMessage = {
       id,

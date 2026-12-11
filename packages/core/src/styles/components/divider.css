@@ -1,0 +1,61 @@
+/* Divider */
+:where(.hf-divider),
+:where(.rk-divider) {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin: 1rem 0;
+  border: 0;
+}
+
+:where(.hf-divider--horizontal),
+:where(.rk-divider--horizontal) {
+  width: 100%;
+  border-top: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.12));
+}
+
+:where(.hf-divider--vertical),
+:where(.rk-divider--vertical) {
+  min-height: 100%;
+  margin: 0 1rem;
+  border-left: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.12));
+  flex-direction: column;
+}
+
+:where(.hf-divider--dashed),
+:where(.rk-divider--dashed) {
+  border-style: dashed;
+}
+
+:where(.hf-divider--dotted),
+:where(.rk-divider--dotted) {
+  border-style: dotted;
+}
+
+:where(.hf-divider--solid),
+:where(.rk-divider--solid) {
+  border-style: solid;
+}
+
+:where(.hf-divider--align-left),
+:where(.rk-divider--align-left) {
+  justify-content: flex-start;
+}
+
+:where(.hf-divider--align-center),
+:where(.rk-divider--align-center) {
+  justify-content: center;
+}
+
+:where(.hf-divider--align-right),
+:where(.rk-divider--align-right) {
+  justify-content: flex-end;
+}
+
+:where(.hf-divider__content),
+:where(.rk-divider__content) {
+  background: var(--color-surface, #ffffff);
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #5d7868);
+}

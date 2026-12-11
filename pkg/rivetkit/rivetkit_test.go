@@ -142,3 +142,47 @@ func TestExtendedRenderers(t *testing.T) {
 		}
 	}
 }
+
+func TestHTMLEscapingPreventsXSS(t *testing.T) {
+	payload := `<script>alert("xss")</script>`
+	btn := string(rivetkit.RenderButton(rivetkit.ButtonProps{
+		Label: payload,
+		ID:    `x" onclick="evil`,
+	}))
+	if strings.Contains(btn, "<script>") || !strings.Contains(btn, "&lt;script&gt;") {
+		t.Fatalf("RenderButton did not escape XSS payload: %s", btn)
+	}
+	if strings.Contains(btn, `onclick="evil"`) {
+		t.Fatalf("RenderButton did not escape ID attribute: %s", btn)
+	}
+	card := string(rivetkit.RenderCard(rivetkit.CardProps{
+		Title:    payload,
+		SubTitle: payload,
+		Content:  payload,
+		Footer:   payload,
+	}))
+	if strings.Contains(card, "<script>") {
+		t.Fatalf("RenderCard did not escape XSS payload: %s", card)
+	}
+	input := string(rivetkit.RenderInputText(payload, payload, true, true))
+	if strings.Contains(input, "<script>") {
+		t.Fatalf("RenderInputText did not escape XSS payload: %s", input)
+	}
+	msg := string(rivetkit.RenderMessage(payload, rivetkit.SeverityDanger))
+	if strings.Contains(msg, "<script>") {
+		t.Fatalf("RenderMessage did not escape XSS payload: %s", msg)
+	}
+	panel := string(rivetkit.RenderPanel(payload, payload))
+	if strings.Contains(panel, "<script>") {
+		t.Fatalf("RenderPanel did not escape XSS payload: %s", panel)
+	}
+}
+
+func TestFuncMap(t *testing.T) {
+	fm := rivetkit.FuncMap()
+	for _, key := range []string{"rkButton", "rkIcon", "rkComponent", "rkCard", "rkBadge"} {
+		if fm[key] == nil {
+			t.Fatalf("FuncMap missing helper %q", key)
+		}
+	}
+}

@@ -1,0 +1,32 @@
+/* Knob */
+:where(.hf-knob),
+:where(.rk-knob) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+:where(.hf-knob__svg),
+:where(.rk-knob__svg) {
+  transform: rotate(-90deg);
+}
+
+:where(.hf-knob__track),
+:where(.rk-knob__track) {
+  stroke: var(--color-border-subtle, rgba(23, 49, 36, 0.12));
+}
+
+:where(.hf-knob__progress),
+:where(.rk-knob__progress) {
+  stroke: var(--color-primary, #2a6b3c);
+  transition: stroke-dashoffset var(--transition-normal, 0.3s) ease;
+}
+
+:where(.hf-knob__value),
+:where(.rk-knob__value) {
+  position: absolute;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--color-text-primary, #ecfdf5);
+}

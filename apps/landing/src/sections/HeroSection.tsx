@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React from "react";
 import { Button, PremiumBadge, Chip, StatsCard, HfIcon } from "@rivet-kit/react";
 

@@ -1,0 +1,46 @@
+/* Progress Bar */
+:where(.hf-progressbar),
+:where(.rk-progressbar),
+:where(.rk-progress-bar) {
+  position: relative;
+  width: 100%;
+  height: 0.75rem;
+  background: var(--color-border-subtle, rgba(23, 49, 36, 0.1));
+  border-radius: var(--radius-full, 9999px);
+  overflow: hidden;
+}
+
+:where(.hf-progressbar__value),
+:where(.rk-progressbar__value) {
+  height: 100%;
+  background: var(--color-primary, #2a6b3c);
+  border-radius: var(--radius-full, 9999px);
+  transition: width var(--transition-normal, 0.3s) ease;
+}
+
+:where(.hf-progressbar--indeterminate) :where(.hf-progressbar__value),
+:where(.rk-progressbar--indeterminate) :where(.rk-progressbar__value) {
+  width: 33%;
+  animation: hf-progressbar-indeterminate 1.5s infinite ease-in-out;
+}
+
+@keyframes hf-progressbar-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+:where(.hf-progressbar__label),
+:where(.rk-progressbar__label) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #ecfdf5);
+}

@@ -23,11 +23,15 @@ const lightTokens = rawThemeCss
 
 const darkTokens = rawDarkCss.trim();
 const combinedTokens = `${lightTokens}\n\n${darkTokens}\n`;
-const strippedTokens = combinedTokens
-  .replace(/\/\*[\s\S]*?\*\//g, "")
-  .replace(/^\s+/gm, "")
-  .replace(/\n{2,}/g, "\n")
-  .trim();
+const minifyCss = (css) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s+/gm, "")
+    .replace(/\s*\n\s*/g, "\n")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+
+const strippedTokens = minifyCss(combinedTokens);
 
 // Standard theme.css (with Inter font import + light/dark tokens, no Tailwind @theme at-rule)
 fs.writeFileSync(
@@ -70,20 +74,31 @@ const componentFiles = [
   "tag.css",
   "toast.css",
   "toggle.css",
-  "extended.css",
+  "breadcrumb.css",
+  "divider.css",
+  "progress-bar.css",
+  "carousel.css",
+  "dataview.css",
+  "fieldset.css",
+  "floatlabel.css",
+  "image.css",
+  "knob.css",
+  "multiselect.css",
+  "panel.css",
+  "premium-badge.css",
+  "progress-spinner.css",
+  "skeleton.css",
+  "steps.css",
+  "timeline.css",
+  "toolbar.css",
 ];
 
 let componentsCss = "";
 for (const file of componentFiles) {
   const filePath = path.join(srcStyles, "components", file);
   if (fs.existsSync(filePath)) {
-    const raw = fs
-      .readFileSync(filePath, "utf-8")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/^\s+/gm, "")
-      .replace(/\n{2,}/g, "\n")
-      .trim();
-    componentsCss += `\n/* ${file} */\n${raw}\n`;
+    const raw = minifyCss(fs.readFileSync(filePath, "utf-8"));
+    componentsCss += `\n${raw}\n`;
   }
 }
 

@@ -1,0 +1,44 @@
+/* Panel */
+:where(.hf-panel),
+:where(.rk-panel) {
+  border: 1px solid var(--color-border-default, rgba(23, 49, 36, 0.14));
+  border-radius: var(--radius-xl, 0.75rem);
+  background: var(--color-surface-card, #ffffff);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
+  overflow: hidden;
+}
+
+:where(.hf-panel__header),
+:where(.rk-panel__header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-raised, rgba(23, 49, 36, 0.04));
+  border-bottom: 1px solid var(--color-border-subtle, rgba(23, 49, 36, 0.08));
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-text-primary, #ecfdf5);
+}
+
+:where(.hf-panel--toggleable) :where(.hf-panel__header),
+:where(.rk-panel--toggleable) :where(.rk-panel__header) {
+  cursor: pointer;
+  user-select: none;
+}
+
+:where(.hf-panel__toggle),
+:where(.rk-panel__toggle) {
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #719581);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+:where(.hf-panel__content),
+:where(.rk-panel__content) {
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #a7f3d0);
+}

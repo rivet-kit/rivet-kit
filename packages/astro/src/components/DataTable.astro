@@ -1,5 +1,10 @@
 ---
-import type { BaseColumnProps, BaseDataTableProps } from "@rivet-kit/core";
+import {
+  formatCellValue,
+  getNestedFieldValue,
+  type BaseColumnProps,
+  type BaseDataTableProps,
+} from "@rivet-kit/core";
 import Paginator from "./Paginator.astro";
 
 export interface Props extends BaseDataTableProps<Record<string, unknown>> {
@@ -26,20 +31,6 @@ const {
   ...rest
 } = Astro.props;
 
-function getNestedValue(obj: unknown, path?: string): unknown {
-  if (!path || obj == null) return undefined;
-  const parts = path.split(".");
-  let current: unknown = obj;
-  for (const part of parts) {
-    if (current && typeof current === "object" && part in (current as Record<string, unknown>)) {
-      current = (current as Record<string, unknown>)[part];
-    } else {
-      return undefined;
-    }
-  }
-  return current;
-}
-
 const resolvedColumns: BaseColumnProps[] =
   columns.length > 0
     ? columns
@@ -62,8 +53,19 @@ const displayData = paginator ? value.slice(first, first + rows) : value;
         <thead>
           <tr>
             {resolvedColumns.map((col, idx) => (
-              <th class={col.sortable ? "hf-data-table__th--sortable" : undefined}>
-                {col.header ?? col.field ?? `Column ${idx + 1}`}
+              <th
+                class={col.sortable ? "hf-data-table__th--sortable" : undefined}
+                aria-sort={col.sortable ? "none" : undefined}
+              >
+                {col.sortable ? (
+                  <div class="hf-data-table__th-inner">
+                    <button type="button" class="hf-data-table__sort-btn rk-data-table__sort-btn">
+                      <span>{col.header ?? col.field ?? `Column ${idx + 1}`}</span>
+                    </button>
+                  </div>
+                ) : (
+                  (col.header ?? col.field ?? `Column ${idx + 1}`)
+                )}
               </th>
             ))}
           </tr>
@@ -80,7 +82,7 @@ const displayData = paginator ? value.slice(first, first + rows) : value;
           displayData.map((row) => (
             <tr>
               {resolvedColumns.map((col) => (
-                <td>{col.field ? String(getNestedValue(row, col.field) ?? "") : ""}</td>
+                <td>{col.field ? formatCellValue(getNestedFieldValue(row, col.field)) : ""}</td>
               ))}
             </tr>
           ))

@@ -1,0 +1,26 @@
+/* Premium Badge */
+:where(.hf-premium-badge),
+:where(.rk-premium-badge) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--color-warn-subtle, rgba(245, 158, 11, 0.15));
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--color-warn, #fbbf24);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+:where(.hf-premium-badge__icon),
+:where(.rk-premium-badge__icon) {
+  display: inline-flex;
+  align-items: center;
+}
+
+:where(.hf-premium-badge__label),
+:where(.rk-premium-badge__label) {
+  display: inline-block;
+}

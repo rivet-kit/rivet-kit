@@ -37,7 +37,8 @@
   let triggerEl: HTMLElement | null = $state(null);
   let panelEl: HTMLElement | null = $state(null);
 
-  const listboxId = `rivet-ms-${Math.random().toString(36).slice(2, 9)}`;
+  const uid = $props.id();
+  const listboxId = `rivet-ms-${uid}`;
 
   function getOptionLabel(opt: unknown): string {
     if (typeof opt === "object" && opt !== null) {
@@ -261,7 +262,9 @@
   {#if isOpen}
     <div
       bind:this={panelEl}
-      tabindex="0"
+      role="dialog"
+      aria-label={placeholder}
+      tabindex="-1"
       use:portal={teleport}
       class={`hf-multiselect__panel rk-multiselect__panel ${teleport ? "hf-multiselect__panel--portal rk-multiselect__panel--portal" : ""}`.trim()}
       onclick={(e) => e.stopPropagation()}
@@ -300,6 +303,12 @@
               class={`hf-multiselect__item ${checked ? "hf-multiselect__item--selected" : ""} ${activeIndex === idx ? "hf-multiselect__item--focused rk-multiselect__item--focused" : ""}`.trim()}
               onmouseenter={() => (activeIndex = idx)}
               onclick={() => toggleItem(optVal)}
+              onkeydown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  toggleItem(optVal);
+                }
+              }}
             >
               <span class="hf-multiselect__checkbox" aria-hidden="true">{checked ? "✓" : ""}</span>
               <span>{optLabel}</span>

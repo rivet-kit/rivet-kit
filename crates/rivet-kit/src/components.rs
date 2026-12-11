@@ -1,3 +1,4 @@
+use crate::escape::escape_html;
 use crate::icons::render_svg;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -252,9 +253,9 @@ pub fn render_button(props: &ButtonProps) -> String {
         }
     }
 
-    let class_str = classes.join(" ");
+    let class_str = escape_html(&classes.join(" "));
     let id_attr = match props.id {
-        Some(id) => format!(r#" id="{}""#, id),
+        Some(id) => format!(r#" id="{}""#, escape_html(id)),
         None => String::new(),
     };
     let disabled_attr = if props.disabled { " disabled" } else { "" };
@@ -265,7 +266,7 @@ pub fn render_button(props: &ButtonProps) -> String {
     };
 
     let label_html = match props.label {
-        Some(lbl) => format!(r#"<span class="hf-btn__label">{}</span>"#, lbl),
+        Some(lbl) => format!(r#"<span class="hf-btn__label">{}</span>"#, escape_html(lbl)),
         None => String::new(),
     };
 
@@ -304,11 +305,11 @@ pub fn render_badge(props: &BadgeProps) -> String {
         }
     }
 
-    let class_str = classes.join(" ");
+    let class_str = escape_html(&classes.join(" "));
     let content = if props.dot {
-        ""
+        String::new()
     } else {
-        props.value.unwrap_or_default()
+        escape_html(props.value.unwrap_or_default())
     };
 
     format!(r#"<span class="{}">{}</span>"#, class_str, content)
@@ -330,20 +331,20 @@ pub fn render_card(props: &CardProps) -> String {
             classes.push(extra);
         }
     }
-    let class_str = classes.join(" ");
+    let class_str = escape_html(&classes.join(" "));
 
     let mut inner = String::new();
     if let Some(t) = props.title {
-        inner.push_str(&format!(r#"<div class="hf-card__title">{}</div>"#, t));
+        inner.push_str(&format!(r#"<div class="hf-card__title">{}</div>"#, escape_html(t)));
     }
     if let Some(st) = props.sub_title {
-        inner.push_str(&format!(r#"<div class="hf-card__subtitle">{}</div>"#, st));
+        inner.push_str(&format!(r#"<div class="hf-card__subtitle">{}</div>"#, escape_html(st)));
     }
     if let Some(c) = props.content {
-        inner.push_str(&format!(r#"<div class="hf-card__content">{}</div>"#, c));
+        inner.push_str(&format!(r#"<div class="hf-card__content">{}</div>"#, escape_html(c)));
     }
     if let Some(f) = props.footer {
-        inner.push_str(&format!(r#"<div class="hf-card__footer">{}</div>"#, f));
+        inner.push_str(&format!(r#"<div class="hf-card__footer">{}</div>"#, escape_html(f)));
     }
 
     format!(r#"<div class="{}">{}</div>"#, class_str, inner)
@@ -369,8 +370,8 @@ pub fn render_tag(props: &TagProps) -> String {
     }
     format!(
         r#"<span class="{}">{}</span>"#,
-        classes.join(" "),
-        props.value.unwrap_or_default()
+        escape_html(&classes.join(" ")),
+        escape_html(props.value.unwrap_or_default())
     )
 }
 
@@ -393,12 +394,15 @@ pub fn render_chip(props: &ChipProps) -> String {
         None => String::new(),
     };
     let label_html = match props.label {
-        Some(lbl) => format!(r#"<span class="hf-chip__label rk-chip__label">{}</span>"#, lbl),
+        Some(lbl) => format!(
+            r#"<span class="hf-chip__label rk-chip__label">{}</span>"#,
+            escape_html(lbl)
+        ),
         None => String::new(),
     };
     format!(
         r#"<span class="{}">{}{}</span>"#,
-        classes.join(" "),
+        escape_html(&classes.join(" ")),
         icon_html,
         label_html
     )
@@ -426,10 +430,14 @@ pub fn render_avatar(props: &AvatarProps) -> String {
         }
     }
     let inner = match props.image {
-        Some(src) => format!(r#"<img src="{}" alt="{}" />"#, src, props.label.unwrap_or_default()),
-        None => format!(r#"<span>{}</span>"#, props.label.unwrap_or_default()),
+        Some(src) => format!(
+            r#"<img src="{}" alt="{}" />"#,
+            escape_html(src),
+            escape_html(props.label.unwrap_or_default())
+        ),
+        None => format!(r#"<span>{}</span>"#, escape_html(props.label.unwrap_or_default())),
     };
-    format!(r#"<div class="{}">{}</div>"#, classes.join(" "), inner)
+    format!(r#"<div class="{}">{}</div>"#, escape_html(&classes.join(" ")), inner)
 }
 
 pub fn render_divider(vertical: bool, class_name: Option<&str>) -> String {
@@ -482,7 +490,7 @@ pub fn render_progress_bar(value: u8, show_value: bool) -> String {
 
 pub fn render_progress_spinner(size: Option<u32>, label: Option<&str>) -> String {
     let px = size.unwrap_or(32);
-    let aria = label.unwrap_or("Loading");
+    let aria = escape_html(label.unwrap_or("Loading"));
     format!(
         r#"<div class="hf-progressspinner hf-progress-spinner rk-progress-spinner" role="status" aria-label="{}" style="width:{}px;height:{}px"></div>"#,
         aria, px, px
@@ -493,7 +501,7 @@ pub fn render_message(text: &str, severity: Severity) -> String {
     format!(
         r#"<div class="hf-message rk-message {}" role="alert"><div class="hf-message__text">{}</div></div>"#,
         severity.as_message_class(),
-        text
+        escape_html(text)
     )
 }
 
@@ -501,7 +509,7 @@ pub fn render_inline_message(text: &str, severity: Severity) -> String {
     format!(
         r#"<span class="hf-inline-message rk-inline-message hf-inline-message--{}" role="status"><span class="hf-inline-message__text">{}</span></span>"#,
         severity.as_name(),
-        text
+        escape_html(text)
     )
 }
 
@@ -515,8 +523,12 @@ pub fn render_input_text(
     if invalid {
         classes.push("hf-input--invalid");
     }
-    let val_attr = value.map(|v| format!(r#" value="{}""#, v)).unwrap_or_default();
-    let ph_attr = placeholder.map(|p| format!(r#" placeholder="{}""#, p)).unwrap_or_default();
+    let val_attr = value
+        .map(|v| format!(r#" value="{}""#, escape_html(v)))
+        .unwrap_or_default();
+    let ph_attr = placeholder
+        .map(|p| format!(r#" placeholder="{}""#, escape_html(p)))
+        .unwrap_or_default();
     let dis_attr = if disabled { " disabled" } else { "" };
     format!(
         r#"<input type="text" class="{}"{}{}{} />"#,
@@ -533,24 +545,35 @@ pub fn render_stats_card(label: &str, value: &str, help: Option<&str>, highlight
         classes.push("hf-stats-card--highlight rk-stats-card--highlight");
     }
     let help_html = help
-        .map(|h| format!(r#"<div class="hf-stats-card__help rk-stats-card__help">{}</div>"#, h))
+        .map(|h| {
+            format!(
+                r#"<div class="hf-stats-card__help rk-stats-card__help">{}</div>"#,
+                escape_html(h)
+            )
+        })
         .unwrap_or_default();
     format!(
         r#"<div class="{}"><div class="hf-stats-card__header rk-stats-card__header"><span class="hf-stats-card__label rk-stats-card__label">{}</span></div><div class="hf-stats-card__value rk-stats-card__value">{}</div>{}</div>"#,
         classes.join(" "),
-        label,
-        value,
+        escape_html(label),
+        escape_html(value),
         help_html
     )
 }
 
 pub fn render_panel(header: Option<&str>, content: &str) -> String {
     let header_html = header
-        .map(|h| format!(r#"<div class="hf-panel__header"><span class="hf-panel__title">{}</span></div>"#, h))
+        .map(|h| {
+            format!(
+                r#"<div class="hf-panel__header"><span class="hf-panel__title">{}</span></div>"#,
+                escape_html(h)
+            )
+        })
         .unwrap_or_default();
     format!(
         r#"<div class="hf-panel rk-panel">{}<div class="hf-panel__content">{}</div></div>"#,
-        header_html, content
+        header_html,
+        escape_html(content)
     )
 }
 
@@ -631,5 +654,29 @@ mod tests {
         assert!(render_input_text(Some("abc"), None, false, false).contains("hf-inputtext rk-inputtext"));
         assert!(render_stats_card("Nodes", "48", None, true).contains("hf-stats-card rk-stats-card"));
         assert!(render_panel(Some("Info"), "Body").contains("hf-panel rk-panel"));
+    }
+
+    #[test]
+    fn test_html_escaping_prevents_xss() {
+        let payload = r#"<script>alert("xss")</script>"#;
+        let btn = render_button(&ButtonProps {
+            label: Some(payload),
+            id: Some(r#"x" onclick="evil"#),
+            ..Default::default()
+        });
+        assert!(!btn.contains("<script>"));
+        assert!(btn.contains("&lt;script&gt;"));
+        assert!(!btn.contains(r#"onclick="evil""#));
+
+        let input = render_input_text(Some(payload), Some(payload), false, false);
+        assert!(!input.contains("<script>"));
+        let msg = render_message(payload, Severity::Danger);
+        assert!(!msg.contains("<script>"));
+        let card = render_card(&CardProps {
+            title: Some(payload),
+            content: Some(payload),
+            ..Default::default()
+        });
+        assert!(!card.contains("<script>"));
     }
 }

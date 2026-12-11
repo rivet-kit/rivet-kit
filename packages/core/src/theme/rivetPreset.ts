@@ -1,5 +1,9 @@
 import type { ThemePreset } from "./theme.types";
 
+/**
+ * Default Rivet Kit color palette preset covering primary emerald scale,
+ * light/dark surface tokens, and accessible foreground text colors.
+ */
 export const rivetPreset: ThemePreset = {
   name: "rivet",
   colors: {

@@ -11,6 +11,7 @@
 
 pub mod components;
 pub mod css;
+pub mod escape;
 pub mod icons;
 pub mod tokens;
 
@@ -22,4 +23,5 @@ pub use components::{
     ChipProps, ComponentSpec, Severity, Size, TagProps, COMPONENTS,
 };
 pub use css::{get_embedded_css, STYLE_CSS, THEME_CSS};
+pub use escape::escape_html;
 pub use icons::{get_glyph, render_svg, IconGlyph, ICONS};

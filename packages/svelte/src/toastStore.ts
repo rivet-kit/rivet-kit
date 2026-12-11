@@ -11,6 +11,7 @@ interface ActiveToastEntry {
 }
 
 class ToastStore {
+  private nextId = 1;
   private messages: ToastMessage[] = [];
   private listeners = new Set<ToastListener>();
   private activeToasts = new Map<number, ActiveToastEntry>();
@@ -33,7 +34,7 @@ class ToastStore {
   }
 
   add(message: Partial<ToastMessage> & { summary?: string; detail?: string }): number {
-    const id = Date.now() + Math.random();
+    const id = this.nextId++;
     const life = message.life ?? 3000;
     const item: ToastMessage = {
       id,

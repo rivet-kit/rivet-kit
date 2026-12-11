@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React, { useState } from "react";
 import {
   Button,
@@ -60,6 +59,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
   const [passwordValue, setPasswordValue] = useState("s3cur3-p@ssw0rd");
   const [dialogVisible, setDialogVisible] = useState(false);
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [showEncryptedChip, setShowEncryptedChip] = useState(true);
 
   const toast = useToast();
 
@@ -258,7 +258,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
               <div className="flex flex-wrap gap-2 pt-1">
                 <Chip label="High Throughput" />
                 <Chip label="Multi-Region" />
-                <Chip label="Encrypted" removable onRemove={() => {}} />
+                {showEncryptedChip && (
+                  <Chip label="Encrypted" removable onRemove={() => setShowEncryptedChip(false)} />
+                )}
               </div>
             </div>
           )}

@@ -1,0 +1,26 @@
+/* DataView */
+:where(.hf-dataview),
+:where(.rk-dataview) {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+:where(.hf-dataview--grid),
+:where(.rk-dataview--grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+:where(.hf-dataview--list),
+:where(.rk-dataview--list) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+:where(.hf-dataview__item),
+:where(.rk-dataview__item) {
+  display: block;
+}

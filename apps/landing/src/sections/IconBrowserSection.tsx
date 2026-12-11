@@ -1,4 +1,3 @@
-// @ts-nocheck
 import React from "react";
 import { Badge, HfIcon } from "@rivet-kit/react";
 import { mdiRocketLaunch, mdiDatabase } from "../data/features";

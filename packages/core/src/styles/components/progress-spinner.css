@@ -1,0 +1,37 @@
+/* Progress Spinner */
+:where(.hf-progressspinner),
+:where(.rk-progressspinner) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full, 9999px);
+  border: 2px solid var(--color-primary, #2a6b3c);
+  border-top-color: transparent;
+  animation: hf-spin 1s linear infinite;
+}
+
+@keyframes hf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:where(.hf-progressspinner__svg),
+:where(.rk-progressspinner__svg) {
+  width: 100%;
+  height: 100%;
+  animation: hf-spin 1.5s linear infinite;
+  color: var(--color-primary, #2a6b3c);
+}
+
+:where(.hf-progressspinner__track),
+:where(.rk-progressspinner__track) {
+  opacity: 0.25;
+}
+
+:where(.hf-progressspinner__circle),
+:where(.rk-progressspinner__circle) {
+  opacity: 0.75;
+}

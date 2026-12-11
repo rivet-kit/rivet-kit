@@ -30,6 +30,11 @@ export interface ToastMessage {
    * @default 3000
    */
   life?: number;
+  /**
+   * Whether the toast displays a manual close button.
+   * @default true
+   */
+  closable?: boolean;
 }
 
 /**

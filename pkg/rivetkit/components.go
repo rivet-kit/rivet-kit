@@ -2,6 +2,7 @@ package rivetkit
 
 import (
 	"fmt"
+	"html"
 	"html/template"
 	"strings"
 )
@@ -249,10 +250,10 @@ func RenderButton(p ButtonProps) template.HTML {
 		classes = append(classes, p.ClassName)
 	}
 
-	classAttr := strings.Join(classes, " ")
+	classAttr := html.EscapeString(strings.Join(classes, " "))
 	idAttr := ""
 	if p.ID != "" {
-		idAttr = fmt.Sprintf(` id="%s"`, p.ID)
+		idAttr = fmt.Sprintf(` id="%s"`, html.EscapeString(p.ID))
 	}
 	disabledAttr := ""
 	if p.Disabled {
@@ -266,7 +267,7 @@ func RenderButton(p ButtonProps) template.HTML {
 
 	labelHTML := ""
 	if p.Label != "" {
-		labelHTML = fmt.Sprintf(`<span class="hf-btn__label">%s</span>`, p.Label)
+		labelHTML = fmt.Sprintf(`<span class="hf-btn__label">%s</span>`, html.EscapeString(p.Label))
 	}
 
 	raw := fmt.Sprintf(`<button type="button" class="%s"%s%s>%s%s</button>`, classAttr, idAttr, disabledAttr, iconHTML, labelHTML)
@@ -294,8 +295,8 @@ func RenderBadge(p BadgeProps) template.HTML {
 		classes = append(classes, p.ClassName)
 	}
 
-	classAttr := strings.Join(classes, " ")
-	content := p.Value
+	classAttr := html.EscapeString(strings.Join(classes, " "))
+	content := html.EscapeString(p.Value)
 	if p.Dot {
 		content = ""
 	}
@@ -320,19 +321,19 @@ func RenderCard(p CardProps) template.HTML {
 
 	var inner strings.Builder
 	if p.Title != "" {
-		inner.WriteString(fmt.Sprintf(`<div class="hf-card__title">%s</div>`, p.Title))
+		inner.WriteString(fmt.Sprintf(`<div class="hf-card__title">%s</div>`, html.EscapeString(p.Title)))
 	}
 	if p.SubTitle != "" {
-		inner.WriteString(fmt.Sprintf(`<div class="hf-card__subtitle">%s</div>`, p.SubTitle))
+		inner.WriteString(fmt.Sprintf(`<div class="hf-card__subtitle">%s</div>`, html.EscapeString(p.SubTitle)))
 	}
 	if p.Content != "" {
-		inner.WriteString(fmt.Sprintf(`<div class="hf-card__content">%s</div>`, p.Content))
+		inner.WriteString(fmt.Sprintf(`<div class="hf-card__content">%s</div>`, html.EscapeString(p.Content)))
 	}
 	if p.Footer != "" {
-		inner.WriteString(fmt.Sprintf(`<div class="hf-card__footer">%s</div>`, p.Footer))
+		inner.WriteString(fmt.Sprintf(`<div class="hf-card__footer">%s</div>`, html.EscapeString(p.Footer)))
 	}
 
-	raw := fmt.Sprintf(`<div class="%s">%s</div>`, strings.Join(classes, " "), inner.String())
+	raw := fmt.Sprintf(`<div class="%s">%s</div>`, html.EscapeString(strings.Join(classes, " ")), inner.String())
 	return template.HTML(raw)
 }
 
@@ -351,7 +352,7 @@ func RenderTag(p TagProps) template.HTML {
 	if p.ClassName != "" {
 		classes = append(classes, p.ClassName)
 	}
-	return template.HTML(fmt.Sprintf(`<span class="%s">%s</span>`, strings.Join(classes, " "), p.Value))
+	return template.HTML(fmt.Sprintf(`<span class="%s">%s</span>`, html.EscapeString(strings.Join(classes, " ")), html.EscapeString(p.Value)))
 }
 
 type ChipProps struct {
@@ -371,9 +372,9 @@ func RenderChip(p ChipProps) template.HTML {
 	}
 	labelHTML := ""
 	if p.Label != "" {
-		labelHTML = fmt.Sprintf(`<span class="hf-chip__label rk-chip__label">%s</span>`, p.Label)
+		labelHTML = fmt.Sprintf(`<span class="hf-chip__label rk-chip__label">%s</span>`, html.EscapeString(p.Label))
 	}
-	return template.HTML(fmt.Sprintf(`<span class="%s">%s%s</span>`, strings.Join(classes, " "), iconHTML, labelHTML))
+	return template.HTML(fmt.Sprintf(`<span class="%s">%s%s</span>`, html.EscapeString(strings.Join(classes, " ")), iconHTML, labelHTML))
 }
 
 type AvatarProps struct {
@@ -393,11 +394,11 @@ func RenderAvatar(p AvatarProps) template.HTML {
 	if p.ClassName != "" {
 		classes = append(classes, p.ClassName)
 	}
-	inner := fmt.Sprintf(`<span>%s</span>`, p.Label)
+	inner := fmt.Sprintf(`<span>%s</span>`, html.EscapeString(p.Label))
 	if p.Image != "" {
-		inner = fmt.Sprintf(`<img src="%s" alt="%s" />`, p.Image, p.Label)
+		inner = fmt.Sprintf(`<img src="%s" alt="%s" />`, html.EscapeString(p.Image), html.EscapeString(p.Label))
 	}
-	return template.HTML(fmt.Sprintf(`<div class="%s">%s</div>`, strings.Join(classes, " "), inner))
+	return template.HTML(fmt.Sprintf(`<div class="%s">%s</div>`, html.EscapeString(strings.Join(classes, " ")), inner))
 }
 
 func RenderDivider(vertical bool, className string) template.HTML {
@@ -448,15 +449,15 @@ func RenderProgressSpinner(size int, label string) template.HTML {
 	if label == "" {
 		label = "Loading"
 	}
-	return template.HTML(fmt.Sprintf(`<div class="hf-progressspinner hf-progress-spinner rk-progress-spinner" role="status" aria-label="%s" style="width:%dpx;height:%dpx"></div>`, label, size, size))
+	return template.HTML(fmt.Sprintf(`<div class="hf-progressspinner hf-progress-spinner rk-progress-spinner" role="status" aria-label="%s" style="width:%dpx;height:%dpx"></div>`, html.EscapeString(label), size, size))
 }
 
 func RenderMessage(text string, severity Severity) template.HTML {
-	return template.HTML(fmt.Sprintf(`<div class="hf-message rk-message %s" role="alert"><div class="hf-message__text">%s</div></div>`, severity.MessageClass(), text))
+	return template.HTML(fmt.Sprintf(`<div class="hf-message rk-message %s" role="alert"><div class="hf-message__text">%s</div></div>`, severity.MessageClass(), html.EscapeString(text)))
 }
 
 func RenderInlineMessage(text string, severity Severity) template.HTML {
-	return template.HTML(fmt.Sprintf(`<span class="hf-inline-message rk-inline-message hf-inline-message--%s" role="status"><span class="hf-inline-message__text">%s</span></span>`, severity.name(), text))
+	return template.HTML(fmt.Sprintf(`<span class="hf-inline-message rk-inline-message hf-inline-message--%s" role="status"><span class="hf-inline-message__text">%s</span></span>`, severity.name(), html.EscapeString(text)))
 }
 
 func RenderInputText(value string, placeholder string, disabled bool, invalid bool) template.HTML {
@@ -466,11 +467,11 @@ func RenderInputText(value string, placeholder string, disabled bool, invalid bo
 	}
 	valAttr := ""
 	if value != "" {
-		valAttr = fmt.Sprintf(` value="%s"`, value)
+		valAttr = fmt.Sprintf(` value="%s"`, html.EscapeString(value))
 	}
 	phAttr := ""
 	if placeholder != "" {
-		phAttr = fmt.Sprintf(` placeholder="%s"`, placeholder)
+		phAttr = fmt.Sprintf(` placeholder="%s"`, html.EscapeString(placeholder))
 	}
 	disAttr := ""
 	if disabled {
@@ -486,15 +487,15 @@ func RenderStatsCard(label string, value string, help string, highlight bool) te
 	}
 	helpHTML := ""
 	if help != "" {
-		helpHTML = fmt.Sprintf(`<div class="hf-stats-card__help rk-stats-card__help">%s</div>`, help)
+		helpHTML = fmt.Sprintf(`<div class="hf-stats-card__help rk-stats-card__help">%s</div>`, html.EscapeString(help))
 	}
-	return template.HTML(fmt.Sprintf(`<div class="%s"><div class="hf-stats-card__header rk-stats-card__header"><span class="hf-stats-card__label rk-stats-card__label">%s</span></div><div class="hf-stats-card__value rk-stats-card__value">%s</div>%s</div>`, strings.Join(classes, " "), label, value, helpHTML))
+	return template.HTML(fmt.Sprintf(`<div class="%s"><div class="hf-stats-card__header rk-stats-card__header"><span class="hf-stats-card__label rk-stats-card__label">%s</span></div><div class="hf-stats-card__value rk-stats-card__value">%s</div>%s</div>`, strings.Join(classes, " "), html.EscapeString(label), html.EscapeString(value), helpHTML))
 }
 
 func RenderPanel(header string, content string) template.HTML {
 	headerHTML := ""
 	if header != "" {
-		headerHTML = fmt.Sprintf(`<div class="hf-panel__header"><span class="hf-panel__title">%s</span></div>`, header)
+		headerHTML = fmt.Sprintf(`<div class="hf-panel__header"><span class="hf-panel__title">%s</span></div>`, html.EscapeString(header))
 	}
-	return template.HTML(fmt.Sprintf(`<div class="hf-panel rk-panel">%s<div class="hf-panel__content">%s</div></div>`, headerHTML, content))
+	return template.HTML(fmt.Sprintf(`<div class="hf-panel rk-panel">%s<div class="hf-panel__content">%s</div></div>`, headerHTML, html.EscapeString(content)))
 }

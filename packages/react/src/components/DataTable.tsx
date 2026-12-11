@@ -35,6 +35,7 @@ export interface DataTableProps<TData = Record<string, unknown>> extends BaseDat
   sortOrder?: 1 | -1 | 0;
   onSort?: (e: DataTableSortEvent) => void;
   onPageChange?: (e: DataTablePageEvent) => void;
+  onFilter?: (e: { field: string; value: unknown }) => void;
   empty?: React.ReactNode | (() => React.ReactNode);
   teleport?: boolean;
   className?: string;
@@ -56,6 +57,7 @@ export const DataTable = <TData = Record<string, unknown>,>({
   sortOrder: controlledSortOrder,
   onSort,
   onPageChange,
+  onFilter,
   empty,
   teleport = true,
   className = "",
@@ -82,12 +84,15 @@ export const DataTable = <TData = Record<string, unknown>,>({
   const activeSortOrder =
     controlledSortOrder !== undefined ? controlledSortOrder : internalSortOrder;
 
-  const columns: ColumnProps<TData>[] = [];
-  React.Children.forEach(children, (child) => {
-    if (React.isValidElement(child) && child.props) {
-      columns.push(child.props as ColumnProps<TData>);
-    }
-  });
+  const columns = useMemo(() => {
+    const cols: ColumnProps<TData>[] = [];
+    React.Children.forEach(children, (child) => {
+      if (React.isValidElement(child) && child.props) {
+        cols.push(child.props as ColumnProps<TData>);
+      }
+    });
+    return cols;
+  }, [children]);
 
   const repositionPopover = useCallback(() => {
     if (!teleport || openFilterIndex === null) return;
@@ -219,7 +224,8 @@ export const DataTable = <TData = Record<string, unknown>,>({
       >
         {typeof openFilterColumn.filter === "function"
           ? openFilterColumn.filter({
-              filterCallback: () => {},
+              filterCallback: (val) =>
+                onFilter?.({ field: openFilterColumn.field ?? "", value: val }),
               closeMenu: () => closeFilter(true),
             })
           : openFilterColumn.filter}

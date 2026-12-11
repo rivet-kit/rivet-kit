@@ -49,7 +49,7 @@
     "build": "vite build && node scripts/build-solid-server.mjs && tsc -p tsconfig.build.json && node -e \"fs.copyFileSync('../core/dist/style.css', 'dist/style.css'); fs.copyFileSync('../core/dist/theme.css', 'dist/theme.css')\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "lint": "oxlint src --max-warnings 0"
   },
   "dependencies": {

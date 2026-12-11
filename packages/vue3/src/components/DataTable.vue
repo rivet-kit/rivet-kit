@@ -202,8 +202,8 @@ export default defineComponent({
       return [formatCellValue(getNestedFieldValue(row, String(field)))];
     };
 
-    const headerCells = () =>
-      columns().map((column, index) => {
+    const headerCells = (cols: VNode[]) =>
+      cols.map((column, index) => {
         const col = column as ColumnVNode;
         const title = col.props?.header ?? col.props?.field ?? `Column ${index + 1}`;
         const filterSlot = col.children?.filter;
@@ -331,8 +331,7 @@ export default defineComponent({
         );
       });
 
-    const displayRows = () => {
-      const cols = columns();
+    const displayRows = (cols: VNode[]) => {
       const activeCol = cols.find((c, idx) => {
         const col = c as ColumnVNode;
         const key = getColumnSortKey(col, idx);
@@ -353,8 +352,8 @@ export default defineComponent({
       return sorted.slice(internalFirst.value, internalFirst.value + props.rows);
     };
 
-    const bodyRows = () =>
-      displayRows().map((row, rowIndex) => {
+    const bodyRows = (cols: VNode[]) =>
+      displayRows(cols).map((row, rowIndex) => {
         const typedRow = row as Record<string, unknown>;
         const rowClass = props.rowClass ? props.rowClass(typedRow, rowIndex) : undefined;
         return h(
@@ -364,7 +363,7 @@ export default defineComponent({
             class: rowClass ?? undefined,
             onClick: () => emit("row-click", typedRow),
           },
-          columns().map((column, columnIndex) => {
+          cols.map((column, columnIndex) => {
             return h(
               "td",
               {
@@ -377,8 +376,9 @@ export default defineComponent({
         );
       });
 
-    return () =>
-      h(
+    return () => {
+      const cols = columns();
+      return h(
         "div",
         {
           class: ["hf-data-table-wrap", { "hf-data-table-wrap--loading": props.loading }],
@@ -393,11 +393,11 @@ export default defineComponent({
               style: props.tableStyle,
             },
             [
-              columns().length ? h("thead", [h("tr", headerCells())]) : null,
+              cols.length ? h("thead", [h("tr", headerCells(cols))]) : null,
               h(
                 "tbody",
                 rawRows().length > 0
-                  ? bodyRows()
+                  ? bodyRows(cols)
                   : [
                       h("tr", { class: "hf-data-table__empty-row" }, [
                         h(
@@ -432,6 +432,7 @@ export default defineComponent({
             : null,
         ],
       );
+    };
   },
 });
 </script>

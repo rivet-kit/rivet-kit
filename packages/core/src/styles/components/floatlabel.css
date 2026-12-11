@@ -1,0 +1,6 @@
+/* FloatLabel */
+:where(.hf-floatlabel),
+:where(.rk-floatlabel) {
+  position: relative;
+  display: block;
+}

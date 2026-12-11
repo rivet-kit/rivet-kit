@@ -1,6 +1,6 @@
 {
   "name": "@rivet-kit/astro",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": false,
   "description": "Rivet Kit UI components and primitives for Astro",
   "keywords": [
@@ -48,7 +48,7 @@
     "build": "node ./scripts/build-astro.mjs"
   },
   "dependencies": {
-    "@rivet-kit/core": "^0.3.1"
+    "@rivet-kit/core": "^0.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

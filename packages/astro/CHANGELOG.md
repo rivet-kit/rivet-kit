@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0](https://github.com/rivet-kit/rivet-kit/compare/astro-v0.3.1...astro-v0.4.0) (2026-12-11)
+
+
+### Features
+
+* implement DoD plans across React, Vue 3, Rust, Go, Landing, E2E/A11y, and Cleanroom Blackbox ([805ba2f](https://github.com/rivet-kit/rivet-kit/commit/805ba2f12b57ebb856fe7cb121e02a0ca4a78144))
+* resolve P0/P1 DoD gaps across core, adapters, Rust/Go, landing, and cleanroom blackbox ([7219638](https://github.com/rivet-kit/rivet-kit/commit/721963846ff1f1ccf04e9888890b474a0a9ecd0d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @rivet-kit/core bumped from ^0.3.1 to ^0.4.0
+
 ## [0.3.1](https://github.com/rivet-kit/rivet-kit/compare/astro-v0.3.0...astro-v0.3.1) (2026-12-10)
 
 

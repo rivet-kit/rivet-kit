@@ -2,7 +2,7 @@
 
 Universal design tokens, component type contracts, theme styles, and icon registry for the **Rivet Kit** UI ecosystem.
 
-[![TypeScript 7](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![GitHub Packages](https://img.shields.io/badge/GitHub-Packages-orange?logo=github)](https://github.com/orgs/rivet-kit/packages)
 
@@ -13,7 +13,7 @@ Universal design tokens, component type contracts, theme styles, and icon regist
 `@rivet-kit/core` is the framework-agnostic bedrock of Rivet Kit. It defines:
 
 1. **Design Tokens & Theme System**: High-contrast, WCAG 2.1 AA compliant CSS custom properties (`--hf-*`) with automatic light/dark switching and preset generators.
-2. **Component Type Specifications**: 52 strictly typed component contracts with comprehensive TSDoc descriptions, default values, and event signatures.
+2. **Component Type Specifications**: 48 strictly typed component contracts with comprehensive TSDoc descriptions, default values, and event signatures.
 3. **Global Icon Registry**: Extensible SVG path registry with built-in semantic icon mapping and native support for Pictogrammers (`@mdi/js`, Memory), Lucide, and custom vector sets.
 4. **Compiled Stylesheets**: Clean, tokenized CSS bundles for standalone consumption or framework integration.
 
@@ -129,28 +129,39 @@ registerIcons({
 });
 ```
 
-### 2. Query Registered Icons
+### 2. Query Registered or Built-in Icons
 
 ```ts
-import { getIcon, hasIcon } from "@rivet-kit/core";
+import { BUILTIN_GLYPHS, getRegisteredIcon, isBuiltinGlyph } from "@rivet-kit/core";
 
-if (hasIcon("mdi:rocket")) {
-  const iconDef = getIcon("mdi:rocket");
-  console.log(iconDef.path, iconDef.viewBox);
+const customIcon = getRegisteredIcon("mdi:rocket");
+if (customIcon) {
+  console.log(customIcon.path, customIcon.viewBox);
+}
+
+if (isBuiltinGlyph("check")) {
+  console.log(BUILTIN_GLYPHS.check);
 }
 ```
 
 ---
 
-## Theme Preset API
+## Theme Preset & Runtime Utilities
 
-Programmatically read or customize the default Rivet Kit theme scale in TypeScript:
+Programmatically read the Rivet Kit theme preset, toggle dark mode, or manage framework-agnostic toasts:
 
 ```ts
-import { rivetPreset, defaultThemeColors, radiusScale } from "@rivet-kit/core/theme";
+import { rivetPreset } from "@rivet-kit/core/theme";
+import { applyTheme, toggleTheme, initTheme, createToastStore } from "@rivet-kit/core";
 
-console.log(rivetPreset.colors.primary); // "#10b981"
-console.log(radiusScale.md); // "0.5rem"
+console.log(rivetPreset.semantic.primary);
+initTheme("system");
+toggleTheme();
+
+const toastStore = createToastStore();
+const id = toastStore.add({ severity: "success", summary: "Saved", life: 3500 });
+toastStore.pause(id);
+toastStore.resume(id);
 ```
 
 ---
@@ -159,10 +170,10 @@ console.log(radiusScale.md); // "0.5rem"
 
 | Subpath        | Output      | Contents                                             |
 | :------------- | :---------- | :--------------------------------------------------- |
-| `.`            | ESM/CJS/DTS | Icon registry, types, component contracts            |
-| `./theme`      | ESM/CJS/DTS | Theme preset, scale variables, color tokens          |
-| `./icons`      | ESM/CJS/DTS | Icon registry, icon map, built-in vector definitions |
-| `./components` | ESM/CJS/DTS | 52 canonical component prop & event interfaces       |
+| `.`            | ESM/CJS/DTS | Icon registry, types, component contracts, utilities |
+| `./theme`      | ESM/CJS/DTS | Theme preset and semantic token definitions          |
+| `./icons`      | ESM/CJS/DTS | Icon registry, icon map, 48 built-in vector glyphs   |
+| `./components` | ESM/CJS/DTS | 48 canonical component prop & event interfaces       |
 | `./theme.css`  | CSS         | Core design token variables (`--hf-*`)               |
 | `./style.css`  | CSS         | Compiled utility and component stylesheet            |
 

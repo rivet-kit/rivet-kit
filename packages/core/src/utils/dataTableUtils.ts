@@ -101,8 +101,8 @@ export function sortTableRows<T = Record<string, unknown>>(
     if (sortFunction) {
       return sortFunction(a, b) * sortOrder;
     }
-    const valA = sortValue ? sortValue(a) : getNestedFieldValue(a, sortField ?? undefined);
-    const valB = sortValue ? sortValue(b) : getNestedFieldValue(b, sortField ?? undefined);
+    const valA = sortValue ? sortValue(a) : getNestedFieldValue(a, sortField!);
+    const valB = sortValue ? sortValue(b) : getNestedFieldValue(b, sortField!);
     return compareSortValues(valA, valB, sortOrder, locale);
   });
 }

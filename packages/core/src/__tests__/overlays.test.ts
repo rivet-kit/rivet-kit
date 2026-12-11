@@ -126,6 +126,22 @@ describe("focusTrap utility", () => {
     expect(shiftTabEvent.defaultPrevented).toBe(true);
     expect(document.activeElement).toBe(btn2);
 
+    // Tab when activeElement is on middle element (not last) lets browser advance naturally
+    const input1 = container.querySelector("#input1") as HTMLElement;
+    input1.focus();
+    const midTabEvent = new KeyboardEvent("keydown", { key: "Tab", cancelable: true });
+    trapFocus(container, midTabEvent);
+    expect(midTabEvent.defaultPrevented).toBe(false);
+
+    // Shift+Tab when activeElement is on middle element (not first) lets browser retreat naturally
+    const midShiftTabEvent = new KeyboardEvent("keydown", {
+      key: "Tab",
+      shiftKey: true,
+      cancelable: true,
+    });
+    trapFocus(container, midShiftTabEvent);
+    expect(midShiftTabEvent.defaultPrevented).toBe(false);
+
     // Non-tab key should not be handled
     const enterEvent = new KeyboardEvent("keydown", { key: "Enter", cancelable: true });
     trapFocus(container, enterEvent);

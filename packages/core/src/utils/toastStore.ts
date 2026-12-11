@@ -76,12 +76,10 @@ export function createToastStore(): CoreToastStore {
 
   const scheduleDismiss = (id: number, delay: number) => {
     clearTimer(id);
-    if (delay > 0) {
-      timers.set(
-        id,
-        setTimeout(() => remove(id), delay),
-      );
-    }
+    timers.set(
+      id,
+      setTimeout(() => remove(id), delay),
+    );
   };
 
   const add = (message: CoreToastInput): number => {

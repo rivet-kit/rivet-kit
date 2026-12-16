@@ -1,4 +1,7 @@
 <script lang="ts">
+  /**
+   * Single-value or dual-thumb range slider input with accessible ARIA labels and value text.
+   */
   import type { BaseSliderProps } from "@rivet-kit/core";
 
   interface Props extends BaseSliderProps {

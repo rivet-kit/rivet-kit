@@ -1,7 +1,11 @@
 <script lang="ts">
+  /**
+   * Modal dialog overlay with focus trapping, scroll locking, Escape dismissal, and optional body portalling.
+   */
   import type { BaseDialogProps } from "@rivet-kit/core";
   import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
+  import { portal } from "../utils/portal";
   import HfIcon from "./HfIcon.svelte";
 
   interface Props extends BaseDialogProps<Snippet | string, Snippet | string> {
@@ -18,6 +22,7 @@
     blockScroll = true,
     closeOnEscape = true,
     dismissableMask = true,
+    teleport = true,
     class: className = "",
     id,
     onhide,
@@ -73,6 +78,7 @@
 {#if visible}
   <div
     {id}
+    use:portal={teleport}
     class={`hf-dialog rk-dialog ${className}`.trim()}
     role="dialog"
     aria-modal="true"

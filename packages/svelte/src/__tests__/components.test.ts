@@ -209,16 +209,16 @@ describe("Svelte 5 Components Suite", () => {
   describe("Dialog.svelte & Drawer.svelte", () => {
     it("renders dialog when visible, locks scroll, wires aria-labelledby, and handles close", async () => {
       const handleHide = vi.fn();
-      const { container, unmount } = render(Dialog, {
+      const { unmount } = render(Dialog, {
         props: { visible: true, header: "Confirmation", onhide: handleHide },
       });
-      const dialog = container.querySelector(".hf-dialog");
+      const dialog = document.body.querySelector(".hf-dialog");
       expect(dialog).not.toBeNull();
       expect(document.body.style.overflow).toBe("hidden");
-      const titleEl = container.querySelector(".hf-dialog__title");
+      const titleEl = document.body.querySelector(".hf-dialog__title");
       expect(titleEl?.textContent).toBe("Confirmation");
       expect(dialog?.getAttribute("aria-labelledby")).toBe(titleEl?.getAttribute("id"));
-      const closeBtn = container.querySelector(".hf-dialog__close");
+      const closeBtn = document.body.querySelector(".hf-dialog__close");
       if (closeBtn) {
         await fireEvent.click(closeBtn);
         expect(handleHide).toHaveBeenCalledTimes(1);
@@ -228,10 +228,10 @@ describe("Svelte 5 Components Suite", () => {
 
     it("renders Drawer when visible, locks scroll, and closes on Escape", async () => {
       const handleHide = vi.fn();
-      const { container, unmount } = render(Drawer, {
+      const { unmount } = render(Drawer, {
         props: { visible: true, header: "Nav Drawer", position: "left", onhide: handleHide },
       });
-      const drawer = container.querySelector(".hf-drawer");
+      const drawer = document.body.querySelector(".hf-drawer");
       expect(drawer).not.toBeNull();
       expect(drawer?.className).toContain("hf-drawer--left");
       expect(document.body.style.overflow).toBe("hidden");

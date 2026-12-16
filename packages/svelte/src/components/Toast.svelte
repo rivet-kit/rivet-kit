@@ -1,4 +1,7 @@
 <script lang="ts">
+  /**
+   * Notification toast viewport connected to `toastStore` with hover pause/resume and manual dismissal.
+   */
   import type { BaseToastProps, ToastMessage } from "@rivet-kit/core";
   import { toastStore } from "../toastStore";
 

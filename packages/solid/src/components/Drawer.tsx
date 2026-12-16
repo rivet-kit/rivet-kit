@@ -8,6 +8,7 @@ import {
 } from "@rivet-kit/core";
 import type { Component, JSX } from "solid-js";
 import { Show, createEffect, createUniqueId, onCleanup } from "solid-js";
+import { Portal } from "solid-js/web";
 import { HfIcon } from "./HfIcon";
 
 export interface DrawerProps extends BaseDrawerProps<JSX.Element> {
@@ -19,6 +20,9 @@ export interface DrawerProps extends BaseDrawerProps<JSX.Element> {
   children?: JSX.Element;
 }
 
+/**
+ * Slide-out drawer overlay anchored to any viewport edge with focus trapping, scroll locking, and body portalling.
+ */
 export const Drawer: Component<DrawerProps> = (props) => {
   let panelRef: HTMLDivElement | undefined = undefined;
   let prevActiveElement: HTMLElement | null = null;
@@ -67,54 +71,63 @@ export const Drawer: Component<DrawerProps> = (props) => {
 
   const position = () => props.position || "bottom";
 
+  const renderDrawer = () => (
+    <div
+      id={props.id}
+      class={`hf-drawer rk-drawer hf-drawer--${position()} ${props.className || props.class || ""}`.trim()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={props.header ? headerId : undefined}
+    >
+      <div
+        class="hf-drawer__backdrop rk-drawer__backdrop"
+        onClick={() => props.dismissableMask !== false && handleClose()}
+        role="presentation"
+      />
+      <div
+        class="hf-drawer__panel rk-drawer__panel"
+        ref={(el) => {
+          panelRef = el;
+        }}
+        tabIndex={-1}
+      >
+        <Show when={props.header || props.closable !== false}>
+          <div class="hf-drawer__header rk-drawer__header">
+            <Show when={typeof props.header === "string"}>
+              <span id={headerId} class="hf-drawer__title rk-drawer__title">
+                {props.header as string}
+              </span>
+            </Show>
+            <Show when={typeof props.header !== "string" && props.header}>
+              <div id={headerId} class="hf-drawer__title rk-drawer__title">
+                {props.header}
+              </div>
+            </Show>
+            <Show when={props.closable !== false}>
+              <button
+                type="button"
+                class="hf-drawer__close rk-drawer__close"
+                aria-label="Close"
+                onClick={handleClose}
+              >
+                <HfIcon name="close" size={16} />
+              </button>
+            </Show>
+          </div>
+        </Show>
+        <div class="hf-drawer__content rk-drawer__content">{props.children}</div>
+      </div>
+    </div>
+  );
+
   return (
     <Show when={props.visible}>
-      <div
-        id={props.id}
-        class={`hf-drawer rk-drawer hf-drawer--${position()} ${props.className || props.class || ""}`.trim()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={props.header ? headerId : undefined}
+      <Show
+        when={props.teleport !== false && typeof document !== "undefined"}
+        fallback={renderDrawer()}
       >
-        <div
-          class="hf-drawer__backdrop rk-drawer__backdrop"
-          onClick={() => props.dismissableMask !== false && handleClose()}
-          role="presentation"
-        />
-        <div
-          class="hf-drawer__panel rk-drawer__panel"
-          ref={(el) => {
-            panelRef = el;
-          }}
-          tabIndex={-1}
-        >
-          <Show when={props.header || props.closable !== false}>
-            <div class="hf-drawer__header rk-drawer__header">
-              <Show when={typeof props.header === "string"}>
-                <span id={headerId} class="hf-drawer__title rk-drawer__title">
-                  {props.header as string}
-                </span>
-              </Show>
-              <Show when={typeof props.header !== "string" && props.header}>
-                <div id={headerId} class="hf-drawer__title rk-drawer__title">
-                  {props.header}
-                </div>
-              </Show>
-              <Show when={props.closable !== false}>
-                <button
-                  type="button"
-                  class="hf-drawer__close rk-drawer__close"
-                  aria-label="Close"
-                  onClick={handleClose}
-                >
-                  <HfIcon name="close" size={16} />
-                </button>
-              </Show>
-            </div>
-          </Show>
-          <div class="hf-drawer__content rk-drawer__content">{props.children}</div>
-        </div>
-      </div>
+        <Portal>{renderDrawer()}</Portal>
+      </Show>
     </Show>
   );
 };

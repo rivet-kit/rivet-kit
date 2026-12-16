@@ -1,4 +1,7 @@
 <script lang="ts" module>
+  /**
+   * Accessible tabbed interface supporting keyboard navigation and either an `items` array or compound sub-components.
+   */
   import type { TabValue } from "@rivet-kit/core";
 
   export const TABS_CTX = Symbol("hf-tabs");

@@ -35,6 +35,9 @@ export interface AccordionProps extends BaseAccordionProps {
   children?: JSX.Element;
 }
 
+/**
+ * Collapsible accordion container supporting single or multiple expanded panels via `items` prop or compound sub-components.
+ */
 export const Accordion: Component<AccordionProps> = (props) => {
   const [internalValue, setInternalValue] = createSignal<AccordionValue[]>([]);
 

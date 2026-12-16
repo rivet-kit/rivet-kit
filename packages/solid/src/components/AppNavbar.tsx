@@ -18,6 +18,9 @@ export interface AppNavbarProps extends Partial<BaseAppNavbarProps> {
   children?: JSX.Element;
 }
 
+/**
+ * Top-level application navigation bar with brand slot, links, locale selector, and theme toggle.
+ */
 export const AppNavbar: Component<AppNavbarProps> = (props) => {
   const [drawerOpen, setDrawerOpen] = createSignal(false);
 

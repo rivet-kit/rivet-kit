@@ -32,6 +32,9 @@ export interface MultiSelectProps<
   className?: string;
 }
 
+/**
+ * Accessible multi-selection dropdown with optional filtering, chip display, and body portalling.
+ */
 export function MultiSelect<
   TValue = string | number,
   TOption = BaseSelectOption<TValue> | string | number | Record<string, unknown>,

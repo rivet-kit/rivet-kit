@@ -11,6 +11,9 @@ export interface SliderProps extends BaseSliderProps {
   className?: string;
 }
 
+/**
+ * Single-value or dual-thumb range slider input with accessible ARIA labels and value text.
+ */
 export const Slider: Component<SliderProps> = (props) => {
   const min = () => props.min ?? 0;
   const max = () => props.max ?? 100;

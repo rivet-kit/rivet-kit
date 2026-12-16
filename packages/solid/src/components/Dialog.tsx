@@ -8,6 +8,7 @@ import {
 } from "@rivet-kit/core";
 import type { Component, JSX } from "solid-js";
 import { Show, createEffect, createUniqueId, onCleanup } from "solid-js";
+import { Portal } from "solid-js/web";
 import { HfIcon } from "./HfIcon";
 
 export interface DialogProps extends BaseDialogProps<JSX.Element, JSX.Element> {
@@ -18,6 +19,9 @@ export interface DialogProps extends BaseDialogProps<JSX.Element, JSX.Element> {
   children?: JSX.Element;
 }
 
+/**
+ * Modal dialog overlay with focus trapping, scroll locking, Escape dismissal, and optional body portalling.
+ */
 export const Dialog: Component<DialogProps> = (props) => {
   let panelRef: HTMLDivElement | undefined = undefined;
   let prevActiveElement: HTMLElement | null = null;
@@ -64,57 +68,66 @@ export const Dialog: Component<DialogProps> = (props) => {
     onCleanup(() => window.removeEventListener("keydown", handleKeyDown));
   });
 
+  const renderDialog = () => (
+    <div
+      id={props.id}
+      class={`hf-dialog rk-dialog ${props.className || props.class || ""}`.trim()}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={props.header ? headerId : undefined}
+    >
+      <div
+        class="hf-dialog__backdrop rk-dialog__backdrop"
+        onClick={() => props.dismissableMask !== false && handleClose()}
+        role="presentation"
+      />
+      <div
+        class="hf-dialog__panel rk-dialog__panel"
+        ref={(el) => {
+          panelRef = el;
+        }}
+        tabIndex={-1}
+      >
+        <Show when={props.header || props.closable !== false}>
+          <div class="hf-dialog__header rk-dialog__header">
+            <Show when={typeof props.header === "string"}>
+              <h3 id={headerId} class="hf-dialog__title rk-dialog__title">
+                {props.header as string}
+              </h3>
+            </Show>
+            <Show when={typeof props.header !== "string" && props.header}>
+              <div id={headerId} class="hf-dialog__title rk-dialog__title">
+                {props.header}
+              </div>
+            </Show>
+            <Show when={props.closable !== false}>
+              <button
+                type="button"
+                class="hf-dialog__close rk-dialog__close"
+                aria-label="Close"
+                onClick={handleClose}
+              >
+                <HfIcon name="close" size={16} />
+              </button>
+            </Show>
+          </div>
+        </Show>
+        <div class="hf-dialog__content rk-dialog__content">{props.children}</div>
+        <Show when={props.footer}>
+          <div class="hf-dialog__footer rk-dialog__footer">{props.footer}</div>
+        </Show>
+      </div>
+    </div>
+  );
+
   return (
     <Show when={props.visible}>
-      <div
-        id={props.id}
-        class={`hf-dialog rk-dialog ${props.className || props.class || ""}`.trim()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={props.header ? headerId : undefined}
+      <Show
+        when={props.teleport !== false && typeof document !== "undefined"}
+        fallback={renderDialog()}
       >
-        <div
-          class="hf-dialog__backdrop rk-dialog__backdrop"
-          onClick={() => props.dismissableMask !== false && handleClose()}
-          role="presentation"
-        />
-        <div
-          class="hf-dialog__panel rk-dialog__panel"
-          ref={(el) => {
-            panelRef = el;
-          }}
-          tabIndex={-1}
-        >
-          <Show when={props.header || props.closable !== false}>
-            <div class="hf-dialog__header rk-dialog__header">
-              <Show when={typeof props.header === "string"}>
-                <h3 id={headerId} class="hf-dialog__title rk-dialog__title">
-                  {props.header as string}
-                </h3>
-              </Show>
-              <Show when={typeof props.header !== "string" && props.header}>
-                <div id={headerId} class="hf-dialog__title rk-dialog__title">
-                  {props.header}
-                </div>
-              </Show>
-              <Show when={props.closable !== false}>
-                <button
-                  type="button"
-                  class="hf-dialog__close rk-dialog__close"
-                  aria-label="Close"
-                  onClick={handleClose}
-                >
-                  <HfIcon name="close" size={16} />
-                </button>
-              </Show>
-            </div>
-          </Show>
-          <div class="hf-dialog__content rk-dialog__content">{props.children}</div>
-          <Show when={props.footer}>
-            <div class="hf-dialog__footer rk-dialog__footer">{props.footer}</div>
-          </Show>
-        </div>
-      </div>
+        <Portal>{renderDialog()}</Portal>
+      </Show>
     </Show>
   );
 };

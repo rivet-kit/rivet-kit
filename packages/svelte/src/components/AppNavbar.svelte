@@ -1,4 +1,7 @@
 <script lang="ts">
+  /**
+   * Top-level application navigation bar with brand slot, navigation links, locale selector, and theme toggle.
+   */
   import type { AppNavbarLink, AppNavbarLocaleOption, BaseAppNavbarProps } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
   import HfIcon from "./HfIcon.svelte";

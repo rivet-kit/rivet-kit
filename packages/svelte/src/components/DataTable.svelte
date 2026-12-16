@@ -1,4 +1,7 @@
 <script lang="ts">
+  /**
+   * Sortable, paginated data table supporting nested fields, striped rows, hover states, and custom cells.
+   */
   import {
     formatCellValue,
     getNestedFieldValue,

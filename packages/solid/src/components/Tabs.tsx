@@ -28,6 +28,9 @@ export interface TabsProps extends BaseTabsProps {
   children?: JSX.Element;
 }
 
+/**
+ * Accessible tabbed interface supporting either an `items` array or compound sub-components (`TabList`, `Tab`, `TabPanels`, `TabPanel`).
+ */
 export const Tabs: Component<TabsProps> = (props) => {
   const [internalValue, setInternalValue] = createSignal<TabValue>(
     props.defaultValue ?? props.items?.[0]?.value ?? "0",

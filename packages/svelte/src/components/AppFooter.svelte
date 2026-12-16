@@ -1,4 +1,7 @@
 <script lang="ts">
+  /**
+   * Application footer with brand summary, multi-column link groups, newsletter form, and copyright bar.
+   */
   import type { BaseAppFooterProps } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
 

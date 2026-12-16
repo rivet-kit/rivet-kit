@@ -1,7 +1,11 @@
 <script lang="ts">
+  /**
+   * Slide-out drawer overlay anchored to any viewport edge with focus trapping, scroll locking, and body portalling.
+   */
   import type { BaseDrawerProps } from "@rivet-kit/core";
   import { lockBodyScroll, unlockBodyScroll, trapFocus, initFocus, restoreFocus } from "@rivet-kit/core";
   import type { Snippet } from "svelte";
+  import { portal } from "../utils/portal";
   import HfIcon from "./HfIcon.svelte";
 
   interface Props extends BaseDrawerProps<Snippet | string> {
@@ -20,6 +24,7 @@
     blockScroll = true,
     closeOnEscape = true,
     dismissableMask = true,
+    teleport = true,
     class: className = "",
     id,
     onhide,
@@ -74,6 +79,7 @@
 {#if visible}
   <div
     {id}
+    use:portal={teleport}
     class={`hf-drawer rk-drawer hf-drawer--${position} ${className}`.trim()}
     role="dialog"
     aria-modal="true"

@@ -13,6 +13,9 @@ export interface AppFooterProps extends Partial<BaseAppFooterProps> {
   children?: JSX.Element;
 }
 
+/**
+ * Application footer with brand summary, multi-column link groups, newsletter form, and copyright bar.
+ */
 export const AppFooter: Component<AppFooterProps> = (props) => {
   const resolvedBrand = () => props.appName ?? props.brandName;
   const resolvedCopyright = () =>

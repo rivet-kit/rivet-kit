@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "reporters": ["clear-text", "progress"],
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "npm run test --workspace=@rivet-kit/vue3 -- src/__tests__/composables/dataComposables.test.ts src/__tests__/composables/useAppBreakpoints.test.ts src/__tests__/components/DataTable.test.ts"
+  },
+  "coverageAnalysis": "off",
+  "concurrency": 4,
+  "mutate": [
+    "packages/vue3/src/composables/useSort.ts",
+    "packages/vue3/src/composables/useFilter.ts",
+    "packages/vue3/src/composables/usePagination.ts",
+    "packages/vue3/src/composables/useAppBreakpoints.ts"
+  ],
+  "thresholds": {
+    "high": 85,
+    "low": 80,
+    "break": 80
+  }
+}

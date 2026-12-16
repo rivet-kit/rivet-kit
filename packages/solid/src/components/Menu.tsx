@@ -11,6 +11,9 @@ export interface MenuProps extends BaseMenuProps {
   className?: string;
 }
 
+/**
+ * Vertical action menu rendering command buttons, links, icons, and visual separators.
+ */
 export const Menu: Component<MenuProps> = (props) => {
   return (
     <ul

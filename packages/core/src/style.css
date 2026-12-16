@@ -23,6 +23,7 @@
 @import "./styles/components/menu.css";
 @import "./styles/components/message.css";
 @import "./styles/components/navbar.css";
+@import "./styles/components/navbar-drawer.css";
 @import "./styles/components/paginator.css";
 @import "./styles/components/rating.css";
 @import "./styles/components/select.css";

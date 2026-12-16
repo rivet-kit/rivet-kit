@@ -84,11 +84,13 @@ interface ActiveToastEntry {
 
 const activeToasts = new Map<number, ActiveToastEntry>();
 
+let nextToastId = 1;
+
 function createToastMessage(
   message: Partial<ToastMessage> & { summary?: string; detail?: string },
 ): ToastMessage {
   return {
-    id: Date.now() + Math.random(),
+    id: nextToastId++,
     severity: message.severity ?? "info",
     summary: message.summary ?? "",
     detail: message.detail ?? "",

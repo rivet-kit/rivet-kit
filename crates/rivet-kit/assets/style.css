@@ -2085,6 +2085,7 @@ opacity: 0;
 :where(.hf-navbar-drawer-leave-to) > :last-child {
 transform: translate(100%);
 }
+
 :where(.hf-navbar__drawer),
 :where(.rk-navbar__drawer) {
 position: fixed;
@@ -3079,7 +3080,7 @@ align-items: center;
 justify-content: center;
 font-size: 0.625rem;
 font-weight: 700;
-color: var(--color-text-primary, #ecfdf5);
+color: var(--color-primary-fg, #ffffff);
 }
 
 :where(.hf-carousel),

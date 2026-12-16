@@ -13,6 +13,9 @@ export interface ToastProps extends BaseToastProps {
   className?: string;
 }
 
+/**
+ * Notification toast viewport connected to `toastStore` with hover pause/resume and manual dismissal.
+ */
 export const Toast: Component<ToastProps> = (props) => {
   const position = () => props.position || "top-right";
   const [storeMessages, setStoreMessages] = createSignal<ToastMessage[]>(toastStore.getMessages());

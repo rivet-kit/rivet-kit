@@ -38,6 +38,9 @@ export interface DataTableProps<TData = Record<string, unknown>> extends BaseDat
   children?: JSX.Element;
 }
 
+/**
+ * Sortable, paginated data table supporting nested fields, striped rows, row click handlers, and custom cells.
+ */
 export function DataTable<TData = Record<string, unknown>>(
   props: DataTableProps<TData>,
 ): JSX.Element {

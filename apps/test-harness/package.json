@@ -12,8 +12,10 @@
   "dependencies": {
     "@rivet-kit/core": "*",
     "@rivet-kit/react": "*",
+    "@rivet-kit/vue3": "*",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "vue": "^3.5.13"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

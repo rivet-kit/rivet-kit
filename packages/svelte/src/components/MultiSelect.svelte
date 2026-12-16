@@ -1,5 +1,9 @@
 <script lang="ts">
+  /**
+   * Accessible multi-selection dropdown with optional filtering, chip display, and body portalling.
+   */
   import { applyFloatingPosition, restoreFocus, type BaseMultiSelectProps } from "@rivet-kit/core";
+  import { portal } from "../utils/portal";
 
   interface Props extends BaseMultiSelectProps<unknown> {
     value?: (string | number)[];
@@ -105,17 +109,6 @@
       ? `${listboxId}-opt-${activeIndex}`
       : undefined,
   );
-
-  function portal(node: HTMLElement, enabled: boolean) {
-    if (enabled && typeof document !== "undefined") {
-      document.body.appendChild(node);
-    }
-    return {
-      destroy() {
-        node.remove();
-      },
-    };
-  }
 
   function repositionPanel() {
     if (!teleport || !isOpen || !triggerEl || !panelEl) return;

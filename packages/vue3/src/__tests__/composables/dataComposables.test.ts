@@ -70,6 +70,10 @@ describe("DataTable composables (useSort, useFilter, usePagination)", () => {
       // Both null
       const bothNull = [{ v: null }, { v: null }];
       expect(useSort("v", 1).sortData(bothNull)).toEqual(bothNull);
+
+      // Unsorted when sortField is null OR sortOrder is 0 returns original reference
+      expect(useSort(null, 1).sortData(items)).toBe(items);
+      expect(useSort("name", 0).sortData(items)).toBe(items);
     });
   });
 
@@ -112,9 +116,17 @@ describe("DataTable composables (useSort, useFilter, usePagination)", () => {
       expect(first.value).toBe(4);
       expect(paginateData(items)).toEqual([5]);
 
-      // Out of bounds
+      // Out of bounds: negative, exact maxPages (3), and large
+      changePage(3, 5);
+      expect(first.value).toBe(4);
+      changePage(-1, 5);
+      expect(first.value).toBe(4);
       changePage(99, 5);
       expect(first.value).toBe(4);
+
+      // Navigating back to page 0 succeeds (kills newPage <= 0 mutant)
+      changePage(0, 5);
+      expect(first.value).toBe(0);
     });
   });
 });

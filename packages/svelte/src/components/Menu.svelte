@@ -1,4 +1,7 @@
 <script lang="ts">
+  /**
+   * Vertical action menu rendering command buttons, links, icons, and visual separators.
+   */
   import type { BaseMenuProps } from "@rivet-kit/core";
   import HfIcon from "./HfIcon.svelte";
 

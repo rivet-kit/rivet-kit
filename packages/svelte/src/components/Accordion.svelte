@@ -1,4 +1,7 @@
 <script lang="ts" module>
+  /**
+   * Collapsible accordion container supporting single or multiple expanded panels via items prop or compound sub-components.
+   */
   import type { AccordionValue } from "@rivet-kit/core";
 
   export const ACCORDION_CTX = Symbol("hf-accordion");

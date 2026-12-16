@@ -65,6 +65,7 @@ const componentFiles = [
   "menu.css",
   "message.css",
   "navbar.css",
+  "navbar-drawer.css",
   "paginator.css",
   "rating.css",
   "select.css",

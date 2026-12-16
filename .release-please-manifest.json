@@ -1,8 +1,8 @@
 {
-  "packages/vue3": "0.5.0",
-  "packages/react": "0.5.0",
-  "packages/core": "0.4.0",
-  "packages/astro": "0.4.0",
-  "packages/svelte": "0.4.0",
-  "packages/solid": "0.4.0"
+  "packages/vue3": "0.6.0",
+  "packages/react": "0.5.1",
+  "packages/core": "0.5.0",
+  "packages/astro": "0.5.0",
+  "packages/svelte": "0.5.0",
+  "packages/solid": "0.5.0"
 }

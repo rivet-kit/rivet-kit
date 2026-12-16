@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      publish_all:
+        description: "Publish all unpublished workspace packages to npmjs.org (backfill)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -17,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Release Please
+        if: ${{ github.event_name == 'push' }}
         id: release
         uses: googleapis/release-please-action@v4
         with:
@@ -25,7 +32,7 @@ jobs:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Checkout Release PR branch to format changelogs
-        if: ${{ steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '' }}
+        if: ${{ github.event_name == 'push' && (steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '') }}
         uses: actions/checkout@v4
         with:
           ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName || 'release-please--branches--main' }}
@@ -33,18 +40,18 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Node.js for formatting
-        if: ${{ steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '' }}
+        if: ${{ github.event_name == 'push' && (steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '') }}
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "npm"
 
       - name: Install dependencies for formatting
-        if: ${{ steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '' }}
+        if: ${{ github.event_name == 'push' && (steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '') }}
         run: npm ci
 
       - name: Format changelogs with oxfmt and commit
-        if: ${{ steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '' }}
+        if: ${{ github.event_name == 'push' && (steps.release.outputs.prs_created == 'true' || steps.release.outputs.pr != '') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -66,11 +73,11 @@ jobs:
           fi
 
       - name: Checkout repository for publishing
-        if: ${{ steps.release.outputs.releases_created == 'true' }}
+        if: ${{ steps.release.outputs.releases_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish_all) }}
         uses: actions/checkout@v4
 
       - name: Setup Node.js
-        if: ${{ steps.release.outputs.releases_created == 'true' }}
+        if: ${{ steps.release.outputs.releases_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish_all) }}
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
@@ -78,25 +85,42 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        if: ${{ steps.release.outputs.releases_created == 'true' }}
+        if: ${{ steps.release.outputs.releases_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish_all) }}
         run: npm ci
 
       - name: Build packages
-        if: ${{ steps.release.outputs.releases_created == 'true' }}
+        if: ${{ steps.release.outputs.releases_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish_all) }}
         run: npm run build
 
-      - name: Publish released packages to npm
-        if: ${{ steps.release.outputs.releases_created == 'true' }}
+      - name: Publish packages to npmjs.org
+        if: ${{ steps.release.outputs.releases_created == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish_all) }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          echo "Released paths: ${{ steps.release.outputs.paths_released }}"
-          for pkg_dir in $(echo '${{ steps.release.outputs.paths_released }}' | jq -r '.[]'); do
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PKG_DIRS="packages/core packages/react packages/vue3 packages/svelte packages/astro packages/solid"
+          else
+            echo "Released paths: ${{ steps.release.outputs.paths_released }}"
+            PKG_DIRS=$(echo '${{ steps.release.outputs.paths_released }}' | jq -r '.[]')
+          fi
+
+          # If NPM_TOKEN is unset, remove the placeholder auth line so npm OIDC Trusted Publishing can authenticate.
+          if [ -z "$NODE_AUTH_TOKEN" ] && [ -f "$HOME/.npmrc" ]; then
+            sed -i '/_authToken/d' "$HOME/.npmrc"
+          fi
+
+          for pkg_dir in $PKG_DIRS; do
             if [ -f "$pkg_dir/package.json" ]; then
               is_private=$(node -p "Boolean(require('./$pkg_dir/package.json').private)")
+              pkg_name=$(node -p "require('./$pkg_dir/package.json').name")
+              pkg_version=$(node -p "require('./$pkg_dir/package.json').version")
               if [ "$is_private" = "false" ]; then
-                echo "Publishing $pkg_dir to npmjs.org..."
-                npm publish -w "$pkg_dir" --access public --provenance
+                if npm view "${pkg_name}@${pkg_version}" version --registry https://registry.npmjs.org >/dev/null 2>&1; then
+                  echo "Skipping ${pkg_name}@${pkg_version} (already published on npmjs.org)"
+                else
+                  echo "Publishing ${pkg_name}@${pkg_version} ($pkg_dir) to npmjs.org..."
+                  npm publish -w "$pkg_dir" --access public --provenance
+                fi
               else
                 echo "Skipping $pkg_dir (marked as private)"
               fi

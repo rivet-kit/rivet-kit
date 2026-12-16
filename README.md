@@ -1,7 +1,7 @@
 # Rivet Kit ⚡
 
 [![CI](https://github.com/rivet-kit/rivet-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/rivet-kit/rivet-kit/actions/workflows/ci.yml)
-[![TypeScript 7](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![npm](https://img.shields.io/badge/npm-%40rivet--kit-cb3837?logo=npm)](https://www.npmjs.com/org/rivet-kit)
 
@@ -52,12 +52,12 @@ Frontend engineering teams often struggle with a painful choice between **bare-b
 
 | Package / Crate / Module                 | Status     | Version | Description                                                                     |
 | :--------------------------------------- | :--------- | :------ | :------------------------------------------------------------------------------ |
-| [`@rivet-kit/core`](./packages/core)     | **Stable** | `0.3.0` | Canonical type specifications, design tokens, CSS, and 48 icon glyphs           |
-| [`@rivet-kit/react`](./packages/react)   | **Stable** | `0.4.0` | UI primitives, components, and layout templates for React 18 & 19               |
-| [`@rivet-kit/vue3`](./packages/vue3)     | **Stable** | `0.4.0` | UI primitives, components, and layout templates for Vue 3                       |
-| [`@rivet-kit/svelte`](./packages/svelte) | **Stable** | `0.3.0` | Native Svelte 5 runes UI primitives and layout templates                        |
-| [`@rivet-kit/astro`](./packages/astro)   | **Stable** | `0.3.0` | Zero-JS SSR UI primitives and layout templates for Astro                        |
-| [`@rivet-kit/solid`](./packages/solid)   | **Stable** | `0.3.0` | Fine-grained reactive UI primitives (client & SSR) for SolidJS                  |
+| [`@rivet-kit/core`](./packages/core)     | **Stable** | `0.4.0` | Canonical type specifications, design tokens, CSS, and 48 icon glyphs           |
+| [`@rivet-kit/react`](./packages/react)   | **Stable** | `0.5.0` | UI primitives, components, and layout templates for React 18 & 19               |
+| [`@rivet-kit/vue3`](./packages/vue3)     | **Stable** | `0.5.0` | UI primitives, components, and layout templates for Vue 3                       |
+| [`@rivet-kit/svelte`](./packages/svelte) | **Stable** | `0.4.0` | Native Svelte 5 runes UI primitives and layout templates                        |
+| [`@rivet-kit/astro`](./packages/astro)   | **Stable** | `0.4.0` | Zero-JS SSR UI primitives and layout templates for Astro                        |
+| [`@rivet-kit/solid`](./packages/solid)   | **Stable** | `0.4.0` | Fine-grained reactive UI primitives (client & SSR) for SolidJS                  |
 | [`crates/rivet-kit`](./crates/rivet-kit) | **Stable** | `0.1.0` | Official Rust crate with typed tokens, embedded CSS, and SVG/HTML helpers       |
 | [`pkg/rivetkit`](./pkg/rivetkit)         | **Stable** | `0.1.0` | Official Go module with typed tokens, embedded CSS, and `html/template` helpers |
 
@@ -123,16 +123,7 @@ import "@rivet-kit/vue3/style.css";
 
 ## 📥 Installation
 
-Packages are published to GitHub Packages under the `@rivet-kit` scope.
-
-### 1. Configure `.npmrc`
-
-```ini
-@rivet-kit:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
-
-### 2. Install Your Framework Adapter
+Packages are published to the public npm registry (`https://registry.npmjs.org`) under the `@rivet-kit` scope — no `.npmrc` or authentication token is required.
 
 ```bash
 # For Vue 3

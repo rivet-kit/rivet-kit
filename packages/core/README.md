@@ -4,7 +4,7 @@ Universal design tokens, component type contracts, theme styles, and icon regist
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![GitHub Packages](https://img.shields.io/badge/GitHub-Packages-orange?logo=github)](https://github.com/orgs/rivet-kit/packages)
+[![npm](https://img.shields.io/badge/npm-%40rivet--kit%2Fcore-cb3837?logo=npm)](https://www.npmjs.com/package/@rivet-kit/core)
 
 ---
 

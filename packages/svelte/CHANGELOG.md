@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/rivet-kit/rivet-kit/compare/svelte-v0.4.0...svelte-v0.5.0) (2026-12-16)
+
+
+### Features
+
+* add Vue 3 real-browser E2E & mutation gate, Svelte/Solid portals & coverage, 100% landing/Go sample coverage, and boss-file splits ([1870bf5](https://github.com/rivet-kit/rivet-kit/commit/1870bf5fbe3114539b022865ec4a8057dafb0c19))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @rivet-kit/core bumped from ^0.4.0 to ^0.5.0
+
 ## [0.4.0](https://github.com/rivet-kit/rivet-kit/compare/svelte-v0.3.1...svelte-v0.4.0) (2026-12-11)
 
 

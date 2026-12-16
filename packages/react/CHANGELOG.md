@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.1](https://github.com/rivet-kit/rivet-kit/compare/react-v0.5.0...react-v0.5.1) (2026-12-16)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @rivet-kit/core bumped from ^0.4.0 to ^0.5.0
+
 ## [0.5.0](https://github.com/rivet-kit/rivet-kit/compare/react-v0.4.1...react-v0.5.0) (2026-12-11)
 
 
